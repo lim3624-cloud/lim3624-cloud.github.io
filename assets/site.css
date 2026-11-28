@@ -497,7 +497,7 @@ input,select,textarea{font-family:inherit;font-size:1rem}
   .header-inner{gap:8px;padding-top:9px;padding-bottom:9px}
   .brand-text span{display:none}
   .brand-text strong{font-size:.95rem}
-  .header-nav{width:100%;margin-left:0;justify-content:flex-start;gap:2px;overflow-x:auto;scrollbar-width:none}
+  .header-nav{width:100%;margin-left:0;justify-content:flex-start;gap:2px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
   .header-nav::-webkit-scrollbar{display:none}
   .header-nav .nav-full{display:none}
   .header-nav .nav-mini{display:inline}

@@ -615,3 +615,13 @@ table.stmt{width:100%;min-width:440px;border-collapse:collapse;font-size:.87rem}
   .dl{border-left-width:4px}
   .stmt table{min-width:0}
 }
+
+/* ============================ 퇴직금·실업급여: 날짜 입력 ============================ */
+.date-field{display:grid;gap:6px;min-width:0}
+.date-field label{font-size:.85rem;font-weight:700;color:var(--ink)}
+.date-field input[type="date"]{
+  width:100%;border:1.5px solid var(--line);border-radius:11px;background:#fff;
+  padding:11px 13px;font-weight:700;color:var(--ink);min-height:46px;font-variant-numeric:tabular-nums;
+  transition:border-color .16s,box-shadow .16s;
+}
+.date-field input[type="date"]:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(14,124,107,.13);outline:none}
