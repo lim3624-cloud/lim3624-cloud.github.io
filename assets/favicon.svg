@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="생활도구허브">
+  <rect width="32" height="32" rx="9" fill="#0A3630"/>
+  <rect x="8.6" y="6.4" width="14.8" height="19.2" rx="3" stroke="#7FDFC8" stroke-width="1.7" fill="none"/>
+  <rect x="11.4" y="9.4" width="9.2" height="4.2" rx="1.1" fill="#7FDFC8"/>
+  <circle cx="12.7" cy="17.5" r="1.15" fill="#FFFFFF"/>
+  <circle cx="16" cy="17.5" r="1.15" fill="#FFFFFF"/>
+  <circle cx="19.3" cy="17.5" r="1.15" fill="#FFFFFF"/>
+  <circle cx="12.7" cy="21.7" r="1.15" fill="#FFFFFF"/>
+  <circle cx="16" cy="21.7" r="1.15" fill="#FFFFFF"/>
+  <circle cx="19.3" cy="21.7" r="1.15" fill="#7FDFC8"/>
+</svg>

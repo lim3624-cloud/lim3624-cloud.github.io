@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>글자수 세기 — 공백 포함·제외·원고지·바이트 실시간 계산 | 생활도구허브</title>
+<meta name="description" content="붙여넣는 즉시 공백 포함·제외 글자수, 단어·문장·줄 수, 200자 원고지 매수, 읽기 시간, UTF-8 바이트를 계산합니다. 목적별 분량 기준과 문서 템플릿 4종, TXT 저장.">
+<meta name="theme-color" content="#0A3630">
+<meta name="robots" content="index,follow">
+<meta name="format-detection" content="telephone=no">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="생활도구허브">
+<meta property="og:title" content="글자수 세기 — 공백 포함·제외·원고지·바이트 실시간 계산 | 생활도구허브">
+<meta property="og:description" content="붙여넣는 즉시 공백 포함·제외 글자수, 단어·문장·줄 수, 200자 원고지 매수, 읽기 시간, UTF-8 바이트를 계산합니다. 목적별 분량 기준과 문서 템플릿 4종, TXT 저장.">
+<meta property="og:image" content="https://lim3624-cloud.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://lim3624-cloud.github.io/text.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="글자수 세기 — 공백 포함·제외·원고지·바이트 실시간 계산 | 생활도구허브">
+<meta name="twitter:description" content="붙여넣는 즉시 공백 포함·제외 글자수, 단어·문장·줄 수, 200자 원고지 매수, 읽기 시간, UTF-8 바이트를 계산합니다. 목적별 분량 기준과 문서 템플릿 4종, TXT 저장.">
+<meta name="twitter:image" content="https://lim3624-cloud.github.io/assets/og-image.png">
+<link rel="canonical" href="https://lim3624-cloud.github.io/text.html">
+
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/favicon.svg">
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/tool.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "글자수 세기 · 문서 서식 도구",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "ko",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  },
+  "description": "공백 포함·제외 글자수, 원고지 매수, 읽기 시간, 바이트를 실시간 계산하고 문서 템플릿을 제공하는 무료 도구.",
+  "provider": {
+    "@type": "Organization",
+    "name": "생활도구허브"
+  }
+}
+</script>
+
+<script src="assets/text.js" defer></script>
+<!-- Google AdSense: 승인 후 이 자리에 애드센스 스크립트(adsbygoogle.js)를 넣고,
+     각 페이지의 광고를 넣을 위치에 광고 단위 코드를 추가하세요. ads.txt도 함께 수정합니다. -->
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="생활도구허브 — 홈">
+      <span class="brand-mark"><svg viewBox="0 0 32 32" width="30" height="30" fill="none" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0A3630"/><rect x="8.6" y="6.4" width="14.8" height="19.2" rx="3" stroke="#7FDFC8" stroke-width="1.7"/><rect x="11.4" y="9.4" width="9.2" height="4.2" rx="1.1" fill="#7FDFC8"/><circle cx="12.7" cy="17.5" r="1.15" fill="#fff"/><circle cx="16" cy="17.5" r="1.15" fill="#fff"/><circle cx="19.3" cy="17.5" r="1.15" fill="#fff"/><circle cx="12.7" cy="21.7" r="1.15" fill="#fff"/><circle cx="16" cy="21.7" r="1.15" fill="#fff"/><circle cx="19.3" cy="21.7" r="1.15" fill="#7FDFC8"/></svg></span>
+      <span class="brand-text">
+        <strong>생활도구허브</strong>
+        <span>생활·실무 계산기 & 서식 도구함</span>
+      </span>
+    </a>
+    <nav class="header-nav" aria-label="주요 메뉴">
+      <a href="index.html"><span class="nav-full">홈</span><span class="nav-mini">홈</span></a>
+      <a href="startup.html"><span class="nav-full">창업 인허가</span><span class="nav-mini">인허가</span></a>
+      <a href="relief.html"><span class="nav-full">처분 대응</span><span class="nav-mini">처분</span></a>
+      <a href="pay.html"><span class="nav-full">급여·세금</span><span class="nav-mini">급여·세금</span></a>
+      <a href="text.html" aria-current="page"><span class="nav-full">글자수·서식</span><span class="nav-mini">글자수</span></a>
+      <a href="guides.html"><span class="nav-full">가이드</span><span class="nav-mini">가이드</span></a>
+      <a href="about.html"><span class="nav-full">소개</span><span class="nav-mini">소개</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="page-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="위치"><a href="index.html">홈</a><span aria-hidden="true">›</span><span>글자수·서식</span></nav>
+    <p class="eyebrow">무료 도구 · 붙여넣으면 바로 계산</p>
+    <h1>글자수 세기 · 문서 서식 도구</h1>
+    <p class="lead">공백 포함·제외 글자수부터 200자 원고지 매수, 예상 읽기 시간, 저장 용량(바이트)까지 한 번에 보여 줍니다. 목적별 분량 기준과 문서 템플릿 4종도 바로 불러와 쓸 수 있습니다.</p>
+    <ul class="chips">
+      <li>실시간 8가지 지표</li>
+      <li>원고지 매수</li>
+      <li>목적별 기준 막대</li>
+      <li>템플릿 4종</li>
+      <li>브라우저 안에서만 계산</li>
+    </ul>
+  </div>
+</section>
+
+<section id="tool" class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">측정</p>
+      <h2>글을 붙여넣으면 바로 계산됩니다</h2>
+      <p class="lead">아래 칸에 쓰거나 붙여넣으세요. 입력하는 동안 글자수와 기준 진행률이 실시간으로 바뀝니다.</p>
+    </div>
+
+    <div class="work-grid">
+      <div class="editor-panel">
+        <div class="toolbar">
+          <div class="toolbar-group" role="group" aria-label="편집 보조 도구">
+            <span class="toolbar-label">정리</span>
+            <button type="button" class="mini-btn" data-edit="tidy" title="연속된 빈 줄과 여러 칸 공백을 한 칸으로 정리합니다">빈 줄 정리</button>
+            <button type="button" class="mini-btn" data-edit="special" title="한글·영문·숫자·기본 문장부호만 남기고 기호를 지웁니다">특수문자 제거</button>
+            <button type="button" class="mini-btn" data-edit="spaces" title="줄바꿈을 포함한 모든 공백을 지웁니다">공백 제거</button>
+            <button type="button" class="mini-btn" id="undo-btn" data-edit="undo" disabled title="직전에 바꾸기 전 내용으로 되돌립니다">직전 내용 되돌리기</button>
+          </div>
+          <div class="toolbar-group" role="group" aria-label="저장·복사">
+            <button type="button" class="mini-btn mini-btn--primary" id="copy-btn">전체 복사</button>
+            <button type="button" class="mini-btn" id="save-btn" title="텍스트 파일(.txt)로 저장">TXT 저장</button>
+            <button type="button" class="mini-btn" id="clear-btn">모두 지우기</button>
+          </div>
+        </div>
+
+        <label class="sr-only" for="text-input">글자수를 셀 내용</label>
+        <textarea id="text-input" class="text-input" spellcheck="false" placeholder="여기에 글을 쓰거나 붙여넣으세요.&#10;&#10;예)&#10;지원동기: 데이터를 근거로 더 나은 결정을 만드는 일을 하고 싶어 지원했습니다.&#10;확인할 사항은 세 가지입니다." aria-describedby="editor-note"></textarea>
+
+        <div class="editor-foot">
+          <p id="foot-live">현재 <strong>0자</strong> · 공백 제외 0자 · 0단어</p>
+          <div class="foot-right">
+            <button type="button" class="link-btn" id="sample-btn">예시로 채워보기</button>
+            <p id="editor-note">계산은 이 브라우저 안에서만 이루어집니다.</p>
+          </div>
+        </div>
+      </div>
+
+      <aside class="aside-card" aria-labelledby="words-title">
+        <div class="side-head">
+          <h3 id="words-title">자주 반복되는 단어 Top 5</h3>
+          <p>두 글자 이상 단어를 세고, 조사·접속어는 빼고 보여 줍니다.</p>
+        </div>
+        <ol class="word-list" id="word-list">
+          <li class="word-empty">아직 분석할 내용이 없습니다.</li>
+        </ol>
+        <p class="word-note" id="word-note">반복이 많으면 문장 구조가 단조롭다는 신호입니다.</p>
+      </aside>
+    </div>
+
+    <div class="stats" id="stats">
+      <article class="stat stat--accent">
+        <p class="stat-k">공백 포함 글자수</p>
+        <p class="stat-v"><span id="v-with">0</span><small>자</small></p>
+        <p class="stat-note">줄바꿈 포함</p>
+      </article>
+      <article class="stat">
+        <p class="stat-k">공백 제외 글자수</p>
+        <p class="stat-v"><span id="v-nospace">0</span><small>자</small></p>
+        <p class="stat-note">띄어쓰기·줄바꿈 제외</p>
+      </article>
+      <article class="stat">
+        <p class="stat-k">단어 수</p>
+        <p class="stat-v"><span id="v-words">0</span><small>개</small></p>
+        <p class="stat-note">공백 기준으로 나눔</p>
+      </article>
+      <article class="stat">
+        <p class="stat-k">문장 수</p>
+        <p class="stat-v"><span id="v-sentences">0</span><small>문장</small></p>
+        <p class="stat-note">. ! ? 와 줄바꿈 기준</p>
+      </article>
+      <article class="stat">
+        <p class="stat-k">줄 수</p>
+        <p class="stat-v"><span id="v-lines">0</span><small>줄</small></p>
+        <p class="stat-note">빈 줄 포함</p>
+      </article>
+      <article class="stat">
+        <p class="stat-k">200자 원고지</p>
+        <p class="stat-v"><span id="v-manuscript">0</span><small>매</small></p>
+        <p class="stat-note">공백 제외 200자 = 1매</p>
+      </article>
+      <article class="stat">
+        <p class="stat-k">예상 읽기 시간</p>
+        <p class="stat-v stat-v--text"><span id="v-read">0초</span></p>
+        <p class="stat-note">분당 500자 기준</p>
+      </article>
+      <article class="stat">
+        <p class="stat-k">UTF-8 바이트</p>
+        <p class="stat-v"><span id="v-bytes">0</span><small>bytes</small></p>
+        <p class="stat-note">한글 3 · 영문 1 · 이모지 4</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="limits" class="section section-alt">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">목적별 기준</p>
+      <h2>어디까지 써야 하는지 막대로 확인하세요</h2>
+      <p class="lead">자기소개서·블로그·SNS·보고서의 흔한 분량 기준을 나란히 놓았습니다. 지원 사이트나 제출처의 안내 문구가 있으면 그 기준이 우선입니다.</p>
+    </div>
+
+    <div class="custom-target">
+      <div class="field">
+        <label for="custom-target">직접 목표 글자수 <span class="optional">선택</span></label>
+        <input id="custom-target" type="number" min="1" max="100000" step="10" inputmode="numeric" placeholder="예) 800">
+      </div>
+      <p class="custom-hint">숫자를 넣으면 아래에 내 목표 막대가 하나 더 생깁니다. 공백 포함 기준으로 셉니다.</p>
+    </div>
+
+    <div class="purpose-list" id="purpose-list">
+      <noscript><p class="notice">기준 막대는 브라우저의 자바스크립트가 켜져 있어야 표시됩니다. 글자수는 직접 세어 확인하실 수 있습니다.</p></noscript>
+    </div>
+    <p class="purpose-foot">막대는 모두 <strong>공백 포함 글자수</strong> 기준입니다. X는 한글·일본어를 2자로 세는 가중치가 있어, 실제 제한보다 여유 있게 쓰는 편이 안전합니다.</p>
+  </div>
+</section>
+
+<section id="templates" class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">문서 템플릿</p>
+      <h2>빈 화면에서 시작하지 마세요</h2>
+      <p class="lead">구조만 잡아 둔 틀입니다. 대괄호 [ ] 안을 자신의 사실로 바꿔 쓰면 됩니다. 불러온 직전 내용은 [직전 내용 되돌리기]로 한 번 복구할 수 있습니다.</p>
+    </div>
+
+    <div class="tpl-grid" id="template-list">
+      <noscript><p class="notice">문서 템플릿은 자바스크립트가 켜져 있어야 불러올 수 있습니다.</p></noscript>
+    </div>
+  </div>
+</section>
+
+<section id="guide" class="section section-alt">
+  <div class="wrap guide-grid">
+    <div>
+      <div class="section-head section-head--left">
+        <p class="eyebrow">이용 안내</p>
+        <h2>숫자를 읽는 방법</h2>
+      </div>
+      <div class="notice">
+        <p class="notice-title">분량 기준은 제출처가 우선입니다</p>
+        <p>이 도구의 기준은 일반적인 관행을 정리한 것입니다. 지원 사이트·공모전·학교·회사의 안내 문구가 있으면 그 기준을 먼저 확인하세요. 법적 효력이 문제되는 문서는 발송 전 전문가 검토를 권합니다.</p>
+      </div>
+      <ul class="guide-list">
+        <li><strong>공백 포함 / 제외를 나눠 보여 줍니다.</strong> 사이트마다 세는 방식이 달라, 두 숫자를 함께 두었습니다.</li>
+        <li><strong>원고지 매수는 공백 제외 200자 = 1매</strong>로 계산합니다. 문단 나눔과 들여쓰기 때문에 실제 원고지로 옮길 때는 조금 늘어날 수 있습니다.</li>
+        <li><strong>바이트는 UTF-8 기준</strong>으로 한글 3, 영문·숫자 1, 이모지 4바이트로 셉니다. 게시판 글자 제한이나 DB 컬럼 길이를 확인할 때 쓰세요.</li>
+        <li><strong>읽기 시간은 분당 500자</strong>로 계산한 어림값입니다. 소리 내어 읽거나 낭독할 때는 더 길어집니다.</li>
+        <li><strong>입력한 글은 저장되지 않습니다.</strong> 서버로 보내지 않고 브라우저 안에서만 계산하며, 새로 고침하면 사라집니다. 남겨야 하면 [TXT 저장]을 쓰세요.</li>
+        <li><strong>기준일은 2026년 11월 28일입니다.</strong> 플랫폼의 분량 기준이 바뀌면 실제와 다를 수 있습니다.</li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="section-head section-head--left">
+        <p class="eyebrow">자주 묻는 질문</p>
+        <h2>FAQ</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>공백 포함과 제외, 어느 쪽을 봐야 하나요?</summary>
+          <p>자기소개서·SNS처럼 화면에 보이는 글자 수를 제한하는 곳은 대개 공백 포함입니다. 원고지 매수나 저장 용량(바이트)은 공백 제외·바이트 기준입니다. 지원 사이트가 “공백 포함 500자”처럼 명시하면 그 문구를 그대로 따르세요.</p>
+        </details>
+        <details>
+          <summary>원고지 매수는 어떻게 계산하나요?</summary>
+          <p>200자 원고지 1매를 공백 제외 200자로 보고 계산합니다. 예를 들어 공백 제외 2,000자면 10매입니다. 이 도구는 0.1매 단위로 올림해 보여 줍니다.</p>
+        </details>
+        <details>
+          <summary>문장 수는 어떻게 세나요?</summary>
+          <p>마침표·물음표·느낌표(. ! ?) 뒤에 띄어쓰기나 줄 끝이 오는 경우, 그리고 줄바꿈을 문장 경계로 봅니다. 그래서 “1.5%” 같은 소수점은 문장으로 나누지 않습니다.</p>
+        </details>
+        <details>
+          <summary>특수문자 제거는 무엇을 지우나요?</summary>
+          <p>한글·영문·숫자·줄바꿈과 기본 문장부호(. , ! ? ' &quot; ( ) [ ] : ; - ~ / % … ·)만 남기고 나머지 기호(★, ※, ①, ㈜, 이모지 등)를 지웁니다. 지우기 전 내용은 [직전 내용 되돌리기]로 복구할 수 있습니다.</p>
+        </details>
+        <details>
+          <summary>템플릿을 불러오면 쓰던 글이 사라지나요?</summary>
+          <p>불러오기는 입력 칸을 교체합니다. 교체 직전 내용은 [직전 내용 되돌리기]로 한 번 되살릴 수 있습니다. 쓰던 글이 있다면 [템플릿 복사]로 클립보드에 담아 새 문서에 붙여넣는 편이 안전합니다.</p>
+        </details>
+        <details>
+          <summary>저장한 TXT 파일이 깨져 보입니다.</summary>
+          <p>UTF-8(BOM 포함)로 저장합니다. 윈도우 메모장에서는 그대로 열리며, 다른 프로그램에서 열 때 인코딩을 UTF-8로 지정해 주세요.</p>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<noscript>
+  <div class="noscript">글자수 계산과 문서 템플릿은 브라우저의 자바스크립트가 켜져 있어야 동작합니다.</div>
+</noscript>
+
+<div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <strong>생활도구허브</strong>
+      <p>생활과 실무에 바로 쓰는 계산기 4종과 가이드. 회원가입 없이, 입력값은 서버로 보내지 않습니다.</p>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h4>도구</h4>
+        <ul>
+          <li><a href="startup.html">창업 인허가 자가진단</a></li>
+          <li><a href="relief.html">행정처분 대응 진단</a></li>
+          <li><a href="pay.html">일용직·알바 급여 계산</a></li>
+          <li><a href="text.html">글자수·문서 서식</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>가이드</h4>
+        <ul>
+          <li><a href="guide-startup-permit.html">창업 인허가 5단계</a></li>
+          <li><a href="guide-disposition-response.html">영업정지 대응 기한</a></li>
+          <li><a href="guide-daily-worker-tax.html">일용직 15만 원 공제</a></li>
+          <li><a href="guide-resume-char-count.html">자기소개서 글자수</a></li>
+          <li><a href="guides.html">가이드 전체 보기</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>사이트</h4>
+        <ul>
+          <li><a href="about.html">사이트 소개</a></li>
+          <li><a href="contact.html">문의 · 오류 제보</a></li>
+          <li><a href="privacy.html">개인정보처리방침</a></li>
+          <li><a href="mailto:lim3624@naver.com">lim3624@naver.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p>이 사이트의 계산 결과와 안내는 일반적인 참고 자료입니다. 세금·법률·인허가의 최종 판단은 관할 기관의 확인과 해당 전문가의 검토가 우선합니다. 사이트 운영 비용은 광고 수익으로 충당합니다.</p>
+      <p>© 2026 생활도구허브 · 계산 기준일 2026년 11월 28일 · 문의 lim3624@naver.com</p>
+    </div>
+  </div>
+</footer>
+
+
+</body>
+</html>
