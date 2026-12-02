@@ -110,9 +110,11 @@
     border-radius: 999px; padding: 5px 9px; font-size: 12px; font-weight: 700;
     display: flex; align-items: center; gap: 3px;
   }
+  .char-bar-wrap { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+  .char-tools { display: flex; gap: 4px; flex-shrink: 0; padding-bottom: 1px; }
   .char-bar {
     display: flex; gap: 6px; overflow-x: auto; padding-bottom: 1px;
-    scrollbar-width: none; flex-shrink: 0;
+    scrollbar-width: none; flex-shrink: 0; flex: 1; min-width: 0;
   }
   .char-bar::-webkit-scrollbar { display: none; }
   .char-pill {
@@ -659,7 +661,7 @@
     .brand { gap: 7px; }
     .rabbit { width: 36px; height: 36px; border-radius: 12px; font-size: 21px; }
     .title { font-size: 15.5px; }
-    .sub { display: none; }
+    .sub { max-width: 132px; font-size: 10.5px; }
     .mode-btn { font-size: 11px; }
   }
 
@@ -790,8 +792,6 @@
       </div>
     </div>
     <div class="stats">
-      <button class="icon-btn rec" id="recordsBtn" aria-label="최고 기록 열기" title="최고 기록">🏆</button>
-      <button class="icon-btn" id="feedbackBtn" aria-label="한 줄 건의함 열기" title="건의함">💬</button>
       <button class="icon-btn help" id="helpBtn" aria-label="게임 설명서 열기" title="게임 설명서">❓</button>
       <button class="icon-btn" id="bgmBtn" aria-label="배경음악 켜기/끄기" title="배경음악">🎵</button>
       <button class="icon-btn" id="ttsBtn" aria-label="단어 읽어주기 켜기/끄기" title="읽어주기">🔊</button>
@@ -799,7 +799,13 @@
     </div>
   </header>
 
-  <div class="char-bar" id="charBar"></div>
+  <div class="char-bar-wrap">
+    <div class="char-bar" id="charBar"></div>
+    <div class="char-tools">
+      <button class="icon-btn" id="recordsBtn" aria-label="최고 기록 열기" title="최고 기록">🏆</button>
+      <button class="icon-btn" id="feedbackBtn" aria-label="한 줄 건의함 열기" title="건의함">💬</button>
+    </div>
+  </div>
 
   <div class="tabs">
     <button class="tab-btn active" data-tab="play">🎮 놀이</button>
