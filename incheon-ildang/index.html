@@ -26,7 +26,7 @@
   /* ── 헤더 ── */
   header{
     background:linear-gradient(135deg,var(--blue),var(--blue-dark));
-    color:#fff; padding:18px 16px 14px;
+    color:#fff; padding:18px max(16px, calc(50% - 320px)) 14px;
   }
   header h1{margin:0; font-size:26px; letter-spacing:-0.5px;}
   header .subtitle{font-size:15px; opacity:.92; margin-top:2px;}
@@ -39,6 +39,7 @@
   nav.tabs{
     display:flex; background:#fff; border-bottom:2px solid var(--line);
     position:sticky; top:0; z-index:19;
+    padding:0 max(0px, calc(50% - 320px));
   }
   nav.tabs button{
     flex:1; border:0; background:none; padding:14px 4px;
@@ -115,7 +116,7 @@
   .pwa-banner b{color:var(--blue-dark);}
   /* ── 푸터 ── */
   footer{
-    background:#263238; color:#cfd8dc; padding:18px 16px 26px; font-size:13px; line-height:1.7;
+    background:#263238; color:#cfd8dc; padding:18px max(16px, calc(50% - 320px)) 26px; font-size:13px; line-height:1.7;
   }
   footer .biz{font-weight:700; color:#fff; font-size:14px;}
   footer a{color:#90caf9;}
