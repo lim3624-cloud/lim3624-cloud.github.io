@@ -91999,6 +91999,12 @@ dictMap.forEach((m, w) => {
   (KO_BY_START[c] || (KO_BY_START[c] = [])).push(w);
   KO_START_COUNT[c] = (KO_START_COUNT[c] || 0) + 1;
 });
+/* AI가 고를 때 먼저 쓸 '익숙한 단어' — 직접 쓴 쉬운 단어와 스테이지 주제 단어 */
+const EN_COMMON = new Set();
+EN_WORDS.forEach(([w]) => EN_COMMON.add(w));
+const KO_COMMON = new Set();
+WORDS.forEach(([w]) => KO_COMMON.add(w));
+STAGES.forEach(st => st.words.forEach(w => KO_COMMON.add(w)));
 /* 영어 스테이지(주제)별 단어 묶음 */
 const EN_STAGE_SETS = {};
 STAGES.forEach(st => {
@@ -93219,6 +93225,19 @@ function availableCount(ch) {
 function continuationCount(word) {
   return wordsForChar(lastCharOf(word)).length;
 }
+/* AI 답으로 쓸 후보: 익숙한 단어 → 짧은 단어 → 사전 전체 순으로 고른다
+   (사전 전체를 그대로 쓰면 'throughout'처럼 아이에게 낯선 단어가 나오기 쉽다) */
+function aiCandidates(ch) {
+  const pool = wordsForChar(ch);
+  if (!pool.length) return pool;
+  const common = isEn() ? EN_COMMON : KO_COMMON;
+  const nice = pool.filter(([w]) => common.has(w));
+  if (nice.length >= 2) return nice;
+  const shortMax = isEn() ? 7 : 3;
+  const short = pool.filter(([w]) => w.length >= 2 && w.length <= shortMax);
+  if (short.length) return short;
+  return pool;
+}
 function themeSet() {
   if (!(state.mode === "stage" && state.stageId)) return null;
   return isEn() ? EN_STAGE_SETS[state.stageId] : STAGE_MAP[state.stageId].set;
@@ -93237,7 +93256,7 @@ function themeCountForChar(ch) {
   return n;
 }
 function pickAiReply(ch) {
-  const pool = wordsForChar(ch);
+  const pool = aiCandidates(ch);
   if (!pool.length) return null;   // 이 글자로 이을 단어가 정말 없을 때만 null
   const themed = themeWordsForChar(ch);
   let candidates = pool;
@@ -95026,7 +95045,7 @@ function showHints() {
     setFeedback("💪 실력 모드에서는 힌트 없이 도전해요!");
     return;
   }
-  let pool = wordsForChar(lastCharOf(state.currentWord));
+  let pool = aiCandidates(lastCharOf(state.currentWord));
   const theme = themeSet();
   if (theme) {
     const themed = pool.filter(([w]) => theme.has(w));
