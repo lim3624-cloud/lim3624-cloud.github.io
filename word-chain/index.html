@@ -90,6 +90,7 @@
   }
   .icon-btn.on { background: var(--accent-soft); border-color: var(--accent-soft); }
   .icon-btn.off { opacity: .45; background: var(--bg); }
+  .icon-btn.help { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 15px; color: var(--accent); }
   .pill {
     background: var(--yellow-soft); border: 1px solid var(--border);
     border-radius: 999px; padding: 5px 9px; font-size: 12px; font-weight: 700;
@@ -524,6 +525,37 @@
     font-family: 'Pretendard', sans-serif;
   }
 
+  /* ❓ 게임 설명서 */
+  #helpOverlay { z-index: 74; }
+  .help-sheet {
+    width: 100%; max-width: 360px; max-height: 90dvh; overflow-y: auto;
+    background: var(--card); border: 1px solid var(--border); border-radius: 24px;
+    padding: 14px 14px 13px; box-shadow: 0 18px 44px rgba(0,0,0,.28);
+    animation: pop .28s ease-out; display: flex; flex-direction: column; gap: 9px;
+  }
+  .help-sec { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 9px 11px; }
+  .help-sec h3 {
+    margin: 0 0 3px; font-family: 'Jua', 'Pretendard', sans-serif;
+    font-size: 13.5px; font-weight: 400; color: var(--text);
+  }
+  .help-sec ul { margin: 0; padding-left: 15px; font-size: 12px; line-height: 1.6; color: var(--text); }
+  .help-sec li { margin: 1px 0; }
+  .help-sec li b { color: var(--accent); }
+  .help-foot { font-size: 10.5px; color: var(--muted); text-align: center; line-height: 1.5; }
+
+  @media (max-width: 400px) {
+    .app { padding-left: 10px; padding-right: 10px; }
+    .icon-btn { width: 29px; height: 29px; border-radius: 10px; font-size: 14px; }
+    .icon-btn.help { font-size: 14px; }
+    .stats { gap: 4px; }
+    .pill { padding: 4px 7px; font-size: 11px; }
+    .brand { gap: 7px; }
+    .rabbit { width: 36px; height: 36px; border-radius: 12px; font-size: 21px; }
+    .title { font-size: 15.5px; }
+    .sub { max-width: 132px; font-size: 10.5px; }
+    .mode-btn { font-size: 11px; }
+  }
+
   /* 지인 선물 코드 */
   .gift-banner {
     width: 100%; display: flex; align-items: center; gap: 10px; cursor: pointer;
@@ -561,6 +593,7 @@
       </div>
     </div>
     <div class="stats">
+      <button class="icon-btn help" id="helpBtn" aria-label="게임 설명서 열기" title="게임 설명서">❓</button>
       <button class="icon-btn" id="bgmBtn" aria-label="배경음악 켜기/끄기" title="배경음악">🎵</button>
       <button class="icon-btn" id="ttsBtn" aria-label="단어 읽어주기 켜기/끄기" title="읽어주기">🔊</button>
       <div class="pill" title="칭찬 별">🌟 <span id="stampCount">0</span></div>
@@ -767,6 +800,57 @@
       <button class="report-primary" id="giftSubmitBtn">선물 받기</button>
       <button class="report-secondary" id="giftLaterBtn">닫기</button>
     </div>
+  </div>
+</div>
+<div class="overlay" id="helpOverlay">
+  <div class="help-sheet" role="dialog" aria-modal="true" aria-label="게임 방법과 기능 안내">
+    <div class="report-sheet-head">
+      <div class="report-sheet-title">❓ 게임 방법 &amp; 기능 안내</div>
+      <button class="report-close" id="helpClose" aria-label="설명서 닫기">✕</button>
+    </div>
+
+    <div class="help-sec">
+      <h3>① 기본 규칙</h3>
+      <ul>
+        <li>앞 단어의 <b>마지막 글자</b>로 시작하는 단어를 이어요.</li>
+        <li>두 글자 이상, 한 번 나온 단어는 다시 쓸 수 없어요.</li>
+        <li><b>한방단어 없음</b> — 이을 단어가 없는 말은 나오지 않아요.</li>
+        <li><b>두음법칙 자동</b> — 녀→여, 리→이, 락→낙처럼 바꿔 써도 돼요.</li>
+        <li>시간 제한은 없어요. 천천히 생각해요.</li>
+      </ul>
+    </div>
+
+    <div class="help-sec">
+      <h3>② 네 가지 놀이</h3>
+      <ul>
+        <li><b>자유 놀이</b> — 토끼와 끝없이 이어요.</li>
+        <li><b>🏆 스테이지</b> — 주제 단어 5개를 이으면 👑 왕관 (4개 분야).</li>
+        <li><b>👪 2인 대결</b> — 같은 폰을 번갈아 들고 대결해요.</li>
+        <li><b>🌐 친구 멀티</b> — 4자리 방 번호만 알려 주면 각자 폰으로 실시간 대결!</li>
+      </ul>
+    </div>
+
+    <div class="help-sec">
+      <h3>③ 🇰🇷 한글 · 🇺🇸 English</h3>
+      <ul>
+        <li>English를 누르면 초등 영단어 <b>380개</b>로 영어 끝말잇기!</li>
+        <li>모든 단어에 <b>뜻풀이</b>가 함께 나와요.</li>
+        <li>영어는 <b>원어민 발음</b>(en-US)으로 읽어 줘요.</li>
+      </ul>
+    </div>
+
+    <div class="help-sec">
+      <h3>④ 꿀팁</h3>
+      <ul>
+        <li>말풍선·도감 단어를 누르면 <b>🔊 다시 읽어 줘요</b>.</li>
+        <li><b>미션·스티커</b>에서 지인 선물 코드를 넣으면 특별 선물이 와요.</li>
+        <li><b>내 단어 도감</b>에서 오늘의 리포트 카드를 이미지로 저장해요.</li>
+        <li>친구 멀티는 채팅 없이 <b>단어만</b> 주고받아 안전해요.</li>
+      </ul>
+    </div>
+
+    <button class="report-primary" id="helpOk">알겠어요! 시작할게요</button>
+    <div class="help-foot">언제든 헤더의 ❓를 눌러 다시 볼 수 있어요.</div>
   </div>
 </div>
 <audio id="bgm" src="bgm.mp3" loop preload="auto"></audio>
@@ -3272,6 +3356,14 @@ function openGift() {
 function closeGift() {
   $("giftOverlay").classList.remove("show");
 }
+/* ❓ 게임 설명서 */
+function openHelp() {
+  $("helpOverlay").classList.add("show");
+  sfx.pop();
+}
+function closeHelp() {
+  $("helpOverlay").classList.remove("show");
+}
 function applyGiftCode() {
   const code = normalizeGiftCode($("giftInput").value);
   if (!code) { setGiftStatus("코드를 입력해 주세요."); return; }
@@ -3388,7 +3480,13 @@ $("giftLaterBtn").addEventListener("click", closeGift);
 $("giftSubmitBtn").addEventListener("click", applyGiftCode);
 $("giftInput").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); applyGiftCode(); } });
 $("giftOverlay").addEventListener("click", (e) => { if (e.target === $("giftOverlay")) closeGift(); });
-document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeReportCard(); closeGift(); } });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeReportCard(); closeGift(); closeHelp(); } });
+
+/* ❓ 게임 설명서 버튼 */
+$("helpBtn").addEventListener("click", openHelp);
+$("helpClose").addEventListener("click", closeHelp);
+$("helpOk").addEventListener("click", closeHelp);
+$("helpOverlay").addEventListener("click", (e) => { if (e.target === $("helpOverlay")) closeHelp(); });
 
 /* 🌐 친구 멀티 대기실 버튼 */
 $("mlHostBtn").addEventListener("click", () => { sfx.pop(); multiCreateRoom(); });
