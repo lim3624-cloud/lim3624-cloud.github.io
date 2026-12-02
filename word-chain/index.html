@@ -528,11 +528,12 @@
   /* ❓ 게임 설명서 */
   #helpOverlay { z-index: 74; }
   .help-sheet {
-    width: 100%; max-width: 360px; max-height: 90dvh; overflow-y: auto;
+    width: 100%; max-width: 360px; max-height: 88dvh; overflow: hidden;
     background: var(--card); border: 1px solid var(--border); border-radius: 24px;
-    padding: 14px 14px 13px; box-shadow: 0 18px 44px rgba(0,0,0,.28);
-    animation: pop .28s ease-out; display: flex; flex-direction: column; gap: 9px;
+    padding: 14px 14px 12px; box-shadow: 0 18px 44px rgba(0,0,0,.28);
+    animation: pop .28s ease-out; display: flex; flex-direction: column; gap: 8px;
   }
+  .help-body { overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding-right: 2px; }
   .help-sec { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 9px 11px; }
   .help-sec h3 {
     margin: 0 0 3px; font-family: 'Jua', 'Pretendard', sans-serif;
@@ -809,6 +810,7 @@
       <button class="report-close" id="helpClose" aria-label="설명서 닫기">✕</button>
     </div>
 
+    <div class="help-body">
     <div class="help-sec">
       <h3>① 기본 규칙</h3>
       <ul>
@@ -847,6 +849,7 @@
         <li><b>내 단어 도감</b>에서 오늘의 리포트 카드를 이미지로 저장해요.</li>
         <li>친구 멀티는 채팅 없이 <b>단어만</b> 주고받아 안전해요.</li>
       </ul>
+    </div>
     </div>
 
     <button class="report-primary" id="helpOk">알겠어요! 시작할게요</button>
