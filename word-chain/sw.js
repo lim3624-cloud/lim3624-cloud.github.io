@@ -3,7 +3,7 @@
    - 화면 이동은 네트워크 우선: 새 버전이 있으면 바로 받고, 오프라인이면 저장본으로 실행
    - 배경음악은 처음 한 번 재생할 때 저장
    - 외부 도메인(PeerJS CDN·사전 API 등)은 건드리지 않는다 */
-const VERSION = 'wordchain-v3';
+const VERSION = 'wordchain-v4';
 const CORE_CACHE = `${VERSION}-core`;
 const RUNTIME_CACHE = `${VERSION}-runtime`;
 const CORE_ASSETS = [
