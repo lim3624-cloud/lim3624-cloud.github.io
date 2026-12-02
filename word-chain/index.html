@@ -95300,6 +95300,8 @@ function applyGiftCode() {
   saveSaved();
   updateHeaderStats();
   renderProfile();
+  renderCharBar();        // 프리미엄 캐릭터 잠금이 바로 풀린다
+  renderPremiumState();
   setGiftStatus("🎁 지인 특별 선물 적용! 별 +10 & VIP 무지개 배지가 열렸어요!", true);
   const btn = $("giftSubmitBtn");
   btn.disabled = true;
