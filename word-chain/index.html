@@ -2472,7 +2472,7 @@ async function multiCreateRoom() {
       multi.busy = false;
       $("roomCode").textContent = code;
       $("mlCopyBtn").disabled = false;
-      multiNote("mlHostStatus", "친구가 이 번호를 넣으면 바로 시작해요 · 기다리는 중…");
+      multiNote("mlHostStatus", "친구가 이 번호를 넣으면 바로 시작해요 · 기다리는 동안 이 화면을 켜 두세요");
       renderMulti();
     });
     peer.on("connection", (conn) => {
