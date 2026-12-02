@@ -1350,6 +1350,7 @@ function newSpeechRun() {
     run.settled = true;
     if (run.guard) { clearTimeout(run.guard); run.guard = null; }
     if (currentSpeech === run) currentSpeech = null;
+    aLog("발화 끝(" + (why || "done") + ")");
     try { run._resolve(why || "done"); } catch (e) {}
   };
   run.guard = setTimeout(() => run.settle("timeout"), 3000);   // 안전장치: 3초
@@ -1550,6 +1551,7 @@ function speak(text, force, lang) {
   if (!ttsOn && !force) return Promise.resolve("off");
   const lng = lang || detectSpeechLang(text);
   const run = newSpeechRun();
+  aLog("읽기 " + lng + " " + String(text));
   try {
     if (lng === "en-US") { speakEnglish(String(text), run); return run.promise; }
     const synth = window.speechSynthesis;
