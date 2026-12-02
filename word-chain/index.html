@@ -2160,9 +2160,7 @@ function applyGiftCode() {
   vipMember = true;
   lsSet("wc_vip", "1");
   saved.stamps += GIFT_STAMP_REWARD;
-  daily.stamps = (daily.stamps || 0) + GIFT_STAMP_REWARD;
   saveSaved();
-  saveDaily();
   updateHeaderStats();
   renderProfile();
   setGiftStatus("🎁 지인 특별 선물 적용! 별 +10 & VIP 무지개 배지가 열렸어요!", true);
@@ -2174,8 +2172,6 @@ function applyGiftCode() {
   setTimeout(() => fireConfetti(110, { fromCenter: true }), 300);
   speak("지인 특별 선물이 적용됐어요!");
   appendToast("🎁 지인 특별 선물 적용! 별 스탬프 +10개 & VIP 무지개 배지 🌈", "soft");
-  checkMissions();
-  updateMissionStrip();
 }
 
 /* ---------- 12. 힌트 ---------- */
