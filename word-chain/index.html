@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="theme-color" content="#FFF9EE">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1E1B18">
 <meta name="description" content="친구들과 2~4명이 함께 즐기는 끝말잇기. AI 대결, 단계별 미션, 발음 듣기까지 한 화면에서 즐겨요.">
@@ -211,6 +211,41 @@
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .timer-bar.standby .timer-wait { display: block; }
+
+  /* ⏱ 입력창 바로 위 미니 타이머 — 가상 키보드가 올라와 화면이 짧아져도 제한시간이 가려지지 않게 */
+  .timer-inline {
+    display: none; align-items: center; gap: 6px; flex-shrink: 0;
+    background: var(--card); border: 1.5px solid var(--border);
+    border-radius: 11px; padding: 3px 9px; min-height: 27px;
+  }
+  .timer-inline.show { display: flex; }
+  .ti-hearts { font-size: 11px; letter-spacing: .5px; flex-shrink: 0; line-height: 1; }
+  .ti-track {
+    flex: 1; min-width: 0; height: 6px; border-radius: 99px;
+    background: var(--border); overflow: hidden;
+  }
+  .ti-fill {
+    height: 100%; width: 100%; border-radius: 99px;
+    background: linear-gradient(90deg, var(--mint), var(--yellow));
+  }
+  .ti-count {
+    font-family: 'Jua', 'Pretendard', sans-serif; flex-shrink: 0;
+    display: flex; align-items: baseline; gap: 1px; color: var(--accent);
+    min-width: 34px; justify-content: flex-end;
+  }
+  .ti-count b { font-size: 17px; line-height: 1; font-weight: 400; }
+  .ti-count span { font-size: 9px; font-weight: 700; }
+  .timer-inline.warn { border-color: var(--danger); background: var(--accent-soft); }
+  .timer-inline.warn .ti-fill { background: var(--danger); }
+  .timer-inline.warn .ti-count { color: var(--danger); }
+  .timer-inline.standby .ti-track,
+  .timer-inline.standby .ti-count { display: none; }
+  .ti-wait {
+    display: none; flex: 1; min-width: 0; text-align: center;
+    font-size: 11px; font-weight: 800; color: var(--muted);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .timer-inline.standby .ti-wait { display: block; }
   .duel-p .dh { font-style: normal; font-size: 9.5px; letter-spacing: -.6px; flex-shrink: 0; }
 
   /* language switch */
@@ -664,6 +699,30 @@
   .help-sec li b { color: var(--accent); }
   .help-foot { font-size: 10.5px; color: var(--muted); text-align: center; line-height: 1.5; }
 
+  /* 📱 화면이 낮을 때(가상 키보드가 올라온 상태 등) — 입력창과 그 위 타이머가 화면 안에 남도록 위쪽 요소를 덜어 낸다 */
+  @media (max-height: 620px) {
+    .app { padding-top: 6px; padding-bottom: calc(6px + env(safe-area-inset-bottom)); gap: 5px; }
+    header { padding: 5px 8px 5px 9px; border-radius: 14px; }
+    .rabbit { width: 30px; height: 30px; border-radius: 10px; font-size: 17px; }
+    .title { font-size: 14.5px; }
+    .sub { display: none; }
+    .char-bar-wrap { display: none; }
+    .tabs { gap: 4px; }
+    .tab-btn { padding: 5px 4px; font-size: 12px; }
+    .panel { gap: 5px; }
+    .lang-bar { display: none; }
+    .mode-bar { gap: 4px; }
+    .mode-btn { padding: 5px 4px; font-size: 11.5px; }
+    .banner { padding: 5px 8px; border-radius: 13px; }
+    .char-badge { width: 34px; height: 34px; font-size: 17px; border-radius: 11px; }
+    .timer-bar, .timer-bar.show { display: none; }
+    .chat-box { border-radius: 13px; padding: 7px; gap: 6px; }
+    .mission-strip { display: none; }
+    .feedback { min-height: 14px; font-size: 11.5px; }
+    input[type="text"] { padding: 8px 11px; font-size: 16px; }
+    .sub-btn { padding: 6px 5px; font-size: 12px; }
+  }
+
   @media (max-width: 400px) {
     .app { padding-left: 10px; padding-right: 10px; }
     .icon-btn { width: 27px; height: 27px; border-radius: 9px; font-size: 13px; }
@@ -955,6 +1014,12 @@
     <div class="feedback" id="feedback"></div>
 
     <div class="controls">
+      <div class="timer-inline" id="timerInline" aria-hidden="true">
+        <span class="ti-hearts" id="tiHearts">❤️❤️</span>
+        <span class="ti-track"><span class="ti-fill" id="tiFill"></span></span>
+        <span class="ti-count"><b id="tiSec">20</b><span id="tiUnit">초</span></span>
+        <span class="ti-wait" id="tiWait">⏳ 첫 단어를 내면 타이머 시작</span>
+      </div>
       <div class="input-row">
         <input id="wordInput" type="text" placeholder="단어를 입력하세요" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send" />
         <button class="send-btn" id="sendBtn">내밀기</button>
@@ -1094,7 +1159,7 @@
         <li><b>난이도 하·중·상</b> — 놀이 화면 위에서 골라요. <b>하(쉬움)</b>는 익숙한 단어로, <b>상(도전)</b>은 이어 갈 말이 적은 까다로운 글자로 넘겨요.</li>
         <li><b>⏱ 제한시간은 난이도마다 달라요</b> — 🇰🇷 한글은 <b>하 25초 · 중 20초 · 상 15초</b>예요.</li>
         <li><b>🇺🇸 English는 한글보다 +10초</b> — 스펠링을 입력해야 해서 더 넉넉해요. <b>하 35초 · 중 30초 · 상 25초</b>.</li>
-        <li><b>⏱ 타이머</b> — 내 차례가 시작되면 위에 초록 바와 남은 초가 크게 보여요. 단어를 내면 바로 멈춰요.</li>
+        <li><b>⏱ 타이머</b> — 내 차례가 시작되면 위에 초록 바와 남은 초가 크게 보여요. 가상 키보드가 올라와도 가려지지 않도록 <b>단어 입력칸 바로 위</b>에도 같은 남은 시간과 ❤️❤️가 함께 보여요. 단어를 내면 바로 멈춰요.</li>
         <li><b>⏳ 첫 단어 전에는 멈춤</b> — 앱을 처음 열거나 새 게임을 시작하면, 첫 단어를 내기 전까지는 시간이 흐르지 않고 <b>“첫 단어를 내면 타이머 시작”</b>으로 기다려요. 첫 단어를 내면 그때부터 제한시간이 흘러요.</li>
         <li><b>❤️❤️ 기회 2번</b> — 제한시간을 넘기면 하트가 하나 줄고 같은 차례를 다시 도전해요. 두 번 다 넘기면 게임이 끝나고, 친구 멀티에서는 그 자리에서 탈락해요.</li>
         <li><b>💪 실력 모드</b> — 힌트 버튼이 사라져요. 내 실력으로만 이어 가고, 리포트 카드에도 배지가 찍혀요.</li>
@@ -95439,8 +95504,10 @@ const turnTimer = {
 };
 
 function showTimerBar(on) {
-  const bar = $("timerBar");
-  if (bar) bar.classList.toggle("show", !!on);
+  ["timerBar", "timerInline"].forEach(id => {
+    const bar = $(id);
+    if (bar) bar.classList.toggle("show", !!on);
+  });
 }
 function heartText(h) {
   const n = Math.max(0, Math.min(TURN_HEARTS, Number(h) || 0));
@@ -95475,12 +95542,13 @@ function heartsNow() {
   return state.hearts;
 }
 function renderHearts() {
-  const el = $("timerHearts");
-  if (el) {
-    const h = Math.max(0, Math.min(TURN_HEARTS, heartsNow()));
+  const h = Math.max(0, Math.min(TURN_HEARTS, heartsNow()));
+  ["timerHearts", "tiHearts"].forEach(id => {
+    const el = $(id);
+    if (!el) return;
     el.textContent = heartText(h);
-    el.setAttribute("aria-label", "남은 기회 " + h + "번");
-  }
+    if (id === "timerHearts") el.setAttribute("aria-label", "남은 기회 " + h + "번");
+  });
   const d1 = $("p1Hearts"), d2 = $("p2Hearts");
   if (d1) d1.textContent = heartText(state.duelHearts[1]);
   if (d2) d2.textContent = heartText(state.duelHearts[2]);
@@ -95489,20 +95557,26 @@ function renderTimer() {
   if (turnTimer.standby) return;   // 첫 단어 전 대기 중에는 안내 문구를 그대로 둔다
   const limit = turnTimer.limit || turnLimitMs();
   const pct = Math.max(0, Math.min(100, (turnTimer.remain / limit) * 100));
-  const fill = $("timerFill");
-  if (fill) fill.style.width = pct.toFixed(2) + "%";
-  const sec = $("timerSec");
-  if (sec) sec.textContent = String(Math.max(0, Math.ceil(turnTimer.remain / 1000)));
-  const unit = $("timerUnit");
-  if (unit) unit.textContent = isEn() ? "s" : "초";
-  const bar = $("timerBar");
-  if (bar) bar.classList.toggle("warn", turnTimer.remain <= 3000);
+  const warn = turnTimer.remain <= 5000;   // 5초 이하는 빨간 강조 (위·입력칸 위 두 타이머 공통)
+  ["timerFill", "tiFill"].forEach(id => {
+    const el = $(id);
+    if (el) el.style.width = pct.toFixed(2) + "%";
+  });
+  const secText = String(Math.max(0, Math.ceil(turnTimer.remain / 1000)));
+  ["timerSec", "tiSec"].forEach(id => { const el = $(id); if (el) el.textContent = secText; });
+  ["timerUnit", "tiUnit"].forEach(id => { const el = $(id); if (el) el.textContent = isEn() ? "s" : "초"; });
+  ["timerBar", "timerInline"].forEach(id => {
+    const bar = $(id);
+    if (bar) bar.classList.toggle("warn", warn);
+  });
 }
 function setTimerStandbyUI(on) {
-  const bar = $("timerBar");
-  if (bar) bar.classList.toggle("standby", !!on);
-  const w = $("timerWait");
-  if (w) w.textContent = isEn() ? "⏳ Timer starts with your first word" : "⏳ 첫 단어를 내면 타이머 시작";
+  ["timerBar", "timerInline"].forEach(id => {
+    const bar = $(id);
+    if (bar) bar.classList.toggle("standby", !!on);
+  });
+  const waitText = isEn() ? "⏳ Timer starts with your first word" : "⏳ 첫 단어를 내면 타이머 시작";
+  ["timerWait", "tiWait"].forEach(id => { const w = $(id); if (w) w.textContent = waitText; });
 }
 function startMyTimer() {
   if (!myTurnActive()) { turnTimerStop(); return; }
@@ -95529,14 +95603,11 @@ function timerStandby() {
   showTimerBar(true);
   setTimerStandbyUI(true);
   renderHearts();
-  const sec = $("timerSec");
-  if (sec) sec.textContent = String(Math.ceil(turnTimer.limit / 1000));
-  const unit = $("timerUnit");
-  if (unit) unit.textContent = isEn() ? "s" : "초";
-  const fill = $("timerFill");
-  if (fill) fill.style.width = "100%";
-  const bar = $("timerBar");
-  if (bar) bar.classList.remove("warn");
+  const secText = String(Math.ceil(turnTimer.limit / 1000));
+  ["timerSec", "tiSec"].forEach(id => { const el = $(id); if (el) el.textContent = secText; });
+  ["timerUnit", "tiUnit"].forEach(id => { const el = $(id); if (el) el.textContent = isEn() ? "s" : "초"; });
+  ["timerFill", "tiFill"].forEach(id => { const el = $(id); if (el) el.style.width = "100%"; });
+  ["timerBar", "timerInline"].forEach(id => { const bar = $(id); if (bar) bar.classList.remove("warn"); });
 }
 function turnTimerStop() {
   turnTimer.active = false;
