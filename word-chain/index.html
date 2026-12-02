@@ -1380,6 +1380,7 @@ function afterSpeech(promise, gap, fn) {
   try { promise.then(() => setTimeout(check, g)); } catch (e) { setTimeout(check, g); }
 }
 let enAudioMode = lsGet("wc_enaudio_ok") === "1";   // 이 기기에서는 오디오 폴백이 확실
+let dictAudioBroken = false;   // 사전 mp3 주소가 이번 세션에 열리지 않으면 더 시도하지 않는다
 const audioLog = [];
 function aLog(msg) {
   try {
@@ -1459,7 +1460,8 @@ async function playEnAudio(word, token, run) {
     delete enCache[key]; saveEnCache();
   }
   if (my !== enAudioSeq) return false;
-  const order = lsGet(EN_METHOD_KEY) === "youdao" ? ["youdao", "dict"] : ["dict", "youdao"];
+  const order = (lsGet(EN_METHOD_KEY) === "youdao" ? ["youdao", "dict"] : ["dict", "youdao"])
+    .filter(src => !(src === "dict" && dictAudioBroken));
   for (const src of order) {
     if (my !== enAudioSeq) return false;
     let url = "";
@@ -1473,6 +1475,7 @@ async function playEnAudio(word, token, run) {
       onPlayed();
       return true;
     }
+    if (src === "dict") dictAudioBroken = true;   // 이 세션에서는 사전 mp3를 건너뛰고 바로 2차 폴백
   }
   return false;
 }
