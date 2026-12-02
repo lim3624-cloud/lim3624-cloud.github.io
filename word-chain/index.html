@@ -143,6 +143,62 @@
   .mode-btn.multi-btn { color: #2E7D6B; }
   .mode-btn.active { border-color: var(--mint); background: var(--mint-soft); color: var(--text); }
 
+  /* 난이도 · 실력 모드 */
+  .setting-bar { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+  .set-group {
+    display: flex; align-items: center; gap: 2px; flex: 1; min-width: 0;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 2px 3px 2px 8px;
+  }
+  .set-label { font-size: 10.5px; font-weight: 800; color: var(--muted); white-space: nowrap; }
+  .set-btn {
+    border: 1.5px solid transparent; background: transparent; color: var(--muted);
+    border-radius: 9px; padding: 3px 8px; font-family: inherit; cursor: pointer;
+    display: flex; align-items: baseline; gap: 3px; line-height: 1.1; min-width: 0;
+  }
+  .set-btn b { font-size: 12px; font-weight: 800; }
+  .set-btn small { font-size: 8.5px; font-weight: 700; opacity: .8; }
+  .set-btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--text); }
+  .skill-btn {
+    border: 1.5px solid var(--border); background: var(--card); color: var(--muted);
+    border-radius: 12px; padding: 6px 9px; font-family: inherit; font-size: 11px;
+    font-weight: 800; cursor: pointer; white-space: nowrap; flex-shrink: 0; line-height: 1;
+  }
+  .skill-btn.on { border-color: var(--mint); background: var(--mint-soft); color: var(--text); }
+  .skill-chip {
+    background: var(--mint-soft); border: 1px solid var(--mint); color: #2E7D6B;
+    border-radius: 11px; padding: 5px 7px; font-size: 10.5px; font-weight: 800;
+    white-space: nowrap; flex-shrink: 0;
+  }
+
+  /* ⏱ 10초 타이머 · ❤️❤️ 기회 */
+  .timer-bar {
+    display: none; align-items: center; gap: 7px; flex-shrink: 0;
+    background: var(--card); border: 1.5px solid var(--border);
+    border-radius: 14px; padding: 5px 10px;
+  }
+  .timer-bar.show { display: flex; }
+  .timer-hearts { font-size: 13px; letter-spacing: .5px; flex-shrink: 0; line-height: 1; }
+  .timer-track {
+    flex: 1; min-width: 0; height: 10px; border-radius: 99px;
+    background: var(--border); overflow: hidden;
+  }
+  .timer-fill {
+    height: 100%; width: 100%; border-radius: 99px;
+    background: linear-gradient(90deg, var(--mint), var(--yellow));
+  }
+  .timer-count {
+    font-family: 'Jua', 'Pretendard', sans-serif; flex-shrink: 0;
+    display: flex; align-items: baseline; gap: 1px; color: var(--accent);
+    min-width: 40px; justify-content: flex-end;
+  }
+  .timer-count b { font-size: 22px; line-height: 1; font-weight: 400; }
+  .timer-count span { font-size: 10px; font-weight: 700; }
+  .timer-bar.warn { border-color: var(--danger); background: var(--accent-soft); }
+  .timer-bar.warn .timer-fill { background: var(--danger); }
+  .timer-bar.warn .timer-count { color: var(--danger); }
+  .duel-p .dh { font-style: normal; font-size: 9.5px; letter-spacing: -.6px; flex-shrink: 0; }
+
   /* language switch */
   .lang-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; flex-shrink: 0; }
   .lang-btn {
@@ -672,6 +728,16 @@
       <button class="mode-btn multi-btn" data-mode="multi">🌐 친구 멀티</button>
     </div>
 
+    <div class="setting-bar" id="settingBar">
+      <div class="set-group" role="group" aria-label="난이도 선택">
+        <span class="set-label" id="diffLabel">난이도</span>
+        <button class="set-btn" data-diff="easy" data-ko="하" data-en="Easy" data-sub="쉬움" aria-pressed="false"><b>하</b><small>쉬움</small></button>
+        <button class="set-btn active" data-diff="normal" data-ko="중" data-en="Normal" data-sub="보통" aria-pressed="true"><b>중</b><small>보통</small></button>
+        <button class="set-btn" data-diff="hard" data-ko="상" data-en="Hard" data-sub="도전" aria-pressed="false"><b>상</b><small>도전</small></button>
+      </div>
+      <button class="skill-btn" id="skillBtn" aria-pressed="false" title="힌트 없이 내 실력으로">💪 실력 모드</button>
+    </div>
+
     <div class="multi-strip" id="multiStrip">
       <span class="ms-dot" aria-hidden="true"></span>
       <span class="ms-txt" id="multiStripText">친구와 연결됨</span>
@@ -721,7 +787,7 @@
     <div class="stage-strip" id="stageStrip"></div>
 
     <div class="duel-bar" id="duelBar">
-      <div class="duel-p active" id="p1Chip"><span>😊</span><b>나</b><i id="p1Score">0</i></div>
+      <div class="duel-p active" id="p1Chip"><span>😊</span><b>나</b><i id="p1Score">0</i><em class="dh" id="p1Hearts">❤️❤️</em></div>
       <div class="duel-vs">VS</div>
       <div class="duel-p" id="p2Chip">
         <span>💛</span>
@@ -731,6 +797,7 @@
         </select>
         <b class="p2-label">친구</b>
         <i id="p2Score">0</i>
+        <em class="dh" id="p2Hearts">❤️❤️</em>
       </div>
     </div>
 
@@ -743,6 +810,7 @@
         </div>
       </div>
       <div class="chips">
+        <div class="skill-chip" id="skillChip" style="display:none;">💪 실력</div>
         <div class="combo-chip" id="scoreChip" style="display:none;">
           <div class="combo-num" id="scoreNum">0</div>
           <div class="combo-label">점수</div>
@@ -752,6 +820,12 @@
           <div class="combo-label" id="comboLabel">연속 성공</div>
         </div>
       </div>
+    </div>
+
+    <div class="timer-bar" id="timerBar" role="timer" aria-live="off" aria-label="남은 시간">
+      <div class="timer-hearts" id="timerHearts" aria-label="남은 기회 2번">❤️❤️</div>
+      <div class="timer-track"><div class="timer-fill" id="timerFill"></div></div>
+      <div class="timer-count"><b id="timerSec">10</b><span id="timerUnit">초</span></div>
     </div>
 
     <div class="chat-box" id="chatBox"></div>
@@ -878,23 +952,34 @@
         <li>두 글자 이상, 한 번 나온 단어는 다시 쓸 수 없어요.</li>
         <li><b>한방단어 없음</b> — 이을 단어가 없는 말은 나오지 않아요.</li>
         <li><b>두음법칙 자동</b> — 녀→여, 리→이, 락→낙처럼 바꿔 써도 돼요.</li>
-        <li>시간 제한은 없어요. 천천히 생각해요.</li>
+        <li>내 차례에는 <b>10초</b>가 흘러요. 기회는 <b>❤️❤️ 두 번</b>!</li>
       </ul>
     </div>
 
     <div class="help-sec">
-      <h3>② 네 가지 놀이</h3>
+      <h3>② 난이도 · 10초 · 실력 모드</h3>
+      <ul>
+        <li><b>난이도 하·중·상</b> — 놀이 화면 위에서 골라요. <b>하(쉬움)</b>는 익숙한 단어로, <b>상(도전)</b>은 이어 갈 말이 적은 까다로운 글자로 넘겨요.</li>
+        <li><b>⏱ 10초 타이머</b> — 내 차례가 시작되면 위에 초록 바와 남은 초가 크게 보여요. 단어를 내면 바로 멈춰요.</li>
+        <li><b>❤️❤️ 기회 2번</b> — 10초를 넘기면 하트가 하나 줄고 같은 차례를 다시 도전해요. 두 번 다 넘기면 게임이 끝나고, 친구 멀티에서는 그 자리에서 탈락해요.</li>
+        <li><b>💪 실력 모드</b> — 힌트 버튼이 사라져요. 내 실력으로만 이어 가고, 리포트 카드에도 배지가 찍혀요.</li>
+        <li>설명서·리포트 창이 열려 있거나, 도감·미션 탭을 보거나, 폰을 쉬는 동안에는 타이머가 잠시 멈춰요.</li>
+      </ul>
+    </div>
+
+    <div class="help-sec">
+      <h3>③ 네 가지 놀이</h3>
       <ul>
         <li><b>자유 놀이</b> — 토끼와 끝없이 이어요.</li>
         <li><b>🏆 스테이지</b> — 주제 단어 5개를 이으면 👑 왕관 (4개 분야).</li>
-        <li><b>👪 2인 대결</b> — 같은 폰을 번갈아 들고 대결해요.</li>
+        <li><b>👪 2인 대결</b> — 같은 폰을 번갈아 들고 대결해요. 시간을 넘기면 차례만 넘어가고, 하트를 둘 다 잃으면 탈락!</li>
         <li><b>🌐 친구 멀티</b> — 4자리 방 번호로 최대 4명까지 실시간 대결!</li>
-        <li>멀티에서 <b>못 하겠어요</b>를 누르거나 연결이 끊기면 탈락(🏳️), 마지막 1명이 우승해요.</li>
+        <li>멀티에서 <b>못 하겠어요</b>를 누르거나 시간 초과로 하트를 다 잃거나 연결이 끊기면 탈락(🏳️), 마지막 1명이 우승해요.</li>
       </ul>
     </div>
 
     <div class="help-sec">
-      <h3>③ 🇰🇷 한글 · 🇺🇸 English</h3>
+      <h3>④ 🇰🇷 한글 · 🇺🇸 English</h3>
       <ul>
         <li>English를 누르면 초등 영단어 <b>777개</b>로 영어 끝말잇기!</li>
         <li>모든 단어에 <b>뜻풀이</b>가 함께 나와요.</li>
@@ -904,7 +989,7 @@
     </div>
 
     <div class="help-sec">
-      <h3>④ 꿀팁</h3>
+      <h3>⑤ 꿀팁</h3>
       <ul>
         <li>말풍선·도감 단어를 누르면 <b>🔊 다시 읽어 줘요</b>.</li>
         <li><b>미션·스티커</b>에서 지인 선물 코드를 넣으면 특별 선물이 와요.</li>
@@ -2194,6 +2279,9 @@ function checkMissions() {
 }
 
 /* ---------- 8. 게임 상태 ---------- */
+const TURN_LIMIT_MS = 10000;   // 내 차례 제한시간 10초
+const TURN_HEARTS = 2;         // 게임마다 주어지는 기회 ❤️❤️
+
 const state = {
   mode: "free",        // free | stage | duel | multi
   lang: lsGet("wc_lang") === "en" ? "en" : "ko",   // ko | en
@@ -2209,8 +2297,78 @@ const state = {
   hintUsedThisTurn: false,
   over: false,
   duelCounted: false,
-  p2Name: lsGet("wc_p2name") || "엄마"
+  p2Name: lsGet("wc_p2name") || "엄마",
+  difficulty: (function () {
+    const d = lsGet("wc_difficulty");
+    return (d === "easy" || d === "hard") ? d : "normal";
+  })(),
+  skill: lsGet("wc_skill") === "1",   // 💪 실력 모드(힌트 없음)
+  hearts: TURN_HEARTS,
+  duelHearts: { 1: TURN_HEARTS, 2: TURN_HEARTS }
 };
+
+/* ---------- 8-B. 난이도 · 실력 모드 ---------- */
+const DIFF_NAMES = {
+  easy: { ko: "하(쉬움)", en: "Easy" },
+  normal: { ko: "중(보통)", en: "Normal" },
+  hard: { ko: "상(도전)", en: "Hard" }
+};
+function diffLevel() { return state.difficulty === "easy" ? -1 : (state.difficulty === "hard" ? 1 : 0); }
+function diffName(d) { return (DIFF_NAMES[d || state.difficulty] || DIFF_NAMES.normal)[isEn() ? "en" : "ko"]; }
+
+function renderDifficulty() {
+  document.querySelectorAll(".set-btn[data-diff]").forEach(b => {
+    const on = b.dataset.diff === state.difficulty;
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    const nm = b.querySelector("b");
+    const sb = b.querySelector("small");
+    if (nm) nm.textContent = isEn() ? b.dataset.en : b.dataset.ko;
+    if (sb) {
+      const sub = isEn() ? "" : (b.dataset.sub || "");
+      sb.textContent = sub;
+      sb.style.display = sub ? "" : "none";
+    }
+  });
+  const dl = $("diffLabel");
+  if (dl) dl.textContent = isEn() ? "Level" : "난이도";
+  const sk = $("skillBtn");
+  if (sk) {
+    sk.classList.toggle("on", state.skill);
+    sk.setAttribute("aria-pressed", state.skill ? "true" : "false");
+    sk.textContent = state.skill
+      ? (isEn() ? "💪 Skill ON" : "💪 실력 모드 ON")
+      : (isEn() ? "💪 Skill mode" : "💪 실력 모드");
+  }
+  const chip = $("skillChip");
+  if (chip) chip.style.display = state.skill ? "" : "none";
+}
+
+function setDifficulty(d) {
+  if (d !== "easy" && d !== "normal" && d !== "hard") return;
+  if (state.difficulty === d) return;
+  state.difficulty = d;
+  lsSet("wc_difficulty", d);
+  renderDifficulty();
+  sfx.pop();
+  appendToast((isEn() ? "🎚️ Difficulty: " : "🎚️ 난이도: ") + diffName(d), "soft");
+}
+
+function toggleSkill() {
+  state.skill = !state.skill;
+  lsSet("wc_skill", state.skill ? "1" : "0");
+  if (state.skill) {
+    hintArea.classList.remove("show");
+    hintArea.innerHTML = "";
+  }
+  renderDifficulty();
+  renderModes();
+  sfx.pop();
+  appendToast(state.skill
+    ? (isEn() ? "💪 Skill mode! No hints from now on" : "💪 실력 모드! 이제 힌트 없이 내 힘으로 이어요")
+    : (isEn() ? "💡 Hints are back" : "💡 힌트를 다시 쓸 수 있어요"), "soft");
+  try { wordInput.focus({ preventScroll: true }); } catch (e) {}
+}
 
 /* ---------- 9. 화면 그리기 ---------- */
 const chatBox = $("chatBox");
@@ -2300,6 +2458,12 @@ function renderModes() {
   $("scoreChip").style.display = state.mode === "stage" ? "block" : "none";
   $("giveupBtn").classList.toggle("show", state.mode === "duel" || state.mode === "multi");
   $("comboLabel").textContent = state.mode === "multi" ? "내 점수" : (state.mode === "duel" ? "이번 연속" : "연속 성공");
+  /* 💪 실력 모드에서는 힌트 버튼을 아예 보여 주지 않는다 (멀티는 모두 힌트 없음) */
+  $("hintBtn").style.display = (state.mode === "multi" || state.skill) ? "none" : "";
+  /* 난이도·실력 모드는 사람끼리 하는 멀티에서는 숨긴다 */
+  $("settingBar").style.display = state.mode === "multi" ? "none" : "flex";
+  renderDifficulty();
+  renderHearts();
   if (state.mode === "stage" && state.stageId) {
     const st = STAGE_MAP[state.stageId];
     wordInput.placeholder = isEn() ? (st.emoji + " " + stageName(st) + " word!") : (st.emoji + " " + st.name + " 단어를 입력!");
@@ -2641,15 +2805,37 @@ function pickStarter() {
     const chainable = pool.filter(w => hasContinuation(w));
     const themed = chainable.filter(w => themeWordsForChar(lastCharOf(w)).length > 0);
     const from = themed.length ? themed : chainable;
-    if (from.length) return from[Math.floor(Math.random() * from.length)];
+    if (from.length) return pickByDifficulty(from);
   }
   const starters = ["사과", "토끼", "바나나", "고양이", "딸기", "무지개", "자전거", "기차", "나비"];
   const ok = starters.filter(w => !state.used.has(w) && hasContinuation(w));
-  if (ok.length) return ok[Math.floor(Math.random() * ok.length)];
+  if (ok.length) return pickByDifficulty(ok);
   // 자주 쓰는 시작 단어를 다 썼으면 사전 전체에서 이어 갈 수 있는 새 단어를 고른다
   const pool = WORDS.filter(([w]) => w.length >= 2 && w.length <= 7 && !state.used.has(w) && hasContinuation(w));
-  if (pool.length) return pool[Math.floor(Math.random() * pool.length)][0];
+  if (pool.length) return pickByDifficulty(pool.map(([w]) => w));
   return starters[Math.floor(Math.random() * starters.length)];
+}
+
+/* 난이도에 맞춰 시작 단어 고르기
+   · 하: 이어 갈 길이 넉넉하고 짧고 익숙한 단어
+   · 상: 이어 갈 말이 적은(1~2개) 까다로운 글자로 넘겨주는 단어 */
+function pickByDifficulty(list) {
+  if (!list || !list.length) return null;
+  const lvl = diffLevel();
+  const scored = list.map(w => ({ w: w, c: wordsForChar(lastCharOf(w)).length }));
+  if (lvl > 0) {
+    const few = scored.filter(x => x.c >= 1 && x.c <= 2);
+    const from = few.length ? few : scored;
+    return from[Math.floor(Math.random() * from.length)].w;
+  }
+  if (lvl < 0) {
+    const many = scored.filter(x => x.c >= 8);
+    const from = many.length ? many : scored;
+    const short = from.filter(x => x.w.length <= 3);
+    const pickFrom = short.length ? short : from;
+    return pickFrom[Math.floor(Math.random() * pickFrom.length)].w;
+  }
+  return list[Math.floor(Math.random() * list.length)];
 }
 
 function pickEnStarter() {
@@ -2657,16 +2843,16 @@ function pickEnStarter() {
     const set = EN_STAGE_SETS[state.stageId];
     const pool = EN_WORDS.filter(([w]) => set.has(w) && !state.used.has(w));
     const chainable = pool.filter(([w]) => hasContinuation(w));
-    if (chainable.length) return chainable[Math.floor(Math.random() * chainable.length)][0];
-    if (pool.length) return pool[Math.floor(Math.random() * pool.length)][0];
+    if (chainable.length) return pickByDifficulty(chainable.map(([w]) => w));
+    if (pool.length) return pickByDifficulty(pool.map(([w]) => w));
   }
   const starters = ["apple", "tiger", "rabbit", "train", "notebook", "happy", "panda", "monkey",
                     "dragon", "sunflower", "window", "garden", "music", "yellow", "zebra", "orange", "kiwi"];
   const ok = starters.filter(w => !state.used.has(w) && hasContinuation(w));
-  if (ok.length) return ok[Math.floor(Math.random() * ok.length)];
+  if (ok.length) return pickByDifficulty(ok);
   // 자주 쓰는 시작 단어를 다 썼으면 영단어 사전 전체에서 이어 갈 수 있는 단어를 고른다
   const pool = EN_WORDS.filter(([w]) => w.length >= 2 && w.length <= 16 && !state.used.has(w) && hasContinuation(w));
-  if (pool.length) return pool[Math.floor(Math.random() * pool.length)][0];
+  if (pool.length) return pickByDifficulty(pool.map(([w]) => w));
   return starters[Math.floor(Math.random() * starters.length)];
 }
 
@@ -2674,6 +2860,7 @@ function startGame() {
   if (state.mode === "multi") { renderModes(); return; }
   hideModal();
   stopSpeech();
+  turnTimerStop();
   chatBox.innerHTML = "";
   chatLog = [];
   state.used = new Set();
@@ -2686,6 +2873,8 @@ function startGame() {
   state.over = false;
   state.duelCounted = false;
   state.hintUsedThisTurn = false;
+  state.hearts = TURN_HEARTS;
+  state.duelHearts = { 1: TURN_HEARTS, 2: TURN_HEARTS };
   hintArea.classList.remove("show");
   hintArea.innerHTML = "";
   clearFeedback();
@@ -2705,6 +2894,8 @@ function startGame() {
   renderModes();
   updateNextBanner();
   updateHeaderStats();
+  renderDifficulty();
+  startMyTimer();   // 내 차례 10초 시작
   try { wordInput.focus({ preventScroll: true }); } catch (e) {}
 }
 
@@ -2761,12 +2952,36 @@ function pickAiReply(ch) {
     const themeNext = themeWordsForChar(next).length;
     return { w, m, cnt, themeNext };
   });
-  // 아이가 이어 갈 길이 넉넉한 단어부터 고른다. 이을 단어가 하나라도 있는 단어가 있으면
-  // 절대 막다른 단어를 고르지 않는다(조기 종료 방지).
-  let good = scored.filter(x => x.cnt >= 3);
-  if (!good.length) good = scored.filter(x => x.cnt >= 2);
-  if (!good.length) good = scored.filter(x => x.cnt >= 1);
-  if (!good.length) good = scored;
+  const lvl = diffLevel();
+  let good;
+  if (lvl > 0) {
+    /* 상(도전): 다음 사람이 이어 갈 단어가 가장 적은 까다로운 글자로 넘긴다.
+       단, 이을 단어가 하나도 없는 한방단어는 기존 규칙대로 절대 고르지 않는다(cnt >= 1). */
+    const filtered = scored.filter(x => x.cnt >= 1);
+    const base = filtered.length ? filtered : scored;
+    const minCnt = Math.min.apply(null, base.map(x => x.cnt));
+    good = base.filter(x => x.cnt <= Math.max(2, minCnt + 1));
+    if (!good.length) good = base;
+    const longer = good.filter(x => x.w.length >= 3);   // 어려운 쪽은 조금 긴 단어로
+    if (longer.length) good = longer;
+  } else if (lvl < 0) {
+    /* 하(쉬움): 이어 갈 길이 아주 넉넉한 단어 위주로, 짧고 익숙한 단어를 고른다 */
+    good = scored.filter(x => x.cnt >= 10);
+    if (!good.length) good = scored.filter(x => x.cnt >= 6);
+    if (!good.length) good = scored.filter(x => x.cnt >= 4);
+    if (!good.length) good = scored.filter(x => x.cnt >= 2);
+    if (!good.length) good = scored.filter(x => x.cnt >= 1);
+    if (!good.length) good = scored;
+    const short = good.filter(x => x.w.length <= 3);
+    if (short.length) good = short;
+  } else {
+    // 중(보통): 아이가 이어 갈 길이 넉넉한 단어부터 고른다.
+    // 이을 단어가 하나라도 있는 단어가 있으면 절대 막다른 단어를 고르지 않는다(조기 종료 방지).
+    good = scored.filter(x => x.cnt >= 3);
+    if (!good.length) good = scored.filter(x => x.cnt >= 2);
+    if (!good.length) good = scored.filter(x => x.cnt >= 1);
+    if (!good.length) good = scored;
+  }
   if (state.mode === "stage") {
     const themeGood = good.filter(x => x.themeNext > 0);
     if (themeGood.length) good = themeGood;
@@ -2836,7 +3051,8 @@ function submitWord() {
     return;
   }
 
-  // 정답 처리
+  // 정답 처리 — 정상으로 낸 순간 타이머는 바로 멈춘다
+  turnTimerStop();
   const set = themeSet();
   const themeWord = set ? set.has(raw) : false;
   state.used.add(raw);
@@ -2888,6 +3104,8 @@ function submitWord() {
     renderDuel();
     updateNextBanner();
     renderModes();
+    // 다음 사람은 내 단어 발음이 끝난 뒤부터 10초 시작
+    afterSpeech(mySpeech, 200, () => { if (state.mode === "duel" && !state.over) startMyTimer(); });
     try { wordInput.focus({ preventScroll: true }); } catch (e) {}
     return;
   }
@@ -2942,7 +3160,8 @@ function submitWord() {
       updateNextBanner();
       renderStages();
       renderModes();
-      speak(s);
+      const freshSp = speak(s);
+      afterSpeech(freshSp, 180, () => { if (!state.over && state.currentWord === s) startMyTimer(); });
       return;
     }
     const rw = reply[0], rm = reply[1];
@@ -2951,14 +3170,17 @@ function submitWord() {
     appendBubble("ai", rw, rm);
     updateNextBanner();
     renderStages();
-    speak(rw);
+    const aiSp = speak(rw);
     renderModes();
+    // 토끼 발음이 완전히 끝난 뒤부터 내 10초가 시작된다
+    afterSpeech(aiSp, 180, () => { if (!state.over && state.currentWord === rw) startMyTimer(); });
   });
 }
 
 function clearStage() {
   if (state.over) return;
   state.over = true;
+  turnTimerStop();
   const st = STAGE_MAP[state.stageId];
   const key = badgeKey(st.id);
   const first = !badges[key];
@@ -2995,8 +3217,14 @@ function clearStage() {
 function duelGiveUp() {
   if (state.mode === "multi") { multiGiveUp(); return; }
   if (state.mode !== "duel" || state.over) return;
+  duelLose(state.turn, "giveup");
+}
+
+/* 2인 대결 종료 — 못 하겠어요(giveup) 또는 10초 시간 초과로 기회 소진(timeout) */
+function duelLose(loser, reason) {
+  if (state.mode !== "duel" || state.over) return;
   state.over = true;
-  const loser = state.turn;
+  turnTimerStop();
   const winner = loser === 1 ? 2 : 1;
   const winnerName = winner === 1 ? "나" : state.p2Name;
   if (!state.duelCounted) {
@@ -3011,7 +3239,9 @@ function duelGiveUp() {
   showModal({
     emoji: "🎉",
     title: winnerName + " 승리!",
-    desc: (loser === 1 ? "내가" : state.p2Name + "가") + " 더 이을 단어를 찾지 못했어요.\n서로 손뼉을 마주치며 축하해요!\n(단어 " + (state.duel[1] + state.duel[2]) + "개를 이었어요)",
+    desc: (loser === 1 ? "내가" : state.p2Name + "가") +
+      (reason === "timeout" ? " 10초를 두 번 넘겨 기회를 다 썼어요." : " 더 이을 단어를 찾지 못했어요.") +
+      "\n서로 손뼉을 마주치며 축하해요!\n(단어 " + (state.duel[1] + state.duel[2]) + "개를 이었어요)",
     primary: "한 판 더!",
     secondary: "자유 놀이로",
     onPrimary: () => { startGame(); },
@@ -3109,7 +3339,8 @@ function multiMyScore() {
 function multiPublicPlayers() {
   return multi.players.map(p => ({
     slot: p.slot, alive: !!p.alive, score: p.score || 0,
-    streak: p.streak || 0, connected: p.connected !== false, waiting: !!p.waiting
+    streak: p.streak || 0, hearts: p.hearts == null ? TURN_HEARTS : p.hearts,
+    connected: p.connected !== false, waiting: !!p.waiting
   }));
 }
 function multiMyTurn() {
@@ -3311,7 +3542,7 @@ function multiHostAccept(conn) {
   const entry = { slot: slot, conn: conn, dropped: false, welcomed: false };
   multi.conns.push(entry);
   /* 대결 중에 들어온 친구는 이번 판은 지켜보고 다음 판부터 함께한다 */
-  multi.players.push({ slot: slot, alive: !multi.started, score: 0, streak: 0, connected: true, waiting: !!multi.started });
+  multi.players.push({ slot: slot, alive: !multi.started, score: 0, streak: 0, hearts: TURN_HEARTS, connected: true, waiting: !!multi.started });
   multi.players.sort((a, b) => a.slot - b.slot);
 
   const welcome = () => {
@@ -3456,7 +3687,7 @@ function multiHostNewRound() {
   multi.last = null;
   multi.players = multi.players
     .filter(p => p.connected)
-    .map(p => ({ slot: p.slot, alive: true, score: 0, streak: 0, connected: true, waiting: false }));
+    .map(p => ({ slot: p.slot, alive: true, score: 0, streak: 0, hearts: TURN_HEARTS, connected: true, waiting: false }));
   multi.players.sort((a, b) => a.slot - b.slot);
   multi.turn = multi.players.length ? multi.players[0].slot : 0;
   hintArea.classList.remove("show");
@@ -3471,6 +3702,7 @@ function multiHostNewRound() {
   multiBroadcastState();
   multiAfterChange();
   speak(state.currentWord);
+  afterSpeech(null, 200, syncMyTurnTimer);   // 첫 단어 발음이 끝난 뒤 내 차례 10초 시작
 }
 
 /* 방장: 참가자 한 명을 탈락 처리하고 다음 차례·우승을 정한다 */
@@ -3494,6 +3726,7 @@ function multiHostEliminate(slot, reason) {
   multiBroadcastState();
   multiAfterChange();
   if (multi.over) multiShowWin();
+  else syncMyTurnTimer();
 }
 
 /* ---------- 친구: 방장 스냅샷을 그대로 화면에 반영 ---------- */
@@ -3510,7 +3743,8 @@ function multiApplySnapshot(msg) {
   state.currentWord = msg.word || "";
   multi.players = (Array.isArray(msg.players) ? msg.players : []).map(p => ({
     slot: Number(p.slot) || 0, alive: !!p.alive, score: Number(p.score) || 0,
-    streak: Number(p.streak) || 0, connected: p.connected !== false, waiting: !!p.waiting
+    streak: Number(p.streak) || 0, hearts: p.hearts == null ? TURN_HEARTS : Number(p.hearts),
+    connected: p.connected !== false, waiting: !!p.waiting
   }));
   multi.players.sort((a, b) => a.slot - b.slot);
   multi.turn = Number(msg.turn) || 0;
@@ -3543,6 +3777,7 @@ function multiApplySnapshot(msg) {
     afterSpeech(speech, 260, () => {
       multi.speechHold = false;
       renderMulti();
+      syncMyTurnTimer();
       try { wordInput.focus({ preventScroll: true }); } catch (e) {}
     });
   } else {
@@ -3552,6 +3787,7 @@ function multiApplySnapshot(msg) {
     else clearFeedback();
   }
   multiAfterChange();
+  syncMyTurnTimer();
 }
 
 /* 내가 낸 단어만 내 도감에 쌓는다 */
@@ -3668,6 +3904,7 @@ function multiHostHandleWord(raw, by) {
     setFeedback(whoWithParticle(multiName(by)) + " '" + clean + "'" + objectParticle(clean) + " 냈어요! 이어 보세요", true);
   }
   speak(clean);
+  afterSpeech(null, 200, syncMyTurnTimer);
   /* 이을 단어가 없는 말(한방단어)이 나오면 새 시작 단어로 넘어간다 — 설명서의 '한방단어 없음' 규칙 */
   if (!hasContinuation(clean)) {
     const fresh = pickStarter();
@@ -3685,6 +3922,7 @@ function multiHostReceive(entry, msg) {
   if (!msg || typeof msg !== "object" || multi.role !== "host") return;
   if (msg.t === "word") multiHostHandleWord(String(msg.w || ""), entry.slot);
   else if (msg.t === "giveup") multiHostEliminate(entry.slot, "giveup");
+  else if (msg.t === "timeout") multiTimeoutBy(entry.slot);
   else if (msg.t === "newround") { if (multi.over) multiHostNewRound(); }
   else if (msg.t === "bye") multiHostDrop(entry);
 }
@@ -3698,7 +3936,8 @@ function multiGuestReceive(msg) {
     multi.busy = false;
     multi.players = (Array.isArray(msg.players) ? msg.players : []).map(p => ({
       slot: Number(p.slot) || 0, alive: !!p.alive, score: Number(p.score) || 0,
-      streak: Number(p.streak) || 0, connected: p.connected !== false, waiting: !!p.waiting
+      streak: Number(p.streak) || 0, hearts: p.hearts == null ? TURN_HEARTS : Number(p.hearts),
+      connected: p.connected !== false, waiting: !!p.waiting
     }));
     multi.players.sort((a, b) => a.slot - b.slot);
     multi.started = !!msg.started;
@@ -3712,7 +3951,8 @@ function multiGuestReceive(msg) {
     if (msg.code) multi.code = String(msg.code).replace(/\D/g, "").slice(0, 4);
     multi.players = (Array.isArray(msg.players) ? msg.players : []).map(p => ({
       slot: Number(p.slot) || 0, alive: !!p.alive, score: Number(p.score) || 0,
-      streak: Number(p.streak) || 0, connected: p.connected !== false, waiting: !!p.waiting
+      streak: Number(p.streak) || 0, hearts: p.hearts == null ? TURN_HEARTS : Number(p.hearts),
+      connected: p.connected !== false, waiting: !!p.waiting
     }));
     multi.players.sort((a, b) => a.slot - b.slot);
     if (!multi.started) multi.ui = "wait";
@@ -3900,7 +4140,7 @@ function renderMulti() {
   $("missionStrip").style.display = lobbyOpen ? "none" : "";
   const bannerEl = document.querySelector(".banner");
   if (bannerEl) bannerEl.style.display = lobbyOpen ? "none" : "";
-  $("hintBtn").style.display = on ? "none" : "";
+  $("hintBtn").style.display = (on || state.skill) ? "none" : "";
 
   if (lobby) {
     $("mlChoice").style.display = multi.ui === "choice" ? "grid" : "none";
@@ -3961,6 +4201,7 @@ function multiEnter() {
   state.mode = "multi";
   hideModal();
   stopSpeech();
+  turnTimerStop();
   state.over = false;
   if (!multi.connected) {
     chatLog = [];
@@ -4173,6 +4414,30 @@ function drawReportCard() {
   ctx.textBaseline = "middle";
   ctx.fillText(dateLabel, REPORT_W / 2, 175);
 
+  /* 카드 위쪽 배지 — 💪 실력 모드 · 난이도 */
+  (function drawBadges() {
+    const items = [];
+    if (state.skill) items.push({ t: "💪 " + (isEn() ? "Skill mode" : "실력 모드"), fg: "#2E7D6B", bg: "#E8F6F4", bd: "rgba(77,182,172,.55)" });
+    items.push({ t: (isEn() ? "Level " : "난이도 ") + diffName(), fg: "#8A6C1F", bg: "#FFF8DC", bd: "rgba(255,213,79,.8)" });
+    let rightX = 972;
+    items.forEach((it, i) => {
+      setReportFont(ctx, "800", 25);
+      const w = Math.round(ctx.measureText(it.t).width) + 44;
+      const x = (items.length === 2 && i === 0) ? 108 : (rightX - w);
+      pathRoundRect(ctx, x, 74, w, 54, 27);
+      ctx.fillStyle = it.bg;
+      ctx.fill();
+      ctx.strokeStyle = it.bd;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillStyle = it.fg;
+      ctx.fillText(it.t, x + w / 2, 102);
+    });
+  })();
+  ctx.textAlign = "center";
+  ctx.textBaseline = "alphabetic";
   /* 캐릭터 */
   const cY = 322;
   ctx.beginPath();
@@ -4450,6 +4715,10 @@ function applyGiftCode() {
 
 /* ---------- 12. 힌트 ---------- */
 function showHints() {
+  if (state.skill) {
+    setFeedback("💪 실력 모드에서는 힌트 없이 도전해요!");
+    return;
+  }
   let pool = wordsForChar(lastCharOf(state.currentWord));
   const theme = themeSet();
   if (theme) {
@@ -4511,12 +4780,220 @@ function showHints() {
   sfx.hint();
 }
 
+/* ---------- 12-B. 내 차례 10초 타이머 · 기회 2번(❤️❤️) ----------
+   · 내 차례가 시작되면(토끼 응답·발음 재생이 끝난 뒤) 10초가 흐른다.
+   · 단어를 정상 제출하면 바로 멈추고, 설명서·리포트 창이나 화면 꺼짐·발음 대기 중에는 멈춘다.
+   · 10초를 넘기면 기회(❤️)가 하나 줄고, 두 번 다 넘기면 게임 종료(멀티는 탈락)된다.
+----------------------------------------------------------------------------------- */
+const turnTimer = { active: false, remain: TURN_LIMIT_MS, deadline: 0, last: 0, raf: 0 };
+
+function showTimerBar(on) {
+  const bar = $("timerBar");
+  if (bar) bar.classList.toggle("show", !!on);
+}
+function heartText(h) {
+  const n = Math.max(0, Math.min(TURN_HEARTS, Number(h) || 0));
+  return "❤️".repeat(n) + "🤍".repeat(TURN_HEARTS - n);
+}
+/* 지금 내가 단어를 낼 차례인가? (멀티는 내 차례·발음 대기·탈락까지 본다) */
+function myTurnActive() {
+  if (state.over) return false;
+  if (state.mode === "multi") {
+    return !!(multi.connected && multi.started && !multi.over &&
+      multi.turn === multi.mySlot && !multi.speechHold && multiIsAlive(multi.mySlot));
+  }
+  return true;
+}
+/* 설명서·리포트 창이 열려 있거나, 다른 탭(도감·미션)을 보거나, 폰 화면이 꺼져 있으면 시간이 흐르지 않는다 */
+function timerFrozen() {
+  if (document.hidden) return true;
+  if (document.querySelector(".overlay.show")) return true;
+  const play = $("panel-play");
+  if (play && !play.classList.contains("active")) return true;
+  return false;
+}
+function heartsNow() {
+  if (state.mode === "multi") {
+    const p = multiPlayerBySlot(multi.mySlot);
+    return (p && p.hearts != null) ? p.hearts : TURN_HEARTS;
+  }
+  if (state.mode === "duel") {
+    const h = state.duelHearts[state.turn];
+    return h == null ? TURN_HEARTS : h;
+  }
+  return state.hearts;
+}
+function renderHearts() {
+  const el = $("timerHearts");
+  if (el) {
+    const h = Math.max(0, Math.min(TURN_HEARTS, heartsNow()));
+    el.textContent = heartText(h);
+    el.setAttribute("aria-label", "남은 기회 " + h + "번");
+  }
+  const d1 = $("p1Hearts"), d2 = $("p2Hearts");
+  if (d1) d1.textContent = heartText(state.duelHearts[1]);
+  if (d2) d2.textContent = heartText(state.duelHearts[2]);
+}
+function renderTimer() {
+  const pct = Math.max(0, Math.min(100, (turnTimer.remain / TURN_LIMIT_MS) * 100));
+  const fill = $("timerFill");
+  if (fill) fill.style.width = pct.toFixed(2) + "%";
+  const sec = $("timerSec");
+  if (sec) sec.textContent = String(Math.max(0, Math.ceil(turnTimer.remain / 1000)));
+  const unit = $("timerUnit");
+  if (unit) unit.textContent = isEn() ? "s" : "초";
+  const bar = $("timerBar");
+  if (bar) bar.classList.toggle("warn", turnTimer.remain <= 3000);
+}
+function startMyTimer() {
+  if (!myTurnActive()) { turnTimerStop(); return; }
+  turnTimer.active = true;
+  turnTimer.remain = TURN_LIMIT_MS;
+  turnTimer.deadline = performance.now() + TURN_LIMIT_MS;
+  turnTimer.last = performance.now();
+  showTimerBar(true);
+  renderHearts();
+  renderTimer();
+  if (!turnTimer.raf) turnTimer.raf = requestAnimationFrame(timerLoop);
+}
+function turnTimerStop() {
+  turnTimer.active = false;
+  if (turnTimer.raf) { cancelAnimationFrame(turnTimer.raf); turnTimer.raf = 0; }
+  showTimerBar(false);
+  renderHearts();
+}
+/* 멀티: 내 차례가 되면 타이머를 켜고, 아니면 끈다(이미 돌고 있으면 그대로 둔다) */
+function syncMyTurnTimer() {
+  if (state.mode !== "multi") return;
+  if (myTurnActive()) { if (!turnTimer.active) startMyTimer(); }
+  else turnTimerStop();
+}
+function timerLoop(now) {
+  if (!turnTimer.active) { turnTimer.raf = 0; return; }
+  if (!myTurnActive()) { turnTimerStop(); return; }
+  const dt = Math.min(300, Math.max(0, now - (turnTimer.last || now)));
+  turnTimer.last = now;
+  if (timerFrozen()) {
+    turnTimer.deadline += dt;      // 창이 열려 있는 동안은 흐른 시간을 돌려준다
+  } else {
+    turnTimer.remain = turnTimer.deadline - now;
+    if (turnTimer.remain <= 0) {
+      turnTimer.remain = 0;
+      renderTimer();
+      turnTimer.active = false;
+      turnTimer.raf = 0;
+      showTimerBar(false);
+      onTurnTimeout();
+      return;
+    }
+  }
+  renderTimer();
+  turnTimer.raf = requestAnimationFrame(timerLoop);
+}
+
+/* 10초를 넘겼을 때 */
+function onTurnTimeout() {
+  if (state.over) return;
+  if (state.mode === "multi") { multiTimeout(); return; }
+  if (state.mode === "duel") { duelTimeout(); return; }
+  sfx.wrong();
+  state.hearts = Math.max(0, state.hearts - 1);
+  renderHearts();
+  if (state.hearts > 0) {
+    appendToast("⏰ 시간 초과! 남은 기회 " + state.hearts + "번", "soft");
+    setFeedback("⏰ 10초가 지나 기회를 하나 썼어요. 남은 기회 " + state.hearts + "번!", false);
+    const sp = speak("시간 초과! 기회가 " + state.hearts + "번 남았어요");
+    afterSpeech(sp, 200, () => { if (!state.over && (state.mode === "free" || state.mode === "stage")) startMyTimer(); });
+  } else {
+    endByTimeout();
+  }
+}
+
+/* 1인(자유·스테이지): 기회를 다 쓰면 토끼 승리로 마무리 */
+function endByTimeout() {
+  if (state.over) return;
+  state.over = true;
+  turnTimerStop();
+  sfx.clear();
+  const stageMode = state.mode === "stage";
+  speak("시간 초과! 아쉽지만 여기까지예요");
+  showModal({
+    emoji: "⏰",
+    title: activeChar.name + (isEn() ? " wins!" : " 승리!"),
+    desc: "10초를 두 번 넘겨 기회(❤️❤️)를 다 썼어요.\n" +
+      (stageMode ? "이번 스테이지는 여기까지! 다시 도전해 볼까요?" : "다시 도전하면 더 잘할 수 있어요!") +
+      "\n(이번 판에서 이어간 단어 " + state.combo + "개)",
+    primary: "🔄 다시 도전",
+    secondary: stageMode ? "자유 놀이로" : "닫기",
+    onPrimary: () => { startGame(); },
+    onSecondary: () => {
+      if (stageMode) { state.mode = "free"; setModeButtons(); startGame(); }
+      else hideModal();
+    }
+  });
+  checkMissions();
+  updateHeaderStats();
+}
+
+/* 2인 대결: 시간을 넘기면 차례만 넘어가고, 하트를 둘 다 잃으면 진다 */
+function duelTimeout() {
+  if (state.mode !== "duel" || state.over) return;
+  const loser = state.turn;
+  state.duelHearts[loser] = Math.max(0, (state.duelHearts[loser] == null ? TURN_HEARTS : state.duelHearts[loser]) - 1);
+  renderHearts();
+  if (state.duelHearts[loser] <= 0) { duelLose(loser, "timeout"); return; }
+  sfx.wrong();
+  const who = loser === 1 ? "내가" : state.p2Name + "가";
+  appendToast("⏰ " + who + " 시간 초과! 기회 " + state.duelHearts[loser] + "번 남음", "soft");
+  state.streak[loser] = 0;
+  state.turn = loser === 1 ? 2 : 1;
+  renderDuel();
+  updateNextBanner();
+  renderModes();
+  const sp = speak("시간 초과! " + (loser === 1 ? "내" : state.p2Name) + " 기회가 " + state.duelHearts[loser] + "번 남았어요");
+  afterSpeech(sp, 200, () => { if (state.mode === "duel" && !state.over) startMyTimer(); });
+}
+
+/* 친구 멀티: 내 기기가 10초를 세고, 방장이 기회·탈락을 확정한다 */
+function multiTimeout() {
+  if (state.mode !== "multi" || !multi.started || multi.over) return;
+  if (!multiIsAlive(multi.mySlot) || multi.turn !== multi.mySlot) return;
+  sfx.wrong();
+  if (multi.role === "host") { multiTimeoutBy(multi.mySlot); return; }
+  multi.pending = true;
+  multiSend({ t: "timeout" });
+  setFeedback("⏰ 시간 초과를 친구들에게 알렸어요…", false);
+  renderMulti();
+}
+function multiTimeoutBy(slot) {
+  const p = multiPlayerBySlot(slot);
+  if (!p || !p.alive || multi.over) return;
+  if (multi.turn !== slot) return;
+  p.hearts = Math.max(0, (p.hearts == null ? TURN_HEARTS : p.hearts) - 1);
+  if (p.hearts <= 0) {
+    appendToast("⏰ " + multiSlotName(slot) + " 시간 초과! 기회를 다 써서 탈락!", "soft");
+    multiHostEliminate(slot, "timeout");
+    return;
+  }
+  appendToast("⏰ " + multiSlotName(slot) + " 시간 초과! 기회 " + p.hearts + "번 남음", "soft");
+  p.streak = 0;
+  multi.turn = multiNextAliveAfter(slot);
+  multiBroadcastState();
+  multiAfterChange();
+  syncMyTurnTimer();
+}
+
 /* ---------- 13. 이벤트 연결 ---------- */
 $("sendBtn").addEventListener("click", submitWord);
 wordInput.addEventListener("keydown", (e) => {
   if (e.key === "Enter") { e.preventDefault(); submitWord(); }
 });
 $("hintBtn").addEventListener("click", showHints);
+/* 난이도 하·중·상 · 💪 실력 모드 */
+document.querySelectorAll(".set-btn[data-diff]").forEach(btn => {
+  btn.addEventListener("click", () => setDifficulty(btn.dataset.diff));
+});
+$("skillBtn").addEventListener("click", toggleSkill);
 $("newGameBtn").addEventListener("click", () => {
   sfx.pop();
   if (state.mode === "multi") { multiRequestNewRound(); return; }
@@ -4601,6 +5078,8 @@ function saveLangSnapshot() {
     hintUsedThisTurn: state.hintUsedThisTurn,
     over: state.over,
     duelCounted: state.duelCounted,
+    hearts: state.hearts,
+    duelHearts: { 1: state.duelHearts[1], 2: state.duelHearts[2] },
     log: chatLog.slice(),
     feedback: feedbackEl.textContent || "",
     feedbackOk: feedbackEl.classList.contains("ok")
@@ -4623,6 +5102,11 @@ function restoreLangSnapshot(snap) {
   state.hintUsedThisTurn = !!snap.hintUsedThisTurn;
   state.over = !!snap.over;
   state.duelCounted = !!snap.duelCounted;
+  state.hearts = snap.hearts == null ? TURN_HEARTS : snap.hearts;
+  state.duelHearts = {
+    1: (snap.duelHearts && snap.duelHearts[1] != null) ? snap.duelHearts[1] : TURN_HEARTS,
+    2: (snap.duelHearts && snap.duelHearts[2] != null) ? snap.duelHearts[2] : TURN_HEARTS
+  };
   chatLog = (snap.log || []).slice();
   renderChat();
   hintArea.classList.remove("show");
@@ -4635,6 +5119,7 @@ function restoreLangSnapshot(snap) {
   updateHeaderStats();
   renderStages();
   renderProfile();
+  if (state.over) turnTimerStop(); else startMyTimer();
   try { wordInput.focus({ preventScroll: true }); } catch (e) {}
 }
 
@@ -4649,11 +5134,13 @@ function renderLangButtons() {
 function setLang(lang) {
   if (lang !== "ko" && lang !== "en") return;
   if (lang === state.lang) return;
+  turnTimerStop();
   if (state.mode === "multi") {
     if (multi.connected && multi.role !== "host") {
       renderLangButtons();
       sfx.pop();
       setFeedback("친구 멀티에서는 방장이 언어를 정해요. 방장에게 말해 주세요 🙂");
+      syncMyTurnTimer();
       return;
     }
     state.lang = lang;
@@ -4774,6 +5261,7 @@ applyCharacterTheme();
 state.stageId = STAGES[0].id;
 renderLangButtons();
 setModeButtons();
+renderDifficulty();
 startGame();
 renderMissions();
 updateMissionStrip();
