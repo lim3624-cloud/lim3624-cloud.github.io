@@ -652,10 +652,10 @@
 
   @media (max-width: 400px) {
     .app { padding-left: 10px; padding-right: 10px; }
-    .icon-btn { width: 29px; height: 29px; border-radius: 10px; font-size: 14px; }
-    .icon-btn.help { font-size: 14px; }
-    .stats { gap: 4px; }
-    .pill { padding: 4px 7px; font-size: 11px; }
+    .icon-btn { width: 27px; height: 27px; border-radius: 9px; font-size: 13px; }
+    .icon-btn.help { font-size: 13px; }
+    .stats { gap: 3px; }
+    .pill { padding: 4px 6px; font-size: 10.5px; }
     .brand { gap: 7px; }
     .rabbit { width: 36px; height: 36px; border-radius: 12px; font-size: 21px; }
     .title { font-size: 15.5px; }
@@ -687,6 +687,96 @@
     background: linear-gradient(90deg, #FFE3EC, #FFF3D6, #E2F7E4, #E0F0FF);
     border-color: #EAD8F2; color: #6A5878; font-weight: 800;
   }
+
+  /* ===== v3: 🏆 최고 기록 · 💬 건의함 · ⭐ 프리미엄 · 🎬 광고 ===== */
+  .char-pill.locked { border-style: dashed; opacity: .82; }
+  .char-pill .lock { font-size: 10px; margin-left: 2px; opacity: .8; }
+
+  .pro-banner {
+    width: 100%; display: flex; align-items: center; gap: 10px; cursor: pointer;
+    border: 1px dashed #B39DDB; border-radius: 16px; padding: 9px 12px;
+    margin-bottom: 9px; text-align: left; font-family: inherit; color: var(--text);
+    background: linear-gradient(120deg, #F7F1FF 0%, #FFF4FA 100%);
+  }
+  .pro-banner:active { transform: scale(.99); }
+  .pro-banner .g-ico { font-size: 22px; flex-shrink: 0; }
+  .pro-banner .g-txt { flex: 1; min-width: 0; }
+  .pro-banner .g-t { display: block; font-size: 13.5px; font-weight: 800; }
+  .pro-banner .g-t b { color: #8E6BC8; font-size: 11px; margin-left: 4px; white-space: nowrap; }
+  .pro-banner .g-s { display: block; font-size: 11px; color: var(--muted); margin-top: 1px; }
+  .pro-banner .g-go { font-size: 11.5px; color: #8E6BC8; font-weight: 800; flex-shrink: 0; }
+  @media (prefers-color-scheme: dark) {
+    .pro-banner { background: linear-gradient(120deg, #2C2637 0%, #33272F 100%); }
+  }
+
+  /* 공통 시트(기록·건의함·프리미엄) — .report-sheet 틀을 그대로 쓴다 */
+  #recordsOverlay { z-index: 72; }
+  #feedbackOverlay { z-index: 73; }
+  #premiumOverlay { z-index: 75; }
+  #adOverlay { z-index: 80; }
+  .rec-table { display: flex; flex-direction: column; gap: 6px; }
+  .rec-row {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--bg); border: 1px solid var(--border); border-radius: 13px; padding: 8px 11px;
+  }
+  .rec-row .rec-name { font-size: 12.5px; font-weight: 800; flex: 1; min-width: 0; }
+  .rec-row .rec-name small { display: block; font-size: 10px; font-weight: 600; color: var(--muted); margin-top: 1px; }
+  .rec-row .rec-val { text-align: right; font-size: 10.5px; color: var(--muted); line-height: 1.35; flex-shrink: 0; }
+  .rec-row .rec-val b { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 16px; color: var(--accent); display: block; line-height: 1.15; }
+  .rec-row.best { border-color: var(--yellow); background: var(--yellow-soft); }
+  .rec-foot { font-size: 10.5px; color: var(--muted); text-align: center; line-height: 1.5; }
+
+  .fb-kinds { display: flex; gap: 5px; }
+  .fb-kind {
+    flex: 1; border: 1px solid var(--border); background: var(--bg); color: var(--text);
+    border-radius: 11px; padding: 7px 3px; font-size: 11.5px; font-weight: 700;
+    cursor: pointer; font-family: inherit; white-space: nowrap;
+  }
+  .fb-kind.active { border-color: var(--accent); background: var(--accent-soft); }
+  .fb-textarea {
+    width: 100%; min-height: 92px; resize: vertical; box-sizing: border-box;
+    border: 2px solid var(--border); background: var(--bg); color: var(--text);
+    border-radius: 14px; padding: 10px 12px; font-size: 13.5px; line-height: 1.5;
+    font-family: inherit; outline: none;
+  }
+  .fb-textarea:focus { border-color: var(--accent); }
+  .fb-count { font-size: 10.5px; color: var(--muted); text-align: right; margin-top: -3px; }
+
+  .pro-plan { display: flex; flex-direction: column; gap: 6px; }
+  .pro-card { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 9px 11px; }
+  .pro-card.paid { border-color: #B39DDB; background: linear-gradient(120deg, #F8F2FF, #FFF6FB); }
+  .pro-card h3 { margin: 0 0 4px; font-family: 'Jua', 'Pretendard', sans-serif; font-size: 13px; font-weight: 400; }
+  .pro-card ul { margin: 0; padding-left: 14px; font-size: 11.5px; line-height: 1.55; color: var(--text); }
+  .pro-card li { margin: 1px 0; }
+  .pro-card.paid li b { color: #8E6BC8; }
+  @media (prefers-color-scheme: dark) {
+    .pro-card.paid { background: linear-gradient(120deg, #2C2637, #332733); }
+  }
+
+  /* 결과 화면 광고 자리 — AdMob 연동 준비 슬롯 (프리미엄은 숨김) */
+  .ad-slot {
+    display: none; margin-top: 14px; border: 1px dashed var(--border); border-radius: 14px;
+    background: var(--bg); padding: 7px 10px 9px; text-align: center;
+  }
+  .ad-slot .ad-tag {
+    font-size: 9px; font-weight: 800; letter-spacing: .5px; color: var(--muted);
+    border: 1px solid var(--border); border-radius: 5px; padding: 0 4px; display: inline-block;
+    background: var(--card);
+  }
+  .ad-slot .ad-body { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 12.5px; color: var(--muted); margin-top: 5px; }
+
+  /* 보상형 광고 재생(웹 시뮬레이션) */
+  #adOverlay .ad-sheet {
+    width: 100%; max-width: 330px; background: var(--card); border: 1px solid var(--border);
+    border-radius: 22px; padding: 16px; text-align: center;
+    box-shadow: 0 18px 40px rgba(0,0,0,.25); animation: pop .24s ease-out;
+  }
+  .ad-sim-box { border: 1px solid var(--border); background: var(--bg); border-radius: 16px; padding: 24px 12px; }
+  .ad-sim-title { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 15.5px; }
+  .ad-sim-sub { font-size: 11px; color: var(--muted); margin-top: 3px; line-height: 1.45; }
+  .ad-progress { height: 8px; border-radius: 99px; background: var(--border); overflow: hidden; margin-top: 14px; }
+  .ad-progress i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 99px; transition: width .1s linear; }
+  .ad-count { font-size: 11.5px; color: var(--muted); margin-top: 7px; font-weight: 700; }
 </style>
 </head>
 <body>
@@ -700,6 +790,8 @@
       </div>
     </div>
     <div class="stats">
+      <button class="icon-btn rec" id="recordsBtn" aria-label="최고 기록 열기" title="최고 기록">🏆</button>
+      <button class="icon-btn" id="feedbackBtn" aria-label="한 줄 건의함 열기" title="건의함">💬</button>
       <button class="icon-btn help" id="helpBtn" aria-label="게임 설명서 열기" title="게임 설명서">❓</button>
       <button class="icon-btn" id="bgmBtn" aria-label="배경음악 켜기/끄기" title="배경음악">🎵</button>
       <button class="icon-btn" id="ttsBtn" aria-label="단어 읽어주기 켜기/끄기" title="읽어주기">🔊</button>
@@ -853,6 +945,14 @@
 
   <section id="panel-missions" class="panel">
     <div class="scroll-box">
+      <button class="pro-banner" id="proBtn" aria-label="프리미엄 패스 안내">
+        <span class="g-ico">⭐</span>
+        <span class="g-txt">
+          <span class="g-t">프리미엄 패스 <b id="proState">무료 체험 3판 남음</b></span>
+          <span class="g-s">친구 멀티 무제한 · 판다·여우 캐릭터 · 광고 없이</span>
+        </span>
+        <span class="g-go">보기 ›</span>
+      </button>
       <button class="gift-banner" id="giftBtn" aria-label="선물 코드 입력">
         <span class="g-ico">🎁</span>
         <span class="g-txt">
@@ -903,6 +1003,14 @@
     <div class="modal-actions">
       <button class="modal-primary" id="modalPrimary">좋아요</button>
       <button class="modal-secondary" id="modalSecondary">닫기</button>
+    </div>
+    <!-- 🎬 AdMob 결과 화면 슬롯 (준비 단계)
+         · 게임이 끝난 결과 모달에서만 보여 준다(showModal({ad:true}))
+         · 프리미엄(지인 코드 해금) 사용자에게는 광고를 보이지 않는다
+         · 실제 연동 시 가족용·비개인화 광고(NPA)로만 요청해 아동 개인정보를 쓰지 않는다 -->
+    <div class="ad-slot" id="modalAdSlot" role="complementary" aria-label="광고">
+      <span class="ad-tag">AD</span>
+      <div class="ad-body">광고 자리 · 가족용 광고만 보여 드려요</div>
     </div>
   </div>
 </div>
@@ -998,10 +1106,108 @@
         <li>친구 멀티는 2~4명이 함께해요. 채팅 없이 <b>단어만</b> 주고받아 안전해요.</li>
       </ul>
     </div>
+
+    <div class="help-sec">
+      <h3>⑥ 🏆 점수 · 최고 기록</h3>
+      <ul>
+        <li>단어를 이을 때마다 <b>기본 10점</b>이 쌓여요. 연속으로 이어 가면 보너스 점수가 붙어요(5연속 +6 · 10연속 +12 · 20연속 +20).</li>
+        <li>스테이지에서는 주제 단어를 쓰면 <b>+4점</b>을 더 받아요.</li>
+        <li>헤더의 <b>🏆</b>를 누르면 한글·English × 일반·실력 모드별 <b>최고 점수·최다 연속</b>을 볼 수 있어요.</li>
+      </ul>
+    </div>
+
+    <div class="help-sec">
+      <h3>⑦ ⭐ 프리미엄 · 💬 건의함</h3>
+      <ul>
+        <li>무료로도 1인 놀이·스테이지는 <b>무제한</b>, 친구 멀티·2인 대결은 <b>3판 체험</b>이에요.</li>
+        <li>헤더의 <b>💬</b>로 오타·버그·아이디어를 한 줄 남기면, 복사하거나 메일로 바로 보낼 수 있어요.</li>
+        <li>하트를 다 썼을 때 <b>🎬 광고를 보고 하트 1개</b>를 충전해 이어갈 수 있어요(1판 1회).</li>
+      </ul>
+    </div>
     </div>
 
     <button class="report-primary" id="helpOk">알겠어요! 시작할게요</button>
     <div class="help-foot">언제든 헤더의 ❓를 눌러 다시 볼 수 있어요.<br>사전: 한국어기초사전 기반 basickorean-vocab (CC BY-SA 2.0 KR) · Open English-Korean Dictionary (CC BY-SA 4.0)</div>
+  </div>
+</div>
+<div class="overlay" id="recordsOverlay">
+  <div class="report-sheet" role="dialog" aria-modal="true" aria-label="최고 기록">
+    <div class="report-sheet-head">
+      <div class="report-sheet-title">🏆 최고 기록</div>
+      <button class="report-close" id="recordsClose" aria-label="기록 창 닫기">✕</button>
+    </div>
+    <div class="dex-summary">
+      <div class="sum-card"><div class="sum-val" id="recBestCombo">0</div><div class="sum-lbl">최다 연속</div></div>
+      <div class="sum-card"><div class="sum-val" id="recBestScore">0</div><div class="sum-lbl">최고 점수</div></div>
+      <div class="sum-card"><div class="sum-val" id="recWords">0</div><div class="sum-lbl">모은 단어</div></div>
+    </div>
+    <div class="rec-table" id="recordsBody"></div>
+    <div class="rec-foot">점수 = 단어 10점 + 연속 콤보 보너스(5·10·20연속)<br>기록은 이 기기에만 저장되고, 💪 실력 모드는 따로 쌓여요.</div>
+    <div class="report-actions"><button class="report-secondary" id="recordsOk">닫기</button></div>
+  </div>
+</div>
+<div class="overlay" id="feedbackOverlay">
+  <div class="report-sheet" role="dialog" aria-modal="true" aria-label="한 줄 건의함">
+    <div class="report-sheet-head">
+      <div class="report-sheet-title">💬 한 줄 건의함</div>
+      <button class="report-close" id="fbClose" aria-label="건의함 닫기">✕</button>
+    </div>
+    <div class="modal-desc" style="text-align:left;margin-top:0;">오타·버그·아이디어, 한 줄이면 충분해요. 복사해서 카톡·문자로 보내거나 메일로 바로 보내 주세요.</div>
+    <div class="fb-kinds" id="fbKinds">
+      <button class="fb-kind active" data-fbkind="아이디어">💡 아이디어</button>
+      <button class="fb-kind" data-fbkind="버그·오타">🐞 버그·오타</button>
+      <button class="fb-kind" data-fbkind="칭찬">💛 칭찬</button>
+    </div>
+    <textarea class="fb-textarea" id="fbText" maxlength="500" placeholder="예) 영어 모드에서 'zebra' 다음에 이을 단어가 없어요!"></textarea>
+    <div class="fb-count" id="fbCount">0 / 500</div>
+    <div class="report-status" id="fbStatus"></div>
+    <div class="report-actions">
+      <button class="report-primary" id="fbCopyBtn">📋 의견 복사하기</button>
+      <button class="report-secondary" id="fbMailBtn">✉️ 메일로 보내기</button>
+    </div>
+  </div>
+</div>
+<div class="overlay" id="premiumOverlay">
+  <div class="report-sheet" role="dialog" aria-modal="true" aria-label="프리미엄 패스 안내">
+    <div class="report-sheet-head">
+      <div class="report-sheet-title">⭐ 프리미엄 패스</div>
+      <button class="report-close" id="premiumClose" aria-label="프리미엄 안내 닫기">✕</button>
+    </div>
+    <div class="pro-plan">
+      <div class="pro-card">
+        <h3>무료로 지금 그대로</h3>
+        <ul>
+          <li>1인 자유 놀이 · 🏆 스테이지 <b>무제한</b></li>
+          <li>👪 2인 대결 · 🌐 친구 멀티 <b>3판 체험</b></li>
+          <li>기본 캐릭터 · 하트 ❤️❤️ · 최고 기록 저장</li>
+        </ul>
+      </div>
+      <div class="pro-card paid">
+        <h3>⭐ 프리미엄 패스 (1회 소장 예정)</h3>
+        <ul>
+          <li>👪 2인 대결 · 🌐 친구 멀티 <b>무제한</b></li>
+          <li>🐼 판다 · 🦊 여우 <b>프리미엄 캐릭터</b></li>
+          <li>결과 화면 <b>광고 없이</b> 깔끔하게</li>
+          <li>🎬 부활 광고 없이 <b>하트 충전</b></li>
+        </ul>
+      </div>
+    </div>
+    <div class="rec-foot" id="proFoot">정식 출시 때 한 번만 결제하고 계속 쓰는 '1회 소장' 방식으로 준비하고 있어요. 지금은 지인 무료 코드로 모든 기능을 미리 써 볼 수 있어요.</div>
+    <div class="report-actions">
+      <button class="report-primary" id="proGiftBtn">🎁 지인 선물 코드로 미리 해금</button>
+      <button class="report-secondary" id="proTrialBtn">닫기</button>
+    </div>
+  </div>
+</div>
+<div class="overlay" id="adOverlay">
+  <div class="ad-sheet" role="dialog" aria-modal="true" aria-label="광고">
+    <div class="ad-sim-box">
+      <div style="font-size:34px;line-height:1;">🎬</div>
+      <div class="ad-sim-title">광고 재생 중…</div>
+      <div class="ad-sim-sub">끝나면 하트 ❤️ 1개가 채워져요.<br>(웹 테스트 화면 · Android 앱에서는 AdMob 보상형 광고)</div>
+    </div>
+    <div class="ad-progress"><i id="adFill"></i></div>
+    <div class="ad-count" id="adCount">3초</div>
   </div>
 </div>
 <audio id="bgm" src="bgm.mp3" loop preload="auto"></audio>
@@ -92573,7 +92779,10 @@ const state = {
   })(),
   skill: lsGet("wc_skill") === "1",   // 💪 실력 모드(힌트 없음)
   hearts: TURN_HEARTS,
-  duelHearts: { 1: TURN_HEARTS, 2: TURN_HEARTS }
+  duelHearts: { 1: TURN_HEARTS, 2: TURN_HEARTS },
+  newBest: false,        // 이번 판에서 최고 기록을 갈아치웠는지
+  reviveUsed: false,     // 이번 판 부활(광고·프리미엄)을 썼는지 — 1판 1회
+  revivePending: false   // 부활 안내 창이 떠 있는 동안 입력 잠금
 };
 
 /* ---------- 8-B. 난이도 · 실력 모드 ---------- */
@@ -92665,12 +92874,33 @@ function renderCharBar() {
   const bar = $("charBar");
   bar.innerHTML = "";
   CHARS.forEach(c => {
+    const locked = !premiumActive() && PREMIUM_CHARS.has(c.id);
     const b = document.createElement("button");
-    b.className = "char-pill" + (c.id === activeChar.id ? " active" : "");
+    b.className = "char-pill" + (c.id === activeChar.id ? " active" : "") + (locked ? " locked" : "");
     b.textContent = c.emoji + " " + c.short;
-    b.setAttribute("aria-label", c.name);
+    if (locked) {
+      const lk = document.createElement("span");
+      lk.className = "lock";
+      lk.textContent = "🔒";
+      b.appendChild(lk);
+    }
+    b.setAttribute("aria-label", c.name + (locked ? " (프리미엄 캐릭터)" : ""));
     b.addEventListener("click", () => {
       if (c.id === activeChar.id) return;
+      /* 🐼 판다 · 🦊 여우는 프리미엄 캐릭터 — 잠금 안내와 1판 체험 */
+      if (locked) {
+        openPremium({
+          trial: () => {
+            activeChar = c;
+            lsSet("wc_character", c.id);
+            sfx.pop();
+            applyCharacterTheme();
+            startGame();
+            appendToast("⭐ 프리미엄 캐릭터 체험! 이번 판만 써 볼 수 있어요.", "soft");
+          }
+        });
+        return;
+      }
       activeChar = c;
       lsSet("wc_character", c.id);
       sfx.pop();
@@ -92724,7 +92954,7 @@ function renderStages() {
 function renderModes() {
   $("stageStrip").classList.toggle("show", state.mode === "stage");
   $("duelBar").classList.toggle("show", state.mode === "duel");
-  $("scoreChip").style.display = state.mode === "stage" ? "block" : "none";
+  $("scoreChip").style.display = (state.mode === "stage" || state.mode === "free") ? "block" : "none";
   $("giveupBtn").classList.toggle("show", state.mode === "duel" || state.mode === "multi");
   $("comboLabel").textContent = state.mode === "multi" ? "내 점수" : (state.mode === "duel" ? "이번 연속" : "연속 성공");
   /* 💪 실력 모드에서는 힌트 버튼을 아예 보여 주지 않는다 (멀티는 모두 힌트 없음) */
@@ -92748,6 +92978,7 @@ function renderModes() {
   renderStages();
   renderDuel();
   renderMulti();
+  renderPremiumState();
 }
 
 function setModeButtons() {
@@ -93124,7 +93355,7 @@ function pickEnStarter() {
   for (let t = 0; t < 400 && letters.length; t++) {
     const arr = EN_BY_START[letters[Math.floor(Math.random() * letters.length)]];
     const w = arr[Math.floor(Math.random() * arr.length)];
-    if (w.length >= 2 && w.length <= 16 && !state.used.has(w) && hasContinuation(w)) return w;
+    if (w.length >= 2 && w.length <= 16 && !state.used.has(w) && !hasBadWord(w) && hasContinuation(w)) return w;
   }
   return starters[Math.floor(Math.random() * starters.length)];
 }
@@ -93148,6 +93379,10 @@ function startGame() {
   state.hintUsedThisTurn = false;
   state.hearts = TURN_HEARTS;
   state.duelHearts = { 1: TURN_HEARTS, 2: TURN_HEARTS };
+  state.newBest = false;
+  state.reviveUsed = false;
+  state.revivePending = false;
+  adAbort();
   hintArea.classList.remove("show");
   hintArea.innerHTML = "";
   clearFeedback();
@@ -93168,6 +93403,7 @@ function startGame() {
   updateNextBanner();
   updateHeaderStats();
   renderDifficulty();
+  if (state.mode === "duel") countMultiTrial();   // 2인 대결도 무료 3판에 포함
   startMyTimer();   // 내 차례 10초 시작
   try { wordInput.focus({ preventScroll: true }); } catch (e) {}
 }
@@ -93228,7 +93464,7 @@ function continuationCount(word) {
 /* AI 답으로 쓸 후보: 익숙한 단어 → 짧은 단어 → 사전 전체 순으로 고른다
    (사전 전체를 그대로 쓰면 'throughout'처럼 아이에게 낯선 단어가 나오기 쉽다) */
 function aiCandidates(ch) {
-  const pool = wordsForChar(ch);
+  const pool = wordsForChar(ch).filter(([w]) => !hasBadWord(w));   // 비속어는 AI도 쓰지 않는다
   if (!pool.length) return pool;
   const common = isEn() ? EN_COMMON : KO_COMMON;
   const nice = pool.filter(([w]) => common.has(w));
@@ -93319,7 +93555,7 @@ function normalizeTyped(raw) {
 
 function submitWord() {
   if (state.mode === "multi") { multiSubmit(); return; }
-  if (state.over) return;
+  if (state.over || state.revivePending) return;
   const raw = normalizeTyped(wordInput.value);
   clearFeedback();
   if (!raw) return;
@@ -93350,6 +93586,12 @@ function submitWord() {
       setFeedback("두 글자 이상, 일곱 글자까지 써 보자!");
       return;
     }
+  }
+  // 비속어·유해 단어는 사전에 있어도 받지 않는다 (아이들도 하는 놀이)
+  if (hasBadWord(raw)) {
+    sfx.wrong();
+    setFeedback("예쁜 말만 쓸 수 있어요! 다른 단어를 입력해 주세요.");
+    return;
   }
   // 사전에 없는 단어는 첫 글자만 맞아도 통과시키지 않는다
   if (!bookMap().has(raw)) {
@@ -93435,6 +93677,7 @@ function submitWord() {
 
   // 자유 / 스테이지
   state.combo += 1;
+  state.score += turnPoints(state.combo);   // 기본 10점 + 연속 콤보 보너스
   if (state.combo > saved.bestCombo) { saved.bestCombo = state.combo; saveSaved(); }
   if (state.mode === "stage") {
     state.score += themeWord ? 4 : 1;
@@ -93453,6 +93696,15 @@ function submitWord() {
     sfx.stamp();
     fireConfetti(110);
   }
+  // 5·10·20연속 콤보 축하 — 10·20은 한 번 더 크게
+  if (state.combo === 10 || state.combo === 20) {
+    appendToast(state.combo === 20
+      ? "🔥 20연속 콤보! 끝말잇기 고수예요! 단어마다 보너스 +20점"
+      : "🔥 10연속 콤보! 단어마다 보너스 +12점", "soft");
+    sfx.clear();
+    fireConfetti(180, { fromCenter: true });
+  }
+  updateBestRecords();
   state.hintUsedThisTurn = false;
   saveDaily();
   checkMissions();
@@ -93524,9 +93776,11 @@ function clearStage() {
   showModal({
     emoji: st.emoji,
     title: first ? "왕관을 받았어요!" : "또 클리어!",
-    desc: stageName(st) + " 5단어 성공! 점수 " + score + "점\n" + activeChar.name + "에게 왕관 👑 과 " + BADGE_EMOJI[st.id] + " 배지를 선물했어요.\n" + st.cheer,
+    desc: stageName(st) + " 5단어 성공! 점수 " + score + "점\n" + activeChar.name + "에게 왕관 👑 과 " + BADGE_EMOJI[st.id] + " 배지를 선물했어요.\n" + st.cheer +
+      (state.newBest ? "\n🏆 최고 기록을 새로 세웠어요!" : ""),
     primary: next ? "다음 단계 " + next.emoji + " " + stageName(next) : "자유 놀이로",
     secondary: "이 단계 다시 하기",
+    ad: true,
     onPrimary: () => {
       if (next) { state.stageId = next.id; state.mode = "stage"; setModeButtons(); startGame(); }
       else { state.mode = "free"; setModeButtons(); startGame(); }
@@ -93567,6 +93821,7 @@ function duelLose(loser, reason) {
       "\n서로 손뼉을 마주치며 축하해요!\n(단어 " + (state.duel[1] + state.duel[2]) + "개를 이었어요)",
     primary: "한 판 더!",
     secondary: "자유 놀이로",
+    ad: true,
     onPrimary: () => { startGame(); },
     onSecondary: () => { state.mode = "free"; setModeButtons(); startGame(); }
   });
@@ -93985,6 +94240,11 @@ function multiHostStart() {
     multiNote("mlHostStatus", "친구가 한 명 더 들어와야 시작할 수 있어요.", "err");
     return;
   }
+  /* 무료 3판 체험을 다 썼으면 해금 안내 — '이번 판만 체험'으로 계속할 수 있다 */
+  if (!premiumActive() && multiTrialLeft() <= 0) {
+    openPremium({ trial: () => { multi.started = true; hideModal(); multiHostNewRound(); } });
+    return;
+  }
   multi.started = true;
   hideModal();
   multiHostNewRound();
@@ -93992,6 +94252,7 @@ function multiHostStart() {
 
 function multiHostNewRound() {
   if (multi.role !== "host" || !multi.connected) return;
+  countMultiTrial();   // 친구 멀티도 무료 3판에 포함
   hideModal();
   stopSpeech();
   chatBox.innerHTML = "";
@@ -94145,6 +94406,7 @@ function multiCheckWord(raw, showFeedback) {
     if (!/^[가-힣]+$/.test(raw)) return bad("한글 낱말만 입력해 주세요!");
     if (raw.length < 2 || raw.length > 7) return bad("두 글자 이상, 일곱 글자까지 써 보자!");
   }
+  if (hasBadWord(raw)) return bad("예쁜 말만 쓸 수 있어요! 다른 단어를 입력해 주세요.");
   if (!bookMap().has(raw)) {
     return bad(en ? "사전에 없는 영단어예요! 정확한 영단어를 입력해 주세요." : "사전에 없는 우리말 단어예요! 정확한 단어를 입력해 주세요.");
   }
@@ -94323,6 +94585,7 @@ function multiShowWin() {
       (mine ? "마지막까지 살아남았어요! 정말 멋져요." : "다음 판에는 꼭 이겨 봐요!"),
     primary: "한 판 더!",
     secondary: "나가기",
+    ad: true,
     onPrimary: () => { multiRequestNewRound(); },
     onSecondary: () => { multiLeaveGame(); }
   });
@@ -94347,6 +94610,10 @@ function multiRequestNewRound() {
   if (!multi.connected) return;
   hideModal();
   if (multi.role === "host") {
+    if (!premiumActive() && multiTrialLeft() <= 0) {
+      openPremium({ trial: () => { multiHostNewRound(); } });
+      return;
+    }
     multiHostNewRound();
     return;
   }
@@ -94629,6 +94896,9 @@ function showModal(opts) {
     s.style.display = "none";
     s.onclick = null;
   }
+  /* 결과 화면 광고 슬롯 — 게임이 끝난 결과 창에서만, 프리미엄은 숨김 */
+  const adSlot = $("modalAdSlot");
+  if (adSlot) adSlot.style.display = (opts.ad && !premiumActive()) ? "block" : "none";
   $("overlay").classList.add("show");
 }
 function hideModal() {
@@ -94883,7 +95153,7 @@ function drawReportCard() {
   ctx.textBaseline = "alphabetic";
   setReportFont(ctx, "600", 25);
   ctx.fillStyle = "#A79B8D";
-  ctx.fillText("친구들이랑 끝말잇기 · 광고 없는 초등 어휘 놀이", REPORT_W / 2, 1258);
+  ctx.fillText("친구들이랑 끝말잇기 · 즐거운 초등 어휘 놀이", REPORT_W / 2, 1258);
 
   return cv;
 }
@@ -94953,12 +95223,12 @@ function shareReportCard() {
         await navigator.share({
           files: [file],
           title: "오늘의 단어 리포트",
-          text: "친구들이랑 끝말잇기 · 광고 없는 초등 어휘 놀이"
+          text: "친구들이랑 끝말잇기 · 즐거운 초등 어휘 놀이"
         });
       } else {
         await navigator.share({
           title: "친구들이랑 끝말잇기",
-          text: "광고 없는 초등 어휘 놀이, 오늘의 단어 리포트예요.",
+          text: "즐거운 초등 어휘 놀이, 오늘의 단어 리포트예요.",
           url: location.href
         });
       }
@@ -95231,7 +95501,7 @@ function onTurnTimeout() {
     const sp = speak("시간 초과! 기회가 " + state.hearts + "번 남았어요");
     afterSpeech(sp, 200, () => { if (!state.over && (state.mode === "free" || state.mode === "stage")) startMyTimer(); });
   } else {
-    endByTimeout();
+    offerRevive();   // 바로 끝내지 않고 하트 1개 충전(광고·프리미엄) 기회를 준다
   }
 }
 
@@ -95239,6 +95509,7 @@ function onTurnTimeout() {
 function endByTimeout() {
   if (state.over) return;
   state.over = true;
+  state.revivePending = false;
   turnTimerStop();
   sfx.clear();
   const stageMode = state.mode === "stage";
@@ -95248,9 +95519,11 @@ function endByTimeout() {
     title: activeChar.name + (isEn() ? " wins!" : " 승리!"),
     desc: "10초를 두 번 넘겨 기회(❤️❤️)를 다 썼어요.\n" +
       (stageMode ? "이번 스테이지는 여기까지! 다시 도전해 볼까요?" : "다시 도전하면 더 잘할 수 있어요!") +
-      "\n(이번 판에서 이어간 단어 " + state.combo + "개)",
+      "\n(이번 판에서 이어간 단어 " + state.combo + "개 · " + state.score + "점)" +
+      (state.newBest ? "\n🏆 최고 기록을 새로 세웠어요!" : ""),
     primary: "🔄 다시 도전",
     secondary: stageMode ? "자유 놀이로" : "닫기",
+    ad: true,
     onPrimary: () => { startGame(); },
     onSecondary: () => {
       if (stageMode) { state.mode = "free"; setModeButtons(); startGame(); }
@@ -95309,6 +95582,409 @@ function multiTimeoutBy(slot) {
   syncMyTurnTimer();
 }
 
+/* =====================================================================
+   16. v3 — 완성도 · 수익화 기능
+   ① 비속어·유해 단어 필터   ② 연속 콤보 점수 · 🏆 최고 기록
+   ③ 💬 한 줄 건의함        ④ ⭐ 프리미엄 패스(3판 체험)
+   ⑤ 🎬 AdMob 광고 흐름(보상형 부활 · 결과 슬롯)
+   기존 사전 검증(bookMap)·10초 타이머·하트·난이도·멀티 로직은 그대로 둔다.
+===================================================================== */
+
+/* ---------- 16-A. ① 비속어·유해 단어 필터 ----------
+   아이들도 하는 놀이라 욕설·성인·혐오 단어는 사전에 있더라도 받지 않는다.
+   (스토어 심사·가족용 정책 대응용 기본 셋 — 필요하면 여기에 더한다)
+   · 짧아서 다른 낱말에 섞이기 쉬운 말은 '똑같은 단어'만,
+   · 길고 명백한 말은 '들어 있으면' 막는다. */
+const BAD_WORDS = new Set([
+  "씨발", "시발", "씨팔", "시팔", "씨벌", "시벌", "좆", "좃", "좆같다", "좆나", "좆까",
+  "개좆", "개좃", "병신", "빙신", "지랄", "염병", "씨불", "씨부랄", "씹새", "씹년", "씹놈",
+  "개새끼", "개색기", "개자식", "개년", "개놈", "개돼지", "잡놈", "잡년", "또라이", "돌아이",
+  "창녀", "창부", "매춘", "매춘부", "강간", "강간범", "윤간", "성폭행", "성추행", "섹스",
+  "야동", "야설", "포르노", "음란", "음란물", "자위", "자위행위", "오르가즘", "정액", "보지",
+  "자지", "발기", "콘돔", "니애미", "니애비", "엠창", "꺼져", "닥쳐", "뒈져", "뒤져",
+  "짱깨", "쪽바리", "깜둥이",
+  "sex", "sexy", "porn", "porno", "penis", "vagina", "dick", "cock", "tits", "boobs",
+  "ass", "anal", "horny", "orgasm", "condom", "rape", "rapist", "slut", "whore",
+  "fag", "dyke", "spic", "chink", "retard", "tranny"
+]);
+const BAD_KO_STEMS = ["씨발", "시발", "씨팔", "시팔", "좆", "좃", "병신", "빙신", "지랄",
+  "개새끼", "개색기", "창녀", "매춘", "강간", "성폭행", "성추행", "섹스", "야동", "음란",
+  "포르노", "짱깨", "쪽바리"];
+const BAD_EN_STEMS = ["fuck", "shit", "bitch", "cunt", "nigg", "pussy", "asshole",
+  "bastard", "whore", "slut", "dickhead", "motherf", "porn", "rape", "pedo"];
+function hasBadWord(raw) {
+  const w = String(raw || "").trim().toLowerCase();
+  if (!w) return false;
+  if (BAD_WORDS.has(w)) return true;
+  if (/^[a-z]+$/.test(w)) return BAD_EN_STEMS.some(s => w.indexOf(s) >= 0);
+  return BAD_KO_STEMS.some(s => w.indexOf(s) >= 0);
+}
+
+/* ---------- 16-B. ② 콤보 점수 · 🏆 최고 기록 ---------- */
+const RECORDS_KEY = "wc_records_v1";
+let wcRecords = loadJSON(RECORDS_KEY, {});
+if (!wcRecords || typeof wcRecords !== "object") wcRecords = {};
+
+function recordKey(lang, skill) { return (lang === "en" ? "en" : "ko") + ":" + (skill ? "skill" : "normal"); }
+function recordOf(lang, skill) {
+  const r = wcRecords[recordKey(lang, skill)];
+  return { score: (r && r.score) || 0, combo: (r && r.combo) || 0 };
+}
+/* 한 단어당 점수 — 기본 10점 + 연속 콤보 보너스(5·10·20연속) */
+function turnPoints(combo) {
+  if (combo >= 20) return 30;
+  if (combo >= 10) return 22;
+  if (combo >= 5) return 16;
+  return 10;
+}
+function updateBestRecords() {
+  const key = recordKey(state.lang, state.skill);
+  const cur = wcRecords[key] || { score: 0, combo: 0 };
+  let isNew = false;
+  if (state.score > (cur.score || 0)) { cur.score = state.score; isNew = true; }
+  if (state.combo > (cur.combo || 0)) { cur.combo = state.combo; isNew = true; }
+  if (!isNew) return false;
+  wcRecords[key] = cur;
+  saveJSON(RECORDS_KEY, wcRecords);
+  state.newBest = true;
+  return true;
+}
+function bestScoreAny() {
+  return Math.max(
+    recordOf("ko", false).score, recordOf("ko", true).score,
+    recordOf("en", false).score, recordOf("en", true).score
+  );
+}
+function bestComboAny() {
+  return Math.max(
+    saved.bestCombo || 0,
+    recordOf("ko", false).combo, recordOf("ko", true).combo,
+    recordOf("en", false).combo, recordOf("en", true).combo
+  );
+}
+function renderRecords() {
+  const body = $("recordsBody");
+  if (!body) return;
+  body.innerHTML = "";
+  const rows = [
+    { lang: "ko", skill: false, name: "🇰🇷 한글", sub: "자유 놀이 · 스테이지" },
+    { lang: "ko", skill: true, name: "🇰🇷 한글 · 실력", sub: "힌트 없이 도전" },
+    { lang: "en", skill: false, name: "🇺🇸 English", sub: "Free play · Stage" },
+    { lang: "en", skill: true, name: "🇺🇸 English · Skill", sub: "No hints" }
+  ];
+  const curKey = recordKey(state.lang, state.skill);
+  rows.forEach(r => {
+    const rec = recordOf(r.lang, r.skill);
+    const row = document.createElement("div");
+    row.className = "rec-row" + (recordKey(r.lang, r.skill) === curKey ? " best" : "");
+    const nm = document.createElement("div");
+    nm.className = "rec-name";
+    nm.textContent = r.name;
+    const sm = document.createElement("small");
+    sm.textContent = r.sub;
+    nm.appendChild(sm);
+    const val = document.createElement("div");
+    val.className = "rec-val";
+    const b = document.createElement("b");
+    b.textContent = rec.score > 0 ? rec.score + "점" : "—";
+    val.appendChild(b);
+    val.appendChild(document.createTextNode("최다 연속 " + rec.combo));
+    row.appendChild(nm);
+    row.appendChild(val);
+    body.appendChild(row);
+  });
+  $("recBestCombo").textContent = bestComboAny();
+  $("recBestScore").textContent = bestScoreAny();
+  $("recWords").textContent = dexItems().length;
+}
+function openRecords() {
+  renderRecords();
+  $("recordsOverlay").classList.add("show");
+  sfx.pop();
+}
+function closeRecords() { $("recordsOverlay").classList.remove("show"); }
+
+/* ---------- 16-C. ③ 💬 한 줄 건의함 ---------- */
+const FB_MAIL = "lim3624@gmail.com";
+let fbKind = "아이디어";
+function setFbStatus(msg, ok) {
+  const el = $("fbStatus");
+  if (!el) return;
+  el.textContent = msg || "";
+  el.style.color = ok ? "var(--mint)" : "var(--danger)";
+}
+function updateFbCount() {
+  const el = $("fbCount");
+  if (el) el.textContent = String($("fbText").value.length) + " / 500";
+}
+function paintFbKinds() {
+  document.querySelectorAll(".fb-kind").forEach(b => b.classList.toggle("active", b.dataset.fbkind === fbKind));
+}
+function saveFbDraft() {
+  saveJSON("wc_fb_draft", { kind: fbKind, text: $("fbText").value.slice(0, 500) });
+}
+function openFeedback() {
+  const draft = loadJSON("wc_fb_draft", null);
+  fbKind = (draft && draft.kind) || "아이디어";
+  $("fbText").value = (draft && draft.text) || "";
+  paintFbKinds();
+  updateFbCount();
+  setFbStatus("");
+  $("feedbackOverlay").classList.add("show");
+  sfx.pop();
+  setTimeout(() => { try { $("fbText").focus({ preventScroll: true }); } catch (e) {} }, 80);
+}
+function closeFeedback() { $("feedbackOverlay").classList.remove("show"); }
+function fbMessage() {
+  const text = String($("fbText").value || "").trim();
+  if (!text) return "";
+  const modeName = state.mode === "stage" ? "스테이지" : state.mode === "duel" ? "2인 대결"
+    : state.mode === "multi" ? "친구 멀티" : "자유 놀이";
+  const line = state.lang === "en" ? "English" : "한글";
+  const rec = recordOf(state.lang, state.skill);
+  return "[끝말잇기 " + fbKind + "] " + todayKey() + "\n" + text +
+    "\n---\n앱: 친구들이랑 끝말잇기 v3\n지금 화면: " + line + " · " + modeName +
+    (state.skill ? " · 실력 모드" : " · 일반 모드") +
+    "\n기록: 최고 " + rec.score + "점 · 최다 " + rec.combo + "연속" +
+    "\n기기: " + String(navigator.userAgent || "").slice(0, 120);
+}
+function copyPlainText(text) {
+  return new Promise(resolve => {
+    const fallback = () => {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.top = "-1000px";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        resolve(!!ok);
+      } catch (e) { resolve(false); }
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => resolve(true)).catch(fallback);
+    } else fallback();
+  });
+}
+function fbCopy() {
+  const msg = fbMessage();
+  if (!msg) { sfx.wrong(); setFbStatus("의견을 먼저 한 줄 적어 주세요.", false); return; }
+  copyPlainText(msg).then(ok => {
+    if (ok) { sfx.pop(); setFbStatus("📋 복사했어요! 카톡·문자에 붙여넣어 보내 주세요.", true); }
+    else setFbStatus("복사가 안 됐어요. '메일로 보내기'를 눌러 주세요.", false);
+  });
+}
+function fbMail() {
+  const msg = fbMessage();
+  if (!msg) { sfx.wrong(); setFbStatus("의견을 먼저 한 줄 적어 주세요.", false); return; }
+  const subject = "[끝말잇기] " + fbKind + " 의견 (" + todayKey() + ")";
+  const url = "mailto:" + FB_MAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(msg);
+  try {
+    location.href = url;
+    setFbStatus("메일 앱이 열리면 그대로 보내 주세요.", true);
+    sfx.pop();
+  } catch (e) {
+    setFbStatus("메일 앱을 열지 못했어요. '의견 복사하기'로 보내 주세요.", false);
+  }
+}
+
+/* ---------- 16-D. ④ ⭐ 프리미엄 패스 (무료 3판 체험 → 해금 안내) ---------- */
+const PREMIUM_CHARS = new Set(["panda", "fox"]);
+const TRIAL_KEY = "wc_multi_trial";
+const TRIAL_MAX = 3;
+let multiTrialUsed = parseInt(lsGet(TRIAL_KEY) || "0", 10) || 0;
+let premiumTrialCb = null;
+
+function premiumActive() { return !!vipMember; }
+function multiTrialLeft() {
+  if (premiumActive()) return TRIAL_MAX;
+  return Math.max(0, TRIAL_MAX - multiTrialUsed);
+}
+function countMultiTrial() {
+  if (premiumActive()) return;
+  multiTrialUsed = Math.min(99, multiTrialUsed + 1);
+  lsSet(TRIAL_KEY, String(multiTrialUsed));
+  renderPremiumState();
+}
+function renderPremiumState() {
+  const el = $("proState");
+  if (!el) return;
+  if (premiumActive()) { el.textContent = "이용 중 ⭐"; return; }
+  const left = multiTrialLeft();
+  el.textContent = left > 0 ? "무료 체험 " + left + "판 남음" : "체험 끝 · 코드로 해금";
+}
+function openPremium(opts) {
+  premiumTrialCb = (opts && typeof opts.trial === "function") ? opts.trial : null;
+  const trialBtn = $("proTrialBtn");
+  if (trialBtn) {
+    trialBtn.style.display = "block";
+    trialBtn.textContent = premiumTrialCb ? "이번 판만 체험하기" : "닫기";
+  }
+  const foot = $("proFoot");
+  if (foot) {
+    foot.innerHTML = premiumActive()
+      ? "지금 프리미엄이 적용되어 모든 기능을 마음껏 쓰고 있어요. 고마워요!"
+      : "정식 출시 때 한 번만 결제하고 계속 쓰는 '1회 소장' 방식으로 준비하고 있어요.<br>지금은 지인 선물 코드로 모든 기능을 미리 써 볼 수 있어요.";
+  }
+  $("premiumOverlay").classList.add("show");
+  sfx.pop();
+}
+function closePremium() {
+  $("premiumOverlay").classList.remove("show");
+  premiumTrialCb = null;
+}
+/* 무료 체험(3판)을 다 쓰면 해금 안내를 띄우고, '이번 판만 체험'을 고르면 그대로 진행한다 */
+function premiumGate(onGo) {
+  if (premiumActive() || multiTrialLeft() > 0) { onGo(); return true; }
+  openPremium({ trial: onGo });
+  return false;
+}
+
+/* ---------- 16-E. ⑤ 🎬 광고 흐름 (보상형 부활 · 결과 슬롯) ----------
+   웹 테스트에서는 3초 광고 시뮬레이션으로 동작하고,
+   Android 앱으로 포장하면 아래 훅이 AdMob 보상형 광고로 연결된다.
+     window.AndroidAdMob.showRewardAd(placement)
+     → 결과: window.__wcRewardAdResult("completed" | "reward" | "closed")
+   광고는 가족용·비개인화(NPA) 슬롯만 쓴다. 프리미엄은 광고를 보지 않는다. */
+const adSim = { timer: 0, left: 3, onDone: null, busy: false };
+function adAbort() {
+  if (adSim.timer) { clearInterval(adSim.timer); adSim.timer = 0; }
+  adSim.busy = false;
+  adSim.onDone = null;
+  const o = $("adOverlay");
+  if (o) o.classList.remove("show");
+}
+function canRevive() {
+  if (state.mode !== "free" && state.mode !== "stage") return false;
+  if (state.over || state.reviveUsed) return false;
+  return true;
+}
+/* 하트를 다 썼을 때 — 바로 끝내지 않고 부활 기회를 준다 */
+function offerRevive() {
+  if (!canRevive()) { state.revivePending = false; endByTimeout(); return; }
+  const prem = premiumActive();
+  state.revivePending = true;
+  showModal({
+    emoji: "💔",
+    title: "하트를 다 썼어요",
+    desc: "10초를 두 번 넘겼어요.\n" + (prem
+      ? "⭐ 프리미엄은 광고 없이 하트 1개를 바로 충전해 이어갈 수 있어요."
+      : "🎬 짧은 광고를 보면 하트 1개를 충전해 이어갈 수 있어요. (1판 1회)"),
+    primary: prem ? "❤️ 하트 1개 충전해서 이어하기" : "🎬 광고 보고 이어하기 (1판 1회)",
+    secondary: "그만하기",
+    onPrimary: () => {
+      if (prem) { reviveNow(); return; }
+      playRewardAd(() => reviveNow());
+    },
+    onSecondary: () => { state.revivePending = false; endByTimeout(); }
+  });
+}
+function reviveNow() {
+  adAbort();
+  state.revivePending = false;
+  state.reviveUsed = true;
+  state.over = false;
+  state.hearts = 1;
+  renderHearts();
+  sfx.stamp();
+  appendToast("❤️ 하트 1개 충전! 이어서 해 볼까요?", "soft");
+  setFeedback("❤️ 하트 1개를 충전했어요. 이어서 단어를 내 주세요!", true);
+  const sp = speak("하트 하나 충전! 이어서 해요");
+  afterSpeech(sp, 120, () => {
+    if (!state.over && (state.mode === "free" || state.mode === "stage")) startMyTimer();
+  });
+}
+function playRewardAd(onDone) {
+  if (adSim.busy) return;
+  /* (1) Android 앱(AdMob)이 있으면 네이티브 보상형 광고로 넘긴다 */
+  try {
+    const bridge = window.AndroidAdMob;
+    if (bridge && typeof bridge.showRewardAd === "function") {
+      adSim.onDone = onDone;
+      adSim.busy = true;
+      bridge.showRewardAd("wc_revive");
+      window.__wc_lastAd = "reward-native";
+      return;
+    }
+  } catch (e) {}
+  /* (2) 웹 테스트: 3초 광고 시뮬레이션 */
+  adSim.onDone = onDone;
+  adSim.busy = true;
+  adSim.left = 3;
+  const total = 3;
+  let elapsed = 0;
+  const fill = $("adFill"), cnt = $("adCount");
+  if (fill) fill.style.width = "0%";
+  if (cnt) cnt.textContent = "3초";
+  $("adOverlay").classList.add("show");
+  sfx.pop();
+  if (adSim.timer) clearInterval(adSim.timer);
+  adSim.timer = setInterval(() => {
+    elapsed += 0.1;
+    if (fill) fill.style.width = Math.min(100, (elapsed / total) * 100).toFixed(0) + "%";
+    const left = Math.max(0, Math.ceil(total - elapsed));
+    if (cnt && left !== adSim.left) {
+      adSim.left = left;
+      cnt.textContent = left > 0 ? left + "초" : "마무리 중…";
+    }
+    if (elapsed >= total) {
+      clearInterval(adSim.timer);
+      adSim.timer = 0;
+      finishRewardAd("completed");
+    }
+  }, 100);
+}
+function finishRewardAd(status) {
+  if (!adSim.busy) return;
+  if (adSim.timer) { clearInterval(adSim.timer); adSim.timer = 0; }
+  adSim.busy = false;
+  const o = $("adOverlay");
+  if (o) o.classList.remove("show");
+  const ok = (status === "completed" || status === "reward");
+  window.__wc_lastAd = ok ? "reward" : "closed";
+  const cb = adSim.onDone;
+  adSim.onDone = null;
+  if (ok && typeof cb === "function") {
+    sfx.stamp();
+    setTimeout(cb, 120);
+  } else {
+    state.revivePending = false;
+    state.reviveUsed = true;
+    setFeedback("광고를 끝까지 봐야 하트가 채워져요. 다시 도전해 볼까요?", false);
+    endByTimeout();
+  }
+}
+window.__wcRewardAdResult = function (status) { finishRewardAd(String(status || "")); };
+
+/* ---------- 16-F. 새 버튼 연결 ---------- */
+$("recordsBtn").addEventListener("click", openRecords);
+$("recordsClose").addEventListener("click", closeRecords);
+$("recordsOk").addEventListener("click", closeRecords);
+$("recordsOverlay").addEventListener("click", (e) => { if (e.target === $("recordsOverlay")) closeRecords(); });
+
+$("feedbackBtn").addEventListener("click", openFeedback);
+$("fbClose").addEventListener("click", closeFeedback);
+$("feedbackOverlay").addEventListener("click", (e) => { if (e.target === $("feedbackOverlay")) closeFeedback(); });
+$("fbText").addEventListener("input", () => { updateFbCount(); saveFbDraft(); });
+document.querySelectorAll(".fb-kind").forEach(b => {
+  b.addEventListener("click", () => { fbKind = b.dataset.fbkind; paintFbKinds(); saveFbDraft(); sfx.pop(); });
+});
+$("fbCopyBtn").addEventListener("click", fbCopy);
+$("fbMailBtn").addEventListener("click", fbMail);
+
+$("proBtn").addEventListener("click", () => openPremium());
+$("premiumClose").addEventListener("click", closePremium);
+$("premiumOverlay").addEventListener("click", (e) => { if (e.target === $("premiumOverlay")) closePremium(); });
+$("proGiftBtn").addEventListener("click", () => { closePremium(); openGift(); });
+$("proTrialBtn").addEventListener("click", () => {
+  const cb = premiumTrialCb;
+  closePremium();
+  if (typeof cb === "function") cb();
+});
+
 /* ---------- 13. 이벤트 연결 ---------- */
 $("sendBtn").addEventListener("click", submitWord);
 wordInput.addEventListener("keydown", (e) => {
@@ -95323,6 +95999,10 @@ $("skillBtn").addEventListener("click", toggleSkill);
 $("newGameBtn").addEventListener("click", () => {
   sfx.pop();
   if (state.mode === "multi") { multiRequestNewRound(); return; }
+  if (state.mode === "duel" && !premiumActive() && multiTrialLeft() <= 0) {
+    openPremium({ trial: () => { startGame(); } });
+    return;
+  }
   startGame();
 });
 $("giveupBtn").addEventListener("click", duelGiveUp);
@@ -95337,7 +96017,7 @@ $("giftLaterBtn").addEventListener("click", closeGift);
 $("giftSubmitBtn").addEventListener("click", applyGiftCode);
 $("giftInput").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); applyGiftCode(); } });
 $("giftOverlay").addEventListener("click", (e) => { if (e.target === $("giftOverlay")) closeGift(); });
-document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeReportCard(); closeGift(); closeHelp(); } });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeReportCard(); closeGift(); closeHelp(); closeRecords(); closeFeedback(); closePremium(); } });
 
 /* ❓ 게임 설명서 버튼 */
 $("helpBtn").addEventListener("click", openHelp);
@@ -95371,6 +96051,11 @@ document.querySelectorAll(".mode-btn").forEach(btn => {
   btn.addEventListener("click", () => {
     const mode = btn.dataset.mode;
     if (mode === state.mode && state.used.size > 0) return;
+    /* 무료 3판 체험을 다 쓴 뒤 2인 대결을 고르면 해금 안내(이번 판만 체험 가능) */
+    if (mode === "duel" && !premiumActive() && multiTrialLeft() <= 0) {
+      openPremium({ trial: () => { state.mode = "duel"; setModeButtons(); startGame(); } });
+      return;
+    }
     sfx.pop();
     if (mode === "multi") { multiEnter(); return; }
     if (state.mode === "multi") {
@@ -95592,6 +96277,7 @@ startGame();
 renderMissions();
 updateMissionStrip();
 renderProfile();
+renderPremiumState();
 
 /* ---------- 15. 홈 화면 설치(PWA)·오프라인 실행 ---------- */
 if ('serviceWorker' in navigator) {
