@@ -1982,7 +1982,7 @@ function updateNextBanner() {
   } else if (state.mode === "multi") {
     $("dueumNote").textContent = !multi.started ? "친구를 기다리는 중이에요"
       : multi.over ? "대결이 끝났어요"
-      : !multiIsAlive(multi.mySlot) ? "🏳️ 탈락 · 친구들을 응원해요"
+      : !multiIsAlive(multi.mySlot) ? (multiPlayerBySlot(multi.mySlot) && multiPlayerBySlot(multi.mySlot).waiting ? "이번 판은 지켜보는 중" : "🏳️ 탈락 · 친구들을 응원해요")
       : multiMyTurn() ? "내 차례예요!"
       : multi.turn === multi.mySlot ? "발음 듣고 곧 내 차례예요"
       : multiName(multi.turn) + " 차례예요!";
@@ -2734,7 +2734,7 @@ function multiMyScore() {
 function multiPublicPlayers() {
   return multi.players.map(p => ({
     slot: p.slot, alive: !!p.alive, score: p.score || 0,
-    streak: p.streak || 0, connected: p.connected !== false
+    streak: p.streak || 0, connected: p.connected !== false, waiting: !!p.waiting
   }));
 }
 function multiMyTurn() {
@@ -3081,7 +3081,7 @@ function multiHostNewRound() {
   multi.last = null;
   multi.players = multi.players
     .filter(p => p.connected)
-    .map(p => ({ slot: p.slot, alive: true, score: 0, streak: 0, connected: true }));
+    .map(p => ({ slot: p.slot, alive: true, score: 0, streak: 0, connected: true, waiting: false }));
   multi.players.sort((a, b) => a.slot - b.slot);
   multi.turn = multi.players.length ? multi.players[0].slot : 0;
   hintArea.classList.remove("show");
@@ -3135,7 +3135,7 @@ function multiApplySnapshot(msg) {
   state.currentWord = msg.word || "";
   multi.players = (Array.isArray(msg.players) ? msg.players : []).map(p => ({
     slot: Number(p.slot) || 0, alive: !!p.alive, score: Number(p.score) || 0,
-    streak: Number(p.streak) || 0, connected: p.connected !== false
+    streak: Number(p.streak) || 0, connected: p.connected !== false, waiting: !!p.waiting
   }));
   multi.players.sort((a, b) => a.slot - b.slot);
   multi.turn = Number(msg.turn) || 0;
@@ -3172,7 +3172,8 @@ function multiApplySnapshot(msg) {
     });
   } else {
     const me = multiPlayerBySlot(multi.mySlot);
-    if (me && !me.alive && multi.started) setFeedback("🏳️ 탈락했어요. 친구들의 대결을 지켜봐요!");
+    if (me && me.waiting) setFeedback("이번 판은 지켜보고 다음 판부터 함께해요!");
+    else if (me && !me.alive && multi.started) setFeedback("🏳️ 탈락했어요. 친구들의 대결을 지켜봐요!");
     else clearFeedback();
   }
   multiAfterChange();
@@ -3322,7 +3323,7 @@ function multiGuestReceive(msg) {
     multi.busy = false;
     multi.players = (Array.isArray(msg.players) ? msg.players : []).map(p => ({
       slot: Number(p.slot) || 0, alive: !!p.alive, score: Number(p.score) || 0,
-      streak: Number(p.streak) || 0, connected: p.connected !== false
+      streak: Number(p.streak) || 0, connected: p.connected !== false, waiting: !!p.waiting
     }));
     multi.players.sort((a, b) => a.slot - b.slot);
     multi.started = !!msg.started;
@@ -3336,7 +3337,7 @@ function multiGuestReceive(msg) {
     if (msg.code) multi.code = String(msg.code).replace(/\D/g, "").slice(0, 4);
     multi.players = (Array.isArray(msg.players) ? msg.players : []).map(p => ({
       slot: Number(p.slot) || 0, alive: !!p.alive, score: Number(p.score) || 0,
-      streak: Number(p.streak) || 0, connected: p.connected !== false
+      streak: Number(p.streak) || 0, connected: p.connected !== false, waiting: !!p.waiting
     }));
     multi.players.sort((a, b) => a.slot - b.slot);
     if (!multi.started) multi.ui = "wait";
@@ -3472,11 +3473,11 @@ function renderMultiPlayers() {
     const nm = document.createElement("b");
     nm.textContent = mine ? "나" : multiSlotName(p.slot);
     const sc = document.createElement("i");
-    sc.textContent = p.alive ? String(p.score || 0) : "🏳️";
+    sc.textContent = p.alive ? String(p.score || 0) : (p.waiting ? "⏳" : "🏳️");
     chip.appendChild(ava);
     chip.appendChild(nm);
     chip.appendChild(sc);
-    chip.setAttribute("aria-label", (nm.textContent + (p.alive ? " " + (p.score || 0) + "점" : " 탈락")));
+    chip.setAttribute("aria-label", (nm.textContent + (p.alive ? " " + (p.score || 0) + "점" : (p.waiting ? " 이번 판 대기" : " 탈락"))));
     bar.appendChild(chip);
   });
 }
@@ -3568,7 +3569,7 @@ function renderMulti() {
     wordInput.placeholder = !multi.connected ? "친구와 연결되면 시작해요"
       : !multi.started ? "방장이 시작하면 대결이 열려요"
       : multi.over ? "한 판이 끝났어요 · '한 판 더'를 눌러요"
-      : !multiIsAlive(multi.mySlot) ? "🏳️ 탈락 · 친구들을 응원해요"
+      : !multiIsAlive(multi.mySlot) ? (multiPlayerBySlot(multi.mySlot) && multiPlayerBySlot(multi.mySlot).waiting ? "이번 판은 지켜보고 다음 판부터 함께해요" : "🏳️ 탈락 · 친구들을 응원해요")
       : multi.speechHold ? "발음을 듣고 있어요…"
       : !mine ? multiName(multi.turn) + " 차례를 기다리는 중…"
       : "내 차례! 단어를 입력";
