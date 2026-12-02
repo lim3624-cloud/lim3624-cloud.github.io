@@ -21,6 +21,8 @@
     --bubble-ai: #F4EFE6;
     --bubble-me: #FFE4D6;
     --bubble-p2: #E8F6F4;
+    --bubble-p3: #FFF3D6;
+    --bubble-p4: #EAF1FF;
     --danger: #E57373;
     --shadow: 0 4px 14px rgba(80, 60, 40, 0.08);
   }
@@ -40,6 +42,8 @@
       --bubble-ai: #332E29;
       --bubble-me: #4A3228;
       --bubble-p2: #223533;
+      --bubble-p3: #3A3220;
+      --bubble-p4: #232A3B;
       --danger: #EF9A9A;
       --shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
     }
@@ -251,6 +255,40 @@
     width: 100%; margin-top: 6px; border: none; background: transparent; color: var(--muted);
     font-size: 11.5px; font-weight: 800; cursor: pointer; padding: 4px; font-family: inherit;
   }
+  .ml-players { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; }
+  .ml-player {
+    display: flex; align-items: center; gap: 6px; background: var(--bg);
+    border: 1px solid var(--border); border-radius: 11px; padding: 4px 9px; font-size: 12px;
+  }
+  .ml-player .ml-ava { font-size: 13px; line-height: 1; }
+  .ml-player b { font-weight: 800; }
+  .ml-player i { margin-left: auto; font-style: normal; font-size: 11px; color: var(--muted); font-weight: 700; }
+  .ml-player.me { border-color: var(--accent); background: var(--accent-soft); }
+  .ml-player.empty { opacity: .55; border-style: dashed; }
+  .ml-player.empty b { font-weight: 700; color: var(--muted); }
+  .ml-start {
+    width: 100%; margin-top: 8px; border: none; background: var(--accent); color: #fff;
+    border-radius: 12px; padding: 10px; font-size: 13.5px; font-weight: 800;
+    cursor: pointer; font-family: inherit;
+  }
+  .ml-start:disabled { opacity: .45; cursor: default; }
+  .ml-wait-code { color: var(--accent); font-family: 'Jua', 'Pretendard', sans-serif; letter-spacing: 1px; }
+
+  /* 참가자 2~4명 현황 바 */
+  .multi-players { display: none; align-items: center; gap: 4px; flex-shrink: 0; }
+  .mp-chip {
+    flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 3px;
+    background: var(--card); border: 1.5px solid var(--border); border-radius: 11px;
+    padding: 5px 3px; font-size: 11px;
+  }
+  .mp-chip .mp-ava { font-size: 13px; line-height: 1; flex-shrink: 0; }
+  .mp-chip b { font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .mp-chip i { font-style: normal; font-size: 10.5px; font-weight: 800; color: var(--muted); flex-shrink: 0; }
+  .mp-chip.turn { border-color: var(--accent); background: var(--accent-soft); }
+  .mp-chip.turn i { color: var(--accent); }
+  .mp-chip.out { opacity: .5; }
+  .mp-chip.mine b { color: var(--accent); }
+  .sub-btn:disabled { opacity: .45; cursor: default; }
 
   .banner {
     background: var(--mint-soft); border: 1px solid var(--border);
@@ -308,6 +346,8 @@
   .bubble:hover .spk, .bubble:active .spk { opacity: .9; }
   .msg.ai .bubble { background: var(--bubble-ai); border-bottom-left-radius: 5px; }
   .msg.p2 .bubble { background: var(--bubble-p2); border-bottom-left-radius: 5px; }
+  .msg.pm2 .bubble { background: var(--bubble-p3); }
+  .msg.pm3 .bubble { background: var(--bubble-p4); }
   .msg.me .bubble, .msg.p1 .bubble { background: var(--bubble-me); border-bottom-right-radius: 5px; }
   .word-main { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 18px; }
   .word-meaning { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
@@ -628,10 +668,12 @@
       <button class="ms-leave" id="multiLeaveBtn">나가기</button>
     </div>
 
+    <div class="multi-players" id="multiPlayers" aria-label="참가자 현황"></div>
+
     <div class="multi-lobby" id="multiLobby">
       <div class="ml-head">
         <div class="ml-title">🌐 멀리 있는 친구와 실시간 대결</div>
-        <div class="ml-sub">같은 방 번호만 알려 주면 둘이 바로 이어요.</div>
+        <div class="ml-sub">같은 방 번호만 알려 주면 최대 4명이 함께 이어요. 2명부터 바로 시작!</div>
         <div class="ml-safe">🔒 모르는 사람과 자동으로 만나지 않아요. 채팅 없이 끝말잇기 단어만 주고받아요.</div>
       </div>
       <div class="ml-choice" id="mlChoice">
@@ -643,9 +685,11 @@
         </button>
       </div>
       <div class="ml-pane" id="mlHostPane">
-        <div class="ml-label">이 방 번호를 친구에게 알려 주세요</div>
+        <div class="ml-label">이 방 번호를 친구에게 알려 주세요 (최대 4명)</div>
         <div class="room-code" id="roomCode" aria-live="polite">----</div>
         <button class="ml-copy" id="mlCopyBtn" disabled>📋 방 번호 / 초대 링크 복사</button>
+        <div class="ml-players" id="mlHostPlayers"></div>
+        <button class="ml-start" id="mlStartBtn" disabled>🎮 대결 시작하기 (현재 1명)</button>
         <div class="ml-status" id="mlHostStatus"></div>
         <button class="ml-back" data-ml-back>← 처음으로</button>
       </div>
@@ -655,6 +699,12 @@
         <button class="ml-join-go" id="mlJoinGo">입장하기</button>
         <div class="ml-status" id="mlJoinStatus"></div>
         <button class="ml-back" data-ml-back>← 처음으로</button>
+      </div>
+      <div class="ml-pane" id="mlWaitPane">
+        <div class="ml-label">방 번호 <b class="ml-wait-code" id="mlWaitCode">----</b> · 친구에게 알려 주세요</div>
+        <div class="ml-players" id="mlWaitPlayers"></div>
+        <div class="ml-status" id="mlWaitStatus">방장이 시작하기를 기다리는 중이에요…</div>
+        <button class="ml-back" data-ml-back>← 나가기</button>
       </div>
     </div>
 
@@ -828,7 +878,8 @@
         <li><b>자유 놀이</b> — 토끼와 끝없이 이어요.</li>
         <li><b>🏆 스테이지</b> — 주제 단어 5개를 이으면 👑 왕관 (4개 분야).</li>
         <li><b>👪 2인 대결</b> — 같은 폰을 번갈아 들고 대결해요.</li>
-        <li><b>🌐 친구 멀티</b> — 4자리 방 번호만 알려 주면 각자 폰으로 실시간 대결!</li>
+        <li><b>🌐 친구 멀티</b> — 4자리 방 번호로 최대 4명까지 실시간 대결!</li>
+        <li>멀티에서 <b>못 하겠어요</b>를 누르거나 연결이 끊기면 탈락(🏳️), 마지막 1명이 우승해요.</li>
       </ul>
     </div>
 
@@ -848,7 +899,7 @@
         <li>말풍선·도감 단어를 누르면 <b>🔊 다시 읽어 줘요</b>.</li>
         <li><b>미션·스티커</b>에서 지인 선물 코드를 넣으면 특별 선물이 와요.</li>
         <li><b>내 단어 도감</b>에서 오늘의 리포트 카드를 이미지로 저장해요.</li>
-        <li>친구 멀티는 채팅 없이 <b>단어만</b> 주고받아 안전해요.</li>
+        <li>친구 멀티는 2~4명이 함께해요. 채팅 없이 <b>단어만</b> 주고받아 안전해요.</li>
       </ul>
     </div>
     </div>
@@ -1872,10 +1923,10 @@ function renderStages() {
 
 function renderModes() {
   $("stageStrip").classList.toggle("show", state.mode === "stage");
-  $("duelBar").classList.toggle("show", state.mode === "duel" || state.mode === "multi");
+  $("duelBar").classList.toggle("show", state.mode === "duel");
   $("scoreChip").style.display = state.mode === "stage" ? "block" : "none";
   $("giveupBtn").classList.toggle("show", state.mode === "duel" || state.mode === "multi");
-  $("comboLabel").textContent = (state.mode === "duel" || state.mode === "multi") ? "이번 연속" : "연속 성공";
+  $("comboLabel").textContent = state.mode === "multi" ? "내 점수" : (state.mode === "duel" ? "이번 연속" : "연속 성공");
   if (state.mode === "stage" && state.stageId) {
     const st = STAGE_MAP[state.stageId];
     wordInput.placeholder = isEn() ? (st.emoji + " " + stageName(st) + " word!") : (st.emoji + " " + st.name + " 단어를 입력!");
@@ -1929,14 +1980,18 @@ function updateNextBanner() {
   if (state.mode === "duel") {
     $("dueumNote").textContent = (state.turn === 1 ? "내" : state.p2Name) + " 차례예요!";
   } else if (state.mode === "multi") {
-    $("dueumNote").textContent = !multi.connected ? "친구를 기다리는 중이에요" : multi.over ? "한 판이 끝났어요" : (multiMyTurn() ? "내 차례예요!" : "친구 차례예요!");
+    $("dueumNote").textContent = !multi.started ? "친구를 기다리는 중이에요"
+      : multi.over ? "대결이 끝났어요"
+      : !multiIsAlive(multi.mySlot) ? "🏳️ 탈락 · 친구들을 응원해요"
+      : multiMyTurn() ? "내 차례예요!"
+      : multiName(multi.turn) + " 차례예요!";
   }
 }
 
 function updateHeaderStats() {
   stampCountEl.textContent = saved.stamps;
   dexCountEl.textContent = dexItems().length;
-  comboNum.textContent = state.mode === "duel" ? state.streak[state.turn] : state.combo;
+  comboNum.textContent = state.mode === "multi" ? multiMyScore() : (state.mode === "duel" ? state.streak[state.turn] : state.combo);
   $("scoreNum").textContent = state.score;
   $("sumWords").textContent = dexItems().length;
   $("sumBest").textContent = saved.bestCombo;
@@ -1953,7 +2008,10 @@ function appendBubble(kind, word, meaning, isGuess) {
 }
 
 /* 멀티 대결: 말풍선 주인(host/guest)을 내 화면 기준(나/친구)으로 바꿔 그린다 */
+/* 멀티(2~4명): 말풍선 주인(slot)을 내 화면 기준(나 / 다른 참가자)으로 바꿔 그린다 */
 function multiLocalKind(kind) {
+  const m = /^mp(\d)$/.exec(kind || "");
+  if (m) return Number(m[1]) === multi.mySlot ? "me" : "pm" + m[1];
   if (kind !== "host" && kind !== "guest") return kind;
   const mine = (multi && multi.role === "guest") ? "guest" : "host";
   return kind === mine ? "me" : "p2";
@@ -1962,14 +2020,24 @@ function multiLocalKind(kind) {
 function paintBubble(item) {
   const word = item.word, meaning = item.meaning, isGuess = item.guess;
   const kind = multiLocalKind(item.kind);
+  const pm = /^pm(\d)$/.exec(kind || "");
   const div = document.createElement("div");
-  const cls = (kind === "p1" || kind === "me") ? "me" : kind === "p2" ? "p2" : "ai";
-  div.className = "msg " + cls;
+  const cls = (kind === "p1" || kind === "me") ? "me" : (kind === "p2" || pm) ? "p2" : "ai";
+  div.className = "msg " + cls + (pm ? " pm" + pm[1] : "");
   if (state.mode === "duel" || state.mode === "multi") {
     const tag = document.createElement("div");
     tag.className = "name-tag";
-    const p2name = state.mode === "multi" ? "친구" : state.p2Name;
-    tag.textContent = (kind === "p1" || kind === "me") ? "😊 나" : kind === "p2" ? "💛 " + p2name : "";
+    if (state.mode === "multi") {
+      if (pm) {
+        const slot = Number(pm[1]);
+        tag.textContent = MULTI_SLOT_TAGS[slot] + " " + multiSlotName(slot);
+      } else if (kind === "me") {
+        tag.textContent = "😊 나";
+      }
+    } else {
+      const p2name = state.p2Name;
+      tag.textContent = (kind === "p1" || kind === "me") ? "😊 나" : kind === "p2" ? "💛 " + p2name : "";
+    }
     if (tag.textContent) div.appendChild(tag);
   }
   const b = document.createElement("div");
@@ -2564,27 +2632,39 @@ function duelGiveUp() {
   updateHeaderStats();
 }
 
-/* ---------- 10-B. 🌐 친구 멀티 대결 (4자리 방 번호 · PeerJS WebRTC) ----------
-   · 별도 서버·회원가입 없이 PeerJS 무료 시그널링으로 두 기기를 직접 연결한다.
-   · 방장(호스트)이 게임 상태를 가지고 있고, 친구(게스트)에게 매 수마다 상태를 보낸다.
-   · 주고받는 것은 끝말잇기 단어·점수·차례뿐이다. 자유 채팅·랜덤 매칭은 없다.
+/* ---------- 10-B. 🌐 친구 멀티 대결 (4자리 방 번호 · PeerJS WebRTC · 2~4명) ----------
+   · 별도 서버·회원가입 없이 PeerJS 무료 시그널링으로 기기를 직접 연결한다.
+   · 방장(호스트)이 게임 상태를 갖고, 참가자(최대 3명)에게 매 수마다 전체 상태 스냅샷을 보낸다.
+   · 주고받는 것은 끝말잇기 단어·점수·차례·탈락 여부뿐이다. 자유 채팅·랜덤 매칭은 없다.
+   · 2명이 모이면 바로 시작할 수 있고, 4명이 차면 모두 함께 이어 간다.
+   · 누가 '못 하겠어요'를 누르거나 연결이 끊기면 탈락(🏳️)하고, 마지막 1명이 우승한다.
 ----------------------------------------------------------------------------------- */
 const MULTI_PREFIX = "pickle-wc-";
 const MULTI_LIB_URL = "https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js";
+const MULTI_MAX = 4;
+const MULTI_SLOT_TAGS = ["🏠", "💛", "💙", "💚"];
+const MULTI_SLOT_NAMES = ["방장", "친구 1", "친구 2", "친구 3"];
+
 const multi = {
-  ui: "choice",          // choice | host | join
+  ui: "choice",          // choice | host | join | wait | play
   role: null,            // host | guest
   peer: null,
-  conn: null,
   code: "",
+  conns: [],             // 방장: [{slot, conn}] — 참가자별 연결
+  conn: null,            // 친구: 방장과의 연결
+  mySlot: 0,             // 0 방장, 1~3 친구 (들어온 순서)
+  players: [],           // [{slot, alive, score, streak, connected}] — 방장이 기준
+  started: false,
   connected: false,
   busy: false,
-  turn: "host",          // host | guest (방장부터 시작)
+  turn: 0,               // 현재 차례의 slot
   over: false,
+  winner: null,          // 우승자 slot
   pending: false,
   inviteCode: "",
   leaving: false,
-  last: null
+  last: null,            // {by: slot, word}
+  speechHold: false      // 상대 단어 발음이 끝날 때까지 내 입력을 잠근다
 };
 
 function multiRandomCode() {
@@ -2612,9 +2692,47 @@ function multiNote(id, text, kind) {
   el.textContent = text || "";
   el.classList.toggle("err", kind === "err");
 }
-function multiMyRole() { return multi.role === "guest" ? "guest" : "host"; }
+/* 오류 안내는 덮어쓰지 않고, 정상 진행 안내만 갱신한다 */
+function multiSetNoteIfOk(id, text) {
+  const el = $(id);
+  if (!el || el.classList.contains("err")) return;
+  el.textContent = text || "";
+}
+function multiSlotName(slot) {
+  return MULTI_SLOT_NAMES[slot] || ("친구 " + slot);
+}
+/* 내 화면 기준 이름 — 나는 '나', 나머지는 방장/친구 N */
+function multiName(slot) {
+  return slot === multi.mySlot ? "나" : multiSlotName(slot);
+}
+function multiPlayerBySlot(slot) {
+  for (let i = 0; i < multi.players.length; i++) if (multi.players[i].slot === slot) return multi.players[i];
+  return null;
+}
+function multiIsAlive(slot) {
+  const p = multiPlayerBySlot(slot);
+  return !!(p && p.alive);
+}
+function multiMyScore() {
+  const p = multiPlayerBySlot(multi.mySlot);
+  return p ? p.score : 0;
+}
+function multiPublicPlayers() {
+  return multi.players.map(p => ({
+    slot: p.slot, alive: !!p.alive, score: p.score || 0,
+    streak: p.streak || 0, connected: p.connected !== false
+  }));
+}
 function multiMyTurn() {
-  return multi.connected && !multi.over && multi.turn === multiMyRole();
+  return multi.connected && multi.started && !multi.over && !multi.pending &&
+    !multi.speechHold && multi.turn === multi.mySlot && multiIsAlive(multi.mySlot);
+}
+function multiNextAliveAfter(slot) {
+  for (let i = 1; i <= MULTI_MAX; i++) {
+    const s = (slot + i) % MULTI_MAX;
+    if (multiIsAlive(s)) return s;
+  }
+  return slot;
 }
 
 /* PeerJS 스크립트는 처음 필요할 때만 불러오고, 실패해도 다른 모드는 건드리지 않는다 */
@@ -2643,6 +2761,8 @@ function loadPeerLib() {
 
 function multiTeardown() {
   multi.leaving = true;
+  multi.conns.forEach(e => { try { if (e.conn) e.conn.close(); } catch (err) {} });
+  multi.conns = [];
   try { if (multi.conn) multi.conn.close(); } catch (e) {}
   try { if (multi.peer) multi.peer.destroy(); } catch (e) {}
   multi.conn = null;
@@ -2652,15 +2772,32 @@ function multiTeardown() {
   multi.pending = false;
   multi.role = null;
   multi.code = "";
-  multi.turn = "host";
+  multi.mySlot = 0;
+  multi.players = [];
+  multi.started = false;
+  multi.turn = 0;
   multi.over = false;
+  multi.winner = null;
   multi.last = null;
+  multi.speechHold = false;
   setTimeout(() => { multi.leaving = false; }, 0);
 }
 
+/* 방장 → 전체 참가자 */
 function multiBroadcast(msg) {
-  if (!multi.conn) return;
-  try { multi.conn.send(msg); } catch (e) {}
+  if (multi.role !== "host") return;
+  multi.conns.forEach(e => {
+    try { if (e.conn && e.conn.open) e.conn.send(msg); } catch (err) {}
+  });
+}
+function multiSendTo(slot, msg) {
+  const e = multi.conns.find(x => x.slot === slot);
+  try { if (e && e.conn && e.conn.open) e.conn.send(msg); } catch (err) {}
+}
+/* 친구 → 방장 */
+function multiSend(msg) {
+  if (multi.role !== "guest" || !multi.conn) return;
+  try { if (multi.conn.open) multi.conn.send(msg); } catch (e) {}
 }
 
 /* 방장이 보내는 현재 판 전체 상태 */
@@ -2672,24 +2809,32 @@ function multiSnapshot() {
     word: state.currentWord,
     used: Array.from(state.used),
     turn: multi.turn,
-    hostScore: state.duel[1] || 0,
-    guestScore: state.duel[2] || 0,
-    hostStreak: state.streak[1] || 0,
-    guestStreak: state.streak[2] || 0,
     over: !!multi.over,
+    winner: multi.winner,
+    players: multiPublicPlayers(),
     last: multi.last,
     log: chatLog.map(it => Object.assign({}, it))
   };
 }
 function multiBroadcastState() { multiBroadcast(multiSnapshot()); }
+function multiBroadcastLobby() {
+  multiBroadcast({ t: "lobby", code: multi.code, players: multiPublicPlayers() });
+}
 
 /* ---------- 방 만들기 / 들어가기 ---------- */
 async function multiCreateRoom() {
   if (multi.busy) return;
+  if (multi.connected || multi.peer) multiTeardown();
   multi.busy = true;
   multi.role = "host";
   multi.ui = "host";
   multi.code = "";
+  multi.mySlot = 0;
+  multi.players = [{ slot: 0, alive: true, score: 0, streak: 0, connected: true }];
+  multi.started = false;
+  multi.over = false;
+  multi.winner = null;
+  multi.turn = 0;
   $("roomCode").textContent = "----";
   $("mlCopyBtn").disabled = true;
   $("mlCopyBtn").textContent = "📋 방 번호 / 초대 링크 복사";
@@ -2728,7 +2873,7 @@ async function multiCreateRoom() {
       multi.busy = false;
       $("roomCode").textContent = code;
       $("mlCopyBtn").disabled = false;
-      multiNote("mlHostStatus", "친구가 이 번호를 넣으면 바로 시작해요 · 기다리는 동안 이 화면을 켜 두세요");
+      multiNote("mlHostStatus", "친구가 이 번호를 넣으면 들어와요 · 2명부터 바로 시작할 수 있어요");
       renderMulti();
     });
     peer.on("connection", (conn) => {
@@ -2757,24 +2902,47 @@ async function multiCreateRoom() {
   make();
 }
 
+/* 방장: 새 참가자 연결 수락 (최대 4명) */
 function multiHostAccept(conn) {
-  if (multi.conn) { try { conn.close(); } catch (e) {} return; }
-  multi.conn = conn;
-  let openedOnce = false;
-  const setup = () => {
-    if (openedOnce) return;
-    openedOnce = true;
-    multi.connected = true;
-    multi.busy = false;
-    multi.role = "host";
-    multi.ui = "host";
-    multiHostNewRound();
+  if (multi.role !== "host") { try { conn.close(); } catch (e) {} return; }
+  const used = {};
+  multi.players.forEach(p => { used[p.slot] = true; });
+  let slot = 0;
+  for (let s = 1; s < MULTI_MAX; s++) {
+    if (!used[s]) { slot = s; break; }
+  }
+  if (!slot) {
+    try { conn.send({ t: "full" }); } catch (e) {}
+    try { conn.close(); } catch (e) {}
+    multiNote("mlHostStatus", "방이 가득 찼어요(최대 4명). 친구가 들어오려고 해요.", "err");
+    renderMulti();
+    return;
+  }
+  const entry = { slot: slot, conn: conn, dropped: false, welcomed: false };
+  multi.conns.push(entry);
+  /* 대결 중에 들어온 친구는 이번 판은 지켜보고 다음 판부터 함께한다 */
+  multi.players.push({ slot: slot, alive: !multi.started, score: 0, streak: 0, connected: true, waiting: !!multi.started });
+  multi.players.sort((a, b) => a.slot - b.slot);
+
+  const welcome = () => {
+    if (entry.welcomed) return;
+    entry.welcomed = true;
+    try {
+      conn.send({
+        t: "welcome", slot: slot, code: multi.code,
+        started: multi.started && !multi.over, over: multi.over,
+        players: multiPublicPlayers()
+      });
+    } catch (e) {}
+    if (multi.started && !multi.over) multiSendTo(slot, multiSnapshot());
+    else multiBroadcastLobby();
+    renderMulti();
   };
-  if (conn.open) setup();
-  else conn.on("open", setup);
-  conn.on("data", (msg) => multiHostReceive(msg));
-  conn.on("close", () => multiOnDisconnect());
-  conn.on("error", () => multiOnDisconnect());
+  if (conn.open) welcome();
+  else conn.on("open", welcome);
+  conn.on("data", (msg) => multiHostReceive(entry, msg));
+  conn.on("close", () => multiHostDrop(entry));
+  conn.on("error", () => multiHostDrop(entry));
 }
 
 async function multiJoinRoom(rawCode) {
@@ -2785,12 +2953,13 @@ async function multiJoinRoom(rawCode) {
     return;
   }
   if (multi.busy) return;
+  if (multi.connected || multi.peer) multiTeardown();
   multi.busy = true;
-  try { if (multi.conn) multi.conn.close(); } catch (e) {}
-  try { if (multi.peer) multi.peer.destroy(); } catch (e) {}
   multi.conn = null;
   multi.peer = null;
   multi.connected = false;
+  multi.started = false;
+  multi.players = [];
   multi.role = "guest";
   multi.ui = "join";
   multi.code = code;
@@ -2842,7 +3011,7 @@ async function multiJoinRoom(rawCode) {
       multi.busy = false;
       multi.role = "guest";
       $("mlJoinGo").disabled = false;
-      multiNote("mlJoinStatus", "연결됐어요!");
+      multiNote("mlJoinStatus", "연결됐어요! 방장이 시작하면 대결이 열려요.");
       renderMulti();
     });
     conn.on("data", (msg) => multiGuestReceive(msg));
@@ -2863,7 +3032,19 @@ async function multiJoinRoom(rawCode) {
   }, 15000);
 }
 
-/* ---------- 게임 진행 (방장이 기준) ---------- */
+/* ---------- 방장: 대결 시작 · 한 판 진행 ---------- */
+function multiHostStart() {
+  if (multi.role !== "host" || !multi.connected) return;
+  const ready = multi.players.filter(p => p.connected).length;
+  if (ready < 2) {
+    multiNote("mlHostStatus", "친구가 한 명 더 들어와야 시작할 수 있어요.", "err");
+    return;
+  }
+  multi.started = true;
+  hideModal();
+  multiHostNewRound();
+}
+
 function multiHostNewRound() {
   if (multi.role !== "host" || !multi.connected) return;
   hideModal();
@@ -2878,9 +3059,15 @@ function multiHostNewRound() {
   state.over = false;
   state.hintUsedThisTurn = false;
   multi.over = false;
+  multi.winner = null;
   multi.pending = false;
-  multi.turn = "host";
+  multi.speechHold = false;
   multi.last = null;
+  multi.players = multi.players
+    .filter(p => p.connected)
+    .map(p => ({ slot: p.slot, alive: true, score: 0, streak: 0, connected: true }));
+  multi.players.sort((a, b) => a.slot - b.slot);
+  multi.turn = multi.players.length ? multi.players[0].slot : 0;
   hintArea.classList.remove("show");
   hintArea.innerHTML = "";
   clearFeedback();
@@ -2889,45 +3076,84 @@ function multiHostNewRound() {
   state.currentWord = pickStarter();
   state.used.add(state.currentWord);
   appendBubble("ai", state.currentWord, bookMap().get(state.currentWord));
-  appendToast("🌐 방 " + multi.code + " · 시작 단어! 방장부터 이어요", "soft");
+  appendToast("🌐 방 " + multi.code + " · " + multi.players.length + "명 시작! " + multiSlotName(multi.turn) + "부터 이어요", "soft");
   multiBroadcastState();
   multiAfterChange();
   speak(state.currentWord);
 }
 
+/* 방장: 참가자 한 명을 탈락 처리하고 다음 차례·우승을 정한다 */
+function multiHostEliminate(slot, reason) {
+  const p = multiPlayerBySlot(slot);
+  if (!p || !p.alive) return;
+  p.alive = false;
+  p.streak = 0;
+  if (reason === "leave") p.connected = false;
+  const alive = multi.players.filter(x => x.alive);
+  if (alive.length <= 1) {
+    multi.over = true;
+    multi.winner = alive.length ? alive[0].slot : null;
+    if (alive.length) multi.turn = alive[0].slot;
+    appendToast("🏆 " + (multi.winner === null ? "대결 끝" : multiSlotName(multi.winner) + " 우승!"), "soft");
+  } else {
+    if (multi.turn === slot) multi.turn = multiNextAliveAfter(slot);
+    appendToast("🏳️ " + multiSlotName(slot) + (reason === "leave" ? " 연결이 끊겨 탈락!" : " 탈락!") +
+      " 남은 " + alive.length + "명이 이어요", "soft");
+  }
+  multiBroadcastState();
+  multiAfterChange();
+  if (multi.over) multiShowWin();
+}
+
+/* ---------- 친구: 방장 스냅샷을 그대로 화면에 반영 ---------- */
 function multiApplySnapshot(msg) {
   const prev = state.currentWord;
+  const wasOver = multi.over;
   stopSpeech();
+  multi.started = true;
   if (msg.code) multi.code = String(msg.code).replace(/\D/g, "").slice(0, 4);
   state.lang = msg.lang === "en" ? "en" : "ko";
   lsSet("wc_lang", state.lang);
   state.used = new Set(Array.isArray(msg.used) ? msg.used : []);
   state.currentWord = msg.word || "";
-  multi.turn = msg.turn === "guest" ? "guest" : "host";
+  multi.players = (Array.isArray(msg.players) ? msg.players : []).map(p => ({
+    slot: Number(p.slot) || 0, alive: !!p.alive, score: Number(p.score) || 0,
+    streak: Number(p.streak) || 0, connected: p.connected !== false
+  }));
+  multi.players.sort((a, b) => a.slot - b.slot);
+  multi.turn = Number(msg.turn) || 0;
   multi.over = !!msg.over;
-  state.over = !!msg.over;
+  multi.winner = (msg.winner === null || msg.winner === undefined) ? null : Number(msg.winner);
+  state.over = multi.over;
   multi.pending = false;
   multi.last = msg.last || null;
-  const hs = Number(msg.hostScore) || 0;
-  const gs = Number(msg.guestScore) || 0;
-  if (multiMyRole() === "guest") {
-    state.duel = { 1: gs, 2: hs };
-    state.streak = { 1: Number(msg.guestStreak) || 0, 2: Number(msg.hostStreak) || 0 };
-  } else {
-    state.duel = { 1: hs, 2: gs };
-    state.streak = { 1: Number(msg.hostStreak) || 0, 2: Number(msg.guestStreak) || 0 };
-  }
   chatLog = Array.isArray(msg.log) ? msg.log.map(it => Object.assign({}, it)) : [];
   chatBox.innerHTML = "";
   renderChat();
-  if (msg.word && msg.word !== prev) speak(msg.word);
-  if (multi.last && multi.last.word) {
-    if (multi.last.by === multiMyRole()) setFeedback("좋아요! '" + multi.last.word + "' 잘 이었어요 👍", true);
-    else setFeedback("친구가 '" + multi.last.word + "'" + objectParticle(multi.last.word) + " 냈어요! 이어 보세요", true);
-  } else if (multi.over) {
-    setFeedback("한 판이 끝났어요. '새 게임'으로 또 할 수 있어요!", true);
-  } else {
+
+  const changed = !!(msg.word && msg.word !== prev && msg.last && msg.last.word === msg.word);
+  if (multi.over) {
     clearFeedback();
+    if (!wasOver) multiShowWin();
+  } else if (changed) {
+    multi.speechHold = true;
+    const mine = multi.last.by === multi.mySlot;
+    if (mine) {
+      setFeedback("좋아요! '" + msg.word + "' 잘 이었어요 👍", true);
+    } else {
+      setFeedback(multiName(multi.last.by) + "가 '" + msg.word + "'" + objectParticle(msg.word) + " 냈어요! 이어 보세요", true);
+    }
+    /* 상대(또는 내) 단어 발음이 끝난 뒤에 다음 차례 입력이 열린다 */
+    const speech = speak(msg.word);
+    afterSpeech(speech, 260, () => {
+      multi.speechHold = false;
+      renderMulti();
+      try { wordInput.focus({ preventScroll: true }); } catch (e) {}
+    });
+  } else {
+    const me = multiPlayerBySlot(multi.mySlot);
+    if (me && !me.alive && multi.started) setFeedback("🏳️ 탈락했어요. 친구들의 대결을 지켜봐요!");
+    else clearFeedback();
   }
   multiAfterChange();
 }
@@ -2940,9 +3166,7 @@ function multiPersistMyWords() {
 }
 
 function multiAfterChange() {
-  state.turn = multi.connected
-    ? ((multi.turn === "host") === (multiMyRole() === "host") ? 1 : 2)
-    : 1;
+  state.turn = 1;
   renderLangButtons();
   applyCharacterTheme();
   renderModes();
@@ -2978,114 +3202,153 @@ function multiCheckWord(raw, showFeedback) {
 }
 
 function multiSubmit() {
-  if (state.mode !== "multi" || !multi.connected) return;
+  if (state.mode !== "multi" || !multi.connected || !multi.started) return;
   const raw = normalizeTyped(wordInput.value);
   clearFeedback();
   if (!raw) return;
-  if (multi.over) { setFeedback("한 판이 끝났어요. '새 게임'으로 다시 시작해요!"); return; }
-  if (!multiMyTurn()) { sfx.wrong(); setFeedback("친구 차례예요! 잠시 기다려 주세요 🙂"); return; }
+  if (multi.over) { setFeedback("한 판이 끝났어요. '한 판 더'로 다시 시작해요!"); return; }
+  if (!multiIsAlive(multi.mySlot)) { sfx.wrong(); setFeedback("🏳️ 이미 탈락했어요. 친구들의 대결을 지켜봐요!"); return; }
+  if (!multiMyTurn()) {
+    sfx.wrong();
+    setFeedback(multi.speechHold ? "발음을 듣고 있어요… 잠시만요 🙂"
+      : multi.turn === multi.mySlot ? "잠시만요… 준비 중이에요"
+      : multiName(multi.turn) + " 차례예요! 기다려 주세요 🙂");
+    return;
+  }
   if (!multiCheckWord(raw, true)) return;
 
-  if (multiMyRole() === "guest") {
+  if (multi.role === "guest") {
     if (multi.pending) return;
     multi.pending = true;
-    multiBroadcast({ t: "word", w: raw });
+    multiSend({ t: "word", w: raw });
     wordInput.value = "";
-    setFeedback("친구에게 보냈어요…", true);
+    setFeedback("친구들에게 보냈어요…", true);
     renderMulti();
     return;
   }
-  multiHostHandleWord(raw, "host");
+  multiHostHandleWord(raw, multi.mySlot);
 }
 
+/* 방장: 단어 하나를 확정하고 모두에게 알린다 */
 function multiHostHandleWord(raw, by) {
-  if (multi.role !== "host" || !multi.connected) return;
+  if (multi.role !== "host" || !multi.connected || !multi.started) return;
   if (multi.over) {
-    if (by === "guest") multiBroadcast({ t: "reject", reason: "over" });
+    if (by !== multi.mySlot) multiSendTo(by, { t: "reject", reason: "over" });
     return;
   }
+  const p = multiPlayerBySlot(by);
+  if (!p || !p.alive) return;
   if (multi.turn !== by) {
-    if (by === "guest") multiBroadcast({ t: "reject", reason: "turn" });
+    if (by !== multi.mySlot) multiSendTo(by, { t: "reject", reason: "turn" });
     return;
   }
   const clean = normalizeTyped(raw);
-  if (!multiCheckWord(clean, by === "host")) {
-    if (by === "guest") multiBroadcast({ t: "reject", reason: "invalid" });
+  if (!multiCheckWord(clean, by === multi.mySlot)) {
+    if (by !== multi.mySlot) multiSendTo(by, { t: "reject", reason: "invalid" });
     return;
   }
   const known = bookMap().get(clean);
-  const mine = multiMyRole();
+  const mine = by === multi.mySlot;
   state.used.add(clean);
   state.currentWord = clean;
   const meaning = known || (isEn()
-    ? (by === mine ? "내가 만든 멋진 영단어!" : "친구가 낸 멋진 영단어!")
-    : (by === mine ? "내가 만든 멋진 우리말 단어!" : "친구가 낸 멋진 우리말 단어!"));
-  appendBubble(by, clean, meaning, !known);
-  state.duel[by === "host" ? 1 : 2] += 1;
-  state.streak[by === "host" ? 1 : 2] += 1;
-  state.streak[by === "host" ? 2 : 1] = 0;
-  multi.turn = by === "host" ? "guest" : "host";
+    ? (mine ? "내가 만든 멋진 영단어!" : multiName(by) + "가 낸 멋진 영단어!")
+    : (mine ? "내가 만든 멋진 우리말 단어!" : multiName(by) + "가 낸 멋진 우리말 단어!"));
+  appendBubble("mp" + by, clean, meaning, !known);
+  p.score += 1;
+  p.streak += 1;
+  multi.players.forEach(x => { if (x.slot !== by) x.streak = 0; });
+  multi.turn = multiNextAliveAfter(by);
   multi.last = { by: by, word: clean };
   multi.pending = false;
   wordInput.value = "";
   hintArea.classList.remove("show");
   hintArea.innerHTML = "";
-  if (by === mine) {
+  if (mine) {
     sfx.correct();
     setFeedback("좋아요! '" + clean + "' 잘 이었어요 👍", true);
   } else {
     sfx.pop();
-    setFeedback("친구가 '" + clean + "'" + objectParticle(clean) + " 냈어요! 이어 보세요", true);
+    setFeedback(multiName(by) + "가 '" + clean + "'" + objectParticle(clean) + " 냈어요! 이어 보세요", true);
   }
   speak(clean);
   multiBroadcastState();
   multiAfterChange();
 }
 
-function multiHostReceive(msg) {
+function multiHostReceive(entry, msg) {
   if (!msg || typeof msg !== "object" || multi.role !== "host") return;
-  if (msg.t === "word") multiHostHandleWord(String(msg.w || ""), "guest");
-  else if (msg.t === "giveup") {
-    multiBroadcast({ t: "end", winner: "host" });
-    multiFinish("host");
-  } else if (msg.t === "newround") {
-    multiHostNewRound();
-  }
+  if (msg.t === "word") multiHostHandleWord(String(msg.w || ""), entry.slot);
+  else if (msg.t === "giveup") multiHostEliminate(entry.slot, "giveup");
+  else if (msg.t === "newround") { if (multi.over) multiHostNewRound(); }
+  else if (msg.t === "bye") multiHostDrop(entry);
 }
 
 function multiGuestReceive(msg) {
   if (!msg || typeof msg !== "object" || multi.role !== "guest") return;
-  if (msg.t === "state") multiApplySnapshot(msg);
-  else if (msg.t === "end") multiFinish(msg.winner === "guest" ? "guest" : "host");
-  else if (msg.t === "reject") {
+  if (msg.t === "welcome") {
+    multi.mySlot = Number(msg.slot) || 1;
+    if (msg.code) multi.code = String(msg.code).replace(/\D/g, "").slice(0, 4);
+    multi.connected = true;
+    multi.busy = false;
+    multi.players = (Array.isArray(msg.players) ? msg.players : []).map(p => ({
+      slot: Number(p.slot) || 0, alive: !!p.alive, score: Number(p.score) || 0,
+      streak: Number(p.streak) || 0, connected: p.connected !== false
+    }));
+    multi.players.sort((a, b) => a.slot - b.slot);
+    multi.started = !!msg.started;
+    multi.over = !!msg.over;
+    multi.ui = multi.started ? "play" : "wait";
+    if (!multi.started) {
+      multiNote("mlJoinStatus", "연결됐어요! 방장이 시작하면 대결이 열려요.");
+    }
+    renderMulti();
+  } else if (msg.t === "lobby") {
+    if (msg.code) multi.code = String(msg.code).replace(/\D/g, "").slice(0, 4);
+    multi.players = (Array.isArray(msg.players) ? msg.players : []).map(p => ({
+      slot: Number(p.slot) || 0, alive: !!p.alive, score: Number(p.score) || 0,
+      streak: Number(p.streak) || 0, connected: p.connected !== false
+    }));
+    multi.players.sort((a, b) => a.slot - b.slot);
+    if (!multi.started) multi.ui = "wait";
+    renderMulti();
+  } else if (msg.t === "state") {
+    multiApplySnapshot(msg);
+  } else if (msg.t === "reject") {
     multi.pending = false;
     renderMulti();
     if (msg.reason === "turn") { sfx.wrong(); setFeedback("아직 내 차례가 아니에요. 친구를 기다려 주세요 🙂"); }
-    else if (msg.reason === "over") { setFeedback("한 판이 끝났어요. '새 게임'으로 다시 시작해요!"); }
+    else if (msg.reason === "over") { setFeedback("한 판이 끝났어요. '한 판 더'로 다시 시작해요!"); }
     else { sfx.wrong(); setFeedback("그 단어는 이을 수 없어요. 다시 골라 주세요!"); }
+  } else if (msg.t === "full") {
+    multiNote("mlJoinStatus", "방이 가득 찼어요(최대 4명). 방장에게 새 방을 부탁해 주세요.", "err");
+    multiTeardown();
+    multi.ui = "join";
+    renderMulti();
+  } else if (msg.t === "closed") {
+    multiNote("mlJoinStatus", "방장이 방을 닫았어요. 새 방 번호를 받아 다시 들어와 주세요.", "err");
+    multiTeardown();
+    multi.ui = "join";
+    $("roomInput").value = multi.code || "";
+    renderModes();
   }
 }
 
-function multiFinish(winnerRole) {
-  if (multi.over) return;
-  multi.over = true;
-  state.over = true;
-  const iWon = winnerRole === multiMyRole();
-  const total = (state.duel[1] || 0) + (state.duel[2] || 0);
-  if (iWon) {
-    sfx.clear();
-    fireConfetti(150);
-    setTimeout(() => fireConfetti(110, { fromCenter: true }), 300);
-    speak("내가 이겼어요! 축하해요");
-  } else {
-    sfx.pop();
-    speak("친구가 이겼어요. 다음에 또 해요!");
-  }
+/* 마지막 1명 우승 — 모든 참가자 화면에 축하 모달 + 폭죽 */
+function multiShowWin() {
+  const w = multi.winner;
+  const mine = w === multi.mySlot;
+  const wname = w === null ? "친구" : multiName(w);
+  const total = multi.players.reduce((s, p) => s + (p.score || 0), 0);
+  sfx.clear();
+  fireConfetti(150);
+  setTimeout(() => fireConfetti(110, { fromCenter: true }), 300);
+  speak(mine ? "내가 우승했어요! 축하해요" : wname + " 우승! 다음에 또 해요");
   showModal({
-    emoji: iWon ? "🎉" : "🌱",
-    title: iWon ? "내 승리!" : "친구 승리!",
-    desc: "🌐 방 " + multi.code + " · 단어 " + total + "개를 이었어요\n" +
-      (iWon ? "친구가 먼저 '못 하겠어요'를 눌렀어요. 멋진 승리예요!" : "친구가 끝까지 이었어요. 한 판 더 해 볼까요?"),
+    emoji: mine ? "🏆" : "🎉",
+    title: mine ? "🏆 내가 우승!" : "🏆 " + wname + " 우승!",
+    desc: "🌐 방 " + multi.code + " · " + multi.players.length + "명 대결 · 단어 " + total + "개\n" +
+      (mine ? "마지막까지 살아남았어요! 정말 멋져요." : "다음 판에는 꼭 이겨 봐요!"),
     primary: "한 판 더!",
     secondary: "나가기",
     onPrimary: () => { multiRequestNewRound(); },
@@ -3095,67 +3358,138 @@ function multiFinish(winnerRole) {
 }
 
 function multiGiveUp() {
-  if (!multi.connected || multi.over) return;
-  if (multiMyRole() === "host") {
-    multiBroadcast({ t: "end", winner: "guest" });
-    multiFinish("guest");
+  if (!multi.connected || !multi.started) return;
+  if (multi.over) { setFeedback("한 판이 끝났어요. '한 판 더'로 다시 시작해요!"); return; }
+  if (!multiIsAlive(multi.mySlot)) { setFeedback("🏳️ 이미 탈락했어요. 친구들의 대결을 지켜봐요!"); return; }
+  if (multi.role === "host") {
+    multiHostEliminate(multi.mySlot, "giveup");
   } else {
-    multiBroadcast({ t: "giveup" });
-    multiFinish("host");
+    multi.pending = true;
+    multiSend({ t: "giveup" });
+    setFeedback("탈락을 알렸어요…", true);
+    renderMulti();
   }
 }
 
 function multiRequestNewRound() {
   if (!multi.connected) return;
   hideModal();
-  if (multiMyRole() === "host") {
+  if (multi.role === "host") {
     multiHostNewRound();
     return;
   }
   multi.over = false;
   state.over = false;
-  multiBroadcast({ t: "newround" });
+  multiSend({ t: "newround" });
   setFeedback("방장에게 새 게임을 부탁했어요!", true);
   renderMulti();
 }
 
+/* 방장: 참가자 연결이 끊겼을 때 */
+function multiHostDrop(entry) {
+  if (!entry || entry.dropped) return;
+  entry.dropped = true;
+  multi.conns = multi.conns.filter(e => e !== entry);
+  const p = multiPlayerBySlot(entry.slot);
+  if (!p) { renderMulti(); return; }
+  p.connected = false;
+  if (multi.started && !multi.over) {
+    multiHostEliminate(entry.slot, "leave");
+  } else {
+    multi.players = multi.players.filter(x => x.slot !== entry.slot);
+    multiBroadcastLobby();
+    renderMulti();
+  }
+}
+
 function multiOnDisconnect() {
   if (multi.leaving) return;
-  if (!multi.connected && !multi.conn) return;
-  const wasHost = multi.role === "host";
+  if (multi.role === "host") return;         // 방장은 참가자별로 처리한다
+  if (!multi.connected) return;
+  const code = multi.code;
   multi.connected = false;
+  multi.started = false;
   multi.pending = false;
-  multi.conn = null;
-  multi.turn = "host";
+  multi.speechHold = false;
+  multi.players = [];
   multi.over = false;
+  multi.winner = null;
+  multi.ui = "join";
+  stopSpeech();
   state.over = true;
   if (state.mode === "multi") {
-    appendToast("🌐 친구와 연결이 끊겼어요.", "soft");
-    if (wasHost && multi.peer && !multi.peer.destroyed) {
-      /* 방장은 방을 그대로 열어 두고, 같은 번호로 다시 들어오기를 기다린다 */
-      multi.ui = "host";
-      multiNote("mlHostStatus", "친구와 연결이 끊겼어요. 같은 번호로 다시 들어오면 이어서 할 수 있어요.");
-      setFeedback("친구와 연결이 끊겼어요. 방 번호를 그대로 알려 주세요.");
-    } else {
-      multi.ui = "join";
-      $("roomInput").value = multi.code || "";
-      multiNote("mlJoinStatus", "연결이 끊겼어요. 방 번호를 확인하고 다시 '입장하기'를 눌러 주세요.");
-      setFeedback("친구와 연결이 끊겼어요. 다시 연결해 주세요.");
-    }
+    $("roomInput").value = code || "";
+    multiNote("mlJoinStatus", "방장과 연결이 끊겼어요. 방 번호를 확인하고 다시 '입장하기'를 눌러 주세요.", "err");
+    setFeedback("방장과 연결이 끊겼어요. 다시 연결해 주세요.");
   }
   renderModes();
 }
 
-/* ---------- 화면(대기실 / 연결 배너) ---------- */
+/* ---------- 화면(대기실 / 참가자 바 / 연결 배너) ---------- */
+function renderMultiPlayers() {
+  const bar = $("multiPlayers");
+  if (!bar) return;
+  bar.innerHTML = "";
+  if (!multi.players.length) return;
+  multi.players.forEach(p => {
+    const chip = document.createElement("div");
+    const mine = p.slot === multi.mySlot;
+    chip.className = "mp-chip" + (p.alive ? "" : " out") +
+      (!multi.over && multi.started && p.slot === multi.turn && p.alive ? " turn" : "") +
+      (mine ? " mine" : "");
+    const ava = document.createElement("span");
+    ava.className = "mp-ava";
+    ava.textContent = mine ? "😊" : MULTI_SLOT_TAGS[p.slot];
+    const nm = document.createElement("b");
+    nm.textContent = mine ? "나" : multiSlotName(p.slot);
+    const sc = document.createElement("i");
+    sc.textContent = p.alive ? String(p.score || 0) : "🏳️";
+    chip.appendChild(ava);
+    chip.appendChild(nm);
+    chip.appendChild(sc);
+    chip.setAttribute("aria-label", (nm.textContent + (p.alive ? " " + (p.score || 0) + "점" : " 탈락")));
+    bar.appendChild(chip);
+  });
+}
+
+function multiLobbyRow(slot, p) {
+  const row = document.createElement("div");
+  row.className = "ml-player" + (p ? "" : " empty") + (slot === multi.mySlot ? " me" : "");
+  const ava = document.createElement("span");
+  ava.className = "ml-ava";
+  ava.textContent = slot === multi.mySlot ? "😊" : MULTI_SLOT_TAGS[slot];
+  const nm = document.createElement("b");
+  nm.textContent = multiSlotName(slot);
+  const st = document.createElement("i");
+  if (!p) st.textContent = "비어 있음";
+  else if (slot === multi.mySlot) st.textContent = "나";
+  else st.textContent = "준비됨";
+  row.appendChild(ava);
+  row.appendChild(nm);
+  row.appendChild(st);
+  return row;
+}
+
+function multiFillLobbyList(el, withEmpty) {
+  if (!el) return;
+  el.innerHTML = "";
+  const slots = withEmpty
+    ? [0, 1, 2, 3]
+    : multi.players.map(p => p.slot).sort((a, b) => a - b);
+  slots.forEach(s => el.appendChild(multiLobbyRow(s, multiPlayerBySlot(s))));
+}
+
 function renderMulti() {
   const on = state.mode === "multi";
   const app = document.querySelector(".app");
   if (app) app.classList.toggle("multi", on);
   const lobby = $("multiLobby");
   const strip = $("multiStrip");
-  const lobbyOpen = on && !multi.connected;
+  const bar = $("multiPlayers");
+  const lobbyOpen = on && !multi.started;
   if (lobby) lobby.style.display = lobbyOpen ? "block" : "none";
-  if (strip) strip.style.display = (on && multi.connected) ? "flex" : "none";
+  if (strip) strip.style.display = (on && multi.started) ? "flex" : "none";
+  if (bar) bar.style.display = (on && multi.started) ? "flex" : "none";
   chatBox.style.display = lobbyOpen ? "none" : "";
   $("missionStrip").style.display = lobbyOpen ? "none" : "";
   const bannerEl = document.querySelector(".banner");
@@ -3166,22 +3500,48 @@ function renderMulti() {
     $("mlChoice").style.display = multi.ui === "choice" ? "grid" : "none";
     $("mlHostPane").style.display = multi.ui === "host" ? "block" : "none";
     $("mlJoinPane").style.display = multi.ui === "join" ? "block" : "none";
+    $("mlWaitPane").style.display = multi.ui === "wait" ? "block" : "none";
   }
 
   if (on) {
     const mine = multiMyTurn();
-    $("multiStripText").textContent = "🌐 방 " + multi.code + " · " +
-      (multi.over ? "한 판 끝" : (mine ? "내 차례" : "친구 차례"));
-    state.turn = multi.connected
-      ? ((multi.turn === "host") === (multiMyRole() === "host") ? 1 : 2)
-      : 1;
+    const aliveN = multi.players.filter(p => p.alive).length;
+    $("multiStripText").textContent = "🌐 " + (multi.code || "----") +
+      (multi.started ? " · " + aliveN + "/" + multi.players.length + "명" : "") +
+      (multi.over ? " · 대결 끝" : mine ? " · 내 차례" : (multi.started && multi.turn !== multi.mySlot ? " · " + multiName(multi.turn) + " 차례" : ""));
+    renderMultiPlayers();
+
+    /* 대기실 목록 · 시작 버튼 */
+    const ready = multi.players.filter(p => p.connected).length;
+    if (multi.ui === "host") {
+      multiFillLobbyList($("mlHostPlayers"), true);
+      const btn = $("mlStartBtn");
+      if (btn) {
+        btn.disabled = ready < 2;
+        btn.textContent = "🎮 대결 시작하기 (현재 " + ready + "명)";
+      }
+      if (ready >= MULTI_MAX) multiSetNoteIfOk("mlHostStatus", "4명 모두 모였어요! 바로 시작해요 🎉");
+      else if (ready >= 2) multiSetNoteIfOk("mlHostStatus", "지금 시작해도 좋아요 · " + (MULTI_MAX - ready) + "명 더 기다릴 수 있어요");
+    } else if (multi.ui === "wait") {
+      multiFillLobbyList($("mlWaitPlayers"), true);
+      if ($("mlWaitCode")) $("mlWaitCode").textContent = multi.code || "----";
+      multiSetNoteIfOk("mlWaitStatus", "방장이 시작하기를 기다리는 중이에요 · " + ready + "명 모였어요");
+    }
+
+    state.turn = 1;
     renderDuel();
-    const blocked = !multi.connected || multi.over || multi.pending || !mine;
+    const blocked = !multi.connected || !multi.started || multi.over || multi.pending ||
+      multi.speechHold || !multiIsAlive(multi.mySlot) || multi.turn !== multi.mySlot;
     wordInput.disabled = blocked;
     $("sendBtn").disabled = blocked;
+    const give = $("giveupBtn");
+    if (give) give.disabled = !multi.started || multi.over || !multiIsAlive(multi.mySlot);
     wordInput.placeholder = !multi.connected ? "친구와 연결되면 시작해요"
-      : multi.over ? "한 판이 끝났어요 · '새 게임'을 눌러요"
-      : !mine ? "친구 차례를 기다리는 중…"
+      : !multi.started ? "방장이 시작하면 대결이 열려요"
+      : multi.over ? "한 판이 끝났어요 · '한 판 더'를 눌러요"
+      : !multiIsAlive(multi.mySlot) ? "🏳️ 탈락 · 친구들을 응원해요"
+      : multi.speechHold ? "발음을 듣고 있어요…"
+      : !mine ? multiName(multi.turn) + " 차례를 기다리는 중…"
       : "내 차례! 단어를 입력";
   } else {
     wordInput.disabled = false;
@@ -3209,6 +3569,10 @@ function multiEnter() {
       multiNote("mlJoinStatus", "초대 링크의 방 번호를 채웠어요. '입장하기'를 눌러 주세요!");
       multi.inviteCode = "";
     }
+  } else if (multi.started) {
+    multi.ui = "play";
+  } else {
+    multi.ui = multi.role === "host" ? "host" : "wait";
   }
   setModeButtons();
   renderModes();
@@ -3228,9 +3592,12 @@ function multiCancelSearch() {
 
 function multiLeaveGame() {
   const wasMulti = state.mode === "multi";
+  if (multi.connected && multi.role === "host") multiBroadcast({ t: "closed" });
+  if (multi.connected && multi.role === "guest") multiSend({ t: "bye" });
   multiTeardown();
   multi.ui = "choice";
   hideModal();
+  stopSpeech();
   if (wasMulti) {
     state.mode = "free";
     setModeButtons();
@@ -3242,7 +3609,8 @@ function multiLeaveGame() {
 async function multiCopyInvite() {
   if (!multi.code) return;
   const link = multiRoomLink(multi.code);
-  const text = "🌐 " + activeChar.name + "랑 끝말잇기 친구 대결!\n방 번호: " + multi.code + "\n" + link;
+  const text = "🌐 " + activeChar.name + "랑 끝말잇기 친구 대결!\n방 번호: " + multi.code +
+    "\n최대 4명까지 함께할 수 있어요. (2명부터 시작!)\n" + link;
   let ok = false;
   try {
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -3778,6 +4146,7 @@ document.querySelectorAll("[data-ml-back]").forEach(b => {
   b.addEventListener("click", () => { sfx.pop(); multiCancelSearch(); });
 });
 $("mlCopyBtn").addEventListener("click", multiCopyInvite);
+$("mlStartBtn").addEventListener("click", () => { sfx.pop(); multiHostStart(); });
 $("mlJoinGo").addEventListener("click", () => multiJoinRoom($("roomInput").value));
 $("roomInput").addEventListener("input", (e) => {
   e.target.value = String(e.target.value || "").replace(/\D/g, "").slice(0, 4);
@@ -3794,6 +4163,8 @@ document.querySelectorAll(".mode-btn").forEach(btn => {
     sfx.pop();
     if (mode === "multi") { multiEnter(); return; }
     if (state.mode === "multi") {
+      if (multi.connected && multi.role === "host") multiBroadcast({ t: "closed" });
+      if (multi.connected && multi.role === "guest") multiSend({ t: "bye" });
       multiTeardown();
       multi.ui = "choice";
     }
@@ -3881,7 +4252,7 @@ function setLang(lang) {
     lsSet("wc_lang", lang);
     renderLangButtons();
     applyCharacterTheme();
-    if (multi.connected && multi.role === "host") multiHostNewRound();
+    if (multi.connected && multi.role === "host" && multi.started) multiHostNewRound();
     else renderModes();
     renderMissions();
     updateMissionStrip();
