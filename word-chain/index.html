@@ -1371,13 +1371,13 @@ function afterSpeech(promise, gap, fn) {
   };
   safety = setTimeout(go, ttsOn ? 7000 : 900);   // 안전장치
   const g = ttsOn ? (gap || 300) : 380;
-  const step = () => {
+  const check = () => {
     if (called) return;
     if (++tries > 6) return go();
-    if (currentSpeech) { currentSpeech.promise.then(() => setTimeout(step, g)); return; }
-    setTimeout(() => { if (currentSpeech) step(); else go(); }, g);
+    if (currentSpeech) { currentSpeech.promise.then(() => setTimeout(check, g)); return; }
+    go();
   };
-  try { promise.then(() => setTimeout(step, g)); } catch (e) { setTimeout(step, g); }
+  try { promise.then(() => setTimeout(check, g)); } catch (e) { setTimeout(check, g); }
 }
 let enAudioMode = lsGet("wc_enaudio_ok") === "1";   // 이 기기에서는 오디오 폴백이 확실
 const audioLog = [];
@@ -1593,12 +1593,13 @@ function replayWord(word) {
 function speakAfterCurrent(text, gap) {
   if (!ttsOn) return;
   let tries = 0;
+  const g = gap || 280;
   const step = () => {
     if (++tries > 5) return;
-    if (currentSpeech) { currentSpeech.promise.then(() => setTimeout(step, gap || 280)); return; }
-    setTimeout(() => { if (!currentSpeech) speak(text); }, gap || 280);
+    if (currentSpeech) { currentSpeech.promise.then(() => setTimeout(step, g)); return; }
+    speak(text);
   };
-  setTimeout(step, gap || 280);
+  setTimeout(step, g);
 }
 
 /* ---------- 5. 폭죽(컨페티) ---------- */
