@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#1565c0">
+<meta name="description" content="인천 건설현장 일용직 구인·구직 정보판 — 인천건설일당 (직업정보제공사업 신고 준비 중)">
+<title>인천건설일당 — 인천 건설현장 일용직 구인·구직 정보판</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<style>
+  :root{
+    --blue:#1565c0; --blue-dark:#0d47a1; --blue-light:#e8f0fe;
+    --orange:#ef6c00; --bg:#f4f6f8; --card:#ffffff;
+    --text:#1b1f24; --text-sub:#5c6770; --line:#dde3e8;
+    --danger:#c62828; --ok:#2e7d32;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0; padding:0;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    background:var(--bg); color:var(--text);
+    font-size:17px; line-height:1.55;
+  }
+  /* ── 헤더 ── */
+  header{
+    background:linear-gradient(135deg,var(--blue),var(--blue-dark));
+    color:#fff; padding:18px 16px 14px;
+    position:sticky; top:0; z-index:20;
+  }
+  header h1{margin:0; font-size:26px; letter-spacing:-0.5px;}
+  header .subtitle{font-size:15px; opacity:.92; margin-top:2px;}
+  header .badge{
+    display:inline-block; margin-top:8px; font-size:12.5px; font-weight:700;
+    background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.45);
+    border-radius:999px; padding:3px 10px;
+  }
+  /* ── 탭 ── */
+  nav.tabs{
+    display:flex; background:#fff; border-bottom:2px solid var(--line);
+    position:sticky; top:0; z-index:19;
+  }
+  nav.tabs button{
+    flex:1; border:0; background:none; padding:14px 4px;
+    font-size:15.5px; font-weight:700; color:var(--text-sub); cursor:pointer;
+    border-bottom:4px solid transparent; font-family:inherit;
+  }
+  nav.tabs button.active{color:var(--blue); border-bottom-color:var(--blue); background:var(--blue-light);}
+  main{padding:12px 12px 24px; max-width:640px; margin:0 auto;}
+  section.tab{display:none;}
+  section.tab.active{display:block;}
+  h2.sec{font-size:19px; margin:16px 2px 8px;}
+  /* ── 필터 ── */
+  .searchbox{
+    width:100%; padding:13px 14px; font-size:17px;
+    border:2px solid var(--line); border-radius:12px; background:#fff; font-family:inherit;
+  }
+  .filter-label{font-size:14px; font-weight:700; color:var(--text-sub); margin:12px 2px 6px;}
+  .chips{display:flex; flex-wrap:wrap; gap:7px;}
+  .chips button{
+    border:1.6px solid var(--line); background:#fff; color:var(--text);
+    border-radius:999px; padding:8px 13px; font-size:15px; font-weight:600; cursor:pointer; font-family:inherit;
+  }
+  .chips button.on{background:var(--blue); border-color:var(--blue); color:#fff;}
+  /* ── 공고 카드 ── */
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:14px;
+    padding:14px; margin-top:12px; box-shadow:0 1px 3px rgba(0,0,0,.05);
+  }
+  .card .top{display:flex; justify-content:space-between; align-items:flex-start; gap:8px;}
+  .card h3{margin:0; font-size:18.5px;}
+  .badge-demo{
+    flex-shrink:0; font-size:11.5px; font-weight:800; color:#fff;
+    background:var(--orange); border-radius:6px; padding:3px 7px; white-space:nowrap;
+  }
+  .card .meta{margin-top:8px; font-size:15.5px; color:var(--text);}
+  .card .meta b{color:var(--blue-dark);}
+  .card .pay{font-size:19px; font-weight:800; color:var(--blue-dark); margin-top:6px;}
+  .card .btn-row{display:flex; gap:8px; margin-top:10px;}
+  .card .btn-row button{
+    flex:1; padding:12px 8px; font-size:16px; font-weight:700; border-radius:10px;
+    border:0; cursor:pointer; font-family:inherit;
+  }
+  .btn-call{background:var(--blue); color:#fff;}
+  .btn-ghost{background:var(--blue-light); color:var(--blue-dark);}
+  .empty{margin-top:20px; text-align:center; color:var(--text-sub); font-size:16px; display:none;}
+  /* ── 폼 ── */
+  .form{background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px; margin-top:10px;}
+  .form label{display:block; font-weight:700; font-size:15.5px; margin:12px 0 5px;}
+  .form label:first-child{margin-top:0;}
+  .form input,.form select,.form textarea{
+    width:100%; padding:12px; font-size:16.5px; border:2px solid var(--line);
+    border-radius:10px; font-family:inherit; background:#fbfcfd;
+  }
+  .form .small{font-size:13px; color:var(--text-sub); margin-top:4px;}
+  .submit{
+    width:100%; margin-top:16px; padding:15px; font-size:18px; font-weight:800;
+    background:var(--blue); color:#fff; border:0; border-radius:12px; cursor:pointer; font-family:inherit;
+  }
+  /* ── 법적 안내 박스 ── */
+  .legal{
+    background:#fff8e1; border:1.5px solid #e6c25a; border-radius:12px;
+    padding:12px 14px; font-size:14.5px; margin-top:12px;
+  }
+  .legal b{color:#8d6e00;}
+  .legal ul{margin:6px 0 0; padding-left:20px;}
+  .legal li{margin-bottom:3px;}
+  .legal.rrn{background:#fdecea; border-color:#e57373;}
+  .legal.rrn b{color:var(--danger);}
+  /* ── PWA 배너 ── */
+  .pwa-banner{
+    margin:18px 0 8px; background:#e3f2fd; border:1.5px dashed var(--blue);
+    border-radius:12px; padding:12px 14px; font-size:14.5px;
+  }
+  .pwa-banner b{color:var(--blue-dark);}
+  /* ── 푸터 ── */
+  footer{
+    background:#263238; color:#cfd8dc; padding:18px 16px 26px; font-size:13px; line-height:1.7;
+  }
+  footer .biz{font-weight:700; color:#fff; font-size:14px;}
+  footer a{color:#90caf9;}
+  footer .links{margin-top:8px;}
+  footer .links button{
+    background:none; border:1px solid #78909c; color:#cfd8dc; border-radius:8px;
+    padding:7px 12px; font-size:13px; margin:3px 4px 0 0; cursor:pointer; font-family:inherit;
+  }
+  /* ── 모달 ── */
+  .modal-back{
+    display:none; position:fixed; inset:0; background:rgba(0,0,0,.5);
+    z-index:50; align-items:flex-end; justify-content:center;
+  }
+  .modal-back.open{display:flex;}
+  .modal{
+    background:#fff; width:100%; max-width:640px; max-height:82vh; overflow-y:auto;
+    border-radius:18px 18px 0 0; padding:20px 18px 30px; font-size:15px;
+  }
+  .modal h3{margin:0 0 10px; font-size:19px; color:var(--blue-dark);}
+  .modal h4{margin:16px 0 6px; font-size:16px;}
+  .modal .close{
+    width:100%; margin-top:18px; padding:13px; font-size:16.5px; font-weight:700;
+    background:var(--blue); color:#fff; border:0; border-radius:10px; cursor:pointer; font-family:inherit;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🏗️ 인천건설일당</h1>
+  <div class="subtitle">인천 건설현장 일용직 구인·구직 정보판</div>
+  <span class="badge">순수 구인·구직 정보 제공 전용 · 알선·수수료 없음</span>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button id="tab-jobs" class="active" onclick="showTab('jobs')">구인 정보 보기</button>
+  <button id="tab-worker" onclick="showTab('worker')">구직(인력) 등록</button>
+  <button id="tab-post" onclick="showTab('post')">구인 공고 올리기</button>
+</nav>
+
+<main>
+  <!-- ══════════ 탭 1: 구인 정보 보기 ══════════ -->
+  <section class="tab active" id="sec-jobs">
+    <input class="searchbox" id="q" type="search" placeholder="🔍 현장명·지역·공종 검색" oninput="render()">
+
+    <div class="filter-label">지역별</div>
+    <div class="chips" id="region-chips"></div>
+
+    <div class="filter-label">공종별</div>
+    <div class="chips" id="type-chips"></div>
+
+    <h2 class="sec" id="result-count">공고 목록</h2>
+    <div id="cards"></div>
+    <div class="empty" id="empty">조건에 맞는 공고가 없습니다.<br>다른 지역·공종을 선택해 보세요.</div>
+
+    <div class="pwa-banner">
+      📱 <b>홈 화면에 앱처럼 추가하기</b><br>
+      스마트폰 브라우저 메뉴(⋮)에서 <b>「홈 화면에 추가」</b>를 누르면
+      앱처럼 바로 열 수 있습니다.
+    </div>
+  </section>
+
+  <!-- ══════════ 탭 2: 구직(인력) 등록 ══════════ -->
+  <section class="tab" id="sec-worker">
+    <h2 class="sec">구직(인력) 등록</h2>
+    <div class="legal">
+      <b>⚖️ 등록 전 꼭 확인해 주세요</b>
+      <ul>
+        <li>이 앱은 구인·구직 <b>정보를 보여 주는 정보판</b>입니다. 등록 정보는 구인 정보와 함께 게시되는 용도이며, 알선·매칭 확약·일당 중개·수수료 수취는 일절 이루어지지 않습니다.</li>
+        <li>연락은 게시를 본 구인자와 <b>직접</b> 하시게 되며, 계약·임금 등은 당사자 간에 결정됩니다.</li>
+      </ul>
+    </div>
+    <div class="legal rrn">
+      <b>🚫 주민등록번호 입력 절대 금지</b>
+      <ul>
+        <li>주민등록번호, 금융정보(계좌·카드)는 <b>어떤 경우에도 입력하지 마세요.</b> 입력 칸 자체가 없으며, 이를 요구하는 공고·문자는 사기이므로 신고해 주세요.</li>
+      </ul>
+    </div>
+
+    <form class="form" onsubmit="return demoSubmit('구직 등록')">
+      <label>성함 (또는 희망 호칭)</label>
+      <input type="text" placeholder="예: 김OO" required>
+      <label>연락 가능한 전화번호</label>
+      <input type="tel" placeholder="예: 010-XXXX-XXXX" required>
+      <div class="small">· 예시 화면이므로 실제 등록·전송은 이루어지지 않습니다.</div>
+
+      <label>가능 공종</label>
+      <select>
+        <option>보통인부·잡부</option>
+        <option>철근·형틀</option>
+        <option>조적·미장·방수</option>
+        <option>전기·설비</option>
+        <option>도장·타일</option>
+        <option>기타</option>
+      </select>
+
+      <label>희망 지역</label>
+      <select>
+        <option>인천 전체</option>
+        <option>서해구/석남·청라</option>
+        <option>계양구</option>
+        <option>부평구</option>
+        <option>남동구</option>
+        <option>연수구/송도</option>
+        <option>미추홀구</option>
+        <option>중구·동구</option>
+        <option>검단구</option>
+      </select>
+
+      <label>가능 기간·특이사항</label>
+      <textarea rows="3" placeholder="예: 평일 오전 7시부터 가능, 안전모 보유 등"></textarea>
+
+      <button class="submit" type="submit">등록 내용 게시 요청 (예시)</button>
+      <div class="small" style="margin-top:8px;">
+        게시 전 사업자가 내용을 확인하며, 허위 기재·불법 업소 관련 내용은 게시가 거부됩니다. (직업안정법 준수)
+      </div>
+    </form>
+  </section>
+
+  <!-- ══════════ 탭 3: 구인 공고 올리기 ══════════ -->
+  <section class="tab" id="sec-post">
+    <h2 class="sec">구인 공고 올리기</h2>
+    <div class="legal">
+      <b>⚖️ 구인자(사업주) 확인 안내 — 시행령 제28조 이행</b>
+      <ul>
+        <li>공고 게시 전 <b>사업자등록증(또는 사업자등록번호) 확인</b> 절차가 있습니다. 확인되지 않은 구인처의 공고는 게시되지 않습니다.</li>
+        <li><b>최저임금 미만 일당, 체불 이력이 확인되는 사업장</b>의 공고는 게시하지 않습니다.</li>
+        <li>성매매처벌법 위반 업소 등 <b>불법 업소의 게시는 금지</b>되며, 발견 시 즉시 삭제·신고합니다.</li>
+        <li>허위·과장 공고는 게시 후에도 삭제될 수 있습니다.</li>
+      </ul>
+    </div>
+    <div class="legal rrn">
+      <b>🚫 주민등록번호 입력 절대 금지</b>
+      <ul>
+        <li>지원자의 주민등록번호를 공고에 기재하거나 요구하지 마세요. 기재 시 공고가 삭제됩니다.</li>
+      </ul>
+    </div>
+
+    <form class="form" onsubmit="return demoSubmit('구인 공고 등록')">
+      <label>상호 / 현장명</label>
+      <input type="text" placeholder="예: OO건설 OO현장" required>
+      <label>사업자등록번호</label>
+      <input type="text" inputmode="numeric" placeholder="예: 123-45-67890" required>
+      <div class="small">· 게시 전 사업자등록증 사본 확인 절차가 별도로 진행됩니다.</div>
+
+      <label>현장 위치 (구·동 단위)</label>
+      <input type="text" placeholder="예: 인천 부평구 OO동" required>
+
+      <label>공종</label>
+      <select>
+        <option>보통인부·잡부</option>
+        <option>철근·형틀</option>
+        <option>조적·미장·방수</option>
+        <option>전기·설비</option>
+        <option>도장·타일</option>
+        <option>기타</option>
+      </select>
+
+      <label>일당 (원)</label>
+      <input type="text" inputmode="numeric" placeholder="예: 165000" required>
+      <div class="small">· 2026년 최저임금(시급 10,320원) 이상이어야 게시됩니다.</div>
+
+      <label>근무시간</label>
+      <input type="text" placeholder="예: 08:00~18:00 (점심 1시간)">
+
+      <label>연락처</label>
+      <input type="tel" placeholder="예: 010-XXXX-XXXX / 대표자 성함" required>
+
+      <label>기타 안내</label>
+      <textarea rows="3" placeholder="예: 당일 지급, 위험물 작업 없음 등"></textarea>
+
+      <button class="submit" type="submit">공고 게시 요청 (예시)</button>
+      <div class="small" style="margin-top:8px;">
+        · 예시 화면이므로 실제 게시·전송은 이루어지지 않습니다.
+      </div>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <div class="biz">상호 : 한서솔루션 (개인사업자)</div>
+  <div>사업자등록번호 : 122-32-89965</div>
+  <div>직업정보제공사업 신고 준비 중 (중부지방고용노동청 접수 예정 · 신고번호 발급 후 기재)</div>
+  <div style="margin-top:6px;">본 서비스는 「직업안정법」에 따라 구인·구직 정보를 제공하는 직업정보제공사업의 웹 매체입니다. 채용 알선·중개·수수료 수취는 하지 않습니다.</div>
+  <div class="links">
+    <button onclick="openModal('modal-law')">직업안정법 준수 안내</button>
+    <button onclick="openModal('modal-privacy')">개인정보 처리방침</button>
+  </div>
+</footer>
+
+<!-- ── 모달: 직업안정법 준수 안내 ── -->
+<div class="modal-back" id="modal-law" onclick="backClick(event,'modal-law')">
+  <div class="modal">
+    <h3>⚖️ 직업안정법 준수 안내</h3>
+    <p>인천건설일당은 「직업안정법」 제23조·제25조 및 같은 법 시행령 제28조를 준수하여 운영됩니다.</p>
+    <h4>1. 구인자 신원·사업자 확인 후 게시</h4>
+    <p>모든 구인 공고는 게시 전에 구인자의 사업자등록증(또는 사업자등록번호)을 확인한 후 게시합니다. 확인이 완료되지 않은 공고는 올라가지 않습니다.</p>
+    <h4>2. 최저임금법 위반 공고 금지</h4>
+    <p>최저임금 미만의 임금을 적은 공고, 임금 지급 조건을 명시하지 않은 공고는 게시하지 않습니다. 게시 후 적발 시 즉시 삭제합니다.</p>
+    <h4>3. 체불사업주 명단 확인 안내</h4>
+    <p>고용노동부가 공개하는 「임금체불사업주 명단」에 등재된 사업장의 공고는 게시하지 않습니다. 지원하시기 전 <b>고용노동부 고용노동정보센터(wonil.moel.go.kr)</b>에서 해당 사업장을 확인하실 수 있습니다.</p>
+    <h4>4. 불법업소 게시 금지</h4>
+    <p>성매매처벌법 등 관련 법령에 위반되는 업소·업무의 구인 공고는 절대 게시하지 않으며, 발견 시 즉시 삭제하고 관할 기관에 신고합니다.</p>
+    <h4>5. 허위·과장 문구 금지</h4>
+    <p>허위 공고, 과장 문구, 그리고 직업안정법 시행령 제28조 제3호에 따라 채용알선·중개 업무로 오인되게 하는 표현(예: 취업상담, 취업추천, 취업지원 등)은 사용하지 않습니다. 본 매체는 정보 제공 전용입니다.</p>
+    <button class="close" onclick="closeModal('modal-law')">닫기</button>
+  </div>
+</div>
+
+<!-- ── 모달: 개인정보 처리방침 ── -->
+<div class="modal-back" id="modal-privacy" onclick="backClick(event,'modal-privacy')">
+  <div class="modal">
+    <h3>🔒 개인정보 처리방침</h3>
+    <h4>1. 수집하는 개인정보</h4>
+    <p>구직 등록: 성함(희망 호칭), 전화번호, 가능 공종, 희망 지역, 특이사항<br>구인 공고: 상호·현장명, 사업자등록번호, 현장 위치, 공종, 일당, 근무시간, 연락처</p>
+    <h4>2. 주민등록번호 수집 절대 금지</h4>
+    <p><b>주민등록번호는 어떠한 경우에도 수집하지 않으며, 입력 항목 자체를 두지 않습니다.</b> 공고·등록 내용에 주민등록번호가 포함되어 있으면 삭제 후 게시합니다. 주민등록번호를 요구하는 공고·문자·전화는 사기일 수 있으니 응하지 마세요.</p>
+    <h4>3. 이용 목적과 보유 기간</h4>
+    <p>수집한 정보는 구인·구직 정보 게시 목적으로만 이용하며, 게시 철회 또는 등록 만료 시 지체 없이 파기합니다. 그 외 목적(영업홍보, 제3자 제공 등)에는 사용하지 않습니다.</p>
+    <h4>4. 이용자의 권리</h4>
+    <p>게시 중인 자신의 정보에 대해 열람·정정·삭제를 요청할 수 있으며, 아래 연락처로 요청하면 신속히 처리합니다.</p>
+    <h4>5. 문의</h4>
+    <p>상호 : 한서솔루션 &nbsp;|&nbsp; 사업자등록번호 : 122-32-89965<br>문의 : 인천건설일당 운영자 (웹앱 하단 게시 연락처)</p>
+    <button class="close" onclick="closeModal('modal-privacy')">닫기</button>
+  </div>
+</div>
+
+<script>
+/* ── 예시 데이터 (정식 오픈 시 실제 공고로 교체) ── */
+const REGIONS = ["전체","서해구/석남·청라","계양구","부평구","남동구","연수구/송도","미추홀구","중구·동구","검단구"];
+const TYPES = ["전체","보통인부·잡부","철근·형틀","조적·미장·방수","전기·설비","도장·타일","기타"];
+let selRegion = "전체", selType = "전체";
+
+const DEMO = [
+  {title:"부평 OO상가 신축 현장", region:"부평구", type:"보통인부·잡부",
+   pay:"일 150,000~165,000원", time:"08:00~18:00 (점심 1시간)",
+   contact:"예시 연락처 010-1234-5678", note:"당일 지급, 안전화 착용자 우대"},
+  {title:"계양 백석동 아파트 형틀 공사", region:"계양구", type:"철근·형틀",
+   pay:"일 200,000~220,000원", time:"07:30~18:00",
+   contact:"예시 연락처 010-2345-6789", note:"형틀 경력자 우대, 2주 이상 가능자"},
+  {title:"청라 국제도시 역세권 미장 공사", region:"서해구/석남·청라", type:"조적·미장·방수",
+   pay:"일 180,000~200,000원", time:"08:00~18:30",
+   contact:"예시 연락처 010-3456-7890", note:"미장 경력 1년 이상"},
+  {title:"송도 D-4 상가 전기 공사", region:"연수구/송도", type:"전기·설비",
+   pay:"일 185,000~210,000원", time:"08:30~18:00",
+   contact:"예시 연락처 010-4567-8901", note:"전기기능사 우대, 세금계산서 가능"},
+  {title:"검단 신도시 타일·도장 공사", region:"검단구", type:"도장·타일",
+   pay:"일 170,000~190,000원", time:"08:00~18:00",
+   contact:"예시 연락처 010-5678-9012", note:"초보 가능, 잡부 병행"},
+];
+
+/* ── 칩 렌더링 ── */
+function chipHTML(list, sel, kind){
+  return list.map(v =>
+    `<button class="${v===sel?'on':''}" onclick="pick('${kind}','${v}')">${v}</button>`
+  ).join("");
+}
+function pick(kind, v){
+  if(kind==='r') selRegion = v; else selType = v;
+  drawChips(); render();
+}
+function drawChips(){
+  document.getElementById('region-chips').innerHTML = chipHTML(REGIONS, selRegion, 'r');
+  document.getElementById('type-chips').innerHTML = chipHTML(TYPES, selType, 't');
+}
+
+/* ── 카드 렌더링 ── */
+function render(){
+  const q = document.getElementById('q').value.trim();
+  const list = DEMO.filter(d =>
+    (selRegion==='전체' || d.region===selRegion) &&
+    (selType==='전체' || d.type===selType) &&
+    (!q || (d.title+d.region+d.type+d.note).includes(q))
+  );
+  document.getElementById('result-count').textContent =
+    `공고 목록 (${list.length}건) — 예시 데이터`;
+  document.getElementById('empty').style.display = list.length ? 'none':'block';
+  document.getElementById('cards').innerHTML = list.map(d => `
+    <div class="card">
+      <div class="top">
+        <h3>${d.title}</h3>
+        <span class="badge-demo">[예시 데이터 — 정식 오픈 시 실제 공고로 교체]</span>
+      </div>
+      <div class="meta">📍 ${d.region} &nbsp;·&nbsp; 🏗️ ${d.type}</div>
+      <div class="pay">💰 ${d.pay}</div>
+      <div class="meta">⏰ ${d.time}</div>
+      <div class="meta">📝 ${d.note}</div>
+      <div class="btn-row">
+        <button class="btn-call" onclick="alert('예시 화면입니다. 실제 연락처는 정식 오픈 시 공고에 표시됩니다.')">📞 전화 걸기</button>
+        <button class="btn-ghost" onclick="alert('예시 화면입니다. 실제 지원 접수는 정식 오픈 후 제공됩니다.')">지원 문의</button>
+      </div>
+      <div class="small" style="margin-top:6px;color:var(--text-sub);font-size:13px;">
+        · 연락처·지원 버튼은 가상 예시입니다.
+      </div>
+    </div>
+  `).join('');
+}
+
+/* ── 탭 전환 ── */
+function showTab(id){
+  ['jobs','worker','post'].forEach(t=>{
+    document.getElementById('tab-'+t).classList.toggle('active', t===id);
+    document.getElementById('sec-'+t).classList.toggle('active', t===id);
+  });
+  window.scrollTo(0,0);
+}
+
+/* ── 모달 ── */
+function openModal(id){ document.getElementById(id).classList.add('open'); }
+function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+function backClick(e,id){ if(e.target.classList.contains('modal-back')) closeModal(id); }
+
+/* ── 폼 제출(예시) ── */
+function demoSubmit(name){
+  alert('예시 화면입니다. "'+name+'" 실제 접수는 정식 오픈 후 제공됩니다.');
+  return false;
+}
+
+drawChips(); render();
+</script>
+</body>
+</html>
