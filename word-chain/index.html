@@ -837,7 +837,8 @@
       <ul>
         <li>English를 누르면 초등 영단어 <b>380개</b>로 영어 끝말잇기!</li>
         <li>모든 단어에 <b>뜻풀이</b>가 함께 나와요.</li>
-        <li>영어는 <b>원어민 발음</b>(en-US)으로 읽어 줘요.</li>
+        <li>영어는 <b>원어민 발음</b>으로 읽어 줘요. 폰에 영어 음성이 없으면 <b>사전 발음 오디오</b>로 대신 들려드려요.</li>
+        <li>발음이 안 들리면 말풍선을 한 번 콕 눌러 보세요.</li>
       </ul>
     </div>
 
@@ -1317,38 +1318,284 @@ function detectSpeechLang(text) {
   const hangul = (t.match(/[가-힣]/g) || []).length;
   return latin > 0 && hangul === 0 ? "en-US" : "ko-KR";
 }
-/* speak(단어, 강제읽기, 언어) — 언어를 안 넘기면 알파벳 여부로 자동 판별 */
-function speak(text, force, lang) {
-  if (!text) return;
-  if (!ttsOn && !force) return;
+/* ---------- 4-B. 영어 발음 폴백 ----------
+   국내 안드로이드 기기는 en-US TTS 음성이 꺼져 있거나 아예 없어서
+   speechSynthesis가 영단어를 무음으로 넘기는 일이 잦다.
+   (1) 기기 영어 음성이 있고 실제로 소리가 나면 TTS로 읽고,
+   (2) 음성이 없거나 무음·오류면 사전의 원어민 발음 MP3를 new Audio()로 재생한다.
+   1차 폴백 dictionaryapi.dev → 2차 폴백 dict.youdao.com(미국식) → 마지막으로 기기 영어 음성. */
+const EN_CACHE_KEY = "wc_enaudio_v1";        // { 단어: mp3주소 } — 두 번째부터 즉시 재생
+const EN_METHOD_KEY = "wc_enaudio_method";   // 이 기기에서 실제로 소리가 난 곳 (dict|youdao)
+const FORCE_EN_AUDIO = /(?:\?|&)enaudio=1/.test(location.search); // ?enaudio=1 로 폴백 강제(발음 확인용)
+let enCache = {};
+try { enCache = JSON.parse(lsGet(EN_CACHE_KEY) || "{}") || {}; } catch (e) { enCache = {}; }
+function saveEnCache() {
   try {
-    if (!window.speechSynthesis || typeof SpeechSynthesisUtterance !== "function") return;
-    window.speechSynthesis.cancel();
-    const lng = lang || detectSpeechLang(text);
-    const u = new SpeechSynthesisUtterance(String(text));
-    u.lang = lng;
-    if (lng === "en-US") {
-      u.rate = 0.88;   // 원어민 발음은 조금 천천히
-      u.pitch = 1.0;
-      const ev = enVoice();
-      if (ev) u.voice = ev;
-    } else {
-      u.rate = 0.92;
-      u.pitch = 1.15;
-      const v = koVoice();
-      if (v) u.voice = v;
-    }
-    window.speechSynthesis.speak(u);
+    const keys = Object.keys(enCache);
+    if (keys.length > 260) keys.slice(0, keys.length - 260).forEach(k => { delete enCache[k]; });
+    lsSet(EN_CACHE_KEY, JSON.stringify(enCache));
   } catch (e) {}
 }
+let enAudioEl = null;
+let enAudioSeq = 0;          // 새 단어가 나오면 앞선 재생 시도는 버린다
+let koSeq = 0;
+/* 발화 하나의 진행 상태 — 끝나면 promise가 풀려서 '다 읽은 뒤'에 다음 동작을 할 수 있다 */
+let currentSpeech = null;
+function newSpeechRun() {
+  if (currentSpeech) currentSpeech.settle("cut");
+  const run = { settled: false, guard: null };
+  run.promise = new Promise(resolve => { run._resolve = resolve; });
+  run.settle = (why) => {
+    if (run.settled) return;
+    run.settled = true;
+    if (run.guard) { clearTimeout(run.guard); run.guard = null; }
+    if (currentSpeech === run) currentSpeech = null;
+    try { run._resolve(why || "done"); } catch (e) {}
+  };
+  run.guard = setTimeout(() => run.settle("timeout"), 3000);   // 안전장치: 3초
+  currentSpeech = run;
+  return run;
+}
+/* 발화가 끝난 뒤(그 사이 새 발화가 시작되면 그 발화가 끝난 뒤) 여유(gap)를 두고 다음 동작 실행 */
+function afterSpeech(promise, gap, fn) {
+  let called = false;
+  let tries = 0;
+  let safety = null;
+  const go = () => {
+    if (called) return;
+    called = true;
+    if (safety) clearTimeout(safety);
+    fn();
+  };
+  safety = setTimeout(go, ttsOn ? 7000 : 900);   // 안전장치
+  const g = ttsOn ? (gap || 300) : 380;
+  const step = () => {
+    if (called) return;
+    if (++tries > 6) return go();
+    if (currentSpeech) { currentSpeech.promise.then(() => setTimeout(step, g)); return; }
+    setTimeout(() => { if (currentSpeech) step(); else go(); }, g);
+  };
+  try { promise.then(() => setTimeout(step, g)); } catch (e) { setTimeout(step, g); }
+}
+let enAudioMode = lsGet("wc_enaudio_ok") === "1";   // 이 기기에서는 오디오 폴백이 확실
+const audioLog = [];
+function aLog(msg) {
+  try {
+    audioLog.push(new Date().toISOString().slice(11, 19) + " " + msg);
+    if (audioLog.length > 60) audioLog.shift();
+  } catch (e) {}
+}
+try { window.__wcAudioLog = () => audioLog.slice(); } catch (e) {}
+try { window.addEventListener("error", (e) => aLog("JS 오류: " + ((e && e.message) || ""))); } catch (e) {}
+
+function dictAudioEndpoint(word) { return "https://api.dictionaryapi.dev/api/v2/entries/en/" + encodeURIComponent(word); }
+function youdaoAudioUrl(word) { return "https://dict.youdao.com/dictvoice?audio=" + encodeURIComponent(word) + "&type=2"; }
+/* 1차 폴백: 사전 API에서 원어민 발음 mp3 주소를 얻는다 (CORS 허용, 실패해도 게임은 그대로) */
+function enAudioUrlFromDict(word) {
+  return new Promise(resolve => {
+    let done = false;
+    const finish = (url) => { if (done) return; done = true; resolve(url || ""); };
+    const guard = setTimeout(() => finish(""), 2200);
+    try {
+      if (!window.fetch) { clearTimeout(guard); return finish(""); }
+      fetch(dictAudioEndpoint(word))
+        .then(r => { aLog("dictionaryapi " + r.status + " " + word); return r.ok ? r.json() : null; })
+        .then(j => {
+          clearTimeout(guard);
+          const list = [];
+          (Array.isArray(j) ? j : []).forEach(entry => {
+            ((entry && entry.phonetics) || []).forEach(p => { if (p && p.audio) list.push(p.audio); });
+          });
+          const us = list.find(u => /-us\.mp3/i.test(u)) || list.find(u => /(?:^|[/_-])us[_.-]/i.test(u));
+          finish(us || list[0] || "");
+        })
+        .catch(() => { clearTimeout(guard); finish(""); });
+    } catch (e) { clearTimeout(guard); finish(""); }
+  });
+}
+/* mp3 재생 시도 — 시작되면 true, 오류·차단·시간초과면 false */
+function tryPlayAudio(url, token) {
+  return new Promise(resolve => {
+    if (!url) return resolve(false);
+    if (token !== undefined && token !== enAudioSeq) return resolve(false);
+    let settled = false;
+    const finish = (ok, why) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(guard);
+      aLog((ok ? "played " : "failed ") + url + (why ? " (" + why + ")" : ""));
+      resolve(ok);
+    };
+    const guard = setTimeout(() => finish(false, "시간초과"), 5000);
+    try {
+      const a = new Audio(url);
+      a.preload = "auto";
+      enAudioEl = a;
+      a.onerror = () => finish(false, "audio error");
+      const p = a.play();
+      if (p && typeof p.then === "function") {
+        p.then(() => finish(true)).catch(err => finish(false, (err && err.name) || "play 거부"));
+      } else { finish(true); }
+    } catch (e) { finish(false, "new Audio 실패"); }
+  });
+}
+/* 단어 하나를 오디오로 들려준다. 성공하면 이 기기의 기본 방식을 기억한다. */
+async function playEnAudio(word, token, run) {
+  const key = String(word || "").toLowerCase().replace(/[^a-z' -]/g, "").trim();
+  if (!key) return false;
+  const my = token === undefined ? ++enAudioSeq : token;
+  const onPlayed = () => {
+    if (run && enAudioEl) {
+      enAudioEl.onended = () => run.settle("audio-end");
+      enAudioEl.onerror = () => run.settle("audio-error");
+    }
+    enAudioWorked();
+  };
+  // 캐시된 mp3 먼저
+  if (enCache[key]) {
+    if (await tryPlayAudio(enCache[key], my)) { onPlayed(); return true; }
+    delete enCache[key]; saveEnCache();
+  }
+  if (my !== enAudioSeq) return false;
+  const order = lsGet(EN_METHOD_KEY) === "youdao" ? ["youdao", "dict"] : ["dict", "youdao"];
+  for (const src of order) {
+    if (my !== enAudioSeq) return false;
+    let url = "";
+    if (src === "dict") url = await enAudioUrlFromDict(key);
+    else { aLog("youdao " + key); url = youdaoAudioUrl(key); }
+    if (my !== enAudioSeq) return false;
+    if (!url) continue;
+    if (await tryPlayAudio(url, my)) {
+      enCache[key] = url; saveEnCache();
+      lsSet(EN_METHOD_KEY, src);
+      onPlayed();
+      return true;
+    }
+  }
+  return false;
+}
+function enAudioWorked() {
+  if (enAudioMode) return;
+  enAudioMode = true;
+  lsSet("wc_enaudio_ok", "1");
+  aLog("이 기기는 사전 발음 오디오로 영어를 읽습니다");
+}
+/* 영어 읽기: 기기 음성 → (무음/오류) 사전 발음 → (둘 다 실패) 기기 기본 음성 */
+function speakEnglish(text, run) {
+  const w = String(text).trim();
+  if (!w) { if (run) run.settle("empty"); return; }
+  const synth = window.speechSynthesis;
+  const canTTS = !!synth && typeof SpeechSynthesisUtterance === "function";
+  const ev = canTTS ? enVoice() : null;
+  if (ev && canTTS && !enAudioMode && !FORCE_EN_AUDIO) {
+    const my = ++enAudioSeq;
+    try { synth.cancel(); } catch (e) {}
+    // 안드로이드 크롬은 cancel() 직후 speak()를 삼키므로 40ms 뒤 resume() 후 재생
+    setTimeout(() => {
+      if (my !== enAudioSeq) { if (run) run.settle("cut"); return; }
+      try { if (synth.paused) synth.resume(); } catch (e) {}
+      const u = new SpeechSynthesisUtterance(w);
+      u.lang = "en-US";
+      u.rate = 0.88;   // 원어민 발음은 조금 천천히
+      u.pitch = 1.0;
+      u.voice = ev;
+      let started = false, fell = false, startedAt = 0;
+      const fallback = (why) => {
+        if (fell) return;
+        fell = true;
+        aLog("en 음성 실패(" + why + ") → 사전 발음으로 전환");
+        try { synth.cancel(); } catch (e) {}
+        playEnAudio(w, undefined, run);
+      };
+      const guard = setTimeout(() => { if (!started) fallback("시작되지 않음"); }, 850);
+      u.onstart = () => { started = true; startedAt = Date.now(); clearTimeout(guard); };
+      u.onend = () => {
+        clearTimeout(guard);
+        if (!started) return fallback("끝났는데 시작 없음");
+        if (w.length > 2 && Date.now() - startedAt < 120) return fallback("너무 짧게 끝남");
+        if (run) run.settle("tts-end");
+      };
+      u.onerror = (e) => { clearTimeout(guard); fallback("오류 " + ((e && e.error) || "")); };
+      try { synth.speak(u); } catch (e) { clearTimeout(guard); fallback("speak 예외"); }
+    }, 40);
+    return;
+  }
+  // 기기 영어 음성이 없거나, 이미 이 기기에서는 폴백 오디오가 확실한 경우
+  const my = ++enAudioSeq;
+  playEnAudio(w, my, run).then(ok => {
+    if (ok || my !== enAudioSeq || !canTTS) {
+      if (!ok && my === enAudioSeq && run) run.settle("no-audio");
+      return;
+    }
+    // 마지막 수단: 기기 기본 영어 음성
+    aLog("사전 발음 실패 → 기기 기본 음성");
+    try {
+      synth.cancel();
+      const u = new SpeechSynthesisUtterance(w);
+      u.lang = "en-US";
+      u.rate = 0.88;
+      if (ev) u.voice = ev;
+      const later = ++koSeq;
+      u.onend = () => { if (run) run.settle("tts-fallback-end"); };
+      u.onerror = () => { if (run) run.settle("tts-fallback-error"); };
+      setTimeout(() => { if (later === koSeq) { try { if (synth.paused) synth.resume(); } catch (e) {} try { synth.speak(u); } catch (e) { if (run) run.settle("throw"); } } }, 40);
+    } catch (e) { if (run) run.settle("throw"); }
+  });
+}
+/* speak(단어, 강제읽기, 언어) — 언어를 안 넘기면 알파벳 여부로 자동 판별
+   돌려주는 promise는 이 발화가 끝나거나(다음 발화·정지로) 중단되면 풀린다. */
+function speak(text, force, lang) {
+  if (!text) return Promise.resolve("empty");
+  if (!ttsOn && !force) return Promise.resolve("off");
+  const lng = lang || detectSpeechLang(text);
+  const run = newSpeechRun();
+  try {
+    if (lng === "en-US") { speakEnglish(String(text), run); return run.promise; }
+    const synth = window.speechSynthesis;
+    if (!synth || typeof SpeechSynthesisUtterance !== "function") { run.settle("no-tts"); return run.promise; }
+    synth.cancel();
+    const u = new SpeechSynthesisUtterance(String(text));
+    u.lang = lng;
+    u.rate = 0.92;
+    u.pitch = 1.15;
+    const v = koVoice();
+    if (v) u.voice = v;
+    u.onend = () => run.settle("tts-end");
+    u.onerror = () => run.settle("tts-error");
+    // cancel() 직후 speak()가 씹히는 안드로이드 크롬 대응: 40ms 뒤 resume() 후 재생
+    const my = ++koSeq;
+    setTimeout(() => {
+      if (my !== koSeq) { run.settle("cut"); return; }
+      try { if (synth.paused) synth.resume(); } catch (e) {}
+      try { synth.speak(u); } catch (e) { run.settle("throw"); }
+    }, 40);
+  } catch (e) { run.settle("throw"); }
+  return run.promise;
+}
 function stopSpeech() {
+  koSeq++;
+  enAudioSeq++;
+  if (currentSpeech) currentSpeech.settle("stop");
   try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+  try { if (enAudioEl) { enAudioEl.pause(); enAudioEl.currentTime = 0; } } catch (e) {}
+  enAudioEl = null;
 }
 /* 사용자가 말풍선·단어 카드를 직접 눌렀을 때: 음성 설정과 상관없이 다시 읽어 준다 */
 function replayWord(word) {
   if (!word) return;
   stopSpeech();
   speak(word, true);
+}
+/* 지금 읽고 있는 발음은 끊지 않고, 그것이 끝난 뒤에 알림을 읽어 준다 (미션 성공 등) */
+function speakAfterCurrent(text, gap) {
+  if (!ttsOn) return;
+  let tries = 0;
+  const step = () => {
+    if (++tries > 5) return;
+    if (currentSpeech) { currentSpeech.promise.then(() => setTimeout(step, gap || 280)); return; }
+    setTimeout(() => { if (!currentSpeech) speak(text); }, gap || 280);
+  };
+  setTimeout(step, gap || 280);
 }
 
 /* ---------- 5. 폭죽(컨페티) ---------- */
@@ -1498,7 +1745,7 @@ function awardSticker(m) {
   appendToast("🎁 미션 성공! 스티커 " + m.sticker + " 를 받았어요!", "soft");
   sfx.stamp();
   fireConfetti(70, { fromCenter: true });
-  speak("미션 성공! 스티커를 받았어");
+  speakAfterCurrent("미션 성공! 스티커를 받았어");
 }
 
 function checkMissions() {
@@ -2150,7 +2397,7 @@ function submitWord() {
   }
 
   sfx.correct();
-  speak(raw);
+  const mySpeech = speak(raw);
   setFeedback("좋아요! '" + raw + "' 잘 이었어요 👍", true);
 
   if (state.mode === "duel") {
@@ -2199,16 +2446,18 @@ function submitWord() {
   updateHeaderStats();
   renderModes();
 
-  // 스테이지 클리어 판정
+  // 스테이지 클리어 판정 (내 단어 발음이 끝난 뒤에)
   if (state.mode === "stage" && state.stageTurns >= 5) {
-    setTimeout(clearStage, 380);
+    afterSpeech(mySpeech, 280, clearStage);
     return;
   }
 
-  // AI 차례
-  setTimeout(() => {
+  // AI 차례 — 내 단어 발음이 완전히 끝나고 잠깐 쉬었다가 이어 간다
+  // (발음이 중간에 끊겨 상대 단어가 겹치는 문제 방지 / 읽어주기가 꺼져 있으면 바로 응답)
+  afterSpeech(mySpeech, 320, () => {
     if (state.over) return;
     if (state.mode === "duel" || state.mode === "multi") return;
+    if (state.currentWord !== raw) return;   // 그 사이 새 판·다른 단어로 넘어갔으면 양보
     const reply = pickAiReply(lastCharOf(state.currentWord));
     if (!reply) {
       if (state.mode === "stage") {
@@ -2240,7 +2489,7 @@ function submitWord() {
     renderStages();
     speak(rw);
     renderModes();
-  }, 260);
+  });
 }
 
 function clearStage() {
@@ -3643,6 +3892,10 @@ function setLang(lang) {
   renderMissions();
   updateMissionStrip();
   sfx.pop();
+  // 영어 모드로 바꾸면 시작 단어를 한 번 들려줘 발음이 되는지 바로 알 수 있게 한다
+  if (lang === "en") {
+    setTimeout(() => { if (state.lang === "en" && state.currentWord) speak(state.currentWord); }, 320);
+  }
 }
 
 document.querySelectorAll(".lang-btn").forEach(btn => {
