@@ -112,6 +112,10 @@
   }
   .char-bar-wrap { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
   .char-tools { display: flex; gap: 4px; flex-shrink: 0; padding-bottom: 1px; }
+  .char-tools::before {
+    content: ""; width: 1px; align-self: stretch;
+    background: var(--border); margin-right: 1px;
+  }
   .char-bar {
     display: flex; gap: 6px; overflow-x: auto; padding-bottom: 1px;
     scrollbar-width: none; flex-shrink: 0; flex: 1; min-width: 0;
@@ -663,8 +667,11 @@
     .title { font-size: 15.5px; }
     .sub { max-width: 132px; font-size: 10.5px; }
     .mode-btn { font-size: 11px; }
-    .char-pill { font-size: 10.5px; padding: 4px 8px; }
+    .char-pill { font-size: 10.5px; padding: 4px 7px; }
     .char-pill .lock { font-size: 8px; margin-left: 1px; }
+    .char-bar { gap: 5px; }
+    .char-tools { gap: 3px; }
+    .char-tools .icon-btn { width: 25px; height: 25px; font-size: 12px; }
   }
 
   /* 지인 선물 코드 */
