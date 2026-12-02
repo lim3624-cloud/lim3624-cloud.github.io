@@ -1347,8 +1347,8 @@ function applyCharacterTheme() {
   document.documentElement.style.setProperty("--accent", activeChar.accent);
   if (!isDark) document.documentElement.style.setProperty("--accent-soft", activeChar.soft);
   $("charAvatar").firstChild.textContent = activeChar.emoji;
-  $("charTitle").textContent = activeChar.name + (isEn() ? "랑 영어 끝말잇기" : "랑 끝말잇기");
-  $("charSub").textContent = isEn() ? "A부터 Z까지, 영어 단어로 이어 봐요!" : activeChar.sub;
+  $("charTitle").textContent = isEn() ? "영어 끝말잇기" : (activeChar.name + "랑 끝말잇기");
+  $("charSub").textContent = isEn() ? (activeChar.name + "와 A부터 Z까지!") : activeChar.sub;
   document.title = activeChar.name + (isEn() ? "랑 영어 끝말잇기" : "랑 끝말잇기");
   renderCharBar();
   renderProfile();
