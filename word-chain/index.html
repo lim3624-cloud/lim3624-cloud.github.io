@@ -2007,6 +2007,13 @@ function startGame() {
 }
 
 function lastCharOf(w) { return w ? w[w.length - 1] : ""; }
+/* 받침 여부로 목적격 조사를 골라 '표범을', '기차를'처럼 자연스럽게 */
+function objectParticle(word) {
+  const ch = word ? word[word.length - 1] : "";
+  const code = ch.charCodeAt(0);
+  if (code >= 0xAC00 && code <= 0xD7A3) return (code - 0xAC00) % 28 ? "을" : "를";
+  return "을(를)";
+}
 
 function wordsForChar(ch) {
   const cands = startsFor(ch);
@@ -2660,7 +2667,7 @@ function multiApplySnapshot(msg) {
   if (msg.word && msg.word !== prev) speak(msg.word);
   if (multi.last && multi.last.word) {
     if (multi.last.by === multiMyRole()) setFeedback("좋아요! '" + multi.last.word + "' 잘 이었어요 👍", true);
-    else setFeedback("친구가 '" + multi.last.word + "'를 냈어요! 이어 보세요", true);
+    else setFeedback("친구가 '" + multi.last.word + "'" + objectParticle(multi.last.word) + " 냈어요! 이어 보세요", true);
   } else if (multi.over) {
     setFeedback("한 판이 끝났어요. '새 게임'으로 또 할 수 있어요!", true);
   } else {
@@ -2772,7 +2779,7 @@ function multiHostHandleWord(raw, by) {
     setFeedback("좋아요! '" + clean + "' 잘 이었어요 👍", true);
   } else {
     sfx.pop();
-    setFeedback("친구가 '" + clean + "'를 냈어요! 이어 보세요", true);
+    setFeedback("친구가 '" + clean + "'" + objectParticle(clean) + " 냈어요! 이어 보세요", true);
   }
   speak(clean);
   multiBroadcastState();
