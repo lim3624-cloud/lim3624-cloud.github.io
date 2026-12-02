@@ -118,12 +118,14 @@
   .panel.active { display: flex; }
 
   /* mode switch */
-  .mode-bar { display: grid; grid-template-columns: 1fr 1fr 1.15fr; gap: 5px; flex-shrink: 0; }
+  .mode-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; flex-shrink: 0; }
   .mode-btn {
     border: 1.5px solid var(--border); background: var(--card); color: var(--muted);
-    border-radius: 12px; padding: 7px 2px; font-size: 12px; font-weight: 800;
-    cursor: pointer; white-space: nowrap;
+    border-radius: 12px; padding: 7px 1px; font-size: 11.5px; font-weight: 800;
+    cursor: pointer; white-space: nowrap; min-width: 0;
+    overflow: hidden; text-overflow: ellipsis;
   }
+  .mode-btn.multi-btn { color: #2E7D6B; }
   .mode-btn.active { border-color: var(--mint); background: var(--mint-soft); color: var(--text); }
 
   /* language switch */
@@ -175,6 +177,78 @@
   select.p2-select {
     border: 1px solid var(--border); background: var(--card); color: var(--text);
     border-radius: 9px; font-size: 11px; padding: 3px 2px; font-weight: 700;
+  }
+  .duel-p .p2-label { display: none; font-size: 12.5px; white-space: nowrap; }
+  .app.multi .duel-p .p2-label { display: inline; }
+  .app.multi select.p2-select { display: none; }
+
+  /* 🌐 친구 멀티 (4자리 방 번호) */
+  .multi-strip {
+    display: none; align-items: center; gap: 6px; flex-shrink: 0;
+    background: var(--mint-soft); border: 1px solid var(--mint); border-radius: 12px;
+    padding: 5px 8px 5px 10px; font-size: 11.5px; font-weight: 800; color: var(--text);
+  }
+  .multi-strip .ms-dot {
+    width: 7px; height: 7px; border-radius: 50%; background: #3BB273; flex-shrink: 0;
+    box-shadow: 0 0 0 3px rgba(59,178,115,.18);
+  }
+  .multi-strip .ms-txt {
+    flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .ms-leave {
+    border: 1px solid var(--border); background: var(--card); color: var(--muted);
+    border-radius: 99px; font-size: 11px; font-weight: 800; padding: 3px 9px;
+    cursor: pointer; font-family: inherit; flex-shrink: 0;
+  }
+  .multi-lobby {
+    display: none; flex-shrink: 0; background: var(--card);
+    border: 1px solid var(--border); border-radius: 18px; padding: 12px;
+    box-shadow: var(--shadow);
+  }
+  .ml-title { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 15.5px; }
+  .ml-sub { font-size: 11px; color: var(--muted); margin-top: 3px; line-height: 1.45; }
+  .ml-safe { font-size: 10.5px; color: var(--muted); margin-top: 5px; line-height: 1.4; opacity: .9; }
+  .ml-choice { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .ml-big {
+    border: 1.5px solid var(--border); background: var(--bg); color: var(--text);
+    border-radius: 14px; padding: 11px 6px; cursor: pointer; font-family: inherit;
+    display: flex; flex-direction: column; gap: 2px; align-items: center;
+  }
+  .ml-big span { font-size: 22px; line-height: 1.15; }
+  .ml-big b { font-size: 13.5px; }
+  .ml-big i { font-style: normal; font-size: 10.5px; color: var(--muted); }
+  .ml-pane { display: none; margin-top: 10px; }
+  .ml-label { font-size: 11.5px; color: var(--muted); font-weight: 700; text-align: center; }
+  .room-code {
+    font-family: 'Jua', 'Pretendard', sans-serif; font-size: 40px; letter-spacing: 7px;
+    text-align: center; color: var(--accent); padding: 3px 0 1px; line-height: 1.15;
+  }
+  .ml-copy {
+    width: 100%; border: none; background: var(--mint); color: #fff; border-radius: 12px;
+    padding: 10px; font-size: 13px; font-weight: 800; cursor: pointer; font-family: inherit;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .ml-copy:disabled { opacity: .45; cursor: default; }
+  .room-input {
+    width: 100%; border: 2px solid var(--border); background: var(--bg); color: var(--text);
+    border-radius: 14px; padding: 9px 8px; font-size: 29px; font-weight: 800; letter-spacing: 9px;
+    text-align: center; outline: none; font-family: 'Jua', 'Pretendard', sans-serif;
+  }
+  .room-input:focus { border-color: var(--mint); }
+  .ml-join-go {
+    width: 100%; margin-top: 8px; border: none; background: var(--accent); color: #fff;
+    border-radius: 12px; padding: 11px; font-size: 14px; font-weight: 800;
+    cursor: pointer; font-family: inherit;
+  }
+  .ml-join-go:disabled { opacity: .55; }
+  .ml-status {
+    min-height: 15px; font-size: 11.5px; color: var(--muted); font-weight: 700;
+    text-align: center; margin-top: 7px; line-height: 1.4;
+  }
+  .ml-status.err { color: var(--danger); }
+  .ml-back {
+    width: 100%; margin-top: 6px; border: none; background: transparent; color: var(--muted);
+    font-size: 11.5px; font-weight: 800; cursor: pointer; padding: 4px; font-family: inherit;
   }
 
   .banner {
@@ -280,6 +354,8 @@
     border-radius: 15px; padding: 0 16px; font-size: 15px; font-weight: 800;
     font-family: 'Jua', 'Pretendard', sans-serif; cursor: pointer;
   }
+  .send-btn:disabled { opacity: .45; cursor: default; }
+  input[type="text"]:disabled { opacity: .6; }
   .action-row { display: flex; gap: 6px; }
   .sub-btn {
     flex: 1; border: 1px solid var(--border); background: var(--card); color: var(--text);
@@ -509,6 +585,43 @@
       <button class="mode-btn active" data-mode="free">자유 놀이</button>
       <button class="mode-btn" data-mode="stage">🏆 스테이지</button>
       <button class="mode-btn" data-mode="duel">👪 2인 대결</button>
+      <button class="mode-btn multi-btn" data-mode="multi">🌐 친구 멀티</button>
+    </div>
+
+    <div class="multi-strip" id="multiStrip">
+      <span class="ms-dot" aria-hidden="true"></span>
+      <span class="ms-txt" id="multiStripText">친구와 연결됨</span>
+      <button class="ms-leave" id="multiLeaveBtn">나가기</button>
+    </div>
+
+    <div class="multi-lobby" id="multiLobby">
+      <div class="ml-head">
+        <div class="ml-title">🌐 멀리 있는 친구와 실시간 대결</div>
+        <div class="ml-sub">같은 방 번호만 알려 주면 둘이 바로 이어요.</div>
+        <div class="ml-safe">🔒 모르는 사람과 자동으로 만나지 않아요. 채팅 없이 끝말잇기 단어만 주고받아요.</div>
+      </div>
+      <div class="ml-choice" id="mlChoice">
+        <button class="ml-big" id="mlHostBtn">
+          <span>🏠</span><b>방 만들기</b><i>4자리 번호를 만들어요</i>
+        </button>
+        <button class="ml-big" id="mlJoinBtn">
+          <span>🚪</span><b>방 들어가기</b><i>받은 번호를 넣어요</i>
+        </button>
+      </div>
+      <div class="ml-pane" id="mlHostPane">
+        <div class="ml-label">이 방 번호를 친구에게 알려 주세요</div>
+        <div class="room-code" id="roomCode" aria-live="polite">----</div>
+        <button class="ml-copy" id="mlCopyBtn" disabled>📋 방 번호 / 초대 링크 복사</button>
+        <div class="ml-status" id="mlHostStatus"></div>
+        <button class="ml-back" data-ml-back>← 처음으로</button>
+      </div>
+      <div class="ml-pane" id="mlJoinPane">
+        <div class="ml-label">친구에게 받은 4자리 방 번호</div>
+        <input class="room-input" id="roomInput" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="4829" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="4자리 방 번호" />
+        <button class="ml-join-go" id="mlJoinGo">입장하기</button>
+        <div class="ml-status" id="mlJoinStatus"></div>
+        <button class="ml-back" data-ml-back>← 처음으로</button>
+      </div>
     </div>
 
     <div class="stage-strip" id="stageStrip"></div>
@@ -522,6 +635,7 @@
           <option value="엄마">엄마</option>
           <option value="아빠">아빠</option>
         </select>
+        <b class="p2-label">친구</b>
         <i id="p2Score">0</i>
       </div>
     </div>
@@ -1316,7 +1430,7 @@ function checkMissions() {
 
 /* ---------- 8. 게임 상태 ---------- */
 const state = {
-  mode: "free",        // free | stage | duel
+  mode: "free",        // free | stage | duel | multi
   lang: lsGet("wc_lang") === "en" ? "en" : "ko",   // ko | en
   stageId: null,
   used: new Set(),
@@ -1417,10 +1531,10 @@ function renderStages() {
 
 function renderModes() {
   $("stageStrip").classList.toggle("show", state.mode === "stage");
-  $("duelBar").classList.toggle("show", state.mode === "duel");
+  $("duelBar").classList.toggle("show", state.mode === "duel" || state.mode === "multi");
   $("scoreChip").style.display = state.mode === "stage" ? "block" : "none";
-  $("giveupBtn").classList.toggle("show", state.mode === "duel");
-  $("comboLabel").textContent = state.mode === "duel" ? "이번 연속" : "연속 성공";
+  $("giveupBtn").classList.toggle("show", state.mode === "duel" || state.mode === "multi");
+  $("comboLabel").textContent = (state.mode === "duel" || state.mode === "multi") ? "이번 연속" : "연속 성공";
   if (state.mode === "stage" && state.stageId) {
     const st = STAGE_MAP[state.stageId];
     wordInput.placeholder = isEn() ? (st.emoji + " " + stageName(st) + " word!") : (st.emoji + " " + st.name + " 단어를 입력!");
@@ -1428,11 +1542,14 @@ function renderModes() {
     wordInput.placeholder = isEn()
       ? (state.turn === 1 ? "My turn! Type a word" : state.p2Name + "'s turn! Type a word")
       : ((state.turn === 1 ? "내" : state.p2Name) + " 차례! 단어를 입력");
+  } else if (state.mode === "multi") {
+    wordInput.placeholder = isEn() ? "Friend match! Type a word" : "친구와 대결 중!";
   } else {
     wordInput.placeholder = isEn() ? "Type an English word" : "단어를 입력하세요";
   }
   renderStages();
   renderDuel();
+  renderMulti();
 }
 
 function setModeButtons() {
@@ -1470,6 +1587,8 @@ function updateNextBanner() {
   }
   if (state.mode === "duel") {
     $("dueumNote").textContent = (state.turn === 1 ? "내" : state.p2Name) + " 차례예요!";
+  } else if (state.mode === "multi") {
+    $("dueumNote").textContent = !multi.connected ? "친구를 기다리는 중이에요" : multi.over ? "한 판이 끝났어요" : (multiMyTurn() ? "내 차례예요!" : "친구 차례예요!");
   }
 }
 
@@ -1492,15 +1611,24 @@ function appendBubble(kind, word, meaning, isGuess) {
   scrollChat();
 }
 
+/* 멀티 대결: 말풍선 주인(host/guest)을 내 화면 기준(나/친구)으로 바꿔 그린다 */
+function multiLocalKind(kind) {
+  if (kind !== "host" && kind !== "guest") return kind;
+  const mine = (multi && multi.role === "guest") ? "guest" : "host";
+  return kind === mine ? "me" : "p2";
+}
+
 function paintBubble(item) {
-  const kind = item.kind, word = item.word, meaning = item.meaning, isGuess = item.guess;
+  const word = item.word, meaning = item.meaning, isGuess = item.guess;
+  const kind = multiLocalKind(item.kind);
   const div = document.createElement("div");
   const cls = (kind === "p1" || kind === "me") ? "me" : kind === "p2" ? "p2" : "ai";
   div.className = "msg " + cls;
-  if (state.mode === "duel") {
+  if (state.mode === "duel" || state.mode === "multi") {
     const tag = document.createElement("div");
     tag.className = "name-tag";
-    tag.textContent = kind === "p1" ? "😊 나" : kind === "p2" ? "💛 " + state.p2Name : "";
+    const p2name = state.mode === "multi" ? "친구" : state.p2Name;
+    tag.textContent = (kind === "p1" || kind === "me") ? "😊 나" : kind === "p2" ? "💛 " + p2name : "";
     if (tag.textContent) div.appendChild(tag);
   }
   const b = document.createElement("div");
@@ -1754,6 +1882,7 @@ function pickEnStarter() {
 }
 
 function startGame() {
+  if (state.mode === "multi") { renderModes(); return; }
   hideModal();
   stopSpeech();
   chatBox.innerHTML = "";
@@ -1844,6 +1973,7 @@ function normalizeTyped(raw) {
 }
 
 function submitWord() {
+  if (state.mode === "multi") { multiSubmit(); return; }
   if (state.over) return;
   const raw = normalizeTyped(wordInput.value);
   clearFeedback();
@@ -1984,6 +2114,7 @@ function submitWord() {
   // AI 차례
   setTimeout(() => {
     if (state.over) return;
+    if (state.mode === "duel" || state.mode === "multi") return;
     const reply = pickAiReply(lastCharOf(state.currentWord));
     if (!reply) {
       if (state.mode === "stage") {
@@ -2055,6 +2186,7 @@ function clearStage() {
 }
 
 function duelGiveUp() {
+  if (state.mode === "multi") { multiGiveUp(); return; }
   if (state.mode !== "duel" || state.over) return;
   state.over = true;
   const loser = state.turn;
@@ -2080,6 +2212,699 @@ function duelGiveUp() {
   });
   checkMissions();
   updateHeaderStats();
+}
+
+/* ---------- 10-B. 🌐 친구 멀티 대결 (4자리 방 번호 · PeerJS WebRTC) ----------
+   · 별도 서버·회원가입 없이 PeerJS 무료 시그널링으로 두 기기를 직접 연결한다.
+   · 방장(호스트)이 게임 상태를 가지고 있고, 친구(게스트)에게 매 수마다 상태를 보낸다.
+   · 주고받는 것은 끝말잇기 단어·점수·차례뿐이다. 자유 채팅·랜덤 매칭은 없다.
+----------------------------------------------------------------------------------- */
+const MULTI_PREFIX = "pickle-wc-";
+const MULTI_LIB_URL = "https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js";
+const multi = {
+  ui: "choice",          // choice | host | join
+  role: null,            // host | guest
+  peer: null,
+  conn: null,
+  code: "",
+  connected: false,
+  busy: false,
+  turn: "host",          // host | guest (방장부터 시작)
+  over: false,
+  pending: false,
+  inviteCode: "",
+  leaving: false,
+  last: null
+};
+
+function multiRandomCode() {
+  return String(1000 + Math.floor(Math.random() * 9000));
+}
+function multiInviteFromUrl() {
+  try {
+    const code = (new URLSearchParams(location.search).get("room") || "").replace(/\D/g, "").slice(0, 4);
+    return code.length === 4 ? code : "";
+  } catch (e) { return ""; }
+}
+function multiRoomLink(code) {
+  try {
+    const u = new URL(location.href);
+    u.search = "?room=" + code;
+    u.hash = "";
+    return u.toString();
+  } catch (e) {
+    return location.origin + location.pathname + "?room=" + code;
+  }
+}
+function multiNote(id, text, kind) {
+  const el = $(id);
+  if (!el) return;
+  el.textContent = text || "";
+  el.classList.toggle("err", kind === "err");
+}
+function multiMyRole() { return multi.role === "guest" ? "guest" : "host"; }
+function multiMyTurn() {
+  return multi.connected && !multi.over && multi.turn === multiMyRole();
+}
+
+/* PeerJS 스크립트는 처음 필요할 때만 불러오고, 실패해도 다른 모드는 건드리지 않는다 */
+let multiPeerLibPromise = null;
+function loadPeerLib() {
+  if (window.Peer) return Promise.resolve(window.Peer);
+  if (multiPeerLibPromise) return multiPeerLibPromise;
+  multiPeerLibPromise = new Promise((resolve, reject) => {
+    let settled = false;
+    const done = (ok) => {
+      if (settled) return;
+      settled = true;
+      if (ok && window.Peer) resolve(window.Peer);
+      else reject(new Error("peerjs-load"));
+    };
+    const s = document.createElement("script");
+    s.src = MULTI_LIB_URL;
+    s.async = true;
+    s.onload = () => done(true);
+    s.onerror = () => done(false);
+    document.head.appendChild(s);
+    setTimeout(() => done(false), 9000);
+  }).catch(err => { multiPeerLibPromise = null; throw err; });
+  return multiPeerLibPromise;
+}
+
+function multiTeardown() {
+  multi.leaving = true;
+  try { if (multi.conn) multi.conn.close(); } catch (e) {}
+  try { if (multi.peer) multi.peer.destroy(); } catch (e) {}
+  multi.conn = null;
+  multi.peer = null;
+  multi.connected = false;
+  multi.busy = false;
+  multi.pending = false;
+  multi.role = null;
+  multi.code = "";
+  multi.turn = "host";
+  multi.over = false;
+  multi.last = null;
+  setTimeout(() => { multi.leaving = false; }, 0);
+}
+
+function multiBroadcast(msg) {
+  if (!multi.conn) return;
+  try { multi.conn.send(msg); } catch (e) {}
+}
+
+/* 방장이 보내는 현재 판 전체 상태 */
+function multiSnapshot() {
+  return {
+    t: "state",
+    lang: state.lang,
+    word: state.currentWord,
+    used: Array.from(state.used),
+    turn: multi.turn,
+    hostScore: state.duel[1] || 0,
+    guestScore: state.duel[2] || 0,
+    hostStreak: state.streak[1] || 0,
+    guestStreak: state.streak[2] || 0,
+    over: !!multi.over,
+    last: multi.last,
+    log: chatLog.map(it => Object.assign({}, it))
+  };
+}
+function multiBroadcastState() { multiBroadcast(multiSnapshot()); }
+
+/* ---------- 방 만들기 / 들어가기 ---------- */
+async function multiCreateRoom() {
+  if (multi.busy) return;
+  multi.busy = true;
+  multi.role = "host";
+  multi.ui = "host";
+  multi.code = "";
+  $("roomCode").textContent = "----";
+  $("mlCopyBtn").disabled = true;
+  $("mlCopyBtn").textContent = "📋 방 번호 / 초대 링크 복사";
+  multiNote("mlHostStatus", "방을 만드는 중이에요…");
+  renderMulti();
+
+  let PeerLib;
+  try {
+    PeerLib = await loadPeerLib();
+  } catch (e) {
+    multi.busy = false;
+    multiNote("mlHostStatus", "실시간 연결 도구를 불러오지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.", "err");
+    return;
+  }
+
+  let attempt = 0;
+  const make = () => {
+    if (multi.role !== "host" || multi.ui !== "host" || multi.connected) return;
+    attempt += 1;
+    const code = multiRandomCode();
+    let peer;
+    try {
+      peer = new PeerLib(MULTI_PREFIX + code, { debug: 0 });
+    } catch (e) {
+      multi.busy = false;
+      multiNote("mlHostStatus", "방을 만들지 못했어요. 다시 눌러 주세요.", "err");
+      return;
+    }
+    multi.peer = peer;
+    multi.code = code;
+    let opened = false;
+
+    peer.on("open", () => {
+      if (multi.peer !== peer) return;
+      opened = true;
+      multi.busy = false;
+      $("roomCode").textContent = code;
+      $("mlCopyBtn").disabled = false;
+      multiNote("mlHostStatus", "친구가 이 번호를 넣으면 바로 시작해요 · 기다리는 중…");
+      renderMulti();
+    });
+    peer.on("connection", (conn) => {
+      if (multi.peer !== peer) { try { conn.close(); } catch (e) {} return; }
+      multiHostAccept(conn);
+    });
+    peer.on("error", (err) => {
+      if (multi.peer !== peer) return;
+      const type = err && err.type;
+      if (!opened && (type === "unavailable-id" || type === "network") && attempt < 5) {
+        try { peer.destroy(); } catch (e) {}
+        setTimeout(make, 500);
+        return;
+      }
+      multi.busy = false;
+      $("mlCopyBtn").disabled = true;
+      if (type === "unavailable-id") multiNote("mlHostStatus", "방 번호가 겹쳤어요. '방 만들기'를 다시 눌러 주세요.", "err");
+      else if (type === "network" || type === "server-error") multiNote("mlHostStatus", "연결 서버에 닿지 못했어요. 잠시 뒤 다시 눌러 주세요.", "err");
+      else multiNote("mlHostStatus", "방 연결에 문제가 생겼어요. 다시 시도해 주세요.", "err");
+    });
+    peer.on("disconnected", () => {
+      if (multi.peer !== peer) return;
+      try { peer.reconnect(); } catch (e) {}
+    });
+  };
+  make();
+}
+
+function multiHostAccept(conn) {
+  if (multi.conn) { try { conn.close(); } catch (e) {} return; }
+  multi.conn = conn;
+  let openedOnce = false;
+  const setup = () => {
+    if (openedOnce) return;
+    openedOnce = true;
+    multi.connected = true;
+    multi.busy = false;
+    multi.role = "host";
+    multi.ui = "host";
+    multiHostNewRound();
+  };
+  if (conn.open) setup();
+  else conn.on("open", setup);
+  conn.on("data", (msg) => multiHostReceive(msg));
+  conn.on("close", () => multiOnDisconnect());
+  conn.on("error", () => multiOnDisconnect());
+}
+
+async function multiJoinRoom(rawCode) {
+  const code = String(rawCode || "").replace(/\D/g, "").slice(0, 4);
+  if (code.length !== 4) {
+    multiNote("mlJoinStatus", "4자리 숫자를 넣어 주세요. (예: 4829)", "err");
+    try { $("roomInput").focus(); } catch (e) {}
+    return;
+  }
+  if (multi.busy) return;
+  multi.busy = true;
+  multi.role = "guest";
+  multi.ui = "join";
+  multi.code = code;
+  $("mlJoinGo").disabled = true;
+  multiNote("mlJoinStatus", "친구 방을 찾는 중이에요… (최대 15초)");
+  renderMulti();
+
+  let PeerLib;
+  try {
+    PeerLib = await loadPeerLib();
+  } catch (e) {
+    multi.busy = false;
+    $("mlJoinGo").disabled = false;
+    multiNote("mlJoinStatus", "실시간 연결 도구를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.", "err");
+    return;
+  }
+
+  let peer;
+  try {
+    peer = new PeerLib({ debug: 0 });
+  } catch (e) {
+    multi.busy = false;
+    $("mlJoinGo").disabled = false;
+    multiNote("mlJoinStatus", "연결을 시작하지 못했어요. 다시 시도해 주세요.", "err");
+    return;
+  }
+  multi.peer = peer;
+
+  const fail = (text) => {
+    if (multi.peer !== peer) return;
+    multi.busy = false;
+    $("mlJoinGo").disabled = false;
+    multiNote("mlJoinStatus", text, "err");
+  };
+
+  peer.on("open", () => {
+    if (multi.peer !== peer) return;
+    let conn;
+    try {
+      conn = peer.connect(MULTI_PREFIX + code, { reliable: true });
+    } catch (e) {
+      fail("연결하지 못했어요. 방 번호를 다시 확인해 주세요.");
+      return;
+    }
+    multi.conn = conn;
+    conn.on("open", () => {
+      if (multi.conn !== conn) return;
+      multi.connected = true;
+      multi.busy = false;
+      multi.role = "guest";
+      $("mlJoinGo").disabled = false;
+      multiNote("mlJoinStatus", "연결됐어요!");
+      renderMulti();
+    });
+    conn.on("data", (msg) => multiGuestReceive(msg));
+    conn.on("close", () => multiOnDisconnect());
+    conn.on("error", () => multiOnDisconnect());
+  });
+  peer.on("error", (err) => {
+    if (multi.peer !== peer) return;
+    const type = err && err.type;
+    if (type === "peer-unavailable") fail("그 번호의 방을 찾지 못했어요. 번호를 다시 확인하고, 방장 화면이 켜져 있는지 봐 주세요.");
+    else if (type === "network" || type === "server-error") fail("연결 서버에 닿지 못했어요. 잠시 뒤 다시 시도해 주세요.");
+    else if (!multi.connected) fail("연결에 문제가 생겼어요. 다시 시도해 주세요.");
+  });
+  setTimeout(() => {
+    if (multi.peer === peer && !multi.connected) {
+      fail("응답이 없어요. 방 번호와 방장 화면을 확인해 주세요.");
+    }
+  }, 15000);
+}
+
+/* ---------- 게임 진행 (방장이 기준) ---------- */
+function multiHostNewRound() {
+  if (multi.role !== "host" || !multi.connected) return;
+  hideModal();
+  stopSpeech();
+  chatBox.innerHTML = "";
+  chatLog = [];
+  state.used = new Set();
+  state.combo = 0;
+  state.score = 0;
+  state.duel = { 1: 0, 2: 0 };
+  state.streak = { 1: 0, 2: 0 };
+  state.over = false;
+  state.hintUsedThisTurn = false;
+  multi.over = false;
+  multi.pending = false;
+  multi.turn = "host";
+  multi.last = null;
+  hintArea.classList.remove("show");
+  hintArea.innerHTML = "";
+  clearFeedback();
+  wordInput.value = "";
+
+  state.currentWord = pickStarter();
+  state.used.add(state.currentWord);
+  appendBubble("ai", state.currentWord, bookMap().get(state.currentWord));
+  appendToast("🌐 방 " + multi.code + " · 시작 단어! 방장부터 이어요", "soft");
+  multiBroadcastState();
+  multiAfterChange();
+  speak(state.currentWord);
+}
+
+function multiApplySnapshot(msg) {
+  const prev = state.currentWord;
+  stopSpeech();
+  state.lang = msg.lang === "en" ? "en" : "ko";
+  lsSet("wc_lang", state.lang);
+  state.used = new Set(Array.isArray(msg.used) ? msg.used : []);
+  state.currentWord = msg.word || "";
+  multi.turn = msg.turn === "guest" ? "guest" : "host";
+  multi.over = !!msg.over;
+  state.over = !!msg.over;
+  multi.pending = false;
+  multi.last = msg.last || null;
+  const hs = Number(msg.hostScore) || 0;
+  const gs = Number(msg.guestScore) || 0;
+  if (multiMyRole() === "guest") {
+    state.duel = { 1: gs, 2: hs };
+    state.streak = { 1: Number(msg.guestStreak) || 0, 2: Number(msg.hostStreak) || 0 };
+  } else {
+    state.duel = { 1: hs, 2: gs };
+    state.streak = { 1: Number(msg.hostStreak) || 0, 2: Number(msg.guestStreak) || 0 };
+  }
+  chatLog = Array.isArray(msg.log) ? msg.log.map(it => Object.assign({}, it)) : [];
+  chatBox.innerHTML = "";
+  renderChat();
+  if (msg.word && msg.word !== prev) speak(msg.word);
+  if (multi.last && multi.last.word) {
+    if (multi.last.by === multiMyRole()) setFeedback("좋아요! '" + multi.last.word + "' 잘 이었어요 👍", true);
+    else setFeedback("친구가 '" + multi.last.word + "'를 냈어요! 이어 보세요", true);
+  } else if (multi.over) {
+    setFeedback("한 판이 끝났어요. '새 게임'으로 또 할 수 있어요!", true);
+  } else {
+    clearFeedback();
+  }
+  multiAfterChange();
+}
+
+/* 내가 낸 단어만 내 도감에 쌓는다 */
+function multiPersistMyWords() {
+  chatLog.forEach(it => {
+    if (it && it.t === "b" && multiLocalKind(it.kind) === "me" && it.word) saveWordToDex(it.word);
+  });
+}
+
+function multiAfterChange() {
+  state.turn = multi.connected
+    ? ((multi.turn === "host") === (multiMyRole() === "host") ? 1 : 2)
+    : 1;
+  renderLangButtons();
+  applyCharacterTheme();
+  renderModes();
+  updateNextBanner();
+  updateHeaderStats();
+  multiPersistMyWords();
+  try { wordInput.focus({ preventScroll: true }); } catch (e) {}
+}
+
+function multiCheckWord(raw, showFeedback) {
+  const en = isEn();
+  const bad = (msg) => {
+    if (showFeedback) { sfx.wrong(); setFeedback(msg); }
+    return false;
+  };
+  if (en) {
+    if (!/^[a-z]+$/.test(raw)) return bad("영어 알파벳으로만 입력해 주세요! (예: apple)");
+    if (raw.length < 2) return bad("두 글자 이상 영단어를 입력해 주세요!");
+    if (raw.length > 16) return bad("조금 더 짧은 영단어로 해 볼까요?");
+  } else {
+    if (!/^[가-힣]+$/.test(raw)) return bad("한글 낱말만 입력해 주세요!");
+    if (raw.length < 2 || raw.length > 7) return bad("두 글자 이상, 일곱 글자까지 써 보자!");
+  }
+  const validStarts = startsFor(lastCharOf(state.currentWord));
+  if (!validStarts.length) return false;
+  if (!validStarts.includes(raw[0])) {
+    return bad(en
+      ? "'" + validStarts[0].toUpperCase() + "'(으)로 시작하는 영단어를 입력해 주세요! 지금은 '" + state.currentWord + "' 다음이에요."
+      : "'" + validStarts.join("' 또는 '") + "'(으)로 시작해야 해요! 지금은 '" + state.currentWord + "' 다음이에요.");
+  }
+  if (state.used.has(raw)) return bad("'" + raw + "'은(는) 이미 나온 단어예요! 다른 단어를 떠올려 봐요.");
+  return true;
+}
+
+function multiSubmit() {
+  if (state.mode !== "multi" || !multi.connected) return;
+  const raw = normalizeTyped(wordInput.value);
+  clearFeedback();
+  if (!raw) return;
+  if (multi.over) { setFeedback("한 판이 끝났어요. '새 게임'으로 다시 시작해요!"); return; }
+  if (!multiMyTurn()) { sfx.wrong(); setFeedback("친구 차례예요! 잠시 기다려 주세요 🙂"); return; }
+  if (!multiCheckWord(raw, true)) return;
+
+  if (multiMyRole() === "guest") {
+    if (multi.pending) return;
+    multi.pending = true;
+    multiBroadcast({ t: "word", w: raw });
+    wordInput.value = "";
+    setFeedback("친구에게 보냈어요…", true);
+    renderMulti();
+    return;
+  }
+  multiHostHandleWord(raw, "host");
+}
+
+function multiHostHandleWord(raw, by) {
+  if (multi.role !== "host" || !multi.connected) return;
+  if (multi.over) {
+    if (by === "guest") multiBroadcast({ t: "reject", reason: "over" });
+    return;
+  }
+  if (multi.turn !== by) {
+    if (by === "guest") multiBroadcast({ t: "reject", reason: "turn" });
+    return;
+  }
+  const clean = normalizeTyped(raw);
+  if (!multiCheckWord(clean, by === "host")) {
+    if (by === "guest") multiBroadcast({ t: "reject", reason: "invalid" });
+    return;
+  }
+  const known = bookMap().get(clean);
+  const mine = multiMyRole();
+  state.used.add(clean);
+  state.currentWord = clean;
+  const meaning = known || (isEn()
+    ? (by === mine ? "내가 만든 멋진 영단어!" : "친구가 낸 멋진 영단어!")
+    : (by === mine ? "내가 만든 멋진 우리말 단어!" : "친구가 낸 멋진 우리말 단어!"));
+  appendBubble(by, clean, meaning, !known);
+  state.duel[by === "host" ? 1 : 2] += 1;
+  state.streak[by === "host" ? 1 : 2] += 1;
+  state.streak[by === "host" ? 2 : 1] = 0;
+  multi.turn = by === "host" ? "guest" : "host";
+  multi.last = { by: by, word: clean };
+  multi.pending = false;
+  wordInput.value = "";
+  hintArea.classList.remove("show");
+  hintArea.innerHTML = "";
+  if (by === mine) {
+    sfx.correct();
+    setFeedback("좋아요! '" + clean + "' 잘 이었어요 👍", true);
+  } else {
+    sfx.pop();
+    setFeedback("친구가 '" + clean + "'를 냈어요! 이어 보세요", true);
+  }
+  speak(clean);
+  multiBroadcastState();
+  multiAfterChange();
+}
+
+function multiHostReceive(msg) {
+  if (!msg || typeof msg !== "object" || multi.role !== "host") return;
+  if (msg.t === "word") multiHostHandleWord(String(msg.w || ""), "guest");
+  else if (msg.t === "giveup") {
+    multiBroadcast({ t: "end", winner: "host" });
+    multiFinish("host");
+  } else if (msg.t === "newround") {
+    multiHostNewRound();
+  }
+}
+
+function multiGuestReceive(msg) {
+  if (!msg || typeof msg !== "object" || multi.role !== "guest") return;
+  if (msg.t === "state") multiApplySnapshot(msg);
+  else if (msg.t === "end") multiFinish(msg.winner === "guest" ? "guest" : "host");
+  else if (msg.t === "reject") {
+    multi.pending = false;
+    renderMulti();
+    if (msg.reason === "turn") { sfx.wrong(); setFeedback("아직 내 차례가 아니에요. 친구를 기다려 주세요 🙂"); }
+    else if (msg.reason === "over") { setFeedback("한 판이 끝났어요. '새 게임'으로 다시 시작해요!"); }
+    else { sfx.wrong(); setFeedback("그 단어는 이을 수 없어요. 다시 골라 주세요!"); }
+  }
+}
+
+function multiFinish(winnerRole) {
+  if (multi.over) return;
+  multi.over = true;
+  state.over = true;
+  const iWon = winnerRole === multiMyRole();
+  const total = (state.duel[1] || 0) + (state.duel[2] || 0);
+  if (iWon) {
+    sfx.clear();
+    fireConfetti(150);
+    setTimeout(() => fireConfetti(110, { fromCenter: true }), 300);
+    speak("내가 이겼어요! 축하해요");
+  } else {
+    sfx.pop();
+    speak("친구가 이겼어요. 다음에 또 해요!");
+  }
+  showModal({
+    emoji: iWon ? "🎉" : "🌱",
+    title: iWon ? "내 승리!" : "친구 승리!",
+    desc: "🌐 방 " + multi.code + " · 단어 " + total + "개를 이었어요\n" +
+      (iWon ? "친구가 먼저 '못 하겠어요'를 눌렀어요. 멋진 승리예요!" : "친구가 끝까지 이었어요. 한 판 더 해 볼까요?"),
+    primary: "한 판 더!",
+    secondary: "나가기",
+    onPrimary: () => { multiRequestNewRound(); },
+    onSecondary: () => { multiLeaveGame(); }
+  });
+  renderMulti();
+}
+
+function multiGiveUp() {
+  if (!multi.connected || multi.over) return;
+  if (multiMyRole() === "host") {
+    multiBroadcast({ t: "end", winner: "guest" });
+    multiFinish("guest");
+  } else {
+    multiBroadcast({ t: "giveup" });
+    multiFinish("host");
+  }
+}
+
+function multiRequestNewRound() {
+  if (!multi.connected) return;
+  hideModal();
+  if (multiMyRole() === "host") {
+    multiHostNewRound();
+    return;
+  }
+  multi.over = false;
+  state.over = false;
+  multiBroadcast({ t: "newround" });
+  setFeedback("방장에게 새 게임을 부탁했어요!", true);
+  renderMulti();
+}
+
+function multiOnDisconnect() {
+  if (multi.leaving) return;
+  if (!multi.connected && !multi.conn) return;
+  multi.connected = false;
+  multi.pending = false;
+  multi.conn = null;
+  multi.turn = "host";
+  multi.over = false;
+  state.over = true;
+  try { if (multi.peer) multi.peer.destroy(); } catch (e) {}
+  multi.peer = null;
+  multi.code = "";
+  if ($("roomCode")) $("roomCode").textContent = "----";
+  if ($("mlCopyBtn")) $("mlCopyBtn").disabled = true;
+  if (state.mode === "multi") {
+    multi.ui = "choice";
+    appendToast("🌐 친구와 연결이 끊겼어요. 방을 다시 만들어 주세요.", "soft");
+    setFeedback("친구와 연결이 끊겼어요. 새 방을 만들거나 다시 들어와 주세요.");
+  }
+  renderModes();
+}
+
+/* ---------- 화면(대기실 / 연결 배너) ---------- */
+function renderMulti() {
+  const on = state.mode === "multi";
+  const app = document.querySelector(".app");
+  if (app) app.classList.toggle("multi", on);
+  const lobby = $("multiLobby");
+  const strip = $("multiStrip");
+  const lobbyOpen = on && !multi.connected;
+  if (lobby) lobby.style.display = lobbyOpen ? "block" : "none";
+  if (strip) strip.style.display = (on && multi.connected) ? "flex" : "none";
+  chatBox.style.display = lobbyOpen ? "none" : "";
+  $("missionStrip").style.display = lobbyOpen ? "none" : "";
+  const bannerEl = document.querySelector(".banner");
+  if (bannerEl) bannerEl.style.display = lobbyOpen ? "none" : "";
+  $("hintBtn").style.display = on ? "none" : "";
+
+  if (lobby) {
+    $("mlChoice").style.display = multi.ui === "choice" ? "grid" : "none";
+    $("mlHostPane").style.display = multi.ui === "host" ? "block" : "none";
+    $("mlJoinPane").style.display = multi.ui === "join" ? "block" : "none";
+  }
+
+  if (on) {
+    const mine = multiMyTurn();
+    $("multiStripText").textContent = "🌐 방 " + multi.code + " · " +
+      (multi.over ? "한 판 끝" : (mine ? "내 차례" : "친구 차례"));
+    state.turn = multi.connected
+      ? ((multi.turn === "host") === (multiMyRole() === "host") ? 1 : 2)
+      : 1;
+    renderDuel();
+    const blocked = !multi.connected || multi.over || multi.pending || !mine;
+    wordInput.disabled = blocked;
+    $("sendBtn").disabled = blocked;
+    wordInput.placeholder = !multi.connected ? "친구와 연결되면 시작해요"
+      : multi.over ? "한 판이 끝났어요 · '새 게임'을 눌러요"
+      : !mine ? "친구 차례를 기다리는 중…"
+      : "내 차례! 단어를 입력";
+  } else {
+    wordInput.disabled = false;
+    $("sendBtn").disabled = false;
+  }
+}
+
+function multiEnter() {
+  state.mode = "multi";
+  hideModal();
+  stopSpeech();
+  state.over = false;
+  if (!multi.connected) {
+    chatLog = [];
+    chatBox.innerHTML = "";
+    hintArea.classList.remove("show");
+    hintArea.innerHTML = "";
+    clearFeedback();
+    multi.ui = "choice";
+    multiNote("mlHostStatus", "");
+    multiNote("mlJoinStatus", "");
+    if (multi.inviteCode) {
+      multi.ui = "join";
+      $("roomInput").value = multi.inviteCode;
+      multiNote("mlJoinStatus", "초대 링크의 방 번호를 채웠어요. '입장하기'를 눌러 주세요!");
+      multi.inviteCode = "";
+    }
+  }
+  setModeButtons();
+  renderModes();
+}
+
+function multiCancelSearch() {
+  if (multi.connected) { multiLeaveGame(); return; }
+  multiTeardown();
+  multi.ui = "choice";
+  multiNote("mlHostStatus", "");
+  multiNote("mlJoinStatus", "");
+  $("mlCopyBtn").disabled = true;
+  $("roomCode").textContent = "----";
+  $("mlJoinGo").disabled = false;
+  renderModes();
+}
+
+function multiLeaveGame() {
+  const wasMulti = state.mode === "multi";
+  multiTeardown();
+  multi.ui = "choice";
+  hideModal();
+  if (wasMulti) {
+    state.mode = "free";
+    setModeButtons();
+    startGame();
+  }
+  renderModes();
+}
+
+async function multiCopyInvite() {
+  if (!multi.code) return;
+  const link = multiRoomLink(multi.code);
+  const text = "🌐 " + activeChar.name + "랑 끝말잇기 친구 대결!\n방 번호: " + multi.code + "\n" + link;
+  let ok = false;
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(text);
+      ok = true;
+    } else {
+      throw new Error("no-clipboard");
+    }
+  } catch (e) {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.top = "-1000px";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+    } catch (e2) { ok = false; }
+  }
+  $("mlCopyBtn").textContent = ok ? "✅ 복사했어요! 친구에게 붙여넣기" : "방 번호 " + multi.code + " · 길게 눌러 복사해 주세요";
+  sfx.pop();
+  setTimeout(() => { $("mlCopyBtn").textContent = "📋 방 번호 / 초대 링크 복사"; }, 2400);
 }
 
 /* ---------- 11. 모달 ---------- */
@@ -2546,7 +3371,11 @@ wordInput.addEventListener("keydown", (e) => {
   if (e.key === "Enter") { e.preventDefault(); submitWord(); }
 });
 $("hintBtn").addEventListener("click", showHints);
-$("newGameBtn").addEventListener("click", () => { sfx.pop(); startGame(); });
+$("newGameBtn").addEventListener("click", () => {
+  sfx.pop();
+  if (state.mode === "multi") { multiRequestNewRound(); return; }
+  startGame();
+});
 $("giveupBtn").addEventListener("click", duelGiveUp);
 $("reportBtn").addEventListener("click", openReportCard);
 $("reportClose").addEventListener("click", closeReportCard);
@@ -2561,14 +3390,40 @@ $("giftInput").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.p
 $("giftOverlay").addEventListener("click", (e) => { if (e.target === $("giftOverlay")) closeGift(); });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeReportCard(); closeGift(); } });
 
+/* 🌐 친구 멀티 대기실 버튼 */
+$("mlHostBtn").addEventListener("click", () => { sfx.pop(); multiCreateRoom(); });
+$("mlJoinBtn").addEventListener("click", () => {
+  sfx.pop();
+  multi.ui = "join";
+  renderMulti();
+  setTimeout(() => { try { $("roomInput").focus(); } catch (e) {} }, 60);
+});
+document.querySelectorAll("[data-ml-back]").forEach(b => {
+  b.addEventListener("click", () => { sfx.pop(); multiCancelSearch(); });
+});
+$("mlCopyBtn").addEventListener("click", multiCopyInvite);
+$("mlJoinGo").addEventListener("click", () => multiJoinRoom($("roomInput").value));
+$("roomInput").addEventListener("input", (e) => {
+  e.target.value = String(e.target.value || "").replace(/\D/g, "").slice(0, 4);
+});
+$("roomInput").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") { e.preventDefault(); multiJoinRoom($("roomInput").value); }
+});
+$("multiLeaveBtn").addEventListener("click", () => { sfx.pop(); multiLeaveGame(); });
+
 document.querySelectorAll(".mode-btn").forEach(btn => {
   btn.addEventListener("click", () => {
     const mode = btn.dataset.mode;
     if (mode === state.mode && state.used.size > 0) return;
+    sfx.pop();
+    if (mode === "multi") { multiEnter(); return; }
+    if (state.mode === "multi") {
+      multiTeardown();
+      multi.ui = "choice";
+    }
     state.mode = mode;
     if (mode === "stage" && !state.stageId) state.stageId = STAGES[0].id;
     setModeButtons();
-    sfx.pop();
     startGame();
   });
 });
@@ -2639,6 +3494,24 @@ function renderLangButtons() {
 function setLang(lang) {
   if (lang !== "ko" && lang !== "en") return;
   if (lang === state.lang) return;
+  if (state.mode === "multi") {
+    if (multi.connected && multi.role !== "host") {
+      renderLangButtons();
+      sfx.pop();
+      setFeedback("친구 멀티에서는 방장이 언어를 정해요. 방장에게 말해 주세요 🙂");
+      return;
+    }
+    state.lang = lang;
+    lsSet("wc_lang", lang);
+    renderLangButtons();
+    applyCharacterTheme();
+    if (multi.connected && multi.role === "host") multiHostNewRound();
+    else renderModes();
+    renderMissions();
+    updateMissionStrip();
+    sfx.pop();
+    return;
+  }
   saveLangSnapshot();
   state.lang = lang;
   lsSet("wc_lang", lang);
@@ -2746,6 +3619,13 @@ startGame();
 renderMissions();
 updateMissionStrip();
 renderProfile();
+
+/* ?room=4829 로 들어오면 친구 멀티 입장 화면을 방 번호까지 채워서 바로 띄운다 */
+const multiInvite = multiInviteFromUrl();
+if (multiInvite) {
+  multi.inviteCode = multiInvite;
+  multiEnter();
+}
 
 </script>
 </body>
