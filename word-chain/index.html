@@ -435,6 +435,31 @@
     border-radius: 14px; padding: 11px; font-size: 13.5px; font-weight: 700; cursor: pointer;
     font-family: 'Pretendard', sans-serif;
   }
+
+  /* 지인 선물 코드 */
+  .gift-banner {
+    width: 100%; display: flex; align-items: center; gap: 10px; cursor: pointer;
+    border: 1px dashed var(--accent); border-radius: 16px; padding: 9px 12px;
+    margin-bottom: 9px; text-align: left; font-family: inherit; color: var(--text);
+    background: linear-gradient(120deg, #FFF7EE 0%, #FFF0F6 100%);
+  }
+  .gift-banner:active { transform: scale(.99); }
+  .gift-banner .g-ico { font-size: 22px; flex-shrink: 0; }
+  .gift-banner .g-txt { flex: 1; min-width: 0; }
+  .gift-banner .g-t { display: block; font-size: 13.5px; font-weight: 800; }
+  .gift-banner .g-s { display: block; font-size: 11px; color: var(--muted); margin-top: 1px; }
+  .gift-banner .g-go { font-size: 11.5px; color: var(--accent); font-weight: 800; flex-shrink: 0; }
+  #giftOverlay { z-index: 72; }
+  .gift-input {
+    width: 100%; border: 2px solid var(--border); background: var(--bg); color: var(--text);
+    border-radius: 14px; padding: 12px 14px; font-size: 18px; font-weight: 800; letter-spacing: 2px;
+    text-align: center; text-transform: uppercase; outline: none; font-family: inherit;
+  }
+  .gift-input:focus { border-color: var(--accent); }
+  .badge.vip {
+    background: linear-gradient(90deg, #FFE3EC, #FFF3D6, #E2F7E4, #E0F0FF);
+    border-color: #EAD8F2; color: #6A5878; font-weight: 800;
+  }
 </style>
 </head>
 <body>
@@ -529,6 +554,14 @@
 
   <section id="panel-missions" class="panel">
     <div class="scroll-box">
+      <button class="gift-banner" id="giftBtn" aria-label="선물 코드 입력">
+        <span class="g-ico">🎁</span>
+        <span class="g-txt">
+          <span class="g-t">선물 코드 입력</span>
+          <span class="g-s">지인에게 받은 코드를 넣으면 특별 선물이 와요</span>
+        </span>
+        <span class="g-go">입력 ›</span>
+      </button>
       <div class="section-title">오늘의 미션 <span class="small" id="missionDateLabel"></span></div>
       <div id="missionList"></div>
       <div class="section-title" style="margin-top:14px;">내 스티커북 <span class="small" id="stickerCountLabel">0개</span></div>
@@ -587,6 +620,21 @@
     <div class="report-actions">
       <button class="report-primary" id="reportSaveBtn">💾 이미지 저장 (PNG)</button>
       <button class="report-secondary" id="reportShareBtn">📤 공유하기</button>
+    </div>
+  </div>
+</div>
+<div class="overlay" id="giftOverlay">
+  <div class="report-sheet" role="dialog" aria-modal="true" aria-label="선물 코드 입력">
+    <div class="report-sheet-head">
+      <div class="report-sheet-title">🎁 지인 선물 코드</div>
+      <button class="report-close" id="giftClose" aria-label="선물 코드 창 닫기">✕</button>
+    </div>
+    <div class="modal-desc" style="text-align:left;margin-top:0;">지인에게 받은 코드를 넣어 주세요. 영문·숫자만 보면 되고, 대소문자는 구분하지 않아요.</div>
+    <input class="gift-input" id="giftInput" type="text" placeholder="FRIEND01" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" aria-label="선물 코드" />
+    <div class="report-status" id="giftStatus"></div>
+    <div class="report-actions">
+      <button class="report-primary" id="giftSubmitBtn">선물 받기</button>
+      <button class="report-secondary" id="giftLaterBtn">닫기</button>
     </div>
   </div>
 </div>
@@ -1301,9 +1349,15 @@ function renderProfile() {
   $("profileAv").firstChild.textContent = activeChar.emoji;
   $("profileName").textContent = activeChar.name;
   const crowns = Object.keys(badges).filter(k => k.indexOf(activeChar.id + ":") === 0).length;
-  $("profileLine").textContent = "최고 연속 " + saved.bestCombo + " · 왕관 " + crowns + "/4 · 스티커 " + stickers.length;
+  $("profileLine").textContent = "최고 연속 " + saved.bestCombo + " · 왕관 " + crowns + "/4 · 스티커 " + stickers.length + (vipMember ? " · 🌈 VIP" : "");
   const row = $("badgeRow");
   row.innerHTML = "";
+  if (vipMember) {
+    const vb = document.createElement("span");
+    vb.className = "badge vip";
+    vb.textContent = "🌈 VIP 지인";
+    row.appendChild(vb);
+  }
   STAGES.forEach(st => {
     const got = !!badges[activeChar.id + ":" + st.id];
     const b = document.createElement("span");
@@ -2059,6 +2113,71 @@ function shareReportCard() {
   }, "image/png");
 }
 
+/* ---------- 11-C. 지인 선물 코드 ---------- */
+/* 지인 배포용 10개 코드. 추후 유료 버전의 전체 잠금 해제용 프로모 코드로도 이어 쓸 수 있게 유지한다. */
+const GIFT_CODES = [
+  "FRIEND01", "FRIEND02", "FRIEND03", "FRIEND04", "FRIEND05",
+  "FRIEND06", "FRIEND07", "FRIEND08", "FRIEND09", "FRIEND10"
+];
+const GIFT_STAMP_REWARD = 10;
+let usedGiftCodes = loadJSON("wc_used_codes", []);
+let vipMember = lsGet("wc_vip") === "1";
+
+function normalizeGiftCode(raw) {
+  return String(raw || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+}
+function setGiftStatus(msg, ok) {
+  const el = $("giftStatus");
+  el.textContent = msg || "";
+  el.style.color = ok ? "var(--mint)" : "var(--danger)";
+}
+function openGift() {
+  setGiftStatus("");
+  $("giftInput").value = "";
+  const btn = $("giftSubmitBtn");
+  btn.disabled = false;
+  btn.textContent = "선물 받기";
+  $("giftOverlay").classList.add("show");
+  setTimeout(() => { try { $("giftInput").focus(); } catch (e) {} }, 80);
+  sfx.pop();
+}
+function closeGift() {
+  $("giftOverlay").classList.remove("show");
+}
+function applyGiftCode() {
+  const code = normalizeGiftCode($("giftInput").value);
+  if (!code) { setGiftStatus("코드를 입력해 주세요."); return; }
+  if (usedGiftCodes.indexOf(code) >= 0) {
+    setGiftStatus("이미 사용한 코드예요. 다른 코드를 넣어 주세요.");
+    return;
+  }
+  if (GIFT_CODES.indexOf(code) < 0) {
+    setGiftStatus("코드를 다시 확인해 주세요. (예: FRIEND01)");
+    return;
+  }
+  usedGiftCodes.push(code);
+  saveJSON("wc_used_codes", usedGiftCodes);
+  vipMember = true;
+  lsSet("wc_vip", "1");
+  saved.stamps += GIFT_STAMP_REWARD;
+  daily.stamps = (daily.stamps || 0) + GIFT_STAMP_REWARD;
+  saveSaved();
+  saveDaily();
+  updateHeaderStats();
+  renderProfile();
+  setGiftStatus("🎁 지인 특별 선물 적용! 별 +10 & VIP 무지개 배지가 열렸어요!", true);
+  const btn = $("giftSubmitBtn");
+  btn.disabled = true;
+  btn.textContent = "받았어요 ✓";
+  sfx.stamp();
+  fireConfetti(150);
+  setTimeout(() => fireConfetti(110, { fromCenter: true }), 300);
+  speak("지인 특별 선물이 적용됐어요!");
+  appendToast("🎁 지인 특별 선물 적용! 별 스탬프 +10개 & VIP 무지개 배지 🌈", "soft");
+  checkMissions();
+  updateMissionStrip();
+}
+
 /* ---------- 12. 힌트 ---------- */
 function showHints() {
   let pool = wordsForChar(lastCharOf(state.currentWord));
@@ -2135,7 +2254,13 @@ $("reportClose").addEventListener("click", closeReportCard);
 $("reportSaveBtn").addEventListener("click", saveReportImage);
 $("reportShareBtn").addEventListener("click", shareReportCard);
 $("reportOverlay").addEventListener("click", (e) => { if (e.target === $("reportOverlay")) closeReportCard(); });
-document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeReportCard(); });
+$("giftBtn").addEventListener("click", openGift);
+$("giftClose").addEventListener("click", closeGift);
+$("giftLaterBtn").addEventListener("click", closeGift);
+$("giftSubmitBtn").addEventListener("click", applyGiftCode);
+$("giftInput").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); applyGiftCode(); } });
+$("giftOverlay").addEventListener("click", (e) => { if (e.target === $("giftOverlay")) closeGift(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeReportCard(); closeGift(); } });
 
 document.querySelectorAll(".mode-btn").forEach(btn => {
   btn.addEventListener("click", () => {
