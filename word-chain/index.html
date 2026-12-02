@@ -1365,6 +1365,7 @@ function afterSpeech(promise, gap, fn) {
     if (called) return;
     called = true;
     if (safety) clearTimeout(safety);
+    aLog("발음 끝 → 다음 동작");
     fn();
   };
   safety = setTimeout(go, ttsOn ? 7000 : 900);   // 안전장치
@@ -1381,7 +1382,7 @@ let enAudioMode = lsGet("wc_enaudio_ok") === "1";   // 이 기기에서는 오�
 const audioLog = [];
 function aLog(msg) {
   try {
-    audioLog.push(new Date().toISOString().slice(11, 19) + " " + msg);
+    audioLog.push(new Date().toISOString().slice(11, 23) + " " + msg);
     if (audioLog.length > 60) audioLog.shift();
   } catch (e) {}
 }
