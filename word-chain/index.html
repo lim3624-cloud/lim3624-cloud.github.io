@@ -659,7 +659,7 @@
     .brand { gap: 7px; }
     .rabbit { width: 36px; height: 36px; border-radius: 12px; font-size: 21px; }
     .title { font-size: 15.5px; }
-    .sub { max-width: 132px; font-size: 10.5px; }
+    .sub { display: none; }
     .mode-btn { font-size: 11px; }
   }
 
@@ -92862,7 +92862,9 @@ function applyCharacterTheme() {
   document.documentElement.style.setProperty("--accent", activeChar.accent);
   if (!isDark) document.documentElement.style.setProperty("--accent-soft", activeChar.soft);
   $("charAvatar").firstChild.textContent = activeChar.emoji;
-  $("charTitle").textContent = isEn() ? "영어 끝말잇기" : (activeChar.name + "랑 끝말잇기");
+  /* 좁은 폰에서는 제목을 짧게(토끼랑 끝말잇기) 써서 버튼 자리를 지킨다 */
+  const narrow = !!(window.matchMedia && window.matchMedia("(max-width: 400px)").matches);
+  $("charTitle").textContent = isEn() ? "영어 끝말잇기" : ((narrow ? activeChar.short : activeChar.name) + "랑 끝말잇기");
   $("charSub").textContent = isEn() ? (activeChar.name + "와 A부터 Z까지!") : activeChar.sub;
   document.title = activeChar.name + (isEn() ? "랑 영어 끝말잇기" : "랑 끝말잇기");
   renderCharBar();
