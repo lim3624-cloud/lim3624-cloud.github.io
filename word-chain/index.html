@@ -4,6 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#FFF9EE">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1E1B18">
+<meta name="description" content="친구들과 2~4명이 함께 즐기는 끝말잇기. AI 대결, 단계별 미션, 발음 듣기까지 한 화면에서 즐겨요.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="끝말잇기">
+<meta name="application-name" content="끝말잇기">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>친구들이랑 끝말잇기</title>
 <style>
   :root {
@@ -4403,6 +4413,13 @@ startGame();
 renderMissions();
 updateMissionStrip();
 renderProfile();
+
+/* ---------- 15. 홈 화면 설치(PWA)·오프라인 실행 ---------- */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js', { scope: './' }).catch(() => {});
+  });
+}
 
 /* ?room=4829 로 들어오면 친구 멀티 입장 화면을 방 번호까지 채워서 바로 띄운다 */
 const multiInvite = multiInviteFromUrl();
