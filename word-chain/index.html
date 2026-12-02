@@ -1984,6 +1984,7 @@ function updateNextBanner() {
       : multi.over ? "대결이 끝났어요"
       : !multiIsAlive(multi.mySlot) ? "🏳️ 탈락 · 친구들을 응원해요"
       : multiMyTurn() ? "내 차례예요!"
+      : multi.turn === multi.mySlot ? "발음 듣고 곧 내 차례예요"
       : multiName(multi.turn) + " 차례예요!";
   }
 }
@@ -2335,6 +2336,19 @@ function objectParticle(word) {
   const code = ch.charCodeAt(0);
   if (code >= 0xAC00 && code <= 0xD7A3) return (code - 0xAC00) % 28 ? "을" : "를";
   return "을(를)";
+}
+/* 주격 조사 — '방장이', '친구 1이', '나→내가'처럼 자연스럽게 */
+function subjectParticle(word) {
+  if (!word) return "이";
+  const ch = word[word.length - 1];
+  const code = ch.charCodeAt(0);
+  if (code >= 0xAC00 && code <= 0xD7A3) return (code - 0xAC00) % 28 ? "이" : "가";
+  if (/[0-9]/.test(ch)) return "013678".indexOf(ch) >= 0 ? "이" : "가";
+  return "이";
+}
+function whoWithParticle(name) {
+  if (name === "나") return "내가";
+  return name + subjectParticle(name);
 }
 
 function wordsForChar(ch) {
@@ -3112,6 +3126,7 @@ function multiApplySnapshot(msg) {
   const prev = state.currentWord;
   const wasOver = multi.over;
   stopSpeech();
+  if (!msg.over) hideModal();   // 새 판이 시작되면 지난 판의 우승 모달을 닫는다
   multi.started = true;
   if (msg.code) multi.code = String(msg.code).replace(/\D/g, "").slice(0, 4);
   state.lang = msg.lang === "en" ? "en" : "ko";
@@ -3133,17 +3148,20 @@ function multiApplySnapshot(msg) {
   chatBox.innerHTML = "";
   renderChat();
 
-  const changed = !!(msg.word && msg.word !== prev && msg.last && msg.last.word === msg.word);
+  const changed = !!(msg.word && msg.word !== prev);
   if (multi.over) {
     clearFeedback();
     if (!wasOver) multiShowWin();
   } else if (changed) {
     multi.speechHold = true;
-    const mine = multi.last.by === multi.mySlot;
-    if (mine) {
+    const played = !!(multi.last && multi.last.word === msg.word);
+    const mine = played && multi.last.by === multi.mySlot;
+    if (!played) {
+      setFeedback("새 시작 단어예요! 이어 보세요", true);
+    } else if (mine) {
       setFeedback("좋아요! '" + msg.word + "' 잘 이었어요 👍", true);
     } else {
-      setFeedback(multiName(multi.last.by) + "가 '" + msg.word + "'" + objectParticle(msg.word) + " 냈어요! 이어 보세요", true);
+      setFeedback(whoWithParticle(multiName(multi.last.by)) + " '" + msg.word + "'" + objectParticle(msg.word) + " 냈어요! 이어 보세요", true);
     }
     /* 상대(또는 내) 단어 발음이 끝난 뒤에 다음 차례 입력이 열린다 */
     const speech = speak(msg.word);
@@ -3271,9 +3289,18 @@ function multiHostHandleWord(raw, by) {
     setFeedback("좋아요! '" + clean + "' 잘 이었어요 👍", true);
   } else {
     sfx.pop();
-    setFeedback(multiName(by) + "가 '" + clean + "'" + objectParticle(clean) + " 냈어요! 이어 보세요", true);
+    setFeedback(whoWithParticle(multiName(by)) + " '" + clean + "'" + objectParticle(clean) + " 냈어요! 이어 보세요", true);
   }
   speak(clean);
+  /* 이을 단어가 없는 말(한방단어)이 나오면 새 시작 단어로 넘어간다 — 설명서의 '한방단어 없음' 규칙 */
+  if (!hasContinuation(clean)) {
+    const fresh = pickStarter();
+    state.used.add(fresh);
+    state.currentWord = fresh;
+    appendToast("🎉 이을 단어가 없어 새 단어로 이어가요", "soft");
+    appendBubble("ai", fresh, bookMap().get(fresh));
+    speakAfterCurrent(fresh, 320);
+  }
   multiBroadcastState();
   multiAfterChange();
 }
