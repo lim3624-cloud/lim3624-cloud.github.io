@@ -3356,10 +3356,11 @@ function multiGuestReceive(msg) {
     multi.ui = "join";
     renderMulti();
   } else if (msg.t === "closed") {
+    const lastCode = multi.code;
     multiNote("mlJoinStatus", "방장이 방을 닫았어요. 새 방 번호를 받아 다시 들어와 주세요.", "err");
     multiTeardown();
     multi.ui = "join";
-    $("roomInput").value = multi.code || "";
+    $("roomInput").value = lastCode || "";
     renderModes();
   }
 }
@@ -3576,6 +3577,8 @@ function renderMulti() {
   } else {
     wordInput.disabled = false;
     $("sendBtn").disabled = false;
+    const give = $("giveupBtn");
+    if (give) give.disabled = false;
   }
 }
 
