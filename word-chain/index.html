@@ -151,7 +151,7 @@
     display: flex; flex-direction: column; align-items: center; gap: 1px;
   }
   .stage-card .s-emoji { font-size: 19px; line-height: 1.1; }
-  .stage-card .s-name { font-size: 11px; font-weight: 800; }
+  .stage-card .s-name { font-size: 11px; font-weight: 800; white-space: nowrap; }
   .stage-card .s-state { font-size: 9.5px; color: var(--muted); }
   .stage-card.active { border-color: var(--accent); background: var(--accent-soft); }
   .stage-card.cleared .s-state { color: var(--mint); font-weight: 800; }
@@ -2042,7 +2042,7 @@ function clearStage() {
     emoji: st.emoji,
     title: first ? "왕관을 받았어요!" : "또 클리어!",
     desc: stageName(st) + " 5단어 성공! 점수 " + score + "점\n" + activeChar.name + "에게 왕관 👑 과 " + BADGE_EMOJI[st.id] + " 배지를 선물했어요.\n" + st.cheer,
-    primary: next ? "다음 단계 " + next.emoji + " " + next.name : "자유 놀이로",
+    primary: next ? "다음 단계 " + next.emoji + " " + stageName(next) : "자유 놀이로",
     secondary: "이 단계 다시 하기",
     onPrimary: () => {
       if (next) { state.stageId = next.id; state.mode = "stage"; setModeButtons(); startGame(); }
