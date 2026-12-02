@@ -392,6 +392,49 @@
     border: 1px solid var(--border); background: var(--card); color: var(--muted);
     border-radius: 14px; padding: 10px; font-size: 13px; font-weight: 700; cursor: pointer;
   }
+
+  /* 오늘의 리포트 카드 */
+  .report-btn {
+    width: 100%; border: none; cursor: pointer; margin-bottom: 10px;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent) 55%, #FFB38C 100%);
+    color: #fff; border-radius: 16px; padding: 12px 14px;
+    font-family: 'Jua', 'Pretendard', sans-serif; font-size: 15px;
+    box-shadow: 0 6px 16px rgba(255, 138, 101, .26);
+    display: flex; align-items: center; justify-content: center; gap: 7px;
+  }
+  .report-btn:active { transform: scale(.985); }
+  .report-btn small { font-family: 'Pretendard', sans-serif; font-size: 11px; font-weight: 600; opacity: .95; }
+  #reportOverlay { z-index: 70; }
+  .report-sheet {
+    width: 100%; max-width: 360px; max-height: 92dvh; overflow-y: auto;
+    background: var(--card); border: 1px solid var(--border); border-radius: 24px;
+    padding: 13px 13px 15px; box-shadow: 0 18px 44px rgba(0,0,0,.28);
+    animation: pop .28s ease-out; display: flex; flex-direction: column; gap: 9px;
+  }
+  .report-sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .report-sheet-title { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 15px; }
+  .report-close {
+    width: 30px; height: 30px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--bg); color: var(--muted); font-size: 14px; cursor: pointer;
+    display: grid; place-items: center; padding: 0; flex-shrink: 0;
+  }
+  .report-preview {
+    border-radius: 18px; overflow: hidden; border: 1px solid var(--border);
+    background: var(--bg); display: grid; place-items: center;
+  }
+  .report-preview img { display: block; width: 100%; height: auto; max-height: 56dvh; object-fit: contain; }
+  .report-status { font-size: 11.5px; color: var(--muted); text-align: center; min-height: 16px; line-height: 1.4; }
+  .report-actions { display: flex; flex-direction: column; gap: 7px; }
+  .report-primary {
+    border: none; background: var(--accent); color: #fff; border-radius: 14px;
+    padding: 12px; font-size: 15px; font-weight: 800; cursor: pointer;
+    font-family: 'Jua', 'Pretendard', sans-serif;
+  }
+  .report-secondary {
+    border: 1px solid var(--border); background: var(--card); color: var(--text);
+    border-radius: 14px; padding: 11px; font-size: 13.5px; font-weight: 700; cursor: pointer;
+    font-family: 'Pretendard', sans-serif;
+  }
 </style>
 </head>
 <body>
@@ -496,6 +539,9 @@
 
   <section id="panel-dex" class="panel">
     <div class="scroll-box">
+      <button class="report-btn" id="reportBtn" aria-label="오늘의 단어 리포트 카드 만들기">
+        📸 오늘의 리포트 저장 <small>카드로 만들어 공유해요</small>
+      </button>
       <div class="profile-card">
         <div class="profile-av" id="profileAv">🐰<span class="crown" id="profileCrown" style="display:none;">👑</span></div>
         <div class="profile-info">
@@ -525,6 +571,22 @@
     <div class="modal-actions">
       <button class="modal-primary" id="modalPrimary">좋아요</button>
       <button class="modal-secondary" id="modalSecondary">닫기</button>
+    </div>
+  </div>
+</div>
+<div class="overlay" id="reportOverlay">
+  <div class="report-sheet" role="dialog" aria-modal="true" aria-label="오늘의 단어 리포트 미리보기">
+    <div class="report-sheet-head">
+      <div class="report-sheet-title">📸 오늘의 단어 리포트</div>
+      <button class="report-close" id="reportClose" aria-label="미리보기 닫기">✕</button>
+    </div>
+    <div class="report-preview">
+      <img id="reportImg" alt="오늘의 단어 리포트 카드 미리보기" />
+    </div>
+    <div class="report-status" id="reportStatus"></div>
+    <div class="report-actions">
+      <button class="report-primary" id="reportSaveBtn">💾 이미지 저장 (PNG)</button>
+      <button class="report-secondary" id="reportShareBtn">📤 공유하기</button>
     </div>
   </div>
 </div>
@@ -1686,6 +1748,317 @@ function hideModal() {
   $("overlay").classList.remove("show");
 }
 
+/* ---------- 11-B. 오늘의 단어 리포트 카드 ---------- */
+const REPORT_W = 1080;
+const REPORT_H = 1350;
+const REPORT_FONT = "'Jua', 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'Noto Color Emoji', 'Apple Color Emoji', 'Segoe UI Emoji', sans-serif";
+let reportCanvas = null;
+
+function reportDateLabel() {
+  const d = new Date();
+  const wd = ["일", "월", "화", "수", "목", "금", "토"][d.getDay()];
+  return d.getFullYear() + "년 " + (d.getMonth() + 1) + "월 " + d.getDate() + "일 (" + wd + ")";
+}
+function crownCount() {
+  return Object.keys(badges).filter(k => k.indexOf(activeChar.id + ":") === 0).length;
+}
+function hexToRgba(hex, alpha) {
+  const h = String(hex || "#FF8A65").replace("#", "");
+  const full = h.length === 3 ? h.split("").map(ch => ch + ch).join("") : h;
+  const n = parseInt(full, 16);
+  if (isNaN(n)) return "rgba(255, 138, 101, " + alpha + ")";
+  return "rgba(" + ((n >> 16) & 255) + ", " + ((n >> 8) & 255) + ", " + (n & 255) + ", " + alpha + ")";
+}
+function pathRoundRect(ctx, x, y, w, h, r) {
+  const rr = Math.max(0, Math.min(r, w / 2, h / 2));
+  ctx.beginPath();
+  ctx.moveTo(x + rr, y);
+  ctx.arcTo(x + w, y, x + w, y + h, rr);
+  ctx.arcTo(x + w, y + h, x, y + h, rr);
+  ctx.arcTo(x, y + h, x, y, rr);
+  ctx.arcTo(x, y, x + w, y, rr);
+  ctx.closePath();
+}
+function setReportFont(ctx, weight, size) {
+  ctx.font = weight + " " + size + "px " + REPORT_FONT;
+}
+function fitText(ctx, text, maxWidth) {
+  const t = String(text == null ? "" : text);
+  if (ctx.measureText(t).width <= maxWidth) return t;
+  let cut = t;
+  while (cut.length > 1 && ctx.measureText(cut + "…").width > maxWidth) cut = cut.slice(0, -1);
+  return cut + "…";
+}
+
+function drawReportCard() {
+  const cv = document.createElement("canvas");
+  cv.width = REPORT_W;
+  cv.height = REPORT_H;
+  const ctx = cv.getContext("2d");
+  const accent = activeChar.accent || "#FF8A65";
+  const soft = activeChar.soft || "#FFF0EA";
+  const ink = "#3B342C";
+  const muted = "#94897C";
+  const line = "#F1E6D6";
+
+  /* 따뜻한 파스텔 배경 */
+  const bg = ctx.createLinearGradient(0, 0, REPORT_W * 0.3, REPORT_H);
+  bg.addColorStop(0, "#FFFCF5");
+  bg.addColorStop(0.5, "#FFF7EC");
+  bg.addColorStop(1, "#FFEEDF");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, REPORT_W, REPORT_H);
+
+  [{ x: 968, y: 96, r: 210, c: hexToRgba(accent, 0.10) },
+   { x: 84, y: 1250, r: 180, c: hexToRgba("#4DB6AC", 0.10) },
+   { x: 1010, y: 1130, r: 120, c: hexToRgba("#FFD54F", 0.16) },
+   { x: 60, y: 120, r: 90, c: hexToRgba("#FFD54F", 0.14) }].forEach(b => {
+    ctx.fillStyle = b.c;
+    ctx.beginPath();
+    ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+    ctx.fill();
+  });
+
+  /* 흰 카드 */
+  ctx.save();
+  ctx.shadowColor = "rgba(130, 96, 62, 0.18)";
+  ctx.shadowBlur = 44;
+  ctx.shadowOffsetY = 16;
+  pathRoundRect(ctx, 56, 56, REPORT_W - 112, REPORT_H - 112, 56);
+  ctx.fillStyle = "#FFFFFF";
+  ctx.fill();
+  ctx.restore();
+  ctx.strokeStyle = line;
+  ctx.lineWidth = 2;
+  pathRoundRect(ctx, 57, 57, REPORT_W - 114, REPORT_H - 114, 55);
+  ctx.stroke();
+
+  /* 제목 + 날짜 */
+  ctx.textAlign = "center";
+  ctx.textBaseline = "alphabetic";
+  setReportFont(ctx, "800", 30);
+  ctx.fillStyle = accent;
+  ctx.fillText("오늘의 단어 리포트", REPORT_W / 2, 118);
+
+  setReportFont(ctx, "600", 28);
+  const dateLabel = reportDateLabel();
+  const pillW = Math.min(REPORT_W - 240, ctx.measureText(dateLabel).width + 76);
+  pathRoundRect(ctx, (REPORT_W - pillW) / 2, 142, pillW, 64, 32);
+  ctx.fillStyle = soft;
+  ctx.fill();
+  ctx.strokeStyle = hexToRgba(accent, 0.22);
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.fillStyle = "#867A6D";
+  ctx.textBaseline = "middle";
+  ctx.fillText(dateLabel, REPORT_W / 2, 175);
+
+  /* 캐릭터 */
+  const cY = 322;
+  ctx.beginPath();
+  ctx.arc(REPORT_W / 2, cY, 92, 0, Math.PI * 2);
+  ctx.fillStyle = soft;
+  ctx.fill();
+  ctx.strokeStyle = hexToRgba(accent, 0.35);
+  ctx.lineWidth = 4;
+  ctx.stroke();
+  setReportFont(ctx, "400", 92);
+  ctx.fillStyle = ink;
+  ctx.textBaseline = "middle";
+  ctx.fillText(activeChar.emoji, REPORT_W / 2, cY + 4);
+  if (crownCount() > 0) {
+    setReportFont(ctx, "400", 52);
+    ctx.fillText("👑", REPORT_W / 2 + 74, cY - 62);
+  }
+
+  ctx.textAlign = "center";
+  ctx.textBaseline = "alphabetic";
+  setReportFont(ctx, "800", 52);
+  ctx.fillStyle = ink;
+  ctx.fillText(activeChar.name, REPORT_W / 2, 472);
+  setReportFont(ctx, "600", 27);
+  ctx.fillStyle = muted;
+  ctx.fillText("우리말 끝말잇기 기록", REPORT_W / 2, 514);
+
+  /* 숫자 카드 2x2 */
+  const stats = [
+    { v: String(daily.words || 0), l: "오늘 이어간 단어", c: accent },
+    { v: String(saved.bestCombo || 0), l: "최고 연속 성공", c: "#2FA79B" },
+    { v: crownCount() + "/" + STAGES.length, l: "받은 왕관", c: "#D79A12" },
+    { v: String(saved.stamps || 0), l: "칭찬 별 스탬프", c: "#E0734F" }
+  ];
+  const boxW = 414, boxH = 152, boxX = [110, 556], boxY = [550, 726];
+  stats.forEach((s, i) => {
+    const x = boxX[i % 2];
+    const y = boxY[Math.floor(i / 2)];
+    pathRoundRect(ctx, x, y, boxW, boxH, 30);
+    ctx.fillStyle = "#FFFAF2";
+    ctx.fill();
+    ctx.strokeStyle = line;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.textAlign = "center";
+    ctx.textBaseline = "alphabetic";
+    setReportFont(ctx, "800", 62);
+    ctx.fillStyle = s.c;
+    ctx.fillText(s.v, x + boxW / 2, y + 82);
+    setReportFont(ctx, "700", 27);
+    ctx.fillStyle = "#8C8175";
+    ctx.fillText(s.l, x + boxW / 2, y + 126);
+  });
+
+  /* 최근 익힌 단어 */
+  ctx.textAlign = "left";
+  pathRoundRect(ctx, 108, 906, 9, 36, 4.5);
+  ctx.fillStyle = accent;
+  ctx.fill();
+  setReportFont(ctx, "800", 33);
+  ctx.fillStyle = ink;
+  ctx.fillText("최근 익힌 단어", 132, 936);
+  ctx.textAlign = "right";
+  setReportFont(ctx, "600", 25);
+  ctx.fillStyle = muted;
+  ctx.fillText("지금까지 " + saved.collected.length + "개", 972, 934);
+
+  const recent = saved.collected.slice(0, 4);
+  const rowYs = [982, 1048, 1114, 1180];
+  if (recent.length) {
+    recent.forEach((item, i) => {
+      const y = rowYs[i];
+      ctx.beginPath();
+      ctx.arc(120, y, 7, 0, Math.PI * 2);
+      ctx.fillStyle = hexToRgba(accent, 0.85);
+      ctx.fill();
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      setReportFont(ctx, "800", 36);
+      ctx.fillStyle = ink;
+      ctx.fillText(item.w, 146, y + 1);
+      const wordW = ctx.measureText(item.w).width;
+      const mX = 146 + wordW + 24;
+      const room = 968 - mX;
+      if (room > 90) {
+        setReportFont(ctx, "400", 26);
+        ctx.fillStyle = muted;
+        ctx.fillText(fitText(ctx, item.m, room), mX, y + 2);
+      }
+    });
+  } else {
+    pathRoundRect(ctx, 110, 966, 860, 150, 28);
+    ctx.fillStyle = "#FFFAF2";
+    ctx.fill();
+    ctx.setLineDash([10, 8]);
+    ctx.strokeStyle = hexToRgba(accent, 0.45);
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    setReportFont(ctx, "700", 30);
+    ctx.fillStyle = muted;
+    ctx.fillText("아직 모은 단어가 없어요", REPORT_W / 2, 1020);
+    setReportFont(ctx, "600", 25);
+    ctx.fillText("오늘 한 단어부터 시작해 볼까요?", REPORT_W / 2, 1066);
+  }
+
+  /* 하단 문구 */
+  ctx.strokeStyle = line;
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(110, 1226);
+  ctx.lineTo(970, 1226);
+  ctx.stroke();
+  ctx.textAlign = "center";
+  ctx.textBaseline = "alphabetic";
+  setReportFont(ctx, "600", 25);
+  ctx.fillStyle = "#A79B8D";
+  ctx.fillText("친구들이랑 끝말잇기 · 광고 없는 초등 어휘 놀이", REPORT_W / 2, 1258);
+
+  return cv;
+}
+
+function setReportStatus(msg) {
+  $("reportStatus").textContent = msg || "";
+}
+function openReportCard() {
+  try {
+    reportCanvas = drawReportCard();
+    $("reportImg").src = reportCanvas.toDataURL("image/png");
+    setReportStatus("");
+    const shareBtn = $("reportShareBtn");
+    shareBtn.style.display = (typeof navigator.share === "function") ? "block" : "none";
+    $("reportOverlay").classList.add("show");
+    sfx.pop();
+  } catch (e) {
+    reportCanvas = null;
+    setFeedback("리포트 카드를 만들지 못했어요. 잠시 뒤 다시 시도해 주세요.");
+  }
+}
+function closeReportCard() {
+  $("reportOverlay").classList.remove("show");
+}
+function reportFileName() {
+  return "끝말잇기_리포트_" + todayKey() + ".png";
+}
+function saveReportImage() {
+  if (!reportCanvas) return;
+  const download = (blob) => {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = reportFileName();
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => { try { URL.revokeObjectURL(url); } catch (e) {} }, 5000);
+    setReportStatus("이미지를 저장했어요. 사진첩이나 다운로드 폴더를 확인해 보세요.");
+  };
+  if (reportCanvas.toBlob) {
+    reportCanvas.toBlob((blob) => {
+      if (!blob) { setReportStatus("이미지를 만들지 못했어요. 다시 시도해 주세요."); return; }
+      download(blob);
+    }, "image/png");
+  } else {
+    const a = document.createElement("a");
+    a.href = reportCanvas.toDataURL("image/png");
+    a.download = reportFileName();
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setReportStatus("이미지를 저장했어요.");
+  }
+}
+function shareReportCard() {
+  if (!reportCanvas) return;
+  if (typeof navigator.share !== "function" || !reportCanvas.toBlob) {
+    setReportStatus("이 브라우저에서는 공유를 지원하지 않아요. '이미지 저장'을 이용해 주세요.");
+    return;
+  }
+  reportCanvas.toBlob(async (blob) => {
+    if (!blob) { setReportStatus("이미지를 만들지 못했어요. 다시 시도해 주세요."); return; }
+    const file = new File([blob], reportFileName(), { type: "image/png" });
+    try {
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({
+          files: [file],
+          title: "오늘의 단어 리포트",
+          text: "친구들이랑 끝말잇기 · 광고 없는 초등 어휘 놀이"
+        });
+      } else {
+        await navigator.share({
+          title: "친구들이랑 끝말잇기",
+          text: "광고 없는 초등 어휘 놀이, 오늘의 단어 리포트예요.",
+          url: location.href
+        });
+      }
+      setReportStatus("공유 창을 열었어요.");
+    } catch (e) {
+      if (e && e.name === "AbortError") return;
+      setReportStatus("공유가 되지 않았어요. '이미지 저장'으로 저장한 뒤 보내 주세요.");
+    }
+  }, "image/png");
+}
+
 /* ---------- 12. 힌트 ---------- */
 function showHints() {
   let pool = wordsForChar(lastCharOf(state.currentWord));
@@ -1757,6 +2130,12 @@ wordInput.addEventListener("keydown", (e) => {
 $("hintBtn").addEventListener("click", showHints);
 $("newGameBtn").addEventListener("click", () => { sfx.pop(); startGame(); });
 $("giveupBtn").addEventListener("click", duelGiveUp);
+$("reportBtn").addEventListener("click", openReportCard);
+$("reportClose").addEventListener("click", closeReportCard);
+$("reportSaveBtn").addEventListener("click", saveReportImage);
+$("reportShareBtn").addEventListener("click", shareReportCard);
+$("reportOverlay").addEventListener("click", (e) => { if (e.target === $("reportOverlay")) closeReportCard(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeReportCard(); });
 
 document.querySelectorAll(".mode-btn").forEach(btn => {
   btn.addEventListener("click", () => {
