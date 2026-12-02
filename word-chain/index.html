@@ -2871,6 +2871,7 @@ async function multiCreateRoom() {
       if (multi.peer !== peer) return;
       opened = true;
       multi.busy = false;
+      multi.connected = true;
       $("roomCode").textContent = code;
       $("mlCopyBtn").disabled = false;
       multiNote("mlHostStatus", "친구가 이 번호를 넣으면 들어와요 · 2명부터 바로 시작할 수 있어요");
@@ -2927,6 +2928,7 @@ function multiHostAccept(conn) {
   const welcome = () => {
     if (entry.welcomed) return;
     entry.welcomed = true;
+    multi.connected = true;
     try {
       conn.send({
         t: "welcome", slot: slot, code: multi.code,
