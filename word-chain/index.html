@@ -204,7 +204,21 @@
   .name-tag { font-size: 10px; color: var(--muted); font-weight: 700; padding: 0 4px; }
   .bubble {
     padding: 8px 12px; border-radius: 16px; font-size: 15px; line-height: 1.4;
+    cursor: pointer; -webkit-tap-highlight-color: transparent;
+    transition: transform .12s ease, box-shadow .12s ease;
   }
+  .bubble:active { transform: scale(0.965); }
+  .bubble.speaking { animation: spkPulse .45s ease; }
+  .bubble:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @keyframes spkPulse {
+    0% { box-shadow: 0 0 0 0 rgba(255, 138, 101, .55); }
+    100% { box-shadow: 0 0 0 9px rgba(255, 138, 101, 0); }
+  }
+  .spk {
+    display: inline-block; margin-left: 5px; font-size: 10.5px;
+    opacity: .45; vertical-align: 1px; line-height: 1;
+  }
+  .bubble:hover .spk, .bubble:active .spk { opacity: .9; }
   .msg.ai .bubble { background: var(--bubble-ai); border-bottom-left-radius: 5px; }
   .msg.p2 .bubble { background: var(--bubble-p2); border-bottom-left-radius: 5px; }
   .msg.me .bubble, .msg.p1 .bubble { background: var(--bubble-me); border-bottom-right-radius: 5px; }
@@ -280,7 +294,13 @@
   .dex-word {
     border: 1px solid var(--border); background: var(--bg); color: var(--text);
     border-radius: 12px; padding: 6px 9px; font-size: 12.5px; font-weight: 400;
+    display: inline-flex; align-items: center; gap: 3px; cursor: pointer;
+    font-family: inherit; -webkit-tap-highlight-color: transparent;
+    transition: transform .12s ease;
   }
+  .dex-word .spk { margin-left: 0; font-size: 9.5px; opacity: .5; }
+  .dex-word:active { transform: scale(0.94); }
+  .dex-word:active .spk { opacity: .95; }
   .dex-word.selected { border-color: var(--accent); background: var(--accent-soft); }
   .dex-detail {
     margin-top: 10px; background: var(--mint-soft); border: 1px solid var(--border);
@@ -804,8 +824,9 @@ function koVoice() {
   if (!voices.length) loadVoices();
   return voices.find(v => /^ko/i.test(v.lang || "")) || voices.find(v => /korean|한국/i.test(v.name || "")) || null;
 }
-function speak(text) {
-  if (!ttsOn || !text) return;
+function speak(text, force) {
+  if (!text) return;
+  if (!ttsOn && !force) return;
   try {
     if (!window.speechSynthesis || typeof SpeechSynthesisUtterance !== "function") return;
     window.speechSynthesis.cancel();
@@ -820,6 +841,12 @@ function speak(text) {
 }
 function stopSpeech() {
   try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+}
+/* 사용자가 말풍선·단어 카드를 직접 눌렀을 때: 음성 설정과 상관없이 다시 읽어 준다 */
+function replayWord(word) {
+  if (!word) return;
+  stopSpeech();
+  speak(word, true);
 }
 
 /* ---------- 5. 폭죽(컨페티) ---------- */
@@ -1140,10 +1167,39 @@ function appendBubble(kind, word, meaning, isGuess) {
   }
   const b = document.createElement("div");
   b.className = "bubble";
+  b.setAttribute("role", "button");
+  b.setAttribute("tabindex", "0");
+  b.setAttribute("aria-label", word + " 다시 듣기");
+  b.title = "눌러서 다시 듣기";
   const main = document.createElement("div");
   main.className = "word-main";
-  main.textContent = (kind === "ai" ? activeChar.emoji + " " : "") + word;
+  if (kind === "ai") {
+    const face = document.createElement("span");
+    face.className = "word-face";
+    face.textContent = activeChar.emoji + " ";
+    main.appendChild(face);
+  }
+  const wordText = document.createElement("span");
+  wordText.className = "word-text";
+  wordText.textContent = word;
+  main.appendChild(wordText);
+  const spk = document.createElement("span");
+  spk.className = "spk";
+  spk.textContent = "🔊";
+  spk.setAttribute("aria-hidden", "true");
+  main.appendChild(spk);
   b.appendChild(main);
+  const tapBubble = (ev) => {
+    if (ev) { ev.preventDefault(); ev.stopPropagation(); }
+    replayWord(word);
+    b.classList.remove("speaking");
+    void b.offsetWidth;
+    b.classList.add("speaking");
+  };
+  b.addEventListener("click", tapBubble);
+  b.addEventListener("keydown", (ev) => {
+    if (ev.key === "Enter" || ev.key === " " || ev.key === "Spacebar") tapBubble(ev);
+  });
   if (meaning) {
     const m = document.createElement("div");
     m.className = "word-meaning" + (isGuess ? " guess" : "");
@@ -1208,8 +1264,19 @@ function renderDex() {
   saved.collected.forEach((item, idx) => {
     const btn = document.createElement("button");
     btn.className = "dex-word" + (selectedDex === idx ? " selected" : "");
-    btn.textContent = item.w;
+    btn.setAttribute("aria-label", item.w + " 다시 듣기");
+    btn.title = "눌러서 다시 듣기";
+    const dexText = document.createElement("span");
+    dexText.className = "dex-word-text";
+    dexText.textContent = item.w;
+    const dexSpk = document.createElement("span");
+    dexSpk.className = "spk";
+    dexSpk.textContent = "🔊";
+    dexSpk.setAttribute("aria-hidden", "true");
+    btn.appendChild(dexText);
+    btn.appendChild(dexSpk);
     btn.addEventListener("click", () => {
+      replayWord(item.w);
       selectedDex = idx;
       detail.style.display = "block";
       detail.innerHTML = "<strong>" + escapeHtml(item.w) + "</strong><div style='margin-top:4px;color:var(--muted);'>" + escapeHtml(item.m) + "</div>";
