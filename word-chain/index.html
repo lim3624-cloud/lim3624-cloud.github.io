@@ -246,6 +246,33 @@
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .timer-inline.standby .ti-wait { display: block; }
+
+  /* 🏷 입력창 바로 위 '이전 단어 → 시작 글자' 배지 — 키보드가 올라와 화면이 짧아져도 직전 단어가 한눈에 */
+  .prev-word {
+    display: flex; align-items: center; flex-shrink: 0;
+    min-height: 26px; padding: 2px 5px 2px 9px; min-width: 0;
+    background: var(--mint-soft); border: 1.5px solid var(--mint);
+    border-radius: 10px; font-family: 'Pretendard', sans-serif;
+  }
+  .pw-row { display: flex; align-items: center; gap: 5px; flex: 1; min-width: 0; }
+  .pw-label { flex-shrink: 0; font-size: 10.5px; font-weight: 800; color: var(--muted); }
+  .pw-word {
+    flex: 1 1 auto; min-width: 0; font-family: 'Jua', 'Pretendard', sans-serif;
+    font-size: 14px; line-height: 1.25; color: var(--text);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .pw-arrow { flex-shrink: 0; font-size: 10.5px; font-weight: 800; color: var(--muted); }
+  .pw-start {
+    flex-shrink: 0; background: var(--mint); color: #fff; border-radius: 7px;
+    padding: 2px 7px; font-family: 'Jua', 'Pretendard', sans-serif;
+    font-size: 12.5px; line-height: 1.2; white-space: nowrap;
+  }
+  .pw-suffix { flex-shrink: 0; font-size: 10.5px; font-weight: 800; color: var(--muted); }
+  .pw-empty {
+    display: none; min-width: 0; padding-left: 2px;
+    font-size: 11.5px; font-weight: 800; color: var(--muted);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
   .duel-p .dh { font-style: normal; font-size: 9.5px; letter-spacing: -.6px; flex-shrink: 0; }
 
   /* language switch */
@@ -716,11 +743,25 @@
     .banner { padding: 5px 8px; border-radius: 13px; }
     .char-badge { width: 34px; height: 34px; font-size: 17px; border-radius: 11px; }
     .timer-bar, .timer-bar.show { display: none; }
+    .controls { gap: 5px; }
+    .prev-word { min-height: 22px; padding: 1px 4px 1px 8px; border-radius: 9px; }
+    .pw-row { gap: 4px; }
+    .pw-word { font-size: 13px; }
+    .pw-start { padding: 1px 6px; font-size: 12px; }
     .chat-box { border-radius: 13px; padding: 7px; gap: 6px; }
     .mission-strip { display: none; }
     .feedback { min-height: 14px; font-size: 11.5px; }
     input[type="text"] { padding: 8px 11px; font-size: 16px; }
     .sub-btn { padding: 6px 5px; font-size: 12px; }
+  }
+
+  /* 가상 키보드가 올라온 아주 짧은 화면(≈420px) — 난이도 줄을 잠시 접어 입력창·이전 단어·타이머 자리를 지킨다 */
+  @media (max-height: 480px) {
+    .setting-bar { display: none !important; }
+    .app { padding-bottom: calc(2px + env(safe-area-inset-bottom)); }
+    .panel { gap: 3px; }
+    .action-row .sub-btn { padding: 5px 4px; }
+    .feedback { min-height: 12px; }
   }
 
   @media (max-width: 400px) {
@@ -1014,6 +1055,16 @@
     <div class="feedback" id="feedback"></div>
 
     <div class="controls">
+      <div class="prev-word" id="prevWordBar">
+        <span class="pw-row" id="prevWordRow">
+          <span class="pw-label" id="prevWordLabel">이전</span>
+          <span class="pw-word" id="prevWordText">고양이</span>
+          <span class="pw-arrow" id="prevWordArrow" aria-hidden="true">→</span>
+          <span class="pw-start" id="prevStartBadge">'이'</span>
+          <span class="pw-suffix" id="prevStartSuffix">시작</span>
+        </span>
+        <span class="pw-empty" id="prevWordEmpty">첫 단어를 기다리는 중…</span>
+      </div>
       <div class="timer-inline" id="timerInline" aria-hidden="true">
         <span class="ti-hearts" id="tiHearts">❤️❤️</span>
         <span class="ti-track"><span class="ti-fill" id="tiFill"></span></span>
@@ -1161,6 +1212,7 @@
         <li><b>🇺🇸 English는 한글보다 +10초</b> — 스펠링을 입력해야 해서 더 넉넉해요. <b>하 35초 · 중 30초 · 상 25초</b>.</li>
         <li><b>⏱ 타이머</b> — 내 차례가 시작되면 위에 초록 바와 남은 초가 크게 보여요. 가상 키보드가 올라와도 가려지지 않도록 <b>단어 입력칸 바로 위</b>에도 같은 남은 시간과 ❤️❤️가 함께 보여요. 단어를 내면 바로 멈춰요.</li>
         <li><b>⏳ 첫 단어 전에는 멈춤</b> — 앱을 처음 열거나 새 게임을 시작하면, 첫 단어를 내기 전까지는 시간이 흐르지 않고 <b>“첫 단어를 내면 타이머 시작”</b>으로 기다려요. 첫 단어를 내면 그때부터 제한시간이 흘러요.</li>
+        <li><b>🏷 이전 단어</b> — 단어를 칠 때 헷갈리지 않도록 <b>입력칸 바로 위</b>에 방금 나온 단어와 다음에 이을 글자가 함께 보여요. 예: <b>이전 고양이 → '이' 시작</b>. English는 <b>Prev monkey → 'Y'</b>처럼 보여요.</li>
         <li><b>❤️❤️ 기회 2번</b> — 제한시간을 넘기면 하트가 하나 줄고 같은 차례를 다시 도전해요. 두 번 다 넘기면 게임이 끝나고, 친구 멀티에서는 그 자리에서 탈락해요.</li>
         <li><b>💪 실력 모드</b> — 힌트 버튼이 사라져요. 내 실력으로만 이어 가고, 리포트 카드에도 배지가 찍혀요.</li>
         <li>설명서·리포트 창이 열려 있거나, 도감·미션 탭을 보거나, 폰을 쉬는 동안에는 타이머가 잠시 멈춰요.</li>
@@ -93103,6 +93155,38 @@ function renderDuel() {
   if (sel.value !== state.p2Name) sel.value = state.p2Name;
 }
 
+/* 입력창 바로 위 '이전 단어 → 시작 글자' 배지 — 단어를 치는 동안 직전 단어가 한눈에 보이게 */
+function updatePrevWordBar() {
+  const bar = $("prevWordBar");
+  if (!bar) return;
+  const en = isEn();
+  const word = state.currentWord || "";
+  const row = $("prevWordRow"), empty = $("prevWordEmpty");
+  if (!word) {
+    row.style.display = "none";
+    empty.style.display = "block";
+    empty.textContent = en ? "Waiting for the first word…" : "첫 단어를 기다리는 중…";
+    bar.setAttribute("aria-label", empty.textContent);
+    return;
+  }
+  const cands = startsFor(lastCharOf(word));
+  const startList = en ? [String(cands[0] || "").toUpperCase()] : cands;
+  const start = startList.join("'·'");
+  row.style.display = "";
+  empty.style.display = "none";
+  $("prevWordLabel").textContent = en ? "Prev" : "이전";
+  const wordEl = $("prevWordText");
+  wordEl.textContent = word;
+  wordEl.title = word;
+  $("prevStartBadge").textContent = "'" + start + "'";
+  const suffix = $("prevStartSuffix");
+  suffix.textContent = en ? "" : "시작";
+  suffix.style.display = en ? "none" : "";
+  bar.setAttribute("aria-label", en
+    ? "Previous word " + word + ". Start with " + startList[0]
+    : "이전 단어 " + word + ". " + startList.join(" 또는 ") + "(으)로 시작");
+}
+
 function updateNextBanner() {
   const last = state.currentWord[state.currentWord.length - 1] || "";
   const cands = startsFor(last);
@@ -93131,6 +93215,7 @@ function updateNextBanner() {
       : multi.turn === multi.mySlot ? "발음 듣고 곧 내 차례예요"
       : multiName(multi.turn) + " 차례예요!";
   }
+  updatePrevWordBar();
 }
 
 function updateHeaderStats() {
@@ -94846,6 +94931,8 @@ function renderMulti() {
   $("missionStrip").style.display = lobbyOpen ? "none" : "";
   const bannerEl = document.querySelector(".banner");
   if (bannerEl) bannerEl.style.display = lobbyOpen ? "none" : "";
+  const prevBarEl = $("prevWordBar");   // 대기실에서는 아직 이을 단어가 없으니 '이전 단어' 줄도 숨긴다
+  if (prevBarEl) prevBarEl.style.display = lobbyOpen ? "none" : "";
   $("hintBtn").style.display = (on || state.skill) ? "none" : "";
 
   if (lobby) {
