@@ -1,0 +1,1746 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="비자별 필요 서류 체크리스트와 하이코리아 통합신청서 작성 가이드, 수수료·방문예약 안내 (한국어·영어·베트남어·중국어)">
+<title>비자 셀프 작성 가이드 | Visa Self-Filing Guide</title>
+<style>
+  :root{
+    --bg:#f4f6fa; --card:#ffffff; --ink:#151b29; --muted:#5a6577; --line:#e2e7f0;
+    --brand:#1a5fd0; --brand-dark:#134396; --brand-soft:#e9f0ff;
+    --teal:#0d7d6e; --teal-soft:#e3f5f1;
+    --amber:#9a6200; --amber-soft:#fdf1dd;
+    --red:#a8261e; --red-soft:#fdeceb;
+    --radius:18px; --shadow:0 1px 2px rgba(16,24,40,.05),0 10px 30px rgba(16,24,40,.06);
+    --max:1060px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR","Noto Sans SC","Hiragino Sans GB","Helvetica Neue",Arial,sans-serif;
+    line-height:1.62; font-size:16px; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 18px}
+  h1,h2,h3,h4{margin:0; line-height:1.32; letter-spacing:-.01em}
+  p{margin:0}
+  a{color:var(--brand); text-decoration:none; border-bottom:1px solid rgba(26,95,208,.28)}
+  a:hover{border-bottom-color:var(--brand)}
+  button{font:inherit; color:inherit; cursor:pointer}
+
+  /* header */
+  .site-head{position:sticky; top:0; z-index:50; background:rgba(255,255,255,.94); backdrop-filter:blur(10px); border-bottom:1px solid var(--line)}
+  .head-row{display:flex; align-items:center; gap:14px; padding:12px 18px; max-width:var(--max); margin:0 auto}
+  .brand{display:flex; align-items:center; gap:10px; min-width:0}
+  .brand-mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(140deg,var(--brand),#4d8ef0);display:grid;place-items:center;flex:0 0 auto;box-shadow:0 4px 10px rgba(26,95,208,.25)}
+  .brand-mark svg{width:19px;height:19px;display:block}
+  .brand-text{min-width:0}
+  .brand-title{font-weight:800; font-size:15.5px; letter-spacing:-.02em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .brand-sub{font-size:11.5px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .langs{margin-left:auto; display:flex; gap:4px; background:#eef1f7; padding:4px; border-radius:999px; flex:0 0 auto}
+  .langs button{border:0; background:transparent; padding:6px 11px; border-radius:999px; font-size:12.5px; font-weight:700; color:#54607a; transition:.15s}
+  .langs button[aria-pressed="true"]{background:#fff; color:var(--brand-dark); box-shadow:0 1px 3px rgba(16,24,40,.14)}
+  .tabs{display:flex; gap:6px; padding:0 18px 10px; max-width:var(--max); margin:0 auto; overflow-x:auto; scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs button{flex:0 0 auto; border:1px solid transparent; background:transparent; padding:8px 13px; border-radius:10px; font-size:13.5px; font-weight:700; color:#5b6579; white-space:nowrap}
+  .tabs button[aria-selected="true"]{background:var(--brand-soft); color:var(--brand-dark); border-color:#cfe0ff}
+
+  /* hero */
+  .hero{padding:26px 0 8px}
+  .kicker{display:inline-flex; align-items:center; gap:7px; font-size:12px; font-weight:800; color:var(--brand-dark); background:var(--brand-soft); border:1px solid #cfdffd; padding:5px 11px; border-radius:999px}
+  .hero h1{font-size:clamp(25px,4.4vw,36px); margin:14px 0 10px; font-weight:850}
+  .hero p{color:var(--muted); max-width:64ch; font-size:15px}
+  .stats{display:flex; flex-wrap:wrap; gap:8px; margin-top:16px}
+  .stat{background:#fff; border:1px solid var(--line); border-radius:999px; padding:7px 13px; font-size:12.5px; font-weight:700; color:#3d4859; box-shadow:var(--shadow)}
+  .stat b{color:var(--brand)}
+  .disclaimer{margin:18px 0 4px; display:flex; gap:10px; background:var(--amber-soft); border:1px solid #f0dcb6; color:#6a4a12; border-radius:14px; padding:12px 14px; font-size:13px; line-height:1.55}
+  .disclaimer strong{color:#5a3d08}
+  .disclaimer svg{width:18px;height:18px;flex:0 0 auto;margin-top:2px}
+
+  /* panels */
+  main{padding-bottom:60px}
+  .panel{padding-top:8px}
+  .panel[hidden]{display:none}
+  .section-head{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin:16px 0 12px}
+  .section-head h2{font-size:19px; font-weight:820}
+  .section-head p{color:var(--muted); font-size:13.5px; margin:0}
+
+  .card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow)}
+  .pad{padding:18px}
+
+  /* visa picker */
+  .visa-picker{display:flex; gap:8px; overflow-x:auto; padding:4px 2px 8px; scrollbar-width:none}
+  .visa-picker::-webkit-scrollbar{display:none}
+  .visa-chip{flex:0 0 auto; border:1px solid var(--line); background:#fff; border-radius:14px; padding:9px 14px; display:flex; align-items:center; gap:8px; box-shadow:0 1px 2px rgba(16,24,40,.04); transition:.15s}
+  .visa-chip .code{font-weight:850; font-size:14px; letter-spacing:.2px}
+  .visa-chip .nm{font-size:12.5px; color:var(--muted); font-weight:650}
+  .visa-chip[aria-pressed="true"]{border-color:#b9d0fb; background:var(--brand-soft); box-shadow:0 2px 10px rgba(26,95,208,.14)}
+  .visa-chip[aria-pressed="true"] .code{color:var(--brand-dark)}
+  .visa-chip[aria-pressed="true"] .nm{color:#2f5aa8}
+
+  .visa-body{margin-top:12px}
+  .visa-top{display:flex; gap:16px; align-items:flex-start; flex-wrap:wrap; padding:20px 20px 16px; border-bottom:1px solid var(--line)}
+  .visa-badge{flex:0 0 auto; min-width:64px; padding:10px 12px; border-radius:14px; background:linear-gradient(150deg,#173a7a,#2a6fd6); color:#fff; text-align:center; box-shadow:0 6px 16px rgba(26,95,208,.25)}
+  .visa-badge b{display:block; font-size:20px; letter-spacing:.3px; line-height:1.1}
+  .visa-badge span{font-size:10.5px; opacity:.85; font-weight:700}
+  .visa-top-txt{flex:1 1 320px; min-width:0}
+  .visa-top-txt h3{font-size:18px; font-weight:820}
+  .visa-top-txt p{color:var(--muted); font-size:13.8px; margin-top:5px}
+  .meta{display:flex; flex-wrap:wrap; gap:7px; margin-top:11px}
+  .meta span{font-size:12px; font-weight:700; background:#f1f4fa; border:1px solid var(--line); color:#3c4759; padding:5px 10px; border-radius:8px}
+  .meta span b{color:var(--brand-dark)}
+
+  .progress-box{padding:14px 20px; border-bottom:1px solid var(--line); background:#fbfcff}
+  .progress-row{display:flex; align-items:center; gap:10px; font-size:12.5px; font-weight:800; color:#3d4859}
+  .progress-row .pct{margin-left:auto; color:var(--brand-dark)}
+  .bar{height:8px; background:#e6eaf2; border-radius:999px; margin-top:9px; overflow:hidden}
+  .bar i{display:block; height:100%; width:0; border-radius:999px; background:linear-gradient(90deg,#1a5fd0,#3f8bf0); transition:width .25s ease}
+
+  .group{padding:6px 20px 18px}
+  .group h4{font-size:13px; text-transform:uppercase; letter-spacing:.06em; color:#6b7688; font-weight:800; margin:18px 0 8px}
+  .checks{display:grid; gap:8px}
+  .check{display:flex; gap:11px; align-items:flex-start; padding:11px 12px; border:1px solid var(--line); border-radius:12px; background:#fff; transition:.15s; cursor:pointer}
+  .check:hover{border-color:#c9d6ea; background:#fcfdff}
+  .check input{appearance:none; -webkit-appearance:none; width:20px; height:20px; border:2px solid #c2cbdb; border-radius:6px; margin:1px 0 0; flex:0 0 auto; position:relative; background:#fff; transition:.15s}
+  .check input:checked{background:var(--brand); border-color:var(--brand)}
+  .check input:checked::after{content:""; position:absolute; left:5px; top:1px; width:6px; height:11px; border:solid #fff; border-width:0 2.4px 2.4px 0; transform:rotate(42deg)}
+  .check input:focus-visible{outline:3px solid rgba(26,95,208,.25); outline-offset:2px}
+  .check-body{min-width:0; flex:1}
+  .check-t{display:block; font-size:14.2px; font-weight:700; line-height:1.5}
+  .check-s{display:block; font-size:12.6px; color:var(--muted); margin-top:3px}
+  .check input:checked ~ .check-body .check-t{color:#8b95a6; text-decoration:line-through; text-decoration-color:#c3cbd8}
+  .badge{display:inline-block; font-size:10.5px; font-weight:850; letter-spacing:.02em; padding:2px 7px; border-radius:6px; vertical-align:1px; margin-left:6px; white-space:nowrap}
+  .badge.req{background:var(--brand-soft); color:var(--brand-dark)}
+  .badge.cond{background:var(--teal-soft); color:#0a5f54}
+  .badge.check{background:var(--amber-soft); color:#7d5200}
+
+  .tips{margin:0 20px 20px; background:#f7f9fd; border:1px solid var(--line); border-radius:14px; padding:14px 16px}
+  .tips h4{font-size:13px; font-weight:820; color:#33405a; margin-bottom:7px}
+  .tips ul{margin:0; padding-left:18px; display:grid; gap:5px}
+  .tips li{font-size:13px; color:#4b5668}
+  .visa-actions{display:flex; gap:8px; padding:0 20px 20px; flex-wrap:wrap}
+  .btn{border:1px solid var(--line); background:#fff; border-radius:10px; padding:8px 13px; font-size:12.5px; font-weight:750; color:#47536a}
+  .btn:hover{border-color:#c4d2e8; background:#f9fbff}
+  .btn.ghost{background:transparent}
+
+  /* accordion */
+  .acc{border:1px solid var(--line); border-radius:14px; background:#fff; margin-bottom:9px; overflow:hidden}
+  .acc[open]{box-shadow:0 4px 16px rgba(16,24,40,.05)}
+  .acc summary{list-style:none; cursor:pointer; padding:14px 16px; display:flex; align-items:center; gap:11px; font-weight:780; font-size:14.5px}
+  .acc summary::-webkit-details-marker{display:none}
+  .acc summary .num{width:25px; height:25px; border-radius:8px; background:var(--brand-soft); color:var(--brand-dark); display:grid; place-items:center; font-size:12px; font-weight:850; flex:0 0 auto}
+  .acc summary .arrow{margin-left:auto; color:#93a0b4; transition:.2s; font-size:12px}
+  .acc[open] summary .arrow{transform:rotate(180deg)}
+  .acc-inner{padding:0 16px 16px; border-top:1px solid #eef1f7}
+  .field{padding:13px 0; border-bottom:1px dashed #e7ebf3}
+  .field:last-child{border-bottom:0; padding-bottom:2px}
+  .field-label{font-size:13.6px; font-weight:800; color:#222b3c; display:flex; gap:7px; align-items:baseline}
+  .field-label .dot{width:6px;height:6px;border-radius:50%;background:var(--brand);flex:0 0 auto;transform:translateY(-2px)}
+  .field-how{font-size:13.2px; color:#3f4a5d; margin-top:5px; padding-left:13px}
+  .field-warn{font-size:12.6px; color:#8a4a12; background:#fdf5e9; border-left:3px solid #e7bc74; border-radius:0 8px 8px 0; padding:7px 10px; margin:8px 0 0 13px}
+  .bullets{margin:12px 0 0; padding-left:20px; display:grid; gap:7px}
+  .bullets li{font-size:13.2px; color:#3f4a5d}
+
+  .intro{font-size:13.6px; color:var(--muted); margin:0 0 14px; max-width:80ch}
+
+  /* table */
+  .tbl-card{overflow:hidden}
+  .tbl{width:100%; border-collapse:collapse; font-size:13.4px}
+  .tbl thead th{background:#f5f8fd; color:#4a5568; font-size:12px; text-transform:uppercase; letter-spacing:.05em; text-align:left; padding:11px 14px; border-bottom:1px solid var(--line); font-weight:850}
+  .tbl td{padding:12px 14px; border-bottom:1px solid #eef1f7; vertical-align:top}
+  .tbl tr:last-child td{border-bottom:0}
+  .tbl .amt{font-weight:850; color:var(--brand-dark); white-space:nowrap}
+  .tbl .sub{display:block; color:var(--muted); font-size:12px; margin-top:2px}
+  .fee-notes{margin-top:14px; display:grid; gap:8px}
+  .note{display:flex; gap:9px; background:#fff; border:1px solid var(--line); border-radius:12px; padding:11px 13px; font-size:12.9px; color:#46526a}
+  .note b{color:#1e2a3f}
+  .note .ico{flex:0 0 auto; width:18px; height:18px; margin-top:1px; color:var(--brand)}
+
+  /* steps */
+  .steps{list-style:none; margin:0; padding:0; display:grid; gap:10px; counter-reset:s}
+  .steps li{display:flex; gap:12px; background:#fff; border:1px solid var(--line); border-radius:13px; padding:13px 14px}
+  .steps .n{flex:0 0 auto; width:26px; height:26px; border-radius:50%; background:var(--brand); color:#fff; display:grid; place-items:center; font-size:12.5px; font-weight:850}
+  .steps b{display:block; font-size:13.8px}
+  .steps p{font-size:12.9px; color:var(--muted); margin-top:2px}
+
+  .contact{margin-top:16px; background:linear-gradient(150deg,#12356f,#1f5cc0); color:#fff; border-radius:16px; padding:18px 20px}
+  .contact h3{font-size:15px; font-weight:820}
+  .contact p{font-size:13px; opacity:.92; margin-top:5px}
+
+  .src-list{display:grid; gap:8px}
+  .src{display:flex; gap:11px; align-items:flex-start; background:#fff; border:1px solid var(--line); border-radius:12px; padding:12px 14px}
+  .src .ico{flex:0 0 auto; width:20px; height:20px; color:var(--brand); margin-top:2px}
+  .src b{font-size:13.4px; display:block}
+  .src a{font-size:12.4px; word-break:break-all}
+  .src span{display:block; font-size:12.2px; color:var(--muted); margin-top:2px}
+
+  footer{border-top:1px solid var(--line); background:#fff; padding:20px 0 34px}
+  footer .wrap{display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; align-items:center}
+  footer p{font-size:12px; color:var(--muted)}
+  .verified{font-size:12px; font-weight:750; color:#3d4859; background:#f1f4fa; border:1px solid var(--line); padding:4px 9px; border-radius:999px}
+
+  @media (max-width:640px){
+    body{font-size:15px}
+    .head-row{padding:10px 14px; gap:8px}
+    .brand-sub{display:none}
+    .langs button{padding:6px 9px; font-size:11.5px}
+    .tabs{padding:0 14px 9px}
+    .wrap{padding:0 14px}
+    .hero{padding:20px 0 4px}
+    .visa-top{padding:16px}
+    .group{padding:4px 15px 16px}
+    .tips{margin:0 15px 16px}
+    .visa-actions{padding:0 15px 16px}
+    .progress-box{padding:12px 16px}
+    .tbl thead{display:none}
+    .tbl, .tbl tbody, .tbl tr, .tbl td{display:block; width:100%}
+    .tbl tr{border-bottom:1px solid var(--line); padding:10px 0}
+    .tbl td{border:0; padding:3px 15px}
+    .tbl td:first-child{font-weight:800; font-size:13.8px; padding-top:9px}
+    .tbl td.amt{padding-top:6px}
+  }
+  @media print{
+    .site-head,.visa-picker,.visa-actions,.langs{display:none}
+    body{background:#fff}
+    .card,.acc{box-shadow:none; break-inside:avoid}
+    .panel[hidden]{display:block}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="head-row">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H19v3H6.5A2.5 2.5 0 0 1 4 20.5z"/><path d="M8 8h7M8 12h5"/></svg>
+      </div>
+      <div class="brand-text">
+        <div class="brand-title" id="brandTitle">비자 셀프 작성 가이드</div>
+        <div class="brand-sub" id="brandSub">하이코리아 공개 안내 기준</div>
+      </div>
+    </div>
+    <div class="langs" role="group" aria-label="Language / 언어">
+      <button type="button" data-lang="ko" aria-pressed="true">한국어</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      <button type="button" data-lang="vi" aria-pressed="false">VI</button>
+      <button type="button" data-lang="zh" aria-pressed="false">中文</button>
+    </div>
+  </div>
+  <nav class="tabs" id="tabs" role="tablist"></nav>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="kicker" id="heroKicker"></span>
+    <h1 id="heroTitle"></h1>
+    <p id="heroBody"></p>
+    <div class="stats">
+      <span class="stat" id="statVisas"></span>
+      <span class="stat" id="statLangs"></span>
+      <span class="stat" id="statOffline"></span>
+    </div>
+    <div class="disclaimer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01M12 11v5"/></svg>
+      <p id="disclaimer"></p>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-visas" role="tabpanel">
+    <div class="section-head">
+      <h2 id="hVisas"></h2>
+      <p id="hVisasSub"></p>
+    </div>
+    <div class="visa-picker" id="visaPicker"></div>
+    <div class="visa-body" id="visaBody"></div>
+  </section>
+
+  <section class="panel" id="panel-form" role="tabpanel" hidden>
+    <div class="section-head"><h2 id="hForm"></h2></div>
+    <p class="intro" id="formIntro"></p>
+    <div id="formList"></div>
+  </section>
+
+  <section class="panel" id="panel-fees" role="tabpanel" hidden>
+    <div class="section-head"><h2 id="hFees"></h2></div>
+    <p class="intro" id="feesIntro"></p>
+    <div class="card tbl-card">
+      <table class="tbl" id="feeTable"></table>
+    </div>
+    <div class="fee-notes" id="feeNotes"></div>
+  </section>
+
+  <section class="panel" id="panel-visit" role="tabpanel" hidden>
+    <div class="section-head"><h2 id="hVisit"></h2></div>
+    <p class="intro" id="visitIntro"></p>
+    <div class="card pad">
+      <h3 style="font-size:14.5px; margin-bottom:11px;" id="visitStepsTitle"></h3>
+      <ol class="steps" id="visitSteps"></ol>
+      <h3 style="font-size:14.5px; margin:22px 0 11px;" id="visitNotesTitle"></h3>
+      <div class="fee-notes" id="visitNotes"></div>
+      <div class="contact">
+        <h3 id="contactTitle"></h3>
+        <p id="contactBody"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-sources" role="tabpanel" hidden>
+    <div class="section-head"><h2 id="hSources"></h2></div>
+    <p class="intro" id="sourcesIntro"></p>
+    <div class="src-list" id="srcList"></div>
+    <div class="fee-notes" id="srcNotes" style="margin-top:14px;"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p id="footerText"></p>
+    <span class="verified" id="verified"></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+
+/* ------------------------------------------------------------------ */
+/* state                                                               */
+/* ------------------------------------------------------------------ */
+var STORE = "visaSelfGuide.v2";
+var state = { lang: "ko", visa: "e7", checks: {} };
+try {
+  var raw = localStorage.getItem(STORE);
+  if (raw) {
+    var p = JSON.parse(raw);
+    if (p && typeof p === "object") {
+      if (p.lang && ["ko","en","vi","zh"].indexOf(p.lang) >= 0) state.lang = p.lang;
+      if (p.visa) state.visa = p.visa;
+      if (p.checks && typeof p.checks === "object") state.checks = p.checks;
+    }
+  }
+} catch (e) {}
+function save() {
+  try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) {}
+}
+function pick(o) {
+  if (o === null || o === undefined) return "";
+  if (typeof o === "string") return o;
+  return o[state.lang] || o.ko || "";
+}
+
+/* ------------------------------------------------------------------ */
+/* interface strings                                                   */
+/* ------------------------------------------------------------------ */
+var UI = {
+  ko: {
+    brandTitle: "비자 셀프 작성 가이드",
+    brandSub: "하이코리아 공개 안내 기준",
+    tabVisas: "서류 체크리스트",
+    tabForm: "통합신청서 작성",
+    tabFees: "수수료",
+    tabVisit: "방문예약·주의사항",
+    tabSources: "출처·면책",
+    heroKicker: "일반 정보 제공용 · 2026년 12월 기준",
+    heroTitle: "내 비자 서류, 내가 직접 준비합니다",
+    heroBody: "체류자격을 고르면 필요 서류를 하나씩 체크할 수 있고, 통합신청서 항목별 작성 요령과 수수료·방문예약 절차를 한 화면에서 확인할 수 있습니다. 체크 상태는 이 기기에 저장됩니다.",
+    statVisas: "체류자격 <b>6종</b>",
+    statLangs: "<b>4개 언어</b> 지원",
+    statOffline: "인터넷 없이 <b>단독 실행</b>",
+    disclaimer: "<strong>본 가이드는 하이코리아 공개 안내를 바탕으로 한 일반 정보 제공용이며, 비자 대행·법률 자문이 아닙니다.</strong> 최종 요건과 서류는 관할 출입국·외국인관서 또는 외국인종합안내센터(1345)에서 확인하세요.",
+    hVisas: "서류 체크리스트",
+    hVisasSub: "체류기간 연장허가 기준 · 체류자격을 선택하세요",
+    groupCommon: "공통 서류",
+    groupSpecific: "이 자격에서 추가로 필요한 서류",
+    progressLabel: "준비 완료",
+    resetVisa: "이 목록 초기화",
+    resetAll: "전체 체크 초기화",
+    badgeReq: "필수",
+    badgeCond: "해당자",
+    badgeCheck: "관서 확인",
+    tipsTitle: "놓치기 쉬운 점",
+    feeLabel: "수수료",
+    feeSub: "정부 수입인지로 준비하고, 부착·제출 방식은 접수처 안내를 따릅니다",
+    metaFee: "수수료",
+    metaWhen: "신청 시기",
+    metaWhenValue: "체류기간 만료 전",
+    metaWhere: "접수",
+    metaWhereValue: "체류지 관할 관서 (방문예약)",
+    hForm: "통합신청서(신고서) 항목별 작성",
+    formIntro: "출입국관리법 시행규칙 별지 제34호서식 기준입니다. 재외동포(F-4)는 전용 통합신청서를 사용하며, 신청서는 한글 또는 영문으로 작성합니다. 각 항목을 눌러 작성 요령을 확인하세요.",
+    hFees: "수수료",
+    colItem: "민원 종류",
+    colAmount: "수수료",
+    feesIntro: "출입국관리법 시행규칙 제72조 기준 금액입니다. 정부 수입인지로 준비하는 것이 일반적이며, 접수처 안내에 따라 부착하거나 함께 제출합니다.",
+    hVisit: "방문예약 절차와 주의사항",
+    visitIntro: "체류민원은 하이코리아에서 방문예약을 한 뒤 체류지 관할 출입국·외국인관서에서 접수합니다. 예약은 방문 날짜를 잡는 것이지 민원 접수가 아닙니다.",
+    visitStepsTitle: "예약 순서",
+    visitNotesTitle: "꼭 확인하세요",
+    contactTitle: "도움이 필요할 때",
+    contactBody: "외국인종합안내센터 1345 · 월~금 09:00~22:00 (공휴일 제외, 유료) · 해외에서 +82-2-1345",
+    hSources: "공식 출처",
+    sourcesIntro: "이 가이드의 내용을 확인한 공식 자료입니다. 제도와 서류는 바뀔 수 있으므로 신청 전에 원문을 다시 확인하세요.",
+    sourcesVerified: "확인일 2026-12-04",
+    footerText: "일반 정보 제공용 자료입니다. 공식 안내와 다를 경우 공식 안내가 우선합니다.",
+    srcNote1: "법령·수수료는 국가법령정보센터의 출입국관리법 시행규칙(시행 2026. 10. 23.) 제72조·제76조 및 별표 5의2를 기준으로 정리했습니다.",
+    srcNote2: "관서장은 심사 과정에서 첨부서류를 더하거나 뺄 수 있습니다(별표 5의2 유의사항). 세부 서류는 관할 관서·1345 안내를 따르세요.",
+    srcNote3: "이 문서는 특정인의 사건에 대한 법률·행정 자문이 아니며, 비자 발급·허가를 보장하지 않습니다."
+  },
+  en: {
+    brandTitle: "Visa Self-Filing Guide",
+    brandSub: "Based on HiKorea public guidance",
+    tabVisas: "Document checklist",
+    tabForm: "Application form",
+    tabFees: "Fees",
+    tabVisit: "Visit booking",
+    tabSources: "Sources",
+    heroKicker: "General information · As of December 2026",
+    heroTitle: "Prepare your own visa documents",
+    heroBody: "Choose your status to tick off the required documents one by one, and check how to fill in each field of the Integrated Application Form, the fees, and the visit booking steps on one screen. Your ticks are saved on this device.",
+    statVisas: "<b>6</b> statuses",
+    statLangs: "<b>4</b> languages",
+    statOffline: "Runs <b>offline</b>",
+    disclaimer: "<strong>This guide is for general information only, based on publicly available guidance from HiKorea. It is not visa agency service or legal advice.</strong> Confirm final requirements and documents with your local immigration office or the Foreigner Information Center (1345).",
+    hVisas: "Document checklist",
+    hVisasSub: "For extension of stay · Choose your status",
+    groupCommon: "Common documents",
+    groupSpecific: "Additional documents for this status",
+    progressLabel: "ready",
+    resetVisa: "Reset this list",
+    resetAll: "Reset all ticks",
+    badgeReq: "Required",
+    badgeCond: "If applicable",
+    badgeCheck: "Ask office",
+    tipsTitle: "Easy to miss",
+    feeLabel: "Fee",
+    feeSub: "Usually paid with a government revenue stamp; follow the counter's instruction for attaching it",
+    metaFee: "Fee",
+    metaWhen: "When to apply",
+    metaWhenValue: "Before your stay expires",
+    metaWhere: "Where",
+    metaWhereValue: "Immigration office for your residence (book first)",
+    hForm: "Integrated Application Form, field by field",
+    formIntro: "Based on Form No. 34 under the Enforcement Rule of the Immigration Act. Overseas Koreans (F-4) use a separate form. Write in Korean or English. Tap a section to see how to fill it in.",
+    hFees: "Fees",
+    colItem: "Service",
+    colAmount: "Fee",
+    feesIntro: "Amounts under Article 72 of the Enforcement Rule of the Immigration Act. Payment is usually made with a government revenue stamp; attach or submit it as the counter instructs.",
+    hVisit: "Visit booking and points to check",
+    visitIntro: "Book a visit on HiKorea, then apply at the immigration office that covers your residence. A booking reserves a date only; it is not an application.",
+    visitStepsTitle: "Booking steps",
+    visitNotesTitle: "Please check",
+    contactTitle: "Need help?",
+    contactBody: "Foreigner Information Center 1345 · Mon–Fri 09:00–22:00 (except holidays, charged) · From abroad +82-2-1345",
+    hSources: "Official sources",
+    sourcesIntro: "Official materials used to check this guide. Rules and documents change, so re-check the original before you apply.",
+    sourcesVerified: "Checked 2026-12-04",
+    footerText: "General information only. If it differs from official guidance, the official guidance applies.",
+    srcNote1: "Statutes and fees are based on Articles 72 and 76 and Annex 5-2 of the Enforcement Rule of the Immigration Act (in force 23 Oct 2026), Korea Law Information Center.",
+    srcNote2: "The head of an office may add or remove attached documents during review (Annex 5-2 notes). Follow your office or 1345 for details.",
+    srcNote3: "This document is not legal or administrative advice on any individual case, and does not guarantee any visa or permission."
+  },
+  vi: {
+    brandTitle: "Hướng dẫn tự làm hồ sơ visa",
+    brandSub: "Dựa trên hướng dẫn công khai của HiKorea",
+    tabVisas: "Danh mục giấy tờ",
+    tabForm: "Tờ khai tích hợp",
+    tabFees: "Lệ phí",
+    tabVisit: "Đặt lịch đến",
+    tabSources: "Nguồn",
+    heroKicker: "Thông tin chung · Cập nhật tháng 12/2026",
+    heroTitle: "Tự chuẩn bị hồ sơ visa của bạn",
+    heroBody: "Chọn tư cách lưu trú để đánh dấu từng giấy tờ cần thiết, đồng thời xem cách ghi từng mục của Tờ khai tích hợp, lệ phí và các bước đặt lịch đến trong cùng một màn hình. Trạng thái đánh dấu được lưu trên thiết bị này.",
+    statVisas: "<b>6</b> tư cách lưu trú",
+    statLangs: "<b>4</b> ngôn ngữ",
+    statOffline: "Chạy <b>không cần internet</b>",
+    disclaimer: "<strong>Hướng dẫn này chỉ nhằm cung cấp thông tin chung dựa trên hướng dẫn công khai của HiKorea, không phải dịch vụ đại lý visa hay tư vấn pháp lý.</strong> Hãy xác nhận yêu cầu và giấy tờ cuối cùng với cơ quan xuất nhập cảnh nơi bạn cư trú hoặc Trung tâm thông tin người nước ngoài (1345).",
+    hVisas: "Danh mục giấy tờ",
+    hVisasSub: "Theo trường hợp gia hạn thời gian lưu trú · Chọn tư cách lưu trú",
+    groupCommon: "Giấy tờ chung",
+    groupSpecific: "Giấy tờ bổ sung cho tư cách này",
+    progressLabel: "đã xong",
+    resetVisa: "Xóa đánh dấu mục này",
+    resetAll: "Xóa tất cả đánh dấu",
+    badgeReq: "Bắt buộc",
+    badgeCond: "Nếu thuộc trường hợp",
+    badgeCheck: "Hỏi cơ quan",
+    tipsTitle: "Dễ bỏ sót",
+    feeLabel: "Lệ phí",
+    feeSub: "Thường chuẩn bị bằng tem thuế chính phủ; cách dán và nộp theo hướng dẫn tại quầy tiếp nhận",
+    metaFee: "Lệ phí",
+    metaWhen: "Thời điểm nộp",
+    metaWhenValue: "Trước khi hết hạn lưu trú",
+    metaWhere: "Nơi nộp",
+    metaWhereValue: "Cơ quan xuất nhập cảnh quản lý nơi cư trú (đặt lịch trước)",
+    hForm: "Tờ khai tích hợp theo từng mục",
+    formIntro: "Theo Mẫu số 34 của Quy định thi hành Luật Xuất nhập cảnh. Người gốc Hàn (F-4) dùng mẫu riêng. Tờ khai viết bằng tiếng Hàn hoặc tiếng Anh. Nhấn vào từng mục để xem cách ghi.",
+    hFees: "Lệ phí",
+    colItem: "Loại hồ sơ",
+    colAmount: "Lệ phí",
+    feesIntro: "Mức phí theo Điều 72 Quy định thi hành Luật Xuất nhập cảnh. Thường nộp bằng tem thuế chính phủ; dán hoặc nộp kèm theo hướng dẫn của quầy.",
+    hVisit: "Thủ tục đặt lịch đến và lưu ý",
+    visitIntro: "Đặt lịch trên HiKorea, sau đó nộp hồ sơ tại cơ quan xuất nhập cảnh quản lý nơi cư trú. Đặt lịch chỉ giữ ngày đến, không phải là nộp hồ sơ.",
+    visitStepsTitle: "Các bước đặt lịch",
+    visitNotesTitle: "Cần kiểm tra",
+    contactTitle: "Khi cần hỗ trợ",
+    contactBody: "Trung tâm thông tin người nước ngoài 1345 · Thứ 2–Thứ 6 09:00–22:00 (trừ ngày lễ, tính phí) · Từ nước ngoài +82-2-1345",
+    hSources: "Nguồn chính thức",
+    sourcesIntro: "Các tài liệu chính thức đã dùng để kiểm tra nội dung này. Quy định và giấy tờ có thể thay đổi, hãy xem lại bản gốc trước khi nộp.",
+    sourcesVerified: "Kiểm tra ngày 2026-12-04",
+    footerText: "Tài liệu thông tin chung. Nếu khác với hướng dẫn chính thức, hướng dẫn chính thức được áp dụng.",
+    srcNote1: "Quy định và lệ phí dựa trên Điều 72, Điều 76 và Phụ lục 5-2 Quy định thi hành Luật Xuất nhập cảnh (hiệu lực 23/10/2026), Trung tâm thông tin pháp luật Hàn Quốc.",
+    srcNote2: "Người đứng đầu cơ quan có thể yêu cầu thêm hoặc bớt giấy tờ khi xét duyệt (ghi chú Phụ lục 5-2). Hãy theo hướng dẫn của cơ quan hoặc 1345.",
+    srcNote3: "Tài liệu này không phải tư vấn pháp lý hay hành chính cho trường hợp cụ thể và không bảo đảm việc cấp visa hay giấy phép."
+  },
+  zh: {
+    brandTitle: "签证自助填写指南",
+    brandSub: "依据HiKorea公开指南",
+    tabVisas: "材料清单",
+    tabForm: "综合申请书",
+    tabFees: "手续费",
+    tabVisit: "访问预约",
+    tabSources: "来源",
+    heroKicker: "一般信息 · 2026年12月为准",
+    heroTitle: "自己准备签证材料",
+    heroBody: "选择停留资格后，可逐项勾选所需材料，并在同一页面查看综合申请书各栏填写要点、手续费和访问预约流程。勾选状态保存在本设备上。",
+    statVisas: "<b>6种</b>停留资格",
+    statLangs: "<b>4种</b>语言",
+    statOffline: "<b>离线</b>运行",
+    disclaimer: "<strong>本指南基于HiKorea公开指南编写，仅供一般信息参考，不构成签证代理或法律咨询。</strong>最终要求和材料请向管辖出入境机关或外国人综合咨询中心（1345）确认。",
+    hVisas: "材料清单",
+    hVisasSub: "以停留期限延长许可为准 · 请选择停留资格",
+    groupCommon: "共同材料",
+    groupSpecific: "该资格另需材料",
+    progressLabel: "已完成",
+    resetVisa: "重置本清单",
+    resetAll: "重置全部勾选",
+    badgeReq: "必需",
+    badgeCond: "符合者",
+    badgeCheck: "咨询机关",
+    tipsTitle: "容易遗漏",
+    feeLabel: "手续费",
+    feeSub: "一般以政府印花税票准备，粘贴与提交方式按受理窗口指引",
+    metaFee: "手续费",
+    metaWhen: "申请时间",
+    metaWhenValue: "停留期限届满前",
+    metaWhere: "受理",
+    metaWhereValue: "居住地管辖机关（需预约）",
+    hForm: "综合申请书逐栏填写",
+    formIntro: "依据《出入境管理法施行规则》附表第34号格式。在外同胞（F-4）使用专用综合申请书，申请书用韩文或英文填写。点击各栏查看填写要点。",
+    hFees: "手续费",
+    colItem: "业务种类",
+    colAmount: "手续费",
+    feesIntro: "金额依据《出入境管理法施行规则》第72条。一般以政府印花税票准备，按受理窗口指引粘贴或一并提交。",
+    hVisit: "访问预约流程与注意事项",
+    visitIntro: "先在HiKorea预约，再到居住地管辖出入境机关受理。预约只是确定访问日期，并非受理申请。",
+    visitStepsTitle: "预约步骤",
+    visitNotesTitle: "请务必确认",
+    contactTitle: "需要帮助时",
+    contactBody: "外国人综合咨询中心 1345 · 周一至周五 09:00–22:00（公休日除外，收费）· 海外 +82-2-1345",
+    hSources: "官方来源",
+    sourcesIntro: "用于核对本指南内容的官方资料。制度与材料可能变动，申请前请重新查看原文。",
+    sourcesVerified: "核对日 2026-12-04",
+    footerText: "一般信息资料。如与官方指南不同，以官方指南为准。",
+    srcNote1: "法规与手续费依据韩国法制处国家法令信息中心《出入境管理法施行规则》（2026年10月23日施行）第72条、第76条及附表5之2。",
+    srcNote2: "机关负责人在审查过程中可增减附加材料（附表5之2注意事项）。具体材料请遵循管辖机关或1345的指引。",
+    srcNote3: "本文档不构成针对特定个案的法律或行政意见，也不保证签证或许可的签发。"
+  }
+};
+function t(k) { var d = UI[state.lang] || UI.ko; return (d[k] !== undefined) ? d[k] : (UI.ko[k] || k); }
+
+/* ------------------------------------------------------------------ */
+/* common checklist items                                              */
+/* ------------------------------------------------------------------ */
+var COMMON = {
+  form: {
+    t: {
+      ko: "통합신청서(신고서) 1부",
+      en: "Integrated Application Form (1 copy)",
+      vi: "Tờ khai tích hợp (1 bản)",
+      zh: "综合申请书（1份）"
+    },
+    s: {
+      ko: "하이코리아 민원서식에서 내려받아 한글 또는 영문으로 작성하고 신청인이 서명합니다.",
+      en: "Download from HiKorea forms, fill in Korean or English, and sign as the applicant.",
+      vi: "Tải từ mẫu đơn HiKorea, ghi bằng tiếng Hàn hoặc tiếng Anh và người nộp ký.",
+      zh: "从HiKorea表格页下载，用韩文或英文填写，并由申请人签名。"
+    },
+    b: "req"
+  },
+  formF4: {
+    t: {
+      ko: "재외동포(F-4) 통합신청서 1부",
+      en: "Overseas Korean (F-4) Integrated Application Form (1 copy)",
+      vi: "Tờ khai tích hợp dành cho người gốc Hàn (F-4) (1 bản)",
+      zh: "在外同胞（F-4）综合申请书（1份）"
+    },
+    s: {
+      ko: "F-4는 일반 통합신청서가 아니라 하이코리아 민원서식의 재외동포 전용 서식을 사용합니다.",
+      en: "F-4 uses the separate Overseas Korean form in HiKorea forms, not the general form.",
+      vi: "F-4 dùng mẫu riêng cho người gốc Hàn trên HiKorea, không dùng mẫu chung.",
+      zh: "F-4不使用一般综合申请书，而使用HiKorea表格中的在外同胞专用格式。"
+    },
+    b: "req"
+  },
+  passport: {
+    t: {
+      ko: "여권 원본(및 사본)",
+      en: "Passport (original, and a copy)",
+      vi: "Hộ chiếu (bản gốc và bản sao)",
+      zh: "护照原件（及复印件）"
+    },
+    s: {
+      ko: "유효기간과 인적사항면을 확인합니다. 첨부서류는 원본 제출이 원칙입니다.",
+      en: "Check validity and the personal data page. Attachments are normally submitted in original.",
+      vi: "Kiểm tra thời hạn và trang thông tin cá nhân. Nguyên tắc là nộp bản gốc.",
+      zh: "确认有效期与资料页。附加材料原则上提交原件。"
+    },
+    b: "req"
+  },
+  arc: {
+    t: {
+      ko: "외국인등록증",
+      en: "Alien Registration Card",
+      vi: "Thẻ đăng ký người nước ngoài",
+      zh: "外国人登录证"
+    },
+    s: {
+      ko: "외국인등록을 한 경우에만 제출합니다.",
+      en: "Required only if you have registered as an alien.",
+      vi: "Chỉ nộp nếu bạn đã đăng ký người nước ngoài.",
+      zh: "仅限已办理外国人登录者提交。"
+    },
+    b: "req"
+  },
+  arcF4: {
+    t: {
+      ko: "국내거소신고증",
+      en: "Domestic Residence Report Certificate",
+      vi: "Giấy chứng nhận khai báo nơi cư trú trong nước",
+      zh: "国内住所申报证"
+    },
+    s: {
+      ko: "재외동포(F-4)는 외국인등록 대신 국내거소신고를 합니다.",
+      en: "Overseas Koreans (F-4) file a domestic residence report instead of alien registration.",
+      vi: "Người gốc Hàn (F-4) khai báo nơi cư trú trong nước thay vì đăng ký người nước ngoài.",
+      zh: "在外同胞（F-4）办理国内住所申报，而非外国人登录。"
+    },
+    b: "req"
+  },
+  residence: {
+    t: {
+      ko: "체류지 입증서류",
+      en: "Proof of residence",
+      vi: "Giấy tờ chứng minh nơi lưu trú",
+      zh: "居住地证明材料"
+    },
+    s: {
+      ko: "임대차계약서, 숙소제공확인서, 공공요금 납부영수증, 기숙사비 영수증, 체류기간 만료예고 우편물 등. 신청서 주소와 일치해야 합니다.",
+      en: "Lease contract, accommodation provision certificate, utility bill receipt, dormitory fee receipt, expiry notice mail, etc. Must match the address on the form.",
+      vi: "Hợp đồng thuê nhà, giấy xác nhận cung cấp chỗ ở, biên lai tiện ích, biên lai phí ký túc xá, thư thông báo hết hạn… Phải khớp với địa chỉ trên tờ khai.",
+      zh: "租赁合同、住宿提供确认书、公共费用缴纳收据、宿舍费收据、停留期限到期预告邮件等。须与申请书上地址一致。"
+    },
+    b: "req"
+  },
+  school: {
+    t: {
+      ko: "재학증명서",
+      en: "Certificate of school enrollment",
+      vi: "Giấy chứng nhận đang học",
+      zh: "在学证明"
+    },
+    s: {
+      ko: "초·중등교육법상 초·중·고등학교에 재학 중인 경우에만 제출합니다.",
+      en: "Only if you attend an elementary, middle or high school under the Elementary and Secondary Education Act.",
+      vi: "Chỉ nộp nếu đang học tiểu học, trung học cơ sở hoặc trung học phổ thông.",
+      zh: "仅限就读小学、初中、高中的情况提交。"
+    },
+    b: "cond"
+  },
+  photo: {
+    t: {
+      ko: "표준규격 사진 1장 (3.5 × 4.5cm)",
+      en: "Standard photo, 1 copy (3.5 × 4.5 cm)",
+      vi: "Ảnh tiêu chuẩn 1 tấm (3,5 × 4,5 cm)",
+      zh: "标准照片1张（3.5 × 4.5cm）"
+    },
+    s: {
+      ko: "외국인등록·등록증 재발급 신청 시에만 필요합니다. 6개월 이내 촬영, 흰 배경, 정면, 양쪽 귀가 보여야 합니다.",
+      en: "Needed only for alien registration or re-issuance. Taken within 6 months, white background, facing front, both ears visible.",
+      vi: "Chỉ cần khi đăng ký người nước ngoài hoặc xin cấp lại thẻ. Chụp trong 6 tháng, nền trắng, nhìn thẳng, thấy hai tai.",
+      zh: "仅在办理外国人登录或登录证补发时需要。6个月内拍摄、白底、正面、双耳可见。"
+    },
+    b: "cond"
+  }
+};
+
+/* ------------------------------------------------------------------ */
+/* visas                                                               */
+/* ------------------------------------------------------------------ */
+var VISAS = [
+  {
+    id: "e7", code: "E-7",
+    name: { ko: "특정활동", en: "Specially Designated Activities", vi: "Hoạt động được chỉ định đặc biệt", zh: "特定活动" },
+    intro: {
+      ko: "전문 인력 취업 자격입니다. 연장 심사에서는 고용관계가 계속되는지와 근무처·소득 서류가 일치하는지가 핵심이며, 근무처가 바뀌면 별도의 '근무처 변경·추가 허가'가 필요합니다.",
+      en: "A work status for professional personnel. Extension review focuses on whether employment continues and whether workplace and income documents match. If your workplace changes, a separate permission to change or add a workplace is required.",
+      vi: "Tư cách làm việc cho lao động chuyên môn. Khi gia hạn, cơ quan xem xét việc làm có tiếp tục và giấy tờ nơi làm việc, thu nhập có khớp không. Nếu đổi nơi làm việc phải xin phép thay đổi/bổ sung nơi làm việc riêng.",
+      zh: "专业人才就业资格。延长期限审查重点为雇佣关系是否持续、工作单位与收入材料是否一致；更换工作单位需另行办理“工作单位变更·追加许可”。"
+    },
+    fee: { ko: "60,000원", en: "KRW 60,000", vi: "60.000 KRW", zh: "60,000韩元" },
+    feeNote: { ko: "체류자격 변경 100,000원", en: "Change of status KRW 100,000", vi: "Thay đổi tư cách 100.000 KRW", zh: "变更停留资格 100,000韩元" },
+    common: ["form", "passport", "arc", "residence", "school", "photo"],
+    specific: [
+      { key: "e7_contract", b: "req",
+        t: { ko: "고용계약서", en: "Employment contract", vi: "Hợp đồng lao động", zh: "雇佣合同" },
+        s: { ko: "근무처·직무·근로조건이 드러나는 계약서. 현재 근무처와 기간이 신청 내용과 같아야 합니다.",
+             en: "A contract showing workplace, duties and conditions. The workplace and period must match the application.",
+             vi: "Hợp đồng thể hiện nơi làm việc, công việc và điều kiện. Nơi làm việc và thời hạn phải khớp hồ sơ.",
+             zh: "能显示工作单位、职务与劳动条件的合同，单位与期限须与申请内容一致。" } },
+      { key: "e7_biz", b: "req",
+        t: { ko: "사업자등록증 또는 법인등기사항전부증명서", en: "Business registration certificate or corporate registry extract", vi: "Giấy chứng nhận đăng ký kinh doanh hoặc bản trích lục đăng ký doanh nghiệp", zh: "营业执照或法人登记事项全部证明" },
+        s: { ko: "근무처의 사업자등록번호를 신청서와 대조합니다.",
+             en: "The workplace's business number is checked against the form.",
+             vi: "Số đăng ký kinh doanh của nơi làm việc được đối chiếu với tờ khai.",
+             zh: "将工作单位的营业执照号与申请书核对。" } },
+      { key: "e7_tax", b: "req",
+        t: { ko: "납부내역증명서", en: "Certificate of tax payment records", vi: "Giấy chứng nhận lịch sử nộp thuế", zh: "纳税明细证明" },
+        s: { ko: "국세 납부 내역을 확인하는 서류입니다. 발급처·발급 방법은 관서 안내를 따르세요.",
+             en: "Shows national tax payment records. Follow office guidance on where and how to obtain it.",
+             vi: "Giấy tờ xác nhận lịch sử nộp thuế quốc gia. Cách lấy theo hướng dẫn của cơ quan.",
+             zh: "用于确认国税缴纳明细。开具处与开具方式请遵循机关指引。" } },
+      { key: "e7_guarantee", b: "cond",
+        t: { ko: "신원보증서", en: "Letter of guarantee", vi: "Giấy bảo lãnh", zh: "身份保证书" },
+        s: { ko: "근무처 변경·추가 신고가 제한되는 직종 종사자만 해당합니다. 해당 여부는 1345에서 확인하세요.",
+             en: "Only for occupations where workplace change reporting is restricted. Ask 1345 whether this applies.",
+             vi: "Chỉ áp dụng cho ngành nghề bị hạn chế khai báo thay đổi nơi làm việc. Hỏi 1345 để biết có thuộc diện không.",
+             zh: "仅限被限制办理工作单位变更申报的工种。是否适用请向1345确认。" } },
+      { key: "e7_income", b: "req",
+        t: { ko: "신청서의 '연 소득금액(만원)'·'직업'란 기재", en: "Complete the annual income (KRW 10,000 units) and occupation fields", vi: "Ghi mục thu nhập năm (đơn vị 10.000 KRW) và nghề nghiệp", zh: "填写申请书“年收入（万韩元）”与“职业”栏" },
+        s: { ko: "취업이 가능한 체류자격자는 각종 체류허가 신청 시 연 소득금액을 적습니다. 금액은 만원 단위 숫자로.",
+             en: "Statuses permitted to work state annual income when applying. Enter the figure in units of KRW 10,000.",
+             vi: "Tư cách được phép làm việc phải ghi thu nhập năm khi xin phép. Ghi số theo đơn vị 10.000 KRW.",
+             zh: "可就业的停留资格者在申请各类停留许可时须填写年收入，金额以万韩元为单位。" } },
+      { key: "e7_change", b: "cond",
+        t: { ko: "근무처가 바뀐 경우 — 근무처 변경·추가 허가 서류", en: "If the workplace changed — documents for permission to change/add a workplace", vi: "Nếu đổi nơi làm việc — giấy tờ xin phép thay đổi/bổ sung nơi làm việc", zh: "如更换工作单位——工作单位变更·追加许可材料" },
+        s: { ko: "고용추천서 또는 고용 필요성 입증서류, 고용계약서, 원 근무처 동의서, 사업자등록증 등. 수수료는 120,000원입니다.",
+             en: "Employment recommendation or proof of need, contract, consent from the former workplace, business registration, etc. Fee KRW 120,000.",
+             vi: "Thư giới thiệu việc làm hoặc giấy chứng minh nhu cầu, hợp đồng, đồng ý của nơi làm cũ, giấy phép kinh doanh… Lệ phí 120.000 KRW.",
+             zh: "雇佣推荐书或雇佣必要性证明、雇佣合同、原工作单位同意书、营业执照等。手续费120,000韩元。" } },
+      { key: "e7_edu", b: "cond",
+        t: { ko: "체류자격을 변경해 E-7을 신청하는 경우 — 학위·경력 입증서류", en: "Applying for E-7 by change of status — degree and career proof", vi: "Nếu chuyển tư cách sang E-7 — bằng cấp và chứng minh kinh nghiệm", zh: "变更资格申请E-7时——学位与经历证明" },
+        s: { ko: "학위증 또는 자격증, 경력증명서, 고용추천서 등이 추가됩니다. 직종별 요건이 다르므로 1345 확인이 필요합니다.",
+             en: "Degree or licence, career certificate and employment recommendation are added. Requirements differ by occupation; check with 1345.",
+             vi: "Thêm bằng cấp hoặc chứng chỉ, giấy xác nhận kinh nghiệm, thư giới thiệu việc làm. Yêu cầu khác theo ngành; hỏi 1345.",
+             zh: "另需学位或资格证、经历证明、雇佣推荐书等。不同工种要求不同，请向1345确认。" } }
+    ],
+    tips: [
+      { ko: "근무처 주소·사업자등록번호가 계약서와 등록증에서 모두 같아야 합니다.",
+        en: "The workplace address and business number must match across the contract and the certificate.",
+        vi: "Địa chỉ và số đăng ký kinh doanh của nơi làm việc phải giống nhau giữa hợp đồng và giấy chứng nhận.",
+        zh: "工作单位地址与营业执照号在合同和证明上必须一致。" },
+      { ko: "연봉 협상으로 계약이 바뀌었다면 최신 계약서로 제출하세요.",
+        en: "If the contract changed after a salary negotiation, submit the latest version.",
+        vi: "Nếu hợp đồng đã thay đổi sau khi thương lượng lương, hãy nộp bản mới nhất.",
+        zh: "如因薪资协商更换了合同，请提交最新版本。" },
+      { ko: "체류기간 연장과 근무처 변경을 함께 해야 한다면 한 번에 처리 가능한지 1345에 먼저 확인하세요.",
+        en: "If you need both an extension and a workplace change, ask 1345 first whether they can be handled together.",
+        vi: "Nếu cần cả gia hạn và đổi nơi làm việc, hãy hỏi 1345 trước xem có thể làm cùng lúc không.",
+        zh: "如需同时办理延长期限与工作单位变更，请先向1345确认能否一并处理。" }
+    ]
+  },
+  {
+    id: "f2", code: "F-2",
+    name: { ko: "거주", en: "Residence", vi: "Cư trú", zh: "居住" },
+    intro: {
+      ko: "거주 자격입니다. 어떤 사유로 F-2를 받았는지(국민 배우자·자녀, 투자, 점수제 등)에 따라 연장 서류가 달라지므로, 본인의 세부 유형을 먼저 확인해야 합니다.",
+      en: "The residence status. Extension documents depend on the basis of your F-2 (spouse or child of a Korean national, investment, points system, etc.), so first confirm your sub-category.",
+      vi: "Tư cách cư trú. Giấy tờ gia hạn phụ thuộc vào lý do bạn có F-2 (vợ/chồng hoặc con của công dân Hàn, đầu tư, hệ điểm…), nên cần xác định loại cụ thể trước.",
+      zh: "居住资格。延长期限所需材料取决于取得F-2的依据（韩国国民配偶·子女、投资、积分制等），请先确认本人的细分类型。"
+    },
+    fee: { ko: "60,000원", en: "KRW 60,000", vi: "60.000 KRW", zh: "60,000韩元" },
+    feeNote: { ko: "체류자격 변경 100,000원", en: "Change of status KRW 100,000", vi: "Thay đổi tư cách 100.000 KRW", zh: "变更停留资格 100,000韩元" },
+    common: ["form", "passport", "arc", "residence", "school", "photo"],
+    specific: [
+      { key: "f2_family", b: "cond",
+        t: { ko: "가족·친족관계 증명서", en: "Proof of family relationship", vi: "Giấy chứng minh quan hệ gia đình", zh: "家庭·亲属关系证明" },
+        s: { ko: "국민 배우자·자녀 등 가목·나목에 해당하는 경우. 혼인관계 증명서, 가족관계기록사항에 관한 증명서, 출생증명서 등.",
+             en: "For spouses or children of Korean nationals (items A and B): marriage certificate, family relations certificate, birth certificate, etc.",
+             vi: "Trường hợp vợ/chồng hoặc con của công dân Hàn (mục A, B): giấy chứng nhận kết hôn, giấy chứng nhận quan hệ gia đình, giấy khai sinh…",
+             zh: "属于韩国国民配偶·子女（A、B项）时：婚姻关系证明、家族关系记录证明、出生证明等。" } },
+      { key: "f2_spouse_res", b: "check",
+        t: { ko: "배우자의 주민등록등본", en: "Spouse's resident registration copy", vi: "Sổ hộ khẩu (bản trích lục đăng ký cư trú) của vợ/chồng", zh: "配偶的居民登录誊本" },
+        s: { ko: "국민 배우자를 둔 경우 함께 준비하면 보완을 줄일 수 있습니다.",
+             en: "If your spouse is a Korean national, preparing it together reduces requests for supplementation.",
+             vi: "Nếu vợ/chồng là công dân Hàn, chuẩn bị kèm sẽ giảm yêu cầu bổ sung.",
+             zh: "配偶为韩国国民时一并准备，可减少补正要求。" } },
+      { key: "f2_guarantee", b: "cond",
+        t: { ko: "배우자 신원보증서", en: "Spouse's letter of guarantee", vi: "Giấy bảo lãnh của vợ/chồng", zh: "配偶身份保证书" },
+        s: { ko: "영주(F-5) 자격자의 배우자인 경우에 해당합니다.",
+             en: "Applies to spouses of permanent residents (F-5).",
+             vi: "Áp dụng cho vợ/chồng của người có tư cách thường trú (F-5).",
+             zh: "适用于永久居住（F-5）资格者的配偶。" } },
+      { key: "f2_invest", b: "cond",
+        t: { ko: "투자사실 입증서류", en: "Proof of investment", vi: "Giấy tờ chứng minh đầu tư", zh: "投资事实证明" },
+        s: { ko: "투자 금액·사업체·고용 실적 등 투자 요건을 확인하는 서류입니다.",
+             en: "Documents verifying the investment requirement: amount, business, employment records.",
+             vi: "Giấy tờ xác nhận điều kiện đầu tư: số vốn, doanh nghiệp, số lao động.",
+             zh: "用于确认投资金额、企业、雇佣业绩等投资条件的材料。" } },
+      { key: "f2_keep", b: "check",
+        t: { ko: "F-2 자격을 계속 유지해야 할 필요를 입증하는 서류", en: "Documents showing you still need F-2 status", vi: "Giấy tờ chứng minh vẫn cần duy trì tư cách F-2", zh: "证明仍需维持F-2资格的材料" },
+        s: { ko: "소득·재산·주거·가족관계 등 유형에 따라 다릅니다. 어떤 서류가 필요한지는 관할 관서 또는 1345에서 확인해야 합니다.",
+             en: "Varies by category: income, assets, housing, family relations. Confirm which documents apply with your office or 1345.",
+             vi: "Tùy loại: thu nhập, tài sản, nhà ở, quan hệ gia đình. Cần hỏi cơ quan hoặc 1345 loại giấy tờ cụ thể.",
+             zh: "依类型不同为收入、财产、居住、家庭关系等。具体材料请向管辖机关或1345确认。" } },
+      { key: "f2_points", b: "check",
+        t: { ko: "점수제(F-2-7) 등 세부 유형 요건 확인", en: "Check sub-category requirements (e.g. points-based F-2-7)", vi: "Kiểm tra yêu cầu loại cụ thể (ví dụ F-2-7 theo điểm)", zh: "确认积分制（F-2-7）等细分类型要求" },
+        s: { ko: "점수 기준·소득 요건의 최신 수치는 관서·1345 안내로 확인하세요. 이 가이드에서는 수치를 제시하지 않습니다.",
+             en: "Confirm current score and income thresholds with your office or 1345; this guide does not state figures.",
+             vi: "Xác nhận mức điểm và thu nhập hiện hành với cơ quan hoặc 1345; hướng dẫn này không nêu con số.",
+             zh: "积分标准与收入要求的最新数值请向机关或1345确认，本指南不列具体数值。" } }
+    ],
+    tips: [
+      { ko: "F-2는 세부 유형마다 서류가 크게 달라집니다. 등록증의 자격 표기(F-2-7 등)를 확인하세요.",
+        en: "Documents differ widely by sub-category. Check the status shown on your card (e.g. F-2-7).",
+        vi: "Giấy tờ khác nhau nhiều theo loại. Hãy xem tư cách ghi trên thẻ (ví dụ F-2-7).",
+        zh: "不同细分类型材料差异很大，请确认登录证上的资格标注（如F-2-7）。" },
+      { ko: "주소가 바뀌었다면 체류지 변경신고를 먼저 마친 뒤 연장을 신청하세요.",
+        en: "If you moved, complete the change of residence report before applying to extend.",
+        vi: "Nếu đã chuyển nhà, hãy khai báo thay đổi nơi cư trú trước rồi mới xin gia hạn.",
+        zh: "如住址变更，请先办完居住地变更申报再申请延长。" }
+    ]
+  },
+  {
+    id: "f4", code: "F-4",
+    name: { ko: "재외동포", en: "Overseas Korean", vi: "Người gốc Hàn", zh: "在外同胞" },
+    intro: {
+      ko: "재외동포 자격입니다. 외국인등록이 아니라 국내거소신고를 하고, 일반 통합신청서가 아닌 재외동포 전용 서식을 씁니다. 취업할 수 있는 범위에 제한이 있습니다.",
+      en: "The overseas Korean status. You file a domestic residence report instead of alien registration and use the dedicated Overseas Korean form. The scope of permitted work is limited.",
+      vi: "Tư cách người gốc Hàn. Bạn khai báo nơi cư trú trong nước thay vì đăng ký người nước ngoài và dùng mẫu riêng. Phạm vi việc làm được phép có giới hạn.",
+      zh: "在外同胞资格。办理国内住所申报而非外国人登录，使用专用格式。可从事工作的范围有限制。"
+    },
+    fee: { ko: "60,000원", en: "KRW 60,000", vi: "60.000 KRW", zh: "60,000韩元" },
+    feeNote: { ko: "체류자격 변경 100,000원", en: "Change of status KRW 100,000", vi: "Thay đổi tư cách 100.000 KRW", zh: "变更停留资格 100,000韩元" },
+    common: ["formF4", "passport", "arcF4", "residence", "school"],
+    specific: [
+      { key: "f4_family", b: "cond",
+        t: { ko: "국적 이탈·상실 사실이 적힌 가족관계기록 증명서 또는 제적등본", en: "Family relations certificate or old family register showing loss of Korean nationality", vi: "Giấy chứng nhận quan hệ gia đình hoặc sổ hộ khẩu cũ ghi việc mất quốc tịch Hàn", zh: "记载丧失大韩民国国籍事实的家族关系证明或除籍誊本" },
+        s: { ko: "최초로 체류기간 연장허가를 신청하는 사람만 해당합니다. 두 번째부터는 요구되지 않습니다.",
+             en: "Only for the first extension application. It is not required afterwards.",
+             vi: "Chỉ áp dụng cho lần xin gia hạn đầu tiên, các lần sau không cần.",
+             zh: "仅限首次申请停留期限延长者，之后不再要求。" } },
+      { key: "f4_military", b: "cond",
+        t: { ko: "병역 기피 목적이 아님을 증명하는 서류", en: "Proof that nationality was not lost to evade military service", vi: "Giấy tờ chứng minh không phải để trốn nghĩa vụ quân sự", zh: "证明并非为逃避兵役而丧失国籍的材料" },
+        s: { ko: "2005년 12월 29일 이후 최초로 연장을 신청하는 만 18~38세 남성. 병역을 마쳤거나 면제된 사람 등은 제외됩니다.",
+             en: "Males aged 18–38 applying for the first extension after 29 Dec 2005. Excluded if service is completed or exempted.",
+             vi: "Nam 18–38 tuổi xin gia hạn lần đầu sau 29/12/2005. Miễn trừ nếu đã hoàn thành hoặc được miễn nghĩa vụ.",
+             zh: "2005年12月29日以后首次申请延长的18~38岁男性。已服完兵役或被免除者除外。" } },
+      { key: "f4_work", b: "check",
+        t: { ko: "취업활동 제한 여부 확인", en: "Check restrictions on employment", vi: "Kiểm tra giới hạn việc làm", zh: "确认就业限制" },
+        s: { ko: "F-4는 단순노무 등 일정 업종 취업이 제한됩니다. 취업하려면 허용 업종인지 먼저 확인하고, 필요한 경우 체류자격 외 활동허가를 받아야 합니다.",
+             en: "F-4 restricts work in certain sectors such as simple labour. Check whether the job is permitted, and obtain permission for activities outside your status if needed.",
+             vi: "F-4 hạn chế một số ngành như lao động giản đơn. Kiểm tra ngành có được phép và xin phép hoạt động ngoài tư cách nếu cần.",
+             zh: "F-4限制从事简单劳务等部分行业。请先确认是否属于允许行业，必要时须取得资格外活动许可。" } }
+    ],
+    tips: [
+      { ko: "F-4는 신청서의 '연 소득금액'란을 기재하지 않습니다.",
+        en: "F-4 does not fill in the annual income field.",
+        vi: "F-4 không ghi mục thu nhập năm.",
+        zh: "F-4不填写“年收入”栏。" },
+      { ko: "국내거소신고증의 주소와 체류지 입증서류가 일치해야 합니다.",
+        en: "The address on the residence certificate must match your proof of residence.",
+        vi: "Địa chỉ trên giấy khai báo cư trú phải khớp với giấy tờ chứng minh nơi lưu trú.",
+        zh: "住所申报证地址须与居住地证明材料一致。" }
+    ]
+  },
+  {
+    id: "d2", code: "D-2",
+    name: { ko: "유학", en: "Study", vi: "Du học", zh: "留学" },
+    intro: {
+      ko: "유학 자격입니다. 재학 상태와 학비·체재비를 감당할 수 있다는 점이 핵심입니다. 아르바이트를 하려면 시간제 취업 허가(체류자격 외 활동허가)를 별도로 받아야 합니다.",
+      en: "The study status. What matters is that you remain enrolled and can cover tuition and living costs. Part-time work requires a separate permission for activities outside your status.",
+      vi: "Tư cách du học. Điều quan trọng là còn đang học và có khả năng chi trả học phí, sinh hoạt phí. Làm thêm cần xin phép hoạt động ngoài tư cách riêng.",
+      zh: "留学资格。核心是在学状态与学费、滞留费承担能力。打工须另行取得资格外活动许可（时间制就业）。"
+    },
+    fee: { ko: "60,000원", en: "KRW 60,000", vi: "60.000 KRW", zh: "60,000韩元" },
+    feeNote: { ko: "시간제 취업 허가 20,000원 (D-2)", en: "Part-time work permission KRW 20,000 (D-2)", vi: "Giấy phép làm thêm 20.000 KRW (D-2)", zh: "时间制就业许可 20,000韩元（D-2）" },
+    common: ["form", "passport", "arc", "residence", "school", "photo"],
+    specific: [
+      { key: "d2_enroll", b: "req",
+        t: { ko: "재학증명서", en: "Certificate of enrollment", vi: "Giấy chứng nhận đang học", zh: "在学证明" },
+        s: { ko: "석사·박사 논문을 준비 중이면 지도교수의 추천서 또는 정부초청 장학생 확인서로 갈음할 수 있습니다.",
+             en: "If preparing a master's or doctoral thesis, a supervisor's recommendation or government scholarship confirmation may replace it.",
+             vi: "Nếu đang làm luận văn thạc sĩ/tiến sĩ, có thể thay bằng thư giới thiệu của giáo sư hướng dẫn hoặc giấy xác nhận học bổng chính phủ.",
+             zh: "硕士、博士论文准备阶段可用指导教授推荐书或政府邀请奖学金确认书替代。" } },
+      { key: "d2_money", b: "req",
+        t: { ko: "재정(학비·체재비) 입증서류", en: "Proof of funds for tuition and living costs", vi: "Giấy tờ chứng minh tài chính (học phí, sinh hoạt phí)", zh: "财政（学费·滞留费）证明" },
+        s: { ko: "잔액증명서, 등록금 납입증명서, 장학금 수혜 증명 등. 금액 기준은 학교·관서 안내를 따르세요.",
+             en: "Bank balance certificate, tuition payment certificate, scholarship proof, etc. Follow school and office guidance for the amount.",
+             vi: "Giấy chứng nhận số dư, giấy nộp học phí, giấy xác nhận học bổng… Mức tiền theo hướng dẫn của trường và cơ quan.",
+             zh: "余额证明、学费缴纳证明、奖学金证明等。金额标准请遵循学校与机关指引。" } },
+      { key: "d2_health", b: "cond",
+        t: { ko: "건강진단서 — 외국인등록 신규 신청 시", en: "Medical certificate — for first alien registration", vi: "Giấy khám sức khỏe — khi đăng ký người nước ngoài lần đầu", zh: "健康诊断书——首次办理外国人登录时" },
+        s: { ko: "D-2 외국인등록 시에는 재학증명서와 건강진단서가 추가됩니다. 지정 병원 여부는 관서에 확인하세요.",
+             en: "For D-2 alien registration, an enrollment certificate and medical certificate are added. Check with the office whether a designated hospital is required.",
+             vi: "Khi đăng ký người nước ngoài D-2, cần thêm giấy chứng nhận đang học và giấy khám sức khỏe. Hỏi cơ quan về bệnh viện được chỉ định.",
+             zh: "D-2办理外国人登录时另需在学证明与健康诊断书。是否须指定医院请向机关确认。" } },
+      { key: "d2_parttime", b: "cond",
+        t: { ko: "시간제 취업 허가 (체류자격 외 활동허가)", en: "Part-time work permission (activity outside status)", vi: "Giấy phép làm thêm (hoạt động ngoài tư cách)", zh: "时间制就业许可（资格外活动许可）" },
+        s: { ko: "별도 신청이며 수수료는 20,000원입니다. 성적·출석·어학 요건과 허용 시간은 학교와 관서 기준을 확인하세요.",
+             en: "A separate application with a KRW 20,000 fee. Check grades, attendance, language requirements and allowed hours with your school and office.",
+             vi: "Nộp riêng, lệ phí 20.000 KRW. Điều kiện điểm, chuyên cần, ngoại ngữ và số giờ cho phép theo trường và cơ quan.",
+             zh: "需另行申请，手续费20,000韩元。成绩、出勤、语言要求与允许时间请按学校与机关标准确认。" } }
+    ],
+    tips: [
+      { ko: "방학·휴학 중에도 재학 상태에 따라 서류가 달라집니다. 학교 유학생 담당자에게 먼저 확인하세요.",
+        en: "Documents differ during vacations or leave of absence. Ask your school's international student office first.",
+        vi: "Giấy tờ khác nhau khi nghỉ hè/đông hoặc tạm nghỉ học. Hãy hỏi bộ phận phụ trách du học sinh của trường trước.",
+        zh: "放假、休学期间材料可能不同，请先向学校留学生负责人确认。" },
+      { ko: "재학증명서는 발급일이 오래되면 반려될 수 있습니다. 최근 발급분을 준비하세요.",
+        en: "An old enrollment certificate may be rejected. Prepare a recently issued one.",
+        vi: "Giấy chứng nhận đang học cấp quá lâu có thể bị từ chối. Hãy chuẩn bị bản mới.",
+        zh: "在学证明开具过久可能被退件，请准备近期开具的版本。" }
+    ]
+  },
+  {
+    id: "e9", code: "E-9",
+    name: { ko: "비전문취업", en: "Non-professional Employment", vi: "Lao động phổ thông", zh: "非专门就业" },
+    intro: {
+      ko: "비전문취업 자격입니다. 고용허가서와 근로계약서가 중심이며, 사업장을 옮기려면 '근무처 변경허가'를 별도로 받아야 합니다.",
+      en: "The non-professional employment status. The employment permit and labour contract are central. Changing workplaces requires a separate permission to change the workplace.",
+      vi: "Tư cách lao động phổ thông. Trọng tâm là giấy phép tuyển dụng và hợp đồng lao động. Muốn đổi nơi làm việc phải xin phép thay đổi nơi làm việc riêng.",
+      zh: "非专门就业资格。以雇佣许可书与劳动合同为核心；更换工作单位须另行取得“工作单位变更许可”。"
+    },
+    fee: { ko: "60,000원", en: "KRW 60,000", vi: "60.000 KRW", zh: "60,000韩元" },
+    feeNote: { ko: "근무처 변경허가 120,000원", en: "Workplace change permission KRW 120,000", vi: "Đổi nơi làm việc 120.000 KRW", zh: "工作单位变更许可 120,000韩元" },
+    common: ["form", "passport", "arc", "residence", "school", "photo"],
+    specific: [
+      { key: "e9_permit", b: "req",
+        t: { ko: "외국인근로자 고용허가서", en: "Foreign worker employment permit", vi: "Giấy phép tuyển dụng lao động nước ngoài", zh: "外国劳动者雇佣许可书" },
+        s: { ko: "「외국인근로자의 고용 등에 관한 법률」 제8조에 따른 고용허가서입니다.",
+             en: "The employment permit under Article 8 of the Act on the Employment of Foreign Workers.",
+             vi: "Giấy phép tuyển dụng theo Điều 8 Luật về tuyển dụng lao động nước ngoài.",
+             zh: "依据《外国劳动者雇佣等相关法律》第8条的雇佣许可书。" } },
+      { key: "e9_contract", b: "req",
+        t: { ko: "근로계약서(표준근로계약서)", en: "Labour contract (standard contract)", vi: "Hợp đồng lao động (mẫu chuẩn)", zh: "劳动合同（标准劳动合同）" },
+        s: { ko: "사업장명·근무기간·임금이 신청 내용과 같아야 합니다.",
+             en: "Workplace name, period and wage must match the application.",
+             vi: "Tên nơi làm việc, thời hạn và tiền lương phải khớp hồ sơ.",
+             zh: "工作单位名称、工作期限与工资须与申请内容一致。" } },
+      { key: "e9_ext", b: "cond",
+        t: { ko: "취업기간 만료자 취업활동 기간 연장 확인서", en: "Confirmation of extended work period for those whose work period expired", vi: "Giấy xác nhận gia hạn thời gian làm việc cho người hết hạn", zh: "就业期满者就业活动期限延长确认书" },
+        s: { ko: "해당하는 경우에 제출합니다. 발급 여부·절차는 관서 또는 1345에 확인하세요.",
+             en: "Submit if applicable. Confirm issuance and procedure with the office or 1345.",
+             vi: "Nộp nếu thuộc trường hợp. Hỏi cơ quan hoặc 1345 về việc cấp và thủ tục.",
+             zh: "符合者提交。开具与流程请向机关或1345确认。" } },
+      { key: "e9_guarantee", b: "req",
+        t: { ko: "신원보증서", en: "Letter of guarantee", vi: "Giấy bảo lãnh", zh: "身份保证书" },
+        s: { ko: "체류기간 연장허가에 필요한 서류입니다.",
+             en: "Required for the extension of stay.",
+             vi: "Giấy tờ cần cho việc gia hạn lưu trú.",
+             zh: "停留期限延长所需材料。" } },
+      { key: "e9_biz", b: "cond",
+        t: { ko: "사업자등록증 또는 고용주 주민등록표 등본", en: "Business registration or employer's resident registration copy", vi: "Giấy phép kinh doanh hoặc sổ hộ khẩu của chủ sử dụng", zh: "营业执照或雇主居民登录表誊本" },
+        s: { ko: "근무처 변경허가를 함께 신청하는 경우에 필요합니다.",
+             en: "Needed when applying for a workplace change at the same time.",
+             vi: "Cần khi nộp kèm đơn xin đổi nơi làm việc.",
+             zh: "同时申请工作单位变更时需要。" } }
+    ],
+    tips: [
+      { ko: "사업장을 옮기면 근무처 변경허가(수수료 120,000원)를 먼저 받아야 합니다.",
+        en: "If you change workplaces, obtain permission to change the workplace first (fee KRW 120,000).",
+        vi: "Nếu đổi nơi làm việc, phải xin phép thay đổi nơi làm việc trước (lệ phí 120.000 KRW).",
+        zh: "更换工作单位须先取得工作单位变更许可（手续费120,000韩元）。" },
+      { ko: "고용허가 기간과 체류기간이 다를 수 있습니다. 두 기간을 모두 확인하세요.",
+        en: "The employment permit period may differ from your stay period. Check both.",
+        vi: "Thời hạn giấy phép tuyển dụng có thể khác thời hạn lưu trú. Hãy kiểm tra cả hai.",
+        zh: "雇佣许可期限可能与停留期限不同，请同时确认。" }
+    ]
+  },
+  {
+    id: "f6", code: "F-6",
+    name: { ko: "결혼이민", en: "Marriage Migrant", vi: "Kết hôn di trú", zh: "结婚移民" },
+    intro: {
+      ko: "결혼이민 자격입니다. 연장 심사에서는 혼인관계가 계속되는지, 실제로 함께 거주하는지가 핵심입니다. 혼인 중인 경우와 사실상 혼인관계·혼인관계 단절의 경우에 따라 서류가 달라집니다.",
+      en: "The marriage migrant status. Extension review focuses on whether the marriage continues and whether you actually live together. Documents differ for an intact marriage, a de facto marriage, and a broken marriage.",
+      vi: "Tư cách kết hôn di trú. Khi gia hạn, cơ quan xem xét hôn nhân có tiếp tục và hai người có thực sự sống cùng nhau không. Giấy tờ khác nhau giữa hôn nhân bình thường, chung sống như vợ chồng và hôn nhân đổ vỡ.",
+      zh: "结婚移民资格。延长期限审查重点为婚姻关系是否持续、是否实际共同居住。婚姻存续、事实婚姻、婚姻关系破裂三种情况所需材料不同。"
+    },
+    fee: { ko: "30,000원", en: "KRW 30,000", vi: "30.000 KRW", zh: "30,000韩元" },
+    feeNote: { ko: "체류자격 변경 100,000원 · 체류자격 부여 40,000원", en: "Change of status KRW 100,000 · grant of status KRW 40,000", vi: "Đổi tư cách 100.000 KRW · cấp tư cách 40.000 KRW", zh: "变更资格100,000韩元 · 赋予资格40,000韩元" },
+    common: ["form", "passport", "arc", "residence", "school", "photo"],
+    specific: [
+      { key: "f6_marriage", b: "cond",
+        t: { ko: "한국인 배우자의 혼인관계 증명서", en: "Korean spouse's marriage relationship certificate", vi: "Giấy chứng nhận quan hệ hôn nhân của vợ/chồng Hàn Quốc", zh: "韩国配偶的婚姻关系证明" },
+        s: { ko: "혼인 중인 경우(가목). 혼인신고가 유지되고 있는지 확인하는 서류입니다.",
+             en: "For an intact marriage (item A). It confirms the marriage is still registered.",
+             vi: "Trường hợp hôn nhân đang tồn tại (mục A). Xác nhận đăng ký kết hôn vẫn còn.",
+             zh: "婚姻存续的情况（A项），用于确认婚姻登记仍有效。" } },
+      { key: "f6_spouse_res", b: "cond",
+        t: { ko: "한국인 배우자의 주민등록등본", en: "Korean spouse's resident registration copy", vi: "Sổ hộ khẩu của vợ/chồng Hàn Quốc", zh: "韩国配偶的居民登录誊本" },
+        s: { ko: "혼인 중인 경우(가목). 배우자와 같은 주소에 거주하는지 확인하는 자료가 됩니다.",
+             en: "For an intact marriage (item A). It shows whether you live at the same address as your spouse.",
+             vi: "Trường hợp hôn nhân đang tồn tại (mục A). Cho thấy bạn có sống cùng địa chỉ với vợ/chồng không.",
+             zh: "婚姻存续的情况（A项），可确认是否与配偶同址居住。" } },
+      { key: "f6_family", b: "cond",
+        t: { ko: "가족관계기록사항에 관한 증명서", en: "Family relations record certificate", vi: "Giấy chứng nhận quan hệ gia đình", zh: "家族关系记录事项证明" },
+        s: { ko: "사실상 혼인관계인 경우(나목)에 필요합니다.",
+             en: "Required for a de facto marriage (item B).",
+             vi: "Cần cho trường hợp chung sống như vợ chồng (mục B).",
+             zh: "事实婚姻（B项）时需要。" } },
+      { key: "f6_child", b: "cond",
+        t: { ko: "자녀 양육을 증명할 수 있는 서류", en: "Documents proving child custody or support", vi: "Giấy tờ chứng minh việc nuôi con", zh: "可证明抚养子女的材料" },
+        s: { ko: "사실상 혼인관계인 경우(나목)에 필요합니다. 가족관계증명서, 양육 관련 자료 등.",
+             en: "Required for a de facto marriage (item B): family certificate, custody records, etc.",
+             vi: "Cần cho trường hợp chung sống như vợ chồng (mục B): giấy chứng nhận gia đình, giấy tờ nuôi con…",
+             zh: "事实婚姻（B项）时需要：家族关系证明、抚养相关资料等。" } },
+      { key: "f6_break", b: "cond",
+        t: { ko: "혼인관계 단절을 증명하는 서류", en: "Documents proving the marriage has broken down", vi: "Giấy tờ chứng minh hôn nhân đổ vỡ", zh: "证明婚姻关系破裂的材料" },
+        s: { ko: "사망·실종 사실을 증명하는 서류 또는 본인의 귀책사유 없이 혼인관계가 단절되었음을 증명하는 서류(다목).",
+             en: "Proof of death or disappearance, or proof that the marriage ended without fault of your own (item C).",
+             vi: "Giấy tờ chứng minh tử vong, mất tích hoặc hôn nhân đổ vỡ không do lỗi của bạn (mục C).",
+             zh: "死亡、失踪事实证明，或证明婚姻关系非因本人归责事由而破裂的材料（C项）。" } },
+      { key: "f6_change", b: "cond",
+        t: { ko: "체류자격을 F-6으로 변경하는 경우 — 초청·심사 서류", en: "If changing status to F-6 — invitation and review documents", vi: "Nếu chuyển sang F-6 — giấy tờ mời và xét duyệt", zh: "变更为F-6资格时——邀请·审查材料" },
+        s: { ko: "혼인성립 증명서, 한국인 배우자의 가족관계증명서·기본증명서, 소득요건 입증서류, 초청인 신용정보조회서, 배우자 신원보증서(보증기간 2년 이상), 외국인 배우자 초청장, 결혼배경 진술서, 한국어 구사요건·주거요건 입증서류, 혼인당사자 범죄경력 증명서와 건강진단서.",
+             en: "Proof of marriage, Korean spouse's family relations and basic certificates, proof of the income requirement, inviter's credit report, spouse's letter of guarantee (2 years or more), foreign spouse invitation letter, marriage background statement, proof of Korean language and housing requirements, criminal record certificates and medical certificates for both parties.",
+             vi: "Giấy chứng nhận kết hôn, giấy chứng nhận quan hệ gia đình và giấy chứng nhận cơ bản của vợ/chồng Hàn Quốc, giấy tờ chứng minh điều kiện thu nhập, báo cáo tín dụng của người mời, giấy bảo lãnh của vợ/chồng (từ 2 năm), thư mời của vợ/chồng nước ngoài, bản giải trình bối cảnh kết hôn, giấy tờ chứng minh điều kiện tiếng Hàn và nhà ở, lý lịch tư pháp và giấy khám sức khỏe của hai người.",
+             zh: "婚姻成立证明、韩国配偶的家族关系证明与基本证明、收入条件证明、邀请人信用信息查询书、配偶身份保证书（保证期2年以上）、外国人配偶邀请函、结婚背景陈述书、韩语能力与居住条件证明、婚姻双方犯罪经历证明及健康诊断书。" } },
+      { key: "f6_check", b: "check",
+        t: { ko: "소득·주거·한국어 요건 관련 자료 (해당 시)", en: "Income, housing and Korean language documents (if applicable)", vi: "Giấy tờ về thu nhập, nhà ở, tiếng Hàn (nếu có)", zh: "收入、居住、韩语要求相关材料（如适用）" },
+        s: { ko: "최초 초청·체류자격 변경 심사에서 확인하는 요건입니다. 연장 시에도 상황이 바뀌었다면 관련 자료를 준비하는 것이 안전합니다.",
+             en: "These are examined for the initial invitation or change of status. If your situation changed, it is safer to prepare related documents for the extension too.",
+             vi: "Đây là các điều kiện xét khi mời lần đầu hoặc đổi tư cách. Nếu tình hình đã thay đổi, nên chuẩn bị giấy tờ liên quan khi gia hạn.",
+             zh: "这些是首次邀请·变更资格审查的条件。如情况有变化，延长时准备相关材料更为稳妥。" } }
+    ],
+    tips: [
+      { ko: "F-6 연장 수수료는 30,000원으로, 다른 체류자격(60,000원)과 다릅니다.",
+        en: "The F-6 extension fee is KRW 30,000, different from other statuses (KRW 60,000).",
+        vi: "Lệ phí gia hạn F-6 là 30.000 KRW, khác với tư cách khác (60.000 KRW).",
+        zh: "F-6延长手续费为30,000韩元，与其他资格（60,000韩元）不同。" },
+      { ko: "혼인관계가 단절된 경우에도 본인 귀책사유가 없으면 체류를 이어갈 수 있는 절차가 있습니다. 1345 상담을 권합니다.",
+        en: "Even if the marriage ended, there may be a route to continue staying if it was not your fault. Consulting 1345 is recommended.",
+        vi: "Dù hôn nhân đổ vỡ, vẫn có thể có cách tiếp tục lưu trú nếu không do lỗi của bạn. Nên tư vấn 1345.",
+        zh: "即使婚姻关系破裂，若非本人归责事由，仍可能有继续停留的程序。建议咨询1345。" },
+      { ko: "배우자와 주소가 다르면 거주·혼인 유지에 대한 보완 요구가 생길 수 있습니다. 사정이 있으면 미리 설명자료를 준비하세요.",
+        en: "If you and your spouse have different addresses, further proof of cohabitation or marriage may be requested. Prepare an explanation in advance if there is a reason.",
+        vi: "Nếu vợ/chồng khác địa chỉ, có thể bị yêu cầu chứng minh thêm về chung sống, hôn nhân. Nếu có lý do, hãy chuẩn bị giải trình trước.",
+        zh: "与配偶地址不同时，可能被要求补充同居·婚姻存续证明。如有特殊情况，请提前准备说明材料。" }
+    ]
+  }
+];
+
+/* ------------------------------------------------------------------ */
+/* form guide                                                          */
+/* ------------------------------------------------------------------ */
+var FORM = [
+  {
+    n: "1",
+    title: { ko: "신청·신고 종류 선택", en: "Select the type of application", vi: "Chọn loại hồ sơ", zh: "选择申请·申报种类" },
+    rows: [
+      {
+        label: { ko: "맨 위 10개 체크 칸", en: "The 10 check boxes at the top", vi: "10 ô đánh dấu ở đầu tờ khai", zh: "最上方10个勾选框" },
+        how: { ko: "지금 하려는 업무 하나에 체크합니다. 외국인등록 / 체류자격 외 활동허가 / 등록증 재발급 / 근무처 변경·추가 허가·신고 / 체류기간 연장허가 / 재입국허가(단수·복수) / 체류자격 변경허가 / 체류지 변경신고 / 체류자격 부여 / 등록사항 변경신고 중에서 고릅니다. 체류자격 변경·부여·체류자격 외 활동허가는 괄호에 희망 체류자격(E-7, F-6 등)을 함께 적습니다.",
+              en: "Tick the one task you are applying for: alien registration / activity outside status / card re-issuance / workplace change or addition / extension of stay / re-entry permit (single or multiple) / change of status / change of residence / grant of status / change of registered matters. For change or grant of status and activity outside status, also write the status you want (E-7, F-6, etc.).",
+              vi: "Đánh dấu một việc bạn đang làm: đăng ký người nước ngoài / hoạt động ngoài tư cách / cấp lại thẻ / đổi hoặc thêm nơi làm việc / gia hạn lưu trú / giấy phép tái nhập cảnh (một lần hoặc nhiều lần) / đổi tư cách / đổi nơi cư trú / cấp tư cách / đổi thông tin đăng ký. Với đổi hoặc cấp tư cách và hoạt động ngoài tư cách, ghi thêm tư cách mong muốn (E-7, F-6…).",
+              zh: "勾选本次要办的一项：外国人登录 / 资格外活动许可 / 登录证补发 / 工作单位变更·追加许可·申报 / 停留期限延长许可 / 再入境许可（单次·多次）/ 停留资格变更许可 / 居住地变更申报 / 停留资格赋予 / 登录事项变更申报。变更·赋予资格及资格外活动许可须在括号内填写希望资格（E-7、F-6等）。" },
+        warn: { ko: "연장과 변경을 한 장에 함께 체크하는 방법은 공식 안내에 없습니다. 두 업무를 동시에 해야 한다면 1345 또는 창구에 먼저 확인하세요.",
+                en: "Official guidance does not explain ticking extension and change together. If you need both, ask 1345 or the counter first.",
+                vi: "Hướng dẫn chính thức không nói về việc đánh dấu cả gia hạn và thay đổi trên một tờ. Nếu cần cả hai, hỏi 1345 hoặc quầy trước.",
+                zh: "官方指南未说明能否在同一张表上同时勾选延长与变更。若需同时办理，请先向1345或窗口确认。" }
+      }
+    ]
+  },
+  {
+    n: "2",
+    title: { ko: "인적사항", en: "Personal details", vi: "Thông tin cá nhân", zh: "个人信息" },
+    rows: [
+      {
+        label: { ko: "성명", en: "Name", vi: "Họ tên", zh: "姓名" },
+        how: { ko: "여권의 성(Surname)과 명(Given names)을 나누어 적습니다. 여권 표기와 띄어쓰기까지 같게 적으세요.",
+              en: "Write the surname and given names separately, exactly as in the passport including spacing.",
+              vi: "Ghi họ và tên riêng riêng biệt, đúng như hộ chiếu kể cả khoảng cách.",
+              zh: "将护照上的姓与名分开填写，连空格也与护照一致。" },
+        warn: { ko: "이름 순서를 바꾸거나 임의로 붙여 쓰면 등록 정보와 대조되지 않습니다.",
+                en: "Changing the order or joining names arbitrarily will not match the registered data.",
+                vi: "Đổi thứ tự hoặc ghép tên tùy ý sẽ không khớp dữ liệu đã đăng ký.",
+                zh: "颠倒姓名顺序或随意连写，会与登记信息不符。" }
+      },
+      {
+        label: { ko: "생년월일·성별·국적", en: "Date of birth, sex, nationality", vi: "Ngày sinh, giới tính, quốc tịch", zh: "出生日期·性别·国籍" },
+        how: { ko: "여권 기준으로 년/월/일을 적고 남(M)·여(F)에 체크합니다. 국적은 영문 국가명으로 적습니다.",
+              en: "Enter year/month/day as in the passport, tick M or F, and write the nationality as the English country name.",
+              vi: "Ghi năm/tháng/ngày theo hộ chiếu, đánh dấu M hoặc F, quốc tịch ghi bằng tên nước tiếng Anh.",
+              zh: "按护照填写年/月/日，勾选男（M）·女（F），国籍用英文国名。" },
+        warn: { ko: "국적은 출생지가 아니라 현재 보유한 국적입니다.",
+                en: "Nationality means your current nationality, not your birthplace.",
+                vi: "Quốc tịch là quốc tịch hiện tại, không phải nơi sinh.",
+                zh: "国籍指目前持有的国籍，而非出生地。" }
+      },
+      {
+        label: { ko: "외국인등록번호", en: "Alien registration number", vi: "Số đăng ký người nước ngoài", zh: "外国人登录号码" },
+        how: { ko: "이미 등록했다면 등록증의 번호를 그대로 적습니다. 최초 등록이라면 공란으로 두고 창구에서 확인하세요.",
+              en: "If already registered, copy the number from your card. For first registration, leave it blank and ask the counter.",
+              vi: "Nếu đã đăng ký, ghi đúng số trên thẻ. Nếu đăng ký lần đầu, để trống và hỏi quầy.",
+              zh: "已登录者照抄登录证上的号码。首次登录请留空并向窗口确认。" },
+        warn: { ko: "숫자 한 자리만 틀려도 조회가 되지 않습니다.",
+                en: "A single wrong digit prevents lookup.",
+                vi: "Sai một chữ số là không tra cứu được.",
+                zh: "错一位数字就无法查询。" }
+      },
+      {
+        label: { ko: "여권 정보", en: "Passport details", vi: "Thông tin hộ chiếu", zh: "护照信息" },
+        how: { ko: "여권번호, 발급일자, 유효기간을 여권과 대조해 적습니다.",
+              en: "Enter the passport number, issue date and expiry date, checking against the passport.",
+              vi: "Ghi số hộ chiếu, ngày cấp, ngày hết hạn, đối chiếu với hộ chiếu.",
+              zh: "填写护照号码、签发日期、有效期，并与护照核对。" },
+        warn: { ko: "발급일자와 유효기간을 바꿔 적는 실수가 가장 흔합니다.",
+                en: "The most common mistake is swapping the issue date and expiry date.",
+                vi: "Lỗi phổ biến nhất là ghi nhầm ngày cấp và ngày hết hạn.",
+                zh: "最常见的错误是把签发日期与有效期写反。" }
+      },
+      {
+        label: { ko: "대한민국 내 주소·전화·휴대전화", en: "Address and phone numbers in Korea", vi: "Địa chỉ và điện thoại tại Hàn Quốc", zh: "韩国境内地址·电话·手机" },
+        how: { ko: "실제 체류지를 동·호수까지 적습니다. 우편을 받을 수 있는 주소와 연락 가능한 번호를 쓰세요.",
+              en: "Write your actual residence including building and unit number, at an address where you can receive mail, with a reachable phone number.",
+              vi: "Ghi nơi ở thực tế gồm số nhà, địa chỉ nhận được thư và số điện thoại liên lạc được.",
+              zh: "填写实际居住地（含栋·号），使用可收件的地址与可联系的号码。" },
+        warn: { ko: "계약서 주소와 다르면 서류 보완을 요구받습니다.",
+                en: "If it differs from the contract address, you will be asked to supplement documents.",
+                vi: "Nếu khác địa chỉ trên hợp đồng, bạn sẽ bị yêu cầu bổ sung.",
+                zh: "与合同地址不一致时会被要求补正。" }
+      },
+      {
+        label: { ko: "본국 주소·전화", en: "Home country address and phone", vi: "Địa chỉ và điện thoại ở quê nhà", zh: "本国地址·电话" },
+        how: { ko: "본국 주소와 국가번호를 포함한 전화번호를 적습니다.",
+              en: "Enter your home address and phone number including the country code.",
+              vi: "Ghi địa chỉ quê nhà và số điện thoại kèm mã quốc gia.",
+              zh: "填写本国地址及含国家代码的电话号码。" }
+      }
+    ]
+  },
+  {
+    n: "3",
+    title: { ko: "재학 여부", en: "School enrollment", vi: "Tình trạng đi học", zh: "在学与否" },
+    rows: [
+      {
+        label: { ko: "만 6~18세 자녀가 있는 경우", en: "If you have a child aged 6–18", vi: "Nếu có con từ 6 đến 18 tuổi", zh: "如有6~18岁子女" },
+        how: { ko: "미취학·초·중·고 중 하나에 체크하고 학교 이름, 학교 전화번호, 학교 종류(교육청 인가 / 교육청 비인가·대안학교)를 적습니다. 미취학이면 학교 이름은 비웁니다.",
+              en: "Tick preschool, elementary, middle or high school, then write the school name, phone and type (accredited by the education office, or non-accredited/alternative). For preschool, leave the school name blank.",
+              vi: "Đánh dấu mầm non, tiểu học, trung học cơ sở hoặc trung học phổ thông, ghi tên trường, điện thoại và loại trường (được sở giáo dục công nhận hoặc không). Mầm non thì để trống tên trường.",
+              zh: "勾选学前、小学、初中或高中，填写学校名称、电话、学校类型（教育厅认可 / 非认可·替代学校）。学前则学校名称留空。" },
+        warn: { ko: "초·중·고에 처음 입학하거나 재학 여부가 바뀌면 15일 이내에 신고해야 합니다.",
+                en: "First enrollment or a change in enrollment must be reported within 15 days.",
+                vi: "Nhập học lần đầu hoặc thay đổi tình trạng đi học phải khai báo trong 15 ngày.",
+                zh: "首次入学或在学状态变化，须在15日内申报。" }
+      }
+    ]
+  },
+  {
+    n: "4",
+    title: { ko: "근무처·소득·직업·전자우편", en: "Workplace, income, occupation, email", vi: "Nơi làm việc, thu nhập, nghề nghiệp, email", zh: "工作单位·收入·职业·电子邮箱" },
+    rows: [
+      {
+        label: { ko: "근무처 (원 근무처 / 예정 근무처)", en: "Workplace (current / new)", vi: "Nơi làm việc (hiện tại / dự kiến)", zh: "工作单位（原/预定）" },
+        how: { ko: "사업자등록번호와 전화번호를 사업자등록증 그대로 적습니다. 근무처가 바뀌는 경우 원 근무처와 예정 근무처를 모두 적습니다.",
+              en: "Copy the business registration number and phone number from the certificate. If the workplace changes, complete both current and new workplace.",
+              vi: "Ghi số đăng ký kinh doanh và điện thoại đúng như giấy phép. Nếu đổi nơi làm việc, ghi cả nơi cũ và nơi mới.",
+              zh: "按营业执照照抄营业执照号与电话。更换工作单位时，原单位与预定单位都要填写。" },
+        warn: { ko: "사업자등록번호는 한 자리만 틀려도 대조되지 않습니다.",
+                en: "One wrong digit in the business number fails verification.",
+                vi: "Sai một chữ số trong mã số doanh nghiệp là không đối chiếu được.",
+                zh: "营业执照号错一位就无法核对。" }
+      },
+      {
+        label: { ko: "연 소득금액(만원)·직업", en: "Annual income (KRW 10,000) and occupation", vi: "Thu nhập năm (10.000 KRW) và nghề nghiệp", zh: "年收入（万韩元）·职业" },
+        how: { ko: "연 소득금액은 만원 단위 숫자만 적습니다. 취업이 가능한 체류자격자는 각종 체류허가 신청 시 기재하며, 재외동포(F-4)는 기재하지 않습니다.",
+              en: "Enter annual income in units of KRW 10,000. Statuses permitted to work fill this in; F-4 does not.",
+              vi: "Ghi thu nhập năm theo đơn vị 10.000 KRW. Tư cách được phép làm việc phải ghi; F-4 không ghi.",
+              zh: "年收入以万韩元为单位填写。可就业的停留资格者填写，在外同胞（F-4）不填。" },
+        warn: { ko: "직업은 통합신청서가 아니라 별도의 '외국인 직업 신고서'로 내는 서식입니다. 관서 안내를 확인하세요.",
+                en: "Occupation is filed on a separate Foreign Worker Occupation Report form, not this application. Check with your office.",
+                vi: "Nghề nghiệp được khai trên mẫu 'Báo cáo nghề nghiệp người nước ngoài' riêng, không phải tờ khai này. Hỏi cơ quan.",
+                zh: "职业通过另外的“外国人职业申报书”提交，而非本申请书。请向机关确认。" }
+      },
+      {
+        label: { ko: "재입국 신청기간·전자우편", en: "Re-entry period and email", vi: "Thời hạn tái nhập cảnh và email", zh: "再入境申请期间·电子邮箱" },
+        how: { ko: "재입국허가를 신청할 때만 기간을 적습니다. 전자우편은 오타가 없도록 @ 앞뒤를 확인하세요.",
+              en: "Write the period only when applying for a re-entry permit. Check the email carefully around the @.",
+              vi: "Chỉ ghi thời hạn khi xin giấy phép tái nhập cảnh. Kiểm tra email kỹ quanh ký tự @.",
+              zh: "仅在申请再入境许可时填写期间。电子邮箱请仔细核对@前后。" }
+      }
+    ]
+  },
+  {
+    n: "5",
+    title: { ko: "사진", en: "Photo", vi: "Ảnh", zh: "照片" },
+    rows: [
+      {
+        label: { ko: "사진 칸", en: "Photo box", vi: "Ô ảnh", zh: "照片栏" },
+        how: { ko: "3.5 × 4.5cm, 신청일 전 6개월 이내 촬영, 흰색 또는 무배경, 정면, 양쪽 귀가 보이는 사진입니다. 외국인등록과 등록증 재발급 신청 때만 붙입니다.",
+              en: "3.5 × 4.5 cm, taken within 6 months, white or no background, facing front, both ears visible. Attach only for alien registration or card re-issuance.",
+              vi: "3,5 × 4,5 cm, chụp trong 6 tháng, nền trắng hoặc không nền, nhìn thẳng, thấy hai tai. Chỉ dán khi đăng ký người nước ngoài hoặc cấp lại thẻ.",
+              zh: "3.5 × 4.5cm，6个月内拍摄，白底或无背景，正面，双耳可见。仅在外国人登录或登录证补发时粘贴。" },
+        warn: { ko: "보정한 사진, 색안경, 모자·목도리처럼 얼굴을 가리는 물품은 사용할 수 없습니다.",
+                en: "Retouched photos and items covering the face such as tinted glasses, hats or scarves are not allowed.",
+                vi: "Không được dùng ảnh chỉnh sửa, kính màu, mũ hay khăn che mặt.",
+                zh: "不得使用修图照片及墨镜、帽子、围巾等遮挡面部的物品。" }
+      }
+    ]
+  },
+  {
+    n: "6",
+    title: { ko: "반환용 계좌번호", en: "Refund account", vi: "Số tài khoản hoàn tiền", zh: "退款账户" },
+    rows: [
+      {
+        label: { ko: "계좌번호", en: "Account number", vi: "Số tài khoản", zh: "账号" },
+        how: { ko: "외국인등록과 등록증 재발급 신청 때만 본인 명의 계좌를 적습니다.",
+              en: "Write your own account only for alien registration or card re-issuance.",
+              vi: "Chỉ ghi tài khoản đứng tên bạn khi đăng ký người nước ngoài hoặc cấp lại thẻ.",
+              zh: "仅在外国人登录或登录证补发时填写本人名义账户。" }
+      }
+    ]
+  },
+  {
+    n: "7",
+    title: { ko: "서명·행정정보 공동이용 동의", en: "Signature and consent", vi: "Chữ ký và đồng ý dùng chung thông tin", zh: "签名·行政信息共同利用同意" },
+    rows: [
+      {
+        label: { ko: "신청인 서명", en: "Applicant's signature", vi: "Chữ ký người nộp", zh: "申请人签名" },
+        how: { ko: "신청인란에 서명하거나 도장을 찍습니다. 서명란은 신청인, 배우자, 부 또는 모 세 곳이 있으며 해당하는 곳에 합니다.",
+              en: "Sign or seal in the applicant box. There are boxes for the applicant, spouse, and father or mother; complete those that apply.",
+              vi: "Ký hoặc đóng dấu vào ô người nộp. Có ô cho người nộp, vợ/chồng, cha hoặc mẹ; điền ô phù hợp.",
+              zh: "在申请人栏签名或盖章。签名栏有申请人、配偶、父或母三处，按适用情况填写。" },
+        warn: { ko: "서명 누락은 즉시 재작성 사유입니다. 출력 후 마지막 줄까지 확인하세요.",
+                en: "A missing signature means immediate re-doing. Check the last line after printing.",
+                vi: "Thiếu chữ ký sẽ phải làm lại ngay. Kiểm tra dòng cuối sau khi in.",
+                zh: "漏签会直接被要求重写。打印后请检查最后一行。" }
+      },
+      {
+        label: { ko: "행정정보 공동이용 동의", en: "Consent to administrative data sharing", vi: "Đồng ý chia sẻ dữ liệu hành chính", zh: "行政信息共同利用同意" },
+        how: { ko: "동의하면 동의서에 서명하고, 동의하지 않으면 담당 공무원이 전자적으로 확인할 수 없는 서류를 직접 제출해야 합니다.",
+              en: "If you consent, sign the consent; if not, you must submit yourself the documents the officer cannot verify electronically.",
+              vi: "Nếu đồng ý, ký vào phiếu đồng ý; nếu không, bạn phải tự nộp giấy tờ mà công chức không xác minh điện tử được.",
+              zh: "同意则在同意书上签名；不同意时须自行提交公务员无法电子核实的材料。" }
+      }
+    ]
+  },
+  {
+    n: "8",
+    title: { ko: "제출 전 최종 점검", en: "Final check before submitting", vi: "Kiểm tra cuối trước khi nộp", zh: "提交前最终检查" },
+    bullets: [
+      { ko: "서명과 신청일이 비어 있지 않은지 확인합니다.",
+        en: "Check that the signature and application date are filled in.",
+        vi: "Kiểm tra chữ ký và ngày nộp đã có chưa.",
+        zh: "确认签名与申请日期没有空着。" },
+      { ko: "주소가 체류지 입증서류와 정확히 일치하는지 확인합니다.",
+        en: "Check that the address exactly matches your proof of residence.",
+        vi: "Kiểm tra địa chỉ khớp chính xác với giấy tờ chứng minh nơi lưu trú.",
+        zh: "确认地址与居住地证明材料完全一致。" },
+      { ko: "여권번호·사업자등록번호를 원본과 다시 대조합니다.",
+        en: "Re-check the passport and business numbers against the originals.",
+        vi: "Đối chiếu lại số hộ chiếu và mã số doanh nghiệp với bản gốc.",
+        zh: "将护照号、营业执照号与原件再次核对。" },
+      { ko: "수수료(정부 수입인지)를 준비하고, 부착·제출 방식은 접수처 안내를 따릅니다.",
+        en: "Prepare the fee (government revenue stamp) and follow the counter's instruction for attaching it.",
+        vi: "Chuẩn bị lệ phí (tem thuế chính phủ) và làm theo hướng dẫn của quầy về cách dán.",
+        zh: "准备手续费（政府印花税票），粘贴与提交方式按受理窗口指引。" },
+      { ko: "서류는 원본 제출이 원칙이며, 해외에서 발급된 서류는 아포스티유 확인 또는 영사확인을 받아야 합니다.",
+        en: "Documents are normally submitted in original; documents issued abroad need an apostille or consular confirmation.",
+        vi: "Nguyên tắc nộp bản gốc; giấy tờ cấp ở nước ngoài cần chứng nhận apostille hoặc lãnh sự.",
+        zh: "材料原则上提交原件；海外签发材料须办理海牙认证或领事确认。" },
+      { ko: "허가 신청 후 출국하면 불허될 수 있으므로, 결과가 나올 때까지 국내에 체류하는 것이 안전합니다.",
+        en: "Leaving Korea after applying may lead to refusal; it is safer to stay until the result is out.",
+        vi: "Xuất cảnh sau khi nộp có thể bị từ chối; nên ở lại Hàn Quốc đến khi có kết quả.",
+        zh: "申请后出境可能导致不予许可，建议在结果出来前留在韩国。" },
+      { ko: "거짓 사실을 적으면 출입국관리법 제100조에 따라 과태료가 부과될 수 있습니다.",
+        en: "False statements may result in an administrative fine under Article 100 of the Immigration Act.",
+        vi: "Ghi sai sự thật có thể bị phạt theo Điều 100 Luật Xuất nhập cảnh.",
+        zh: "填写虚假事实可能依据《出入境管理法》第100条被处以罚款。" }
+    ]
+  }
+];
+
+/* ------------------------------------------------------------------ */
+/* fees                                                                */
+/* ------------------------------------------------------------------ */
+var FEES = [
+  { name: { ko: "체류기간 연장허가", en: "Extension of stay", vi: "Gia hạn thời gian lưu trú", zh: "停留期限延长许可" },
+    amt: { ko: "60,000원", en: "KRW 60,000", vi: "60.000 KRW", zh: "60,000韩元" },
+    note: { ko: "결혼이민(F-6) 30,000원 · 온라인 신청 50,000원(정부24 안내)", en: "F-6 KRW 30,000 · online application KRW 50,000 (Gov24)", vi: "F-6 30.000 KRW · nộp online 50.000 KRW (Gov24)", zh: "结婚移民（F-6）30,000韩元 · 网上申请50,000韩元（政府24）" } },
+  { name: { ko: "체류자격 변경허가", en: "Change of status", vi: "Thay đổi tư cách lưu trú", zh: "停留资格变更许可" },
+    amt: { ko: "100,000원", en: "KRW 100,000", vi: "100.000 KRW", zh: "100,000韩元" },
+    note: { ko: "영주(F-5)로 변경 200,000원", en: "To F-5 permanent residence KRW 200,000", vi: "Sang F-5 thường trú 200.000 KRW", zh: "变更为永住（F-5）200,000韩元" } },
+  { name: { ko: "체류자격 부여", en: "Grant of status", vi: "Cấp tư cách lưu trú", zh: "停留资格赋予" },
+    amt: { ko: "80,000원", en: "KRW 80,000", vi: "80.000 KRW", zh: "80,000韩元" },
+    note: { ko: "결혼이민(F-6) 40,000원", en: "F-6 KRW 40,000", vi: "F-6 40.000 KRW", zh: "结婚移民（F-6）40,000韩元" } },
+  { name: { ko: "외국인등록 (등록증 발급)", en: "Alien registration (card issue)", vi: "Đăng ký người nước ngoài (cấp thẻ)", zh: "外国人登录（发证）" },
+    amt: { ko: "35,000원", en: "KRW 35,000", vi: "35.000 KRW", zh: "35,000韩元" },
+    note: { ko: "정부24 외국인등록 안내와 동일", en: "Same as Gov24 alien registration guidance", vi: "Giống hướng dẫn đăng ký trên Gov24", zh: "与政府24外国人登录指南一致" } },
+  { name: { ko: "외국인등록증 재발급", en: "Alien registration card re-issuance", vi: "Cấp lại thẻ đăng ký", zh: "外国人登录证补发" },
+    amt: { ko: "35,000원", en: "KRW 35,000", vi: "35.000 KRW", zh: "35,000韩元" },
+    note: { ko: "분실·훼손 시", en: "If lost or damaged", vi: "Khi mất hoặc hỏng", zh: "遗失或损坏时" } },
+  { name: { ko: "체류자격 외 활동허가", en: "Activity outside status", vi: "Hoạt động ngoài tư cách", zh: "资格外活动许可" },
+    amt: { ko: "120,000원", en: "KRW 120,000", vi: "120.000 KRW", zh: "120,000韩元" },
+    note: { ko: "유학(D-2)·일반연수(D-4) 시간제 취업 20,000원", en: "D-2/D-4 part-time work KRW 20,000", vi: "D-2/D-4 làm thêm 20.000 KRW", zh: "留学（D-2）·一般研修（D-4）时间制就业20,000韩元" } },
+  { name: { ko: "근무처 변경·추가 허가", en: "Change or addition of workplace", vi: "Đổi hoặc thêm nơi làm việc", zh: "工作单位变更·追加许可" },
+    amt: { ko: "120,000원", en: "KRW 120,000", vi: "120.000 KRW", zh: "120,000韩元" },
+    note: { ko: "E-7·E-9 등 취업 자격", en: "For work statuses such as E-7, E-9", vi: "Cho tư cách làm việc như E-7, E-9", zh: "E-7·E-9等就业资格" } },
+  { name: { ko: "재입국허가 (단수)", en: "Re-entry permit (single)", vi: "Giấy phép tái nhập cảnh (một lần)", zh: "再入境许可（单次）" },
+    amt: { ko: "30,000원", en: "KRW 30,000", vi: "30.000 KRW", zh: "30,000韩元" },
+    note: { ko: "", en: "", vi: "", zh: "" } },
+  { name: { ko: "재입국허가 (복수)", en: "Re-entry permit (multiple)", vi: "Giấy phép tái nhập cảnh (nhiều lần)", zh: "再入境许可（多次）" },
+    amt: { ko: "50,000원", en: "KRW 50,000", vi: "50.000 KRW", zh: "50,000韩元" },
+    note: { ko: "", en: "", vi: "", zh: "" } },
+  { name: { ko: "재입국허가기간 연장허가", en: "Extension of re-entry permit period", vi: "Gia hạn thời hạn tái nhập cảnh", zh: "再入境许可期限延长" },
+    amt: { ko: "미화 20달러 상당", en: "USD 20 equivalent", vi: "Tương đương 20 USD", zh: "相当于20美元" },
+    note: { ko: "", en: "", vi: "", zh: "" } },
+  { name: { ko: "출입국에 관한 사실증명", en: "Certificate of entry/exit records", vi: "Giấy chứng nhận xuất nhập cảnh", zh: "出入境事实证明" },
+    amt: { ko: "2,000원 (1통당)", en: "KRW 2,000 per copy", vi: "2.000 KRW/bản", zh: "每份2,000韩元" },
+    note: { ko: "외국인등록 사실증명: 발급 2,000원·열람 1,000원", en: "Alien registration fact certificate: KRW 2,000 issue, KRW 1,000 viewing", vi: "Chứng nhận đăng ký: cấp 2.000, xem 1.000 KRW", zh: "外国人登录事实证明：发放2,000韩元·阅览1,000韩元" } }
+];
+
+var FEE_NOTES = [
+  { b: { ko: "수입인지 준비", en: "Revenue stamp", vi: "Tem thuế", zh: "印花税票" },
+    s: { ko: "정부 수입인지는 우체국·은행 창구 또는 전자수입인지(e-revenuestamp.or.kr)에서 구입합니다. 전자수입인지는 00:30~22:00 구매 가능하며 계좌이체·카드로 결제합니다.",
+         en: "Government revenue stamps are bought at post offices, bank counters or the e-revenue stamp site (e-revenuestamp.or.kr). Online purchase is available 00:30–22:00 by bank transfer or card.",
+         vi: "Tem thuế chính phủ mua tại bưu điện, ngân hàng hoặc trang tem điện tử (e-revenuestamp.or.kr). Mua online từ 00:30–22:00, thanh toán chuyển khoản hoặc thẻ.",
+         zh: "政府印花税票可在邮局、银行窗口或电子印花税票网站（e-revenuestamp.or.kr）购买。网上购买时间为00:30~22:00，可用转账或银行卡支付。" } },
+  { b: { ko: "부착 방식", en: "How to attach", vi: "Cách dán", zh: "粘贴方式" },
+    s: { ko: "출력한 수입인지는 통합신청서의 수수료란 또는 접수처가 안내하는 위치에 붙입니다. 부착하지 않고 함께 내라는 안내를 받으면 그에 따릅니다.",
+         en: "Attach the printed stamp where the form or the counter indicates. If the counter asks you to submit it without attaching, follow that.",
+         vi: "Dán tem đã in vào ô lệ phí hoặc vị trí quầy hướng dẫn. Nếu được yêu cầu nộp kèm mà không dán, hãy làm theo.",
+         zh: "将打印的印花税票贴在申请书手续费栏或窗口指定位置。若告知无需粘贴、一并提交即可，则照此办理。" } },
+  { b: { ko: "면제·감면", en: "Exemptions", vi: "Miễn giảm", zh: "免除·减免" },
+    s: { ko: "정부24 안내 기준으로 아르헨티나 14세 미만은 면제되고, 기업투자(D-8)로 체류자격을 변경할 때는 수수료가 면제됩니다. 본인 해당 여부는 접수처에서 확인하세요.",
+         en: "Per Gov24, Argentine nationals under 14 are exempt, and the fee is waived when changing status to D-8 (corporate investment). Confirm your case at the counter.",
+         vi: "Theo Gov24, người Argentina dưới 14 tuổi được miễn; miễn phí khi đổi sang D-8 (đầu tư doanh nghiệp). Xác nhận tại quầy.",
+         zh: "据政府24，阿根廷14岁以下免除；变更为企业投资（D-8）时手续费免除。是否符合请在窗口确认。" } },
+  { b: { ko: "법적 근거", en: "Legal basis", vi: "Căn cứ pháp lý", zh: "法律依据" },
+    s: { ko: "출입국관리법 시행규칙 제72조(시행 2026. 10. 23., 법무부령 제1172호). 금액은 개정으로 바뀔 수 있으니 신청 전 원문을 확인하세요.",
+         en: "Article 72 of the Enforcement Rule of the Immigration Act (in force 23 Oct 2026, MOJ Ordinance No. 1172). Amounts may change; check the original before applying.",
+         vi: "Điều 72 Quy định thi hành Luật Xuất nhập cảnh (hiệu lực 23/10/2026, Lệnh Bộ Tư pháp số 1172). Mức phí có thể thay đổi; kiểm tra bản gốc trước khi nộp.",
+         zh: "《出入境管理法施行规则》第72条（2026年10月23日施行，法务部令第1172号）。金额可能因修订变动，申请前请核对原文。" } }
+];
+
+/* ------------------------------------------------------------------ */
+/* visit booking                                                       */
+/* ------------------------------------------------------------------ */
+var VISIT_STEPS = [
+  { ti: { ko: "하이코리아 접속", en: "Open HiKorea", vi: "Truy cập HiKorea", zh: "访问HiKorea" },
+    bo: { ko: "hikorea.go.kr에 접속해 [민원신청 → 방문예약 → 방문예약 신청]으로 들어갑니다.",
+          en: "Go to hikorea.go.kr and open [Civil Service → Visit Reservation → Apply].",
+          vi: "Vào hikorea.go.kr, chọn [Đăng ký dịch vụ → Đặt lịch đến → Đăng ký].",
+          zh: "访问hikorea.go.kr，进入[民事申请 → 访问预约 → 访问预约申请]。" } },
+  { ti: { ko: "유의사항 확인", en: "Read the notices", vi: "Đọc lưu ý", zh: "确认注意事项" },
+    bo: { ko: "방문예약 유의사항을 끝까지 읽고 '위 내용을 모두 읽고 이해하였습니다'에 체크해야 다음 단계로 넘어갑니다.",
+          en: "Read the notices to the end and tick 'I have read and understood all of the above' to continue.",
+          vi: "Đọc hết lưu ý và tích 'Tôi đã đọc và hiểu toàn bộ nội dung' để tiếp tục.",
+          zh: "读完预约注意事项并勾选“已阅读并理解以上全部内容”才能进入下一步。" } },
+  { ti: { ko: "회원 또는 비회원 선택", en: "Choose member or non-member", vi: "Chọn thành viên hoặc không", zh: "选择会员或非会员" },
+    bo: { ko: "계정이 있으면 회원, 없으면 비회원으로 진행합니다. 비회원은 외국인등록번호와 발급일자, 여권번호·국적·생년월일, 사증번호·이름·생년월일 중 하나로 본인 인증을 합니다.",
+          en: "Use the member route if you have an account, otherwise the non-member route. Non-members verify identity with one of: alien registration number and issue date; passport number, nationality and date of birth; visa number, name and date of birth.",
+          vi: "Có tài khoản thì chọn thành viên, không thì chọn không thành viên. Người không có tài khoản xác minh bằng một trong: số đăng ký và ngày cấp; số hộ chiếu, quốc tịch, ngày sinh; số visa, tên, ngày sinh.",
+          zh: "有账户走会员通道，无账户走非会员通道。非会员可用以下之一验证身份：外国人登录号码+签发日期；护照号+国籍+出生日期；签证号+姓名+出生日期。" } },
+  { ti: { ko: "관할 기관·업무 선택", en: "Choose office and task", vi: "Chọn cơ quan và công việc", zh: "选择管辖机关与业务" },
+    bo: { ko: "체류지를 담당하는 출입국·외국인관서를 고르고 접수창구와 업무(체류기간 연장 등)를 선택합니다. 관할이 아닌 관서를 고르면 처리되지 않을 수 있습니다.",
+          en: "Choose the immigration office covering your residence, then the counter and task (e.g. extension of stay). Booking a non-competent office may prevent processing.",
+          vi: "Chọn cơ quan xuất nhập cảnh quản lý nơi cư trú, sau đó chọn quầy và công việc (ví dụ gia hạn). Chọn sai cơ quan có thể không được xử lý.",
+          zh: "选择管辖居住地的出入境机关，再选受理窗口与业务（如停留期限延长）。选错管辖机关可能无法受理。" } },
+  { ti: { ko: "날짜·시간 선택 후 신청", en: "Pick date and time, then submit", vi: "Chọn ngày giờ rồi gửi", zh: "选择日期·时间后提交" },
+    bo: { ko: "연락 가능한 전화번호를 적고 방문 가능한 날짜와 시간을 선택해 신청합니다. 방문일은 신청일 다음 날부터 선택할 수 있습니다.",
+          en: "Enter a reachable phone number and choose an available date and time. Dates start from the day after you apply.",
+          vi: "Ghi số điện thoại liên lạc, chọn ngày giờ còn trống và gửi. Ngày đến được chọn từ ngày hôm sau ngày đăng ký.",
+          zh: "填写可联系号码，选择可访问的日期与时间后提交。访问日可从申请日的次日起选择。" } },
+  { ti: { ko: "예약접수증 저장", en: "Save the booking receipt", vi: "Lưu giấy hẹn", zh: "保存预约受理证" },
+    bo: { ko: "예약 완료 후 예약접수증을 출력하거나 저장해 방문 당일 지참합니다. 예약 내용은 방문예약 신청현황에서 다시 확인할 수 있습니다.",
+          en: "After booking, print or save the receipt and bring it on the day. You can check it again under the reservation status menu.",
+          vi: "Sau khi đặt, in hoặc lưu giấy hẹn và mang theo ngày đến. Có thể xem lại trong mục tình trạng đặt lịch.",
+          zh: "预约完成后打印或保存受理证，访问当天携带。可在预约申请现况中再次查看。" } }
+];
+
+var VISIT_NOTES = [
+  { b: { ko: "예약은 접수가 아닙니다", en: "A booking is not an application", vi: "Đặt lịch không phải nộp hồ sơ", zh: "预约不等于受理" },
+    s: { ko: "방문예약은 방문일자를 잡는 행위일 뿐 민원처리 접수가 아닙니다. 예약만 하고 기한이 지나면 범칙금·과태료 대상이 될 수 있습니다.",
+         en: "A booking only reserves a date; it is not an application. If the deadline passes after booking only, you may face a fine.",
+         vi: "Đặt lịch chỉ giữ ngày đến, không phải nộp hồ sơ. Nếu chỉ đặt lịch mà quá hạn, có thể bị phạt.",
+         zh: "访问预约只是确定访问日期，并非受理申请。仅预约而超过期限可能被处以罚款。" } },
+  { b: { ko: "기한 전 날짜로 예약", en: "Book before your deadline", vi: "Đặt trước hạn", zh: "在期限前预约" },
+    s: { ko: "체류기간 만료일 또는 법정 신고기간이 지나기 전 날짜로 예약합니다. 그 안에 예약 가능한 날짜가 없으면 기한이 지나기 전에 관할 관서를 직접 방문하세요.",
+         en: "Book a date before your stay expires or the statutory reporting period ends. If no date is available, visit the competent office before the deadline.",
+         vi: "Đặt ngày trước khi hết hạn lưu trú hoặc hết thời hạn khai báo. Nếu không còn ngày trống, hãy đến cơ quan trước hạn.",
+         zh: "预约在停留期限或法定申报期限届满之前的日期。若期间内无可用日期，请在期限前直接前往管辖机关。" } },
+  { b: { ko: "본인 정보로만 예약", en: "Book only with your own details", vi: "Chỉ đặt bằng thông tin của bạn", zh: "只能用本人信息预约" },
+    s: { ko: "다른 외국인의 여권번호·외국인등록번호로 예약을 선점하면 개인정보보호법·형법에 따라 최대 5년 이하 징역 또는 5천만원 이하 벌금에 처해질 수 있고, IP·로그기록이 수사기관에 넘겨질 수 있습니다.",
+         en: "Using another foreigner's passport or registration number to hold a slot can bring up to 5 years' imprisonment or a fine up to KRW 50 million under privacy and criminal law, and IP/log records may be referred to investigators.",
+         vi: "Dùng số hộ chiếu hoặc số đăng ký của người khác để giữ chỗ có thể bị phạt tù đến 5 năm hoặc phạt tiền đến 50 triệu KRW, và IP/nhật ký có thể bị chuyển cho cơ quan điều tra.",
+         zh: "用其他外国人的护照号·登录号码抢占预约，可能依《个人信息保护法》·《刑法》被处5年以下有期徒刑或5千万韩元以下罚金，IP·日志记录可能移交侦查机关。" } },
+  { b: { ko: "관할 관서 확인", en: "Check the competent office", vi: "Kiểm tra cơ quan đúng", zh: "确认管辖机关" },
+    s: { ko: "체류지 주소를 기준으로 관할 관서를 선택해야 합니다. 대리인이 방문해도 예약은 민원인 본인의 인적사항으로 합니다.",
+         en: "Choose the office based on your residence address. Even if an agent visits, the booking is made in the applicant's own name.",
+         vi: "Chọn cơ quan theo địa chỉ cư trú. Dù người khác đi thay, đặt lịch vẫn bằng thông tin của người nộp.",
+         zh: "须按居住地地址选择管辖机关。即使由代理人前往，预约也用申请人本人的信息。" } },
+  { b: { ko: "취소·변경은 전날까지", en: "Cancel or change by the day before", vi: "Hủy hoặc đổi trước một ngày", zh: "取消·变更截至前一日" },
+    s: { ko: "예약 변경·취소는 방문일 하루 전까지 하이코리아에서 할 수 있습니다. 방문 당일에는 처리되지 않을 수 있습니다.",
+         en: "Changes and cancellations are possible on HiKorea until the day before the visit. Same-day changes may not be possible.",
+         vi: "Có thể đổi hoặc hủy trên HiKorea đến trước ngày đến một ngày. Trong ngày có thể không đổi được.",
+         zh: "预约变更·取消可在访问日前一天之前通过HiKorea办理。访问当天可能无法处理。" } },
+  { b: { ko: "건강보험료 영수증", en: "Health insurance receipt", vi: "Biên lai bảo hiểm y tế", zh: "健康保险费收据" },
+    s: { ko: "최근 5일 이내에 공과금수납기나 인터넷지로로 체납 건강보험료를 납부했다면 영수증을 반드시 지참하세요.",
+         en: "If you paid overdue health insurance premiums in the last 5 days at a payment machine or via Internet Giro, bring the receipt.",
+         vi: "Nếu đã nộp bảo hiểm y tế còn nợ trong 5 ngày qua qua máy thu hoặc Internet Giro, hãy mang biên lai.",
+         zh: "最近5日内通过缴费机或网络地路缴纳了欠缴健康保险费，请务必携带收据。" } },
+  { b: { ko: "예약 없이 방문하는 경우", en: "Visiting without a booking", vi: "Đến mà không đặt lịch", zh: "未预约访问" },
+    s: { ko: "전국 출입국·외국인관서는 방문예약제를 시행하고 있어 예약 없이 방문하면 접수가 되지 않을 수 있습니다. 체류지·거소지 변경신고, 여권 변경신고 등 일부 업무는 예외로 안내됩니다.",
+         en: "Immigration offices nationwide operate a booking system, so visits without a booking may not be accepted. Some tasks, such as change of residence report and passport change report, are guided as exceptions.",
+         vi: "Các cơ quan trên toàn quốc áp dụng đặt lịch; đến mà không đặt có thể không được tiếp nhận. Một số việc như khai báo đổi nơi cư trú, đổi hộ chiếu được nêu là ngoại lệ.",
+         zh: "全国出入境机关实行访问预约制，未预约访问可能无法受理。居住地·住所地变更申报、护照变更申报等部分业务被列为例外。" } },
+  { b: { ko: "전자민원 이용", en: "Online application", vi: "Nộp trực tuyến", zh: "网上申请" },
+    s: { ko: "체류자격에 따라 하이코리아 전자민원으로 체류기간 연장을 신청할 수 있습니다. 정부24 안내 기준 온라인 수수료는 50,000원이며, 평일 07:00~22:00에 신청할 수 있습니다.",
+         en: "Depending on your status, you can extend your stay online through HiKorea e-services. Per Gov24, the online fee is KRW 50,000 and applications are accepted weekdays 07:00–22:00.",
+         vi: "Tùy tư cách, có thể gia hạn trực tuyến qua dịch vụ điện tử HiKorea. Theo Gov24, lệ phí online là 50.000 KRW, nộp vào ngày thường 07:00–22:00.",
+         zh: "依停留资格，可通过HiKorea电子民事申请延长停留期限。据政府24，网上手续费为50,000韩元，平日07:00~22:00可申请。" } }
+];
+
+/* ------------------------------------------------------------------ */
+/* sources                                                             */
+/* ------------------------------------------------------------------ */
+var SOURCES = [
+  { n: "HiKorea (하이코리아)", u: "https://www.hikorea.go.kr",
+    d: { ko: "법무부 출입국·외국인정책본부 외국인 민원 포털. 방문예약, 전자민원, 체류만료일 조회.", en: "MOJ Korea Immigration Service portal for foreigners: booking, e-services, stay expiry lookup.", vi: "Cổng dịch vụ cho người nước ngoài của Cục Quản lý Xuất nhập cảnh: đặt lịch, dịch vụ điện tử, tra hạn lưu trú.", zh: "法务部出入境·外国人政策本部外国人服务门户：预约、网上申请、停留到期查询。" } },
+  { n: "HiKorea 민원서식", u: "https://www.hikorea.go.kr/board/BoardApplicationListR.pt",
+    d: { ko: "통합신청서(신고서), 재외동포(F-4) 통합신청서, 신원보증서 등 서식 내려받기.", en: "Forms: Integrated Application, F-4 form, letter of guarantee, etc.", vi: "Mẫu đơn: tờ khai tích hợp, mẫu F-4, giấy bảo lãnh…", zh: "综合申请书、F-4综合申请书、身份保证书等表格下载。" } },
+  { n: "HiKorea 방문예약", u: "https://www.hikorea.go.kr/resv/ResvIntroR.pt",
+    d: { ko: "방문예약 이용안내와 유의사항 원문 확인.", en: "Booking guide and the original notice text.", vi: "Hướng dẫn đặt lịch và nguyên văn lưu ý.", zh: "访问预约指南与注意事项原文。" } },
+  { n: "국가법령정보센터 — 출입국관리법 시행규칙 제72조", u: "https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1031815779",
+    d: { ko: "수수료 금액의 법적 근거(시행 2026. 10. 23.).", en: "Legal basis for fees (in force 23 Oct 2026).", vi: "Căn cứ pháp lý về lệ phí (hiệu lực 23/10/2026).", zh: "手续费法律依据（2026年10月23日施行）。" } },
+  { n: "국가법령정보센터 — 출입국관리법 시행규칙 제76조·별표 5의2", u: "https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1031814935",
+    d: { ko: "체류자격별 첨부서류 목록의 근거.", en: "Basis for the per-status attachment lists.", vi: "Căn cứ danh mục giấy tờ theo tư cách.", zh: "各停留资格附加材料清单的依据。" } },
+  { n: "정부24 — 외국인서비스", u: "https://www.gov.kr/portal/foreigner/ko/m010102",
+    d: { ko: "체류기간 연장 구비서류·수수료·처리기간·온라인 신청 시간 안내.", en: "Extension documents, fees, processing time and online hours.", vi: "Giấy tờ, lệ phí, thời gian xử lý và giờ nộp online khi gia hạn.", zh: "停留期限延长材料、手续费、处理期限及网上申请时间。" } },
+  { n: "정부24 — 등록외국인의 체류자격 변경허가", u: "https://www.gov.kr/portal/service/serviceInfo/PTR000050536",
+    d: { ko: "체류자격 변경 절차·수수료 100,000원·면제 기준.", en: "Change-of-status procedure, KRW 100,000 fee and exemptions.", vi: "Thủ tục đổi tư cách, lệ phí 100.000 KRW và miễn giảm.", zh: "变更停留资格流程、100,000韩元手续费及免除标准。" } },
+  { n: "법무부 — 출입국외국인관서 온라인방문예약", u: "https://www.moj.go.kr/bbs/immigration/47/565871/artclView.do",
+    d: { ko: "방문예약제 시행 및 예약 없이 방문 시 접수 불가 안내.", en: "Booking system and notice that walk-ins may not be accepted.", vi: "Chế độ đặt lịch và lưu ý đến không đặt có thể không được nhận.", zh: "访问预约制实施及未预约不予受理的说明。" } },
+  { n: "전자수입인지", u: "https://www.e-revenuestamp.or.kr",
+    d: { ko: "행정수수료용 전자수입인지 구매·출력.", en: "Buy and print e-revenue stamps for administrative fees.", vi: "Mua và in tem thuế điện tử cho lệ phí hành chính.", zh: "行政手续费电子印花税票购买与打印。" } },
+  { n: "찾기쉬운 생활법령정보", u: "https://www.easylaw.go.kr",
+    d: { ko: "비자·체류 관련 생활법령 해설.", en: "Plain-language legal guidance on visas and stay.", vi: "Giải thích pháp luật dễ hiểu về visa và lưu trú.", zh: "签证·停留相关生活法令解说。" } }
+];
+
+/* ------------------------------------------------------------------ */
+/* render                                                              */
+/* ------------------------------------------------------------------ */
+var TABS = ["visas", "form", "fees", "visit", "sources"];
+var tabKeys = { visas: "tabVisas", form: "tabForm", fees: "tabFees", visit: "tabVisit", sources: "tabSources" };
+var activeTab = "visas";
+
+function esc(s) {
+  return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+function renderChrome() {
+  document.documentElement.lang = state.lang;
+  document.title = t("brandTitle") + " | Visa Self-Filing Guide";
+  document.getElementById("brandTitle").textContent = t("brandTitle");
+  document.getElementById("brandSub").textContent = t("brandSub");
+  document.getElementById("heroKicker").textContent = t("heroKicker");
+  document.getElementById("heroTitle").textContent = t("heroTitle");
+  document.getElementById("heroBody").textContent = t("heroBody");
+  document.getElementById("statVisas").innerHTML = t("statVisas");
+  document.getElementById("statLangs").innerHTML = t("statLangs");
+  document.getElementById("statOffline").innerHTML = t("statOffline");
+  document.getElementById("disclaimer").innerHTML = t("disclaimer");
+  document.getElementById("hVisas").textContent = t("hVisas");
+  document.getElementById("hVisasSub").textContent = t("hVisasSub");
+  document.getElementById("hForm").textContent = t("hForm");
+  document.getElementById("formIntro").textContent = t("formIntro");
+  document.getElementById("hFees").textContent = t("hFees");
+  document.getElementById("feesIntro").textContent = t("feesIntro");
+  document.getElementById("hVisit").textContent = t("hVisit");
+  document.getElementById("visitIntro").textContent = t("visitIntro");
+  document.getElementById("visitStepsTitle").textContent = t("visitStepsTitle");
+  document.getElementById("visitNotesTitle").textContent = t("visitNotesTitle");
+  document.getElementById("contactTitle").textContent = t("contactTitle");
+  document.getElementById("contactBody").textContent = t("contactBody");
+  document.getElementById("hSources").textContent = t("hSources");
+  document.getElementById("sourcesIntro").textContent = t("sourcesIntro");
+  document.getElementById("verified").textContent = t("sourcesVerified");
+  document.getElementById("footerText").textContent = t("footerText");
+
+  var tabs = document.getElementById("tabs");
+  var html = "";
+  for (var i = 0; i < TABS.length; i++) {
+    var id = TABS[i];
+    html += '<button type="button" role="tab" data-tab="' + id + '" aria-selected="' + (activeTab === id) + '">' + esc(t(tabKeys[id])) + "</button>";
+  }
+  tabs.innerHTML = html;
+
+  document.getElementById("panel-visas").hidden = activeTab !== "visas";
+  document.getElementById("panel-form").hidden = activeTab !== "form";
+  document.getElementById("panel-fees").hidden = activeTab !== "fees";
+  document.getElementById("panel-visit").hidden = activeTab !== "visit";
+  document.getElementById("panel-sources").hidden = activeTab !== "sources";
+
+  var lbs = document.querySelectorAll(".langs button");
+  for (var j = 0; j < lbs.length; j++) {
+    lbs[j].setAttribute("aria-pressed", lbs[j].getAttribute("data-lang") === state.lang ? "true" : "false");
+  }
+}
+
+function visaById(id) {
+  for (var i = 0; i < VISAS.length; i++) if (VISAS[i].id === id) return VISAS[i];
+  return VISAS[0];
+}
+
+function idOf(visa, key) { return visa.id + "|" + key; }
+
+function badgeHtml(b) {
+  if (!b) return "";
+  var label = b === "req" ? t("badgeReq") : (b === "cond" ? t("badgeCond") : t("badgeCheck"));
+  return '<span class="badge ' + b + '">' + esc(label) + "</span>";
+}
+
+function checkHtml(visa, item) {
+  var id = idOf(visa, item.key);
+  var on = !!state.checks[id];
+  return '<label class="check">' +
+    '<input type="checkbox" data-id="' + esc(id) + '"' + (on ? " checked" : "") + ">" +
+    '<span class="check-body"><span class="check-t">' + esc(pick(item.t)) + badgeHtml(item.b) + "</span>" +
+    (item.s ? '<span class="check-s">' + esc(pick(item.s)) + "</span>" : "") +
+    "</span></label>";
+}
+
+function renderVisaPicker() {
+  var el = document.getElementById("visaPicker");
+  var html = "";
+  for (var i = 0; i < VISAS.length; i++) {
+    var v = VISAS[i];
+    html += '<button type="button" class="visa-chip" data-visa="' + v.id + '" aria-pressed="' + (state.visa === v.id) + '">' +
+      '<span class="code">' + esc(v.code) + '</span><span class="nm">' + esc(pick(v.name)) + "</span></button>";
+  }
+  el.innerHTML = html;
+}
+
+function countItems(visa) {
+  var total = visa.common.length + visa.specific.length + 1; // +1 fee
+  var done = 0;
+  var i;
+  for (i = 0; i < visa.common.length; i++) if (state.checks[idOf(visa, visa.common[i])]) done++;
+  for (i = 0; i < visa.specific.length; i++) if (state.checks[idOf(visa, visa.specific[i].key)]) done++;
+  if (state.checks[idOf(visa, "fee")]) done++;
+  return { done: done, total: total };
+}
+
+function updateProgress() {
+  var v = visaById(state.visa);
+  var c = countItems(v);
+  var pct = c.total ? Math.round(c.done / c.total * 100) : 0;
+  var row = document.querySelector("#visaBody .progress-row");
+  if (row && row.firstChild) row.firstChild.textContent = t("progressLabel") + " " + c.done + " / " + c.total;
+  var p = document.querySelector("#visaBody .progress-row .pct");
+  if (p) p.textContent = pct + "%";
+  var bar = document.querySelector("#visaBody .bar i");
+  if (bar && bar.style) bar.style.width = pct + "%";
+}
+
+function renderVisaBody() {
+  var v = visaById(state.visa);
+  var c = countItems(v);
+  var pct = c.total ? Math.round(c.done / c.total * 100) : 0;
+  var html = "";
+
+  html += '<div class="card">';
+  html += '<div class="visa-top">';
+  html += '<div class="visa-badge"><b>' + esc(v.code) + "</b><span>STATUS</span></div>";
+  html += '<div class="visa-top-txt"><h3>' + esc(v.code) + " · " + esc(pick(v.name)) + "</h3><p>" + esc(pick(v.intro)) + "</p>";
+  html += '<div class="meta">';
+  html += "<span><b>" + esc(t("metaFee")) + "</b> " + esc(pick(v.fee)) + "</span>";
+  html += "<span>" + esc(pick(v.feeNote)) + "</span>";
+  html += "<span><b>" + esc(t("metaWhen")) + "</b> " + esc(t("metaWhenValue")) + "</span>";
+  html += "<span><b>" + esc(t("metaWhere")) + "</b> " + esc(t("metaWhereValue")) + "</span>";
+  html += "</div></div></div>";
+
+  html += '<div class="progress-box"><div class="progress-row"><span>' + esc(t("progressLabel")) + " " + c.done + " / " + c.total +
+    '</span><span class="pct">' + pct + '%</span></div><div class="bar"><i style="width:' + pct + '%"></i></div></div>';
+
+  html += '<div class="group"><h4>' + esc(t("groupCommon")) + '</h4><div class="checks">';
+  for (var i = 0; i < v.common.length; i++) {
+    var key = v.common[i];
+    var base = COMMON[key];
+    html += checkHtml(v, { key: key, t: base.t, s: base.s, b: base.b });
+  }
+  html += "</div>";
+
+  html += '<h4>' + esc(t("groupSpecific")) + '</h4><div class="checks">';
+  for (var k = 0; k < v.specific.length; k++) {
+    html += checkHtml(v, v.specific[k]);
+  }
+  var feeItem = {
+    key: "fee",
+    t: { ko: t("feeLabel") + " 준비: " + pick(v.fee), en: t("feeLabel") + ": " + pick(v.fee), vi: t("feeLabel") + ": " + pick(v.fee), zh: t("feeLabel") + "：" + pick(v.fee) },
+    s: { ko: t("feeSub"), en: t("feeSub"), vi: t("feeSub"), zh: t("feeSub") },
+    b: "req"
+  };
+  html += checkHtml(v, feeItem);
+  html += "</div></div>";
+
+  html += '<div class="tips"><h4>' + esc(t("tipsTitle")) + "</h4><ul>";
+  for (var q = 0; q < v.tips.length; q++) html += "<li>" + esc(pick(v.tips[q])) + "</li>";
+  html += "</ul></div>";
+
+  html += '<div class="visa-actions"><button type="button" class="btn" data-action="reset-visa">' + esc(t("resetVisa")) +
+    '</button><button type="button" class="btn ghost" data-action="reset-all">' + esc(t("resetAll")) + "</button></div>";
+  html += "</div>";
+
+  document.getElementById("visaBody").innerHTML = html;
+}
+
+function renderForm() {
+  var html = "";
+  for (var i = 0; i < FORM.length; i++) {
+    var s = FORM[i];
+    html += '<details class="acc"' + (i === 0 ? " open" : "") + ">";
+    html += '<summary><span class="num">' + esc(s.n) + "</span><span>" + esc(pick(s.title)) + '</span><span class="arrow">▼</span></summary>';
+    html += '<div class="acc-inner">';
+    if (s.rows) {
+      for (var r = 0; r < s.rows.length; r++) {
+        var row = s.rows[r];
+        html += '<div class="field">';
+        html += '<div class="field-label"><span class="dot"></span>' + esc(pick(row.label)) + "</div>";
+        html += '<div class="field-how">' + esc(pick(row.how)) + "</div>";
+        if (row.warn) html += '<div class="field-warn">' + esc(pick(row.warn)) + "</div>";
+        html += "</div>";
+      }
+    }
+    if (s.bullets) {
+      html += '<ul class="bullets">';
+      for (var b = 0; b < s.bullets.length; b++) html += "<li>" + esc(pick(s.bullets[b])) + "</li>";
+      html += "</ul>";
+    }
+    html += "</div></details>";
+  }
+  document.getElementById("formList").innerHTML = html;
+}
+
+function renderFees() {
+  var html = '<thead><tr><th>' + esc(t("colItem")) + "</th><th>" + esc(t("colAmount")) + "</th></tr></thead><tbody>";
+  for (var i = 0; i < FEES.length; i++) {
+    var f = FEES[i];
+    html += "<tr><td>" + esc(pick(f.name)) + "</td>";
+    html += '<td class="amt">' + esc(pick(f.amt)) + (pick(f.note) ? '<span class="sub">' + esc(pick(f.note)) + "</span>" : "") + "</td></tr>";
+  }
+  html += "</tbody>";
+  document.getElementById("feeTable").innerHTML = html;
+
+  var notes = "";
+  for (var k = 0; k < FEE_NOTES.length; k++) {
+    notes += '<div class="note"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01M12 11v5"/></svg><div><b>' +
+      esc(pick(FEE_NOTES[k].b)) + "</b> " + esc(pick(FEE_NOTES[k].s)) + "</div></div>";
+  }
+  document.getElementById("feeNotes").innerHTML = notes;
+}
+
+function renderVisit() {
+  var html = "";
+  for (var i = 0; i < VISIT_STEPS.length; i++) {
+    html += '<li><span class="n">' + (i + 1) + "</span><div><b>" + esc(pick(VISIT_STEPS[i].ti)) + "</b><p>" + esc(pick(VISIT_STEPS[i].bo)) + "</p></div></li>";
+  }
+  document.getElementById("visitSteps").innerHTML = html;
+
+  var notes = "";
+  for (var k = 0; k < VISIT_NOTES.length; k++) {
+    notes += '<div class="note"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l9 16H3z"/><path d="M12 9v4M12 16v.01"/></svg><div><b>' +
+      esc(pick(VISIT_NOTES[k].b)) + "</b> " + esc(pick(VISIT_NOTES[k].s)) + "</div></div>";
+  }
+  document.getElementById("visitNotes").innerHTML = notes;
+}
+
+function renderSources() {
+  var html = "";
+  for (var i = 0; i < SOURCES.length; i++) {
+    var s = SOURCES[i];
+    html += '<div class="src"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg><div><b>' +
+      esc(s.n) + "</b><a href=\"" + esc(s.u) + '" target="_blank" rel="noopener noreferrer">' + esc(s.u) + "</a><span>" + esc(pick(s.d)) + "</span></div></div>";
+  }
+  document.getElementById("srcList").innerHTML = html;
+
+  var notes = "";
+  ["srcNote1", "srcNote2", "srcNote3"].forEach(function (key) {
+    notes += '<div class="note"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01M12 11v5"/></svg><div>' + esc(t(key)) + "</div></div>";
+  });
+  document.getElementById("srcNotes").innerHTML = notes;
+}
+
+function renderAll() {
+  state.visa = visaById(state.visa).id;
+  renderChrome();
+  renderVisaPicker();
+  renderVisaBody();
+  renderForm();
+  renderFees();
+  renderVisit();
+  renderSources();
+}
+
+/* ------------------------------------------------------------------ */
+/* events                                                              */
+/* ------------------------------------------------------------------ */
+document.getElementById("tabs").addEventListener("click", function (e) {
+  var btn = e.target.closest("button[data-tab]");
+  if (!btn) return;
+  activeTab = btn.getAttribute("data-tab");
+  renderChrome();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+document.querySelector(".langs").addEventListener("click", function (e) {
+  var btn = e.target.closest("button[data-lang]");
+  if (!btn) return;
+  state.lang = btn.getAttribute("data-lang");
+  save();
+  renderAll();
+});
+
+document.getElementById("visaPicker").addEventListener("click", function (e) {
+  var btn = e.target.closest("button[data-visa]");
+  if (!btn) return;
+  state.visa = btn.getAttribute("data-visa");
+  save();
+  renderVisaPicker();
+  renderVisaBody();
+});
+
+document.getElementById("visaBody").addEventListener("change", function (e) {
+  var input = e.target;
+  if (!input || input.type !== "checkbox") return;
+  var id = input.getAttribute("data-id");
+  if (!id) return;
+  if (input.checked) state.checks[id] = true;
+  else delete state.checks[id];
+  save();
+  updateProgress();
+});
+
+document.getElementById("visaBody").addEventListener("click", function (e) {
+  var btn = e.target.closest("button[data-action]");
+  if (!btn) return;
+  var action = btn.getAttribute("data-action");
+  var v = visaById(state.visa);
+  if (action === "reset-visa") {
+    for (var i = 0; i < v.common.length; i++) delete state.checks[idOf(v, v.common[i])];
+    for (var k = 0; k < v.specific.length; k++) delete state.checks[idOf(v, v.specific[k].key)];
+    delete state.checks[idOf(v, "fee")];
+  } else if (action === "reset-all") {
+    state.checks = {};
+  }
+  save();
+  renderVisaBody();
+});
+
+renderAll();
+})();
+</script>
+</body>
+</html>
