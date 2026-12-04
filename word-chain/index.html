@@ -635,15 +635,25 @@
 
   /* 선봄 AI 박람회 '선봄 출품작' 배지 — 화면 맨 아래 푸터 (입력창·놀이 영역은 가리지 않음) */
   .exhibit-foot {
-    flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; display: flex; align-items: center; justify-content: center; gap: 8px;
     padding-top: 1px;
   }
-  .exhibit-foot a { display: inline-flex; align-items: center; border-radius: 8px; opacity: .93; transition: opacity .15s ease; }
-  .exhibit-foot a:hover, .exhibit-foot a:focus-visible { opacity: 1; }
+  .exhibit-foot a { display: inline-flex; align-items: center; border-radius: 8px; }
+  .exhibit-badge { opacity: .93; transition: opacity .15s ease; }
+  .exhibit-badge:hover, .exhibit-badge:focus-visible { opacity: 1; }
+  .exhibit-vote {
+    font-size: 11px; font-weight: 800; color: var(--muted); text-decoration: none;
+    white-space: nowrap; letter-spacing: -.2px;
+  }
+  .exhibit-vote:hover, .exhibit-vote:focus-visible { color: var(--accent); }
   .exhibit-foot a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .exhibit-foot img { display: block; height: 27px; width: auto; }
   @media (max-height: 620px) {
     .exhibit-foot img { height: 22px; }
+    .exhibit-vote { font-size: 10.5px; }
+  }
+  @media (max-width: 400px) {
+    .exhibit-vote { font-size: 10px; }
   }
   /* 가상 키보드가 올라와 화면이 아주 낮을 때는 자리를 비켜 준다 */
   @media (max-height: 580px) {
@@ -1151,7 +1161,8 @@
   </section>
 
   <footer class="exhibit-foot">
-    <a href="https://seonbom.com/b/chingudeul-rang-kkeutmarit-gi-ybb09?f=badge" target="_blank" rel="noopener" aria-label="선봄 AI 박람회 출품작 — 선봄에서 이 작품 보기"><img src="https://seonbom.com/badge.svg" alt="선봄 출품작 · Exhibited on SEONBOM" width="180" height="40" loading="lazy" decoding="async"></a>
+    <a class="exhibit-badge" href="https://seonbom.com/b/chingudeul-rang-kkeutmarit-gi-ybb09?f=badge" target="_blank" rel="noopener" aria-label="선봄 AI 박람회 출품작 — 선봄에서 이 작품 보기"><img src="https://seonbom.com/badge.svg" alt="선봄 출품작 · Exhibited on SEONBOM" width="180" height="40" loading="lazy" decoding="async"></a>
+    <a class="exhibit-vote" href="https://seonbom.com/b/chingudeul-rang-kkeutmarit-gi-ybb09?f=badge" target="_blank" rel="noopener">이번 주 투표하기 →</a>
   </footer>
 </div>
 
