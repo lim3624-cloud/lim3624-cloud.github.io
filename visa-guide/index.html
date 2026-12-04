@@ -200,8 +200,51 @@
     .tbl td:first-child{font-weight:800; font-size:13.8px; padding-top:9px}
     .tbl td.amt{padding-top:6px}
   }
+  /* offer banner */
+  .offer-slot{margin-top:16px}
+  .offer{margin-top:4px; display:flex; gap:18px; align-items:center; flex-wrap:wrap; background:linear-gradient(135deg,#f2f7ff,#edf3ff 55%,#f8f5ff); border:1px solid #d3e2fb; border-radius:var(--radius); padding:18px 20px; box-shadow:var(--shadow)}
+  .offer-txt{flex:1 1 300px; min-width:0}
+  .offer-kicker{display:inline-block; font-size:11px; font-weight:850; letter-spacing:.04em; color:#fff; background:var(--brand); padding:3px 9px; border-radius:999px}
+  .offer h3{font-size:15.8px; font-weight:850; margin:9px 0 5px; color:#12284f}
+  .offer p{font-size:13.2px; color:#41506a; line-height:1.6}
+  .offer-chip{display:inline-block; margin-top:9px; font-size:11.8px; font-weight:800; color:var(--brand-dark); background:#fff; border:1px solid #cfdcf5; padding:3px 9px; border-radius:8px}
+  .btn-primary{background:var(--brand); border-color:var(--brand); color:#fff; box-shadow:0 6px 16px rgba(26,95,208,.24)}
+  .btn-primary:hover{background:var(--brand-dark); border-color:var(--brand-dark); color:#fff}
+  .offer .btn{flex:0 0 auto}
+  .offer--done{background:linear-gradient(135deg,#eefaf5,#eaf3ff 60%,#f6f2ff); border-color:#bfe6d6}
+  .linkish{border:0; background:transparent; color:var(--brand); border-bottom:1px solid rgba(26,95,208,.28); padding:0; font-size:12.5px; font-weight:750}
+  .footer-offer{margin-top:6px}
+
+  /* offer modal */
+  .modal[hidden]{display:none}
+  .modal{position:fixed; inset:0; z-index:120; display:flex; align-items:center; justify-content:center; padding:16px}
+  .modal-back{position:absolute; inset:0; background:rgba(10,16,28,.55)}
+  .modal-panel{position:relative; width:min(720px,100%); max-height:min(88vh,900px); overflow:auto; -webkit-overflow-scrolling:touch; background:#fff; border-radius:20px; box-shadow:0 30px 80px rgba(8,14,26,.4); padding:22px 22px 24px}
+  .modal-x{position:absolute; top:12px; right:12px; width:34px; height:34px; border-radius:50%; border:1px solid var(--line); background:#fff; font-size:18px; line-height:1; color:#5a6577}
+  .modal-x:hover{background:#f3f6fc}
+  .modal-panel h2{font-size:19px; font-weight:850; padding-right:40px}
+  .modal-lead{font-size:13.2px; color:var(--muted); margin:8px 0 16px; line-height:1.6}
+  .prod{display:grid; gap:8px; border:1px solid var(--line); border-radius:16px; padding:15px 16px; margin-bottom:11px; background:#fcfdff}
+  .prod-top{display:flex; gap:10px; align-items:baseline; flex-wrap:wrap}
+  .prod-top h3{font-size:15px; font-weight:820; margin:0}
+  .prod-price{margin-left:auto; font-size:15px; font-weight:850; color:var(--brand-dark); white-space:nowrap}
+  .prod-desc{font-size:13px; color:#3f4a5d; line-height:1.6}
+  .prod-points{margin:2px 0 0; padding-left:18px; display:grid; gap:4px}
+  .prod-points li{font-size:12.7px; color:#4b5668}
+  .prod-actions{display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:6px}
+  .chip-soon{display:inline-block; font-size:11.5px; font-weight:800; color:#8a5200; background:var(--amber-soft); border:1px solid #f0dcb6; padding:6px 10px; border-radius:8px}
+  .btn.is-soon{opacity:.55; cursor:default; pointer-events:none; background:#f1f4fa; color:#5a6577; border-color:var(--line); box-shadow:none}
+  .modal-note{font-size:11.9px; color:var(--muted); line-height:1.6; margin-top:6px}
+  .modal-foot{margin-top:16px; padding-top:14px; border-top:1px solid var(--line)}
+  .chan-row{display:flex; gap:8px; flex-wrap:wrap; margin-top:8px}
+  .chan{display:inline-flex; align-items:center; gap:6px; border:1px solid var(--line); background:#fff; border-radius:10px; padding:8px 12px; font-size:12.5px; font-weight:750; color:#3d4859}
+  .chan:hover{border-color:#c4d2e8; background:#f8fbff}
+  .chan small{font-size:11px; font-weight:700; color:#8a94a6}
+  .modal-legal{margin-top:12px; background:#f7f8fb; border:1px solid var(--line); border-radius:12px; padding:11px 13px; font-size:11.9px; color:#5a6577; line-height:1.65}
+  .modal-legal p + p{margin-top:6px}
+
   @media print{
-    .site-head,.visa-picker,.visa-actions,.langs{display:none}
+    .site-head,.visa-picker,.visa-actions,.langs,.offer-slot,.modal,.footer-offer{display:none}
     body{background:#fff}
     .card,.acc{box-shadow:none; break-inside:avoid}
     .panel[hidden]{display:block}
@@ -254,12 +297,14 @@
     </div>
     <div class="visa-picker" id="visaPicker"></div>
     <div class="visa-body" id="visaBody"></div>
+    <div class="offer-slot" id="offerSlotVisa"></div>
   </section>
 
   <section class="panel" id="panel-form" role="tabpanel" hidden>
     <div class="section-head"><h2 id="hForm"></h2></div>
     <p class="intro" id="formIntro"></p>
     <div id="formList"></div>
+    <div class="offer-slot" id="offerSlotForm"></div>
   </section>
 
   <section class="panel" id="panel-fees" role="tabpanel" hidden>
@@ -297,9 +342,18 @@
 <footer>
   <div class="wrap">
     <p id="footerText"></p>
+    <p class="footer-offer"><button type="button" class="linkish" id="footerOffer" data-offer-open></button></p>
     <span class="verified" id="verified"></span>
   </div>
 </footer>
+
+<div class="modal" id="offerModal" hidden>
+  <div class="modal-back" data-offer-close></div>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="offerModalTitle" tabindex="-1" id="offerModalPanel">
+    <button type="button" class="modal-x" data-offer-close id="offerModalClose">×</button>
+    <div id="offerModalBody"></div>
+  </div>
+</div>
 
 <script>
 (function(){
@@ -321,6 +375,7 @@ try {
     }
   }
 } catch (e) {}
+var lastFocus = null;
 function save() {
   try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) {}
 }
@@ -329,6 +384,64 @@ function pick(o) {
   if (typeof o === "string") return o;
   return o[state.lang] || o.ko || "";
 }
+
+/* ================================================================== */
+/* PAYMENT_LINKS — 판매 채널·상품 링크 설정                            */
+/*                                                                    */
+/*  · 링크를 바꿀 때는 아래 두 객체의 값만 수정하면 됩니다.             */
+/*  · products 의 값이 "" 이면 그 상품은 "판매 준비 중"으로 표시되고,   */
+/*    아래 channels 의 채널 안내로 대체됩니다.                          */
+/*  · URL 을 채운 뒤 페이지를 새로 고치면 구매 버튼이 바로 살아납니다.  */
+/* ================================================================== */
+var PAYMENT_LINKS = {
+  /* 판매 채널 */
+  channels: {
+    littly:  "",
+    kmong:   "",
+    postype: "https://www.postype.com/@chaeho-admin"
+  },
+  /* 상품별 결제 링크 — 비어 있으면 "판매 준비 중"
+     · 2026-12-04 포스타입 발행분(15,000P, PDF 25쪽) 연결.
+     · 비자 관련 개별 서비스(맞춤 리포트·서면 검토)는 출입국 대행기관 등록 전이라 싣지 않습니다. */
+  products: {
+    ebook:  "https://www.postype.com/@chaeho-admin/post/23778459"
+  }
+};
+
+var CHANNELS = [
+  { id: "littly",  name: { ko: "리틀리",   en: "Litt.ly", vi: "Litt.ly", zh: "Litt.ly" },
+    note: { ko: "채널·구독", en: "channel", vi: "kênh", zh: "频道" } },
+  { id: "kmong",   name: { ko: "크몽",     en: "Kmong",   vi: "Kmong",   zh: "Kmong" },
+    note: { ko: "전자책",   en: "e-book",  vi: "sách",   zh: "电子书" } },
+  { id: "postype", name: { ko: "포스타입", en: "Postype", vi: "Postype", zh: "Postype" },
+    note: { ko: "채널",     en: "channel", vi: "kênh",   zh: "频道" } }
+];
+
+/* 유료 자료 3종 — 가격은 원(KRW) 단위 숫자만 적습니다. */
+var OFFER_ITEMS = [
+  {
+    id: "ebook",
+    price: 15000,
+    name: {
+      ko: "비자 자가접수 완전 가이드 (PDF 25쪽)",
+      en: "Visa Self-Filing Complete Guide (PDF, 25 pages)",
+      vi: "Hướng dẫn tự nộp hồ sơ visa (PDF 25 trang)",
+      zh: "签证自助申请完全指南（PDF 25页）"
+    },
+    desc: {
+      ko: "이 화면의 가이드를 한 권으로 묶은 상세판입니다. 6개 체류자격의 서류, 통합신청서 칸별 예시, 수수료표와 예약 절차를 담았습니다. 신청과 제출은 신청인 본인이 직접 합니다.",
+      en: "The printed expansion of this screen guide: documents for six statuses, field-by-field form examples, daily fee table and booking steps. You file and submit it yourself.",
+      vi: "Bản đầy đủ của hướng dẫn trên màn hình này: giấy tờ cho 6 tư cách, ví dụ điền từng mục tờ khai, bảng lệ phí và các bước đặt lịch. Bạn tự khai và tự nộp.",
+      zh: "本页面指南的详细合订版：六种停留资格的材料、综合申请书逐栏示例、手续费表与预约流程。申请与提交均由本人办理。"
+    },
+    points: {
+      ko: ["1장 방문예약과 준비 일정", "2장 통합신청서 칸별 기입 예시", "3~4장 자격별 서류·수수료·사진 규격", "5장 공식 출처와 4개 언어 용어집"],
+      en: ["Ch.1 Booking and preparation timeline", "Ch.2 Field-by-field form examples", "Ch.3–4 Documents, fees and photo specs by status", "Ch.5 Official sources and a four-language glossary"],
+      vi: ["Ch.1 Đặt lịch và lịch chuẩn bị", "Ch.2 Ví dụ điền từng mục tờ khai", "Ch.3–4 Giấy tờ, lệ phí, quy cách ảnh theo tư cách", "Ch.5 Nguồn chính thức và bảng thuật ngữ 4 ngôn ngữ"],
+      zh: ["第1章 预约与准备日程", "第2章 综合申请书逐栏填写示例", "第3–4章 各资格材料、手续费、照片规格", "第5章 官方来源与四语术语表"]
+    }
+  }
+];
 
 /* ------------------------------------------------------------------ */
 /* interface strings                                                   */
@@ -348,7 +461,7 @@ var UI = {
     statVisas: "체류자격 <b>6종</b>",
     statLangs: "<b>4개 언어</b> 지원",
     statOffline: "인터넷 없이 <b>단독 실행</b>",
-    disclaimer: "<strong>본 가이드는 하이코리아 공개 안내를 바탕으로 한 일반 정보 제공용이며, 비자 대행·법률 자문이 아닙니다.</strong> 최종 요건과 서류는 관할 출입국·외국인관서 또는 외국인종합안내센터(1345)에서 확인하세요.",
+    disclaimer: "<strong>본 가이드는 하이코리아 공개 안내를 바탕으로 한 일반 정보 제공용 자료이며, 법률 자문이 아닙니다.</strong> 신청과 제출은 신청인 본인이 직접 합니다. 최종 요건과 서류는 관할 출입국·외국인관서 또는 외국인종합안내센터(1345)에서 확인하세요.",
     hVisas: "서류 체크리스트",
     hVisasSub: "체류기간 연장허가 기준 · 체류자격을 선택하세요",
     groupCommon: "공통 서류",
@@ -385,7 +498,26 @@ var UI = {
     footerText: "일반 정보 제공용 자료입니다. 공식 안내와 다를 경우 공식 안내가 우선합니다.",
     srcNote1: "법령·수수료는 국가법령정보센터의 출입국관리법 시행규칙(시행 2026. 10. 23.) 제72조·제76조 및 별표 5의2를 기준으로 정리했습니다.",
     srcNote2: "관서장은 심사 과정에서 첨부서류를 더하거나 뺄 수 있습니다(별표 5의2 유의사항). 세부 서류는 관할 관서·1345 안내를 따르세요.",
-    srcNote3: "이 문서는 특정인의 사건에 대한 법률·행정 자문이 아니며, 비자 발급·허가를 보장하지 않습니다."
+    srcNote3: "이 문서는 특정인의 사건에 대한 법률·행정 자문이 아니며, 비자 발급·허가를 보장하지 않습니다.",
+    offerKicker: "유료 자료",
+    offerTitle: "체크리스트 다음은 서류 내용입니다",
+    offerTitleDone: "체크리스트를 다 채우셨습니다 — 이제 서류 내용입니다",
+    offerBody: "이 화면의 체크리스트를 한 권으로 묶은 상세 PDF 전자책으로 이어서 준비할 수 있습니다.",
+    offerCta: "전자책 보기",
+    offerCtaShort: "자료 보기",
+    footerOffer: "전자책·유료 자료 안내",
+    modalTitle: "유료 자료 안내",
+    modalLead: "무료 가이드는 그대로 쓰시고, 더 자세한 자료가 필요할 때만 골라 보세요. 결제는 외부 판매 채널에서 이루어집니다.",
+    priceUnit: "원",
+    buy: "구매하기",
+    soon: "판매 준비 중",
+    littlyCta: "리틀리에서 소식 받기",
+    soonNote: "등록되면 이 자리에서 바로 구매할 수 있습니다. 새 소식은 아래 채널에서 확인하세요.",
+    channelTitle: "판매 채널",
+    channelNote: "채널별 판매 상품과 가격은 각 채널 페이지에서 확인하세요.",
+    close: "닫기",
+    noticeBuy: "결제와 환불은 각 판매 채널의 정책을 따릅니다. PDF 등 디지털 자료는 파일을 받은 뒤에는 청약철회가 제한될 수 있으니 구매 전에 구성을 확인하세요.",
+    noticeLegal: "이 자료는 일반 정보이며 법률 자문이 아닙니다. 허가·발급을 보장하지 않고, 최종 요건은 관할 관서·1345에서 확인하세요."
   },
   en: {
     brandTitle: "Visa Self-Filing Guide",
@@ -401,7 +533,7 @@ var UI = {
     statVisas: "<b>6</b> statuses",
     statLangs: "<b>4</b> languages",
     statOffline: "Runs <b>offline</b>",
-    disclaimer: "<strong>This guide is for general information only, based on publicly available guidance from HiKorea. It is not visa agency service or legal advice.</strong> Confirm final requirements and documents with your local immigration office or the Foreigner Information Center (1345).",
+    disclaimer: "<strong>This guide is for general information only, based on publicly available guidance from HiKorea. It is not legal advice.</strong> You file and submit the application yourself. Confirm final requirements and documents with your local immigration office or the Foreigner Information Center (1345).",
     hVisas: "Document checklist",
     hVisasSub: "For extension of stay · Choose your status",
     groupCommon: "Common documents",
@@ -438,7 +570,26 @@ var UI = {
     footerText: "General information only. If it differs from official guidance, the official guidance applies.",
     srcNote1: "Statutes and fees are based on Articles 72 and 76 and Annex 5-2 of the Enforcement Rule of the Immigration Act (in force 23 Oct 2026), Korea Law Information Center.",
     srcNote2: "The head of an office may add or remove attached documents during review (Annex 5-2 notes). Follow your office or 1345 for details.",
-    srcNote3: "This document is not legal or administrative advice on any individual case, and does not guarantee any visa or permission."
+    srcNote3: "This document is not legal or administrative advice on any individual case, and does not guarantee any visa or permission.",
+    offerKicker: "Paid guides",
+    offerTitle: "After the checklist comes the paperwork itself",
+    offerTitleDone: "Checklist complete — now the paperwork itself",
+    offerBody: "Go further with the full PDF guide.",
+    offerCta: "See the guide",
+    offerCtaShort: "See materials",
+    footerOffer: "Guide and paid materials",
+    modalTitle: "Paid materials",
+    modalLead: "Keep using the free guide. Choose a paid one only when you need more detail. Payment is handled by the external sales channel.",
+    priceUnit: " KRW",
+    buy: "Buy",
+    soon: "Coming soon",
+    littlyCta: "Follow updates on Litt.ly",
+    soonNote: "Buying opens right here once it is listed. Follow the channels below for news.",
+    channelTitle: "Sales channels",
+    channelNote: "Products and prices are shown on each channel page.",
+    close: "Close",
+    noticeBuy: "Payment and refunds follow each sales channel's policy. For digital files such as PDFs, withdrawal may be limited once the file is delivered, so check the contents before buying.",
+    noticeLegal: "This is general information, not legal advice. It does not guarantee any permission or visa; confirm final requirements with your local office or 1345."
   },
   vi: {
     brandTitle: "Hướng dẫn tự làm hồ sơ visa",
@@ -454,7 +605,7 @@ var UI = {
     statVisas: "<b>6</b> tư cách lưu trú",
     statLangs: "<b>4</b> ngôn ngữ",
     statOffline: "Chạy <b>không cần internet</b>",
-    disclaimer: "<strong>Hướng dẫn này chỉ nhằm cung cấp thông tin chung dựa trên hướng dẫn công khai của HiKorea, không phải dịch vụ đại lý visa hay tư vấn pháp lý.</strong> Hãy xác nhận yêu cầu và giấy tờ cuối cùng với cơ quan xuất nhập cảnh nơi bạn cư trú hoặc Trung tâm thông tin người nước ngoài (1345).",
+    disclaimer: "<strong>Hướng dẫn này chỉ nhằm cung cấp thông tin chung dựa trên hướng dẫn công khai của HiKorea, không phải tư vấn pháp lý.</strong> Bạn tự nộp và tự gửi hồ sơ. Hãy xác nhận yêu cầu và giấy tờ cuối cùng với cơ quan xuất nhập cảnh nơi bạn cư trú hoặc Trung tâm thông tin người nước ngoài (1345).",
     hVisas: "Danh mục giấy tờ",
     hVisasSub: "Theo trường hợp gia hạn thời gian lưu trú · Chọn tư cách lưu trú",
     groupCommon: "Giấy tờ chung",
@@ -491,7 +642,26 @@ var UI = {
     footerText: "Tài liệu thông tin chung. Nếu khác với hướng dẫn chính thức, hướng dẫn chính thức được áp dụng.",
     srcNote1: "Quy định và lệ phí dựa trên Điều 72, Điều 76 và Phụ lục 5-2 Quy định thi hành Luật Xuất nhập cảnh (hiệu lực 23/10/2026), Trung tâm thông tin pháp luật Hàn Quốc.",
     srcNote2: "Người đứng đầu cơ quan có thể yêu cầu thêm hoặc bớt giấy tờ khi xét duyệt (ghi chú Phụ lục 5-2). Hãy theo hướng dẫn của cơ quan hoặc 1345.",
-    srcNote3: "Tài liệu này không phải tư vấn pháp lý hay hành chính cho trường hợp cụ thể và không bảo đảm việc cấp visa hay giấy phép."
+    srcNote3: "Tài liệu này không phải tư vấn pháp lý hay hành chính cho trường hợp cụ thể và không bảo đảm việc cấp visa hay giấy phép.",
+    offerKicker: "Tài liệu trả phí",
+    offerTitle: "Sau danh mục giấy tờ là phần nội dung hồ sơ",
+    offerTitleDone: "Đã xong danh mục — giờ đến phần nội dung hồ sơ",
+    offerBody: "Bạn có thể đi tiếp với sách PDF đầy đủ.",
+    offerCta: "Xem sách",
+    offerCtaShort: "Xem tài liệu",
+    footerOffer: "Sách và tài liệu trả phí",
+    modalTitle: "Tài liệu trả phí",
+    modalLead: "Hướng dẫn miễn phí vẫn dùng bình thường. Chỉ chọn tài liệu trả phí khi bạn cần chi tiết hơn. Việc thanh toán do kênh bán bên ngoài thực hiện.",
+    priceUnit: " KRW",
+    buy: "Mua",
+    soon: "Đang chuẩn bị bán",
+    littlyCta: "Theo dõi trên Litt.ly",
+    soonNote: "Khi tài liệu được đăng, bạn có thể mua ngay tại đây. Theo dõi các kênh bên dưới để biết tin.",
+    channelTitle: "Kênh bán",
+    channelNote: "Sản phẩm và giá được ghi trên trang của từng kênh.",
+    close: "Đóng",
+    noticeBuy: "Thanh toán và hoàn tiền theo chính sách của từng kênh bán. Với tệp kỹ thuật số như PDF, quyền hủy có thể bị hạn chế sau khi nhận tệp, hãy xem kỹ nội dung trước khi mua.",
+    noticeLegal: "Đây là thông tin chung, không phải tư vấn pháp lý. Tài liệu không bảo đảm việc được cấp phép hay visa; hãy xác nhận yêu cầu cuối cùng với cơ quan nơi bạn cư trú hoặc 1345."
   },
   zh: {
     brandTitle: "签证自助填写指南",
@@ -507,7 +677,7 @@ var UI = {
     statVisas: "<b>6种</b>停留资格",
     statLangs: "<b>4种</b>语言",
     statOffline: "<b>离线</b>运行",
-    disclaimer: "<strong>本指南基于HiKorea公开指南编写，仅供一般信息参考，不构成签证代理或法律咨询。</strong>最终要求和材料请向管辖出入境机关或外国人综合咨询中心（1345）确认。",
+    disclaimer: "<strong>本指南基于HiKorea公开指南编写，仅供一般信息参考，不构成法律咨询。</strong>申请与提交由申请人本人办理。最终要求和材料请向管辖出入境机关或外国人综合咨询中心（1345）确认。",
     hVisas: "材料清单",
     hVisasSub: "以停留期限延长许可为准 · 请选择停留资格",
     groupCommon: "共同材料",
@@ -544,7 +714,26 @@ var UI = {
     footerText: "一般信息资料。如与官方指南不同，以官方指南为准。",
     srcNote1: "法规与手续费依据韩国法制处国家法令信息中心《出入境管理法施行规则》（2026年10月23日施行）第72条、第76条及附表5之2。",
     srcNote2: "机关负责人在审查过程中可增减附加材料（附表5之2注意事项）。具体材料请遵循管辖机关或1345的指引。",
-    srcNote3: "本文档不构成针对特定个案的法律或行政意见，也不保证签证或许可的签发。"
+    srcNote3: "本文档不构成针对特定个案的法律或行政意见，也不保证签证或许可的签发。",
+    offerKicker: "付费资料",
+    offerTitle: "清单之后，是材料内容本身",
+    offerTitleDone: "清单已完成 — 接下来是材料内容",
+    offerBody: "可用完整PDF电子书继续准备。",
+    offerCta: "查看电子书",
+    offerCtaShort: "查看资料",
+    footerOffer: "电子书·付费资料",
+    modalTitle: "付费资料",
+    modalLead: "免费指南照常使用，需要更详细内容时再选择付费资料。付款在外部销售渠道进行。",
+    priceUnit: "韩元",
+    buy: "购买",
+    soon: "准备出售中",
+    littlyCta: "在Litt.ly获取消息",
+    soonNote: "上架后可直接在此购买。新消息请查看下方渠道。",
+    channelTitle: "销售渠道",
+    channelNote: "商品与价格请在各渠道页面确认。",
+    close: "关闭",
+    noticeBuy: "付款与退款按各销售渠道的政策处理。PDF等数字资料在文件交付后可能限制撤销，购买前请确认内容。",
+    noticeLegal: "本资料为一般信息，不构成法律咨询。不保证获批或许可，最终要求请向管辖机关或1345确认。"
   }
 };
 function t(k) { var d = UI[state.lang] || UI.ko; return (d[k] !== undefined) ? d[k] : (UI.ko[k] || k); }
@@ -1543,6 +1732,7 @@ function updateProgress() {
   if (p) p.textContent = pct + "%";
   var bar = document.querySelector("#visaBody .bar i");
   if (bar && bar.style) bar.style.width = pct + "%";
+  renderOfferSlots();
 }
 
 function renderVisaBody() {
@@ -1595,6 +1785,7 @@ function renderVisaBody() {
   html += "</div>";
 
   document.getElementById("visaBody").innerHTML = html;
+  renderOfferSlots();
 }
 
 function renderForm() {
@@ -1673,6 +1864,136 @@ function renderSources() {
   document.getElementById("srcNotes").innerHTML = notes;
 }
 
+function fmtPrice(n) {
+  var num = String(Math.round(Number(n) || 0));
+  var out = "";
+  for (var i = 0; i < num.length; i++) {
+    if (i > 0 && (num.length - i) % 3 === 0) out += ",";
+    out += num.charAt(i);
+  }
+  return out + t("priceUnit");
+}
+
+function productUrl(id) {
+  var u = PAYMENT_LINKS.products[id];
+  return (typeof u === "string" && /^https?:\/\//i.test(u)) ? u : "";
+}
+
+function channelUrl(id) {
+  var u = PAYMENT_LINKS.channels[id];
+  return (typeof u === "string" && /^https?:\/\//i.test(u)) ? u : "";
+}
+
+function offerBannerHtml() {
+  var v = visaById(state.visa);
+  var c = countItems(v);
+  var done = c.total > 0 && c.done >= c.total;
+  return '<div class="offer' + (done ? ' offer--done' : '') + '">' +
+    '<div class="offer-txt">' +
+      '<span class="offer-kicker">' + esc(t("offerKicker")) + '</span>' +
+      '<h3>' + esc(done ? t("offerTitleDone") : t("offerTitle")) + '</h3>' +
+      '<p>' + esc(t("offerBody")) + '</p>' +
+      '<span class="offer-chip">' + esc(t("progressLabel")) + ' ' + c.done + '/' + c.total + '</span>' +
+    '</div>' +
+    '<button type="button" class="btn btn-primary" data-offer-open>' + esc(t("offerCta")) + '</button>' +
+  '</div>';
+}
+
+function offerCompactHtml() {
+  return '<div class="offer">' +
+    '<div class="offer-txt">' +
+      '<span class="offer-kicker">' + esc(t("offerKicker")) + '</span>' +
+      '<h3>' + esc(t("offerTitle")) + '</h3>' +
+      '<p>' + esc(t("offerBody")) + '</p>' +
+    '</div>' +
+    '<button type="button" class="btn btn-primary" data-offer-open>' + esc(t("offerCtaShort")) + '</button>' +
+  '</div>';
+}
+
+function renderOfferSlots() {
+  var a = document.getElementById("offerSlotVisa");
+  if (a) a.innerHTML = offerBannerHtml();
+  var b = document.getElementById("offerSlotForm");
+  if (b) b.innerHTML = offerCompactHtml();
+  var f = document.getElementById("footerOffer");
+  if (f) f.textContent = t("footerOffer");
+}
+
+function offerCardHtml(item) {
+  var url = productUrl(item.id);
+  var pts = pick(item.points) || [];
+  var html = '<div class="prod">';
+  html += '<div class="prod-top"><h3>' + esc(pick(item.name)) + '</h3><span class="prod-price">' + esc(fmtPrice(item.price)) + '</span></div>';
+  html += '<p class="prod-desc">' + esc(pick(item.desc)) + '</p>';
+  if (pts.length) {
+    html += '<ul class="prod-points">';
+    for (var i = 0; i < pts.length; i++) html += '<li>' + esc(pts[i]) + '</li>';
+    html += '</ul>';
+  }
+  html += '<div class="prod-actions">';
+  if (url) {
+    html += '<a class="btn btn-primary" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(t("buy")) + '</a>';
+  } else {
+    html += '<span class="chip-soon">' + esc(t("soon")) + '</span>';
+    var lurl = channelUrl("littly");
+    if (lurl) {
+      html += '<a class="btn" href="' + esc(lurl) + '" target="_blank" rel="noopener noreferrer">' + esc(t("littlyCta")) + '</a>';
+    }
+  }
+  html += '</div>';
+  html += '</div>';
+  return html;
+}
+
+function openOffer() {
+  var body = document.getElementById("offerModalBody");
+  if (!body) return;
+  var html = "";
+  html += '<h2 id="offerModalTitle">' + esc(t("modalTitle")) + '</h2>';
+  html += '<p class="modal-lead">' + esc(t("modalLead")) + '</p>';
+  var anySoon = false;
+  for (var i = 0; i < OFFER_ITEMS.length; i++) {
+    if (!productUrl(OFFER_ITEMS[i].id)) anySoon = true;
+    html += offerCardHtml(OFFER_ITEMS[i]);
+  }
+  if (anySoon) html += '<p class="modal-note">' + esc(t("soonNote")) + '</p>';
+  html += '<div class="modal-foot">';
+  html += '<span class="offer-kicker">' + esc(t("channelTitle")) + '</span>';
+  html += '<div class="chan-row">';
+  var shown = 0;
+  for (var k = 0; k < CHANNELS.length; k++) {
+    var ch = CHANNELS[k];
+    var u = channelUrl(ch.id);
+    if (!u) continue;
+    shown++;
+    html += '<a class="chan" href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' +
+      esc(pick(ch.name)) + ' <small>' + esc(pick(ch.note)) + '</small></a>';
+  }
+  html += '</div>';
+  if (shown) html += '<p class="modal-note">' + esc(t("channelNote")) + '</p>';
+  html += '<div class="modal-legal"><p>' + esc(t("noticeBuy")) + '</p><p>' + esc(t("noticeLegal")) + '</p></div>';
+  html += '</div>';
+  body.innerHTML = html;
+
+  var modal = document.getElementById("offerModal");
+  var x = document.getElementById("offerModalClose");
+  if (x) x.setAttribute("aria-label", t("close"));
+  lastFocus = document.activeElement;
+  modal.hidden = false;
+  document.body.style.overflow = "hidden";
+  var panel = document.getElementById("offerModalPanel");
+  if (panel && panel.focus) panel.focus();
+}
+
+function closeOffer() {
+  var modal = document.getElementById("offerModal");
+  if (!modal || modal.hidden) return;
+  modal.hidden = true;
+  document.body.style.overflow = "";
+  if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) {} }
+  lastFocus = null;
+}
+
 function renderAll() {
   state.visa = visaById(state.visa).id;
   renderChrome();
@@ -1682,6 +2003,7 @@ function renderAll() {
   renderFees();
   renderVisit();
   renderSources();
+  renderOfferSlots();
 }
 
 /* ------------------------------------------------------------------ */
@@ -1737,6 +2059,17 @@ document.getElementById("visaBody").addEventListener("click", function (e) {
   }
   save();
   renderVisaBody();
+});
+
+document.addEventListener("click", function (e) {
+  var el = e.target;
+  if (!el || !el.closest) return;
+  if (el.closest("[data-offer-open]")) { openOffer(); return; }
+  if (el.closest("[data-offer-close]")) { closeOffer(); }
+});
+
+document.addEventListener("keydown", function (e) {
+  if (e.key === "Escape" || e.keyCode === 27) closeOffer();
 });
 
 renderAll();
