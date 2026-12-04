@@ -214,6 +214,10 @@
   .offer--done{background:linear-gradient(135deg,#eefaf5,#eaf3ff 60%,#f6f2ff); border-color:#bfe6d6}
   .linkish{border:0; background:transparent; color:var(--brand); border-bottom:1px solid rgba(26,95,208,.28); padding:0; font-size:12.5px; font-weight:750}
   .footer-offer{margin-top:6px}
+  .footer-chan{display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-top:6px}
+  .footer-chan span{font-size:11.5px; color:var(--muted); font-weight:700}
+  .footer-chan a{font-size:11.5px; font-weight:750; color:#3d4859; border:1px solid var(--line); border-radius:8px; padding:3px 9px; background:#fff; line-height:1.5}
+  .footer-chan a:hover{border-color:#c4d2e8; background:#f8fbff}
 
   /* offer modal */
   .modal[hidden]{display:none}
@@ -244,7 +248,7 @@
   .modal-legal p + p{margin-top:6px}
 
   @media print{
-    .site-head,.visa-picker,.visa-actions,.langs,.offer-slot,.modal,.footer-offer{display:none}
+    .site-head,.visa-picker,.visa-actions,.langs,.offer-slot,.modal,.footer-offer,.footer-chan{display:none}
     body{background:#fff}
     .card,.acc{box-shadow:none; break-inside:avoid}
     .panel[hidden]{display:block}
@@ -343,6 +347,7 @@
   <div class="wrap">
     <p id="footerText"></p>
     <p class="footer-offer"><button type="button" class="linkish" id="footerOffer" data-offer-open></button></p>
+    <p class="footer-chan" id="footerChannels" hidden></p>
     <span class="verified" id="verified"></span>
   </div>
 </footer>
@@ -392,11 +397,12 @@ function pick(o) {
 /*  · products 의 값이 "" 이면 그 상품은 "판매 준비 중"으로 표시되고,   */
 /*    아래 channels 의 채널 안내로 대체됩니다.                          */
 /*  · URL 을 채운 뒤 페이지를 새로 고치면 구매 버튼이 바로 살아납니다.  */
+/*  · 2026-12-04 리틀리 공개 페이지(전체 자료 판매)를 채널로 추가.        */
 /* ================================================================== */
 var PAYMENT_LINKS = {
   /* 판매 채널 */
   channels: {
-    littly:  "",
+    littly:  "https://litt.ly/lim3624",
     kmong:   "",
     postype: "https://www.postype.com/@chaeho-admin"
   },
@@ -410,7 +416,7 @@ var PAYMENT_LINKS = {
 
 var CHANNELS = [
   { id: "littly",  name: { ko: "리틀리",   en: "Litt.ly", vi: "Litt.ly", zh: "Litt.ly" },
-    note: { ko: "채널·구독", en: "channel", vi: "kênh", zh: "频道" } },
+    note: { ko: "전체 자료·구매", en: "all titles · buy", vi: "toàn bộ · mua", zh: "全部资料·购买" } },
   { id: "kmong",   name: { ko: "크몽",     en: "Kmong",   vi: "Kmong",   zh: "Kmong" },
     note: { ko: "전자책",   en: "e-book",  vi: "sách",   zh: "电子书" } },
   { id: "postype", name: { ko: "포스타입", en: "Postype", vi: "Postype", zh: "Postype" },
@@ -511,10 +517,10 @@ var UI = {
     priceUnit: "원",
     buy: "구매하기",
     soon: "판매 준비 중",
-    littlyCta: "리틀리에서 소식 받기",
+    littlyCta: "리틀리에서 전체 자료 보기",
     soonNote: "등록되면 이 자리에서 바로 구매할 수 있습니다. 새 소식은 아래 채널에서 확인하세요.",
     channelTitle: "판매 채널",
-    channelNote: "채널별 판매 상품과 가격은 각 채널 페이지에서 확인하세요.",
+    channelNote: "리틀리에서는 인허가·비자 자료 전체를 한 화면에서 보고 바로 결제할 수 있습니다. 상품별 가격은 각 채널 페이지에서 확인하세요.",
     close: "닫기",
     noticeBuy: "결제와 환불은 각 판매 채널의 정책을 따릅니다. PDF 등 디지털 자료는 파일을 받은 뒤에는 청약철회가 제한될 수 있으니 구매 전에 구성을 확인하세요.",
     noticeLegal: "이 자료는 일반 정보이며 법률 자문이 아닙니다. 허가·발급을 보장하지 않고, 최종 요건은 관할 관서·1345에서 확인하세요."
@@ -583,10 +589,10 @@ var UI = {
     priceUnit: " KRW",
     buy: "Buy",
     soon: "Coming soon",
-    littlyCta: "Follow updates on Litt.ly",
+    littlyCta: "See all titles on Litt.ly",
     soonNote: "Buying opens right here once it is listed. Follow the channels below for news.",
     channelTitle: "Sales channels",
-    channelNote: "Products and prices are shown on each channel page.",
+    channelNote: "On Litt.ly you can see the whole set of permit and visa guides on one page and pay right there. Per-item prices are shown on each channel page.",
     close: "Close",
     noticeBuy: "Payment and refunds follow each sales channel's policy. For digital files such as PDFs, withdrawal may be limited once the file is delivered, so check the contents before buying.",
     noticeLegal: "This is general information, not legal advice. It does not guarantee any permission or visa; confirm final requirements with your local office or 1345."
@@ -655,10 +661,10 @@ var UI = {
     priceUnit: " KRW",
     buy: "Mua",
     soon: "Đang chuẩn bị bán",
-    littlyCta: "Theo dõi trên Litt.ly",
+    littlyCta: "Xem toàn bộ tài liệu trên Litt.ly",
     soonNote: "Khi tài liệu được đăng, bạn có thể mua ngay tại đây. Theo dõi các kênh bên dưới để biết tin.",
     channelTitle: "Kênh bán",
-    channelNote: "Sản phẩm và giá được ghi trên trang của từng kênh.",
+    channelNote: "Trên Litt.ly, bạn xem toàn bộ tài liệu về giấy phép và visa trên một trang và thanh toán ngay. Giá từng mục xem ở trang của mỗi kênh.",
     close: "Đóng",
     noticeBuy: "Thanh toán và hoàn tiền theo chính sách của từng kênh bán. Với tệp kỹ thuật số như PDF, quyền hủy có thể bị hạn chế sau khi nhận tệp, hãy xem kỹ nội dung trước khi mua.",
     noticeLegal: "Đây là thông tin chung, không phải tư vấn pháp lý. Tài liệu không bảo đảm việc được cấp phép hay visa; hãy xác nhận yêu cầu cuối cùng với cơ quan nơi bạn cư trú hoặc 1345."
@@ -727,10 +733,10 @@ var UI = {
     priceUnit: "韩元",
     buy: "购买",
     soon: "准备出售中",
-    littlyCta: "在Litt.ly获取消息",
+    littlyCta: "在Litt.ly查看全部资料",
     soonNote: "上架后可直接在此购买。新消息请查看下方渠道。",
     channelTitle: "销售渠道",
-    channelNote: "商品与价格请在各渠道页面确认。",
+    channelNote: "在 Litt.ly 可一页查看全部许可·签证资料并直接付款，单品价格请在各渠道页面确认。",
     close: "关闭",
     noticeBuy: "付款与退款按各销售渠道的政策处理。PDF等数字资料在文件交付后可能限制撤销，购买前请确认内容。",
     noticeLegal: "本资料为一般信息，不构成法律咨询。不保证获批或许可，最终要求请向管辖机关或1345确认。"
@@ -1917,6 +1923,23 @@ function renderOfferSlots() {
   if (b) b.innerHTML = offerCompactHtml();
   var f = document.getElementById("footerOffer");
   if (f) f.textContent = t("footerOffer");
+  renderFooterChannels();
+}
+
+function renderFooterChannels() {
+  var el = document.getElementById("footerChannels");
+  if (!el) return;
+  var out = "";
+  var n = 0;
+  for (var k = 0; k < CHANNELS.length; k++) {
+    var u = channelUrl(CHANNELS[k].id);
+    if (!u) continue;
+    n++;
+    out += '<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + esc(pick(CHANNELS[k].name)) + '</a>';
+  }
+  if (!n) { el.hidden = true; el.innerHTML = ""; return; }
+  el.innerHTML = '<span>' + esc(t("channelTitle")) + '</span>' + out;
+  el.hidden = false;
 }
 
 function offerCardHtml(item) {
@@ -1933,6 +1956,8 @@ function offerCardHtml(item) {
   html += '<div class="prod-actions">';
   if (url) {
     html += '<a class="btn btn-primary" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(t("buy")) + '</a>';
+    var alt = channelUrl("littly");
+    if (alt) html += '<a class="btn" href="' + esc(alt) + '" target="_blank" rel="noopener noreferrer">' + esc(t("littlyCta")) + '</a>';
   } else {
     html += '<span class="chip-soon">' + esc(t("soon")) + '</span>';
     var lurl = channelUrl("littly");
