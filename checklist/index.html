@@ -1,0 +1,1226 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>10초 점검 — 원룸·전월세 계약 · 중고차 구매 체크리스트 (오프라인)</title>
+<meta name="description" content="로그인 없이 브라우저에서 바로 쓰는 계약·입주 10초 체크리스트. 전월세 서류·특약·입주 하자와 중고차 서류·시운전 항목을 확인하고 A4로 인쇄하세요. 입력한 내용은 서버로 전송되지 않습니다.">
+<meta name="theme-color" content="#0B2B26">
+<meta name="robots" content="index,follow">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="10초 점검 · 계약·입주 체크리스트">
+<meta property="og:description" content="원룸·전월세 계약과 중고차 구매 현장을 10초 단위로 점검. 필수 위험 항목, 주의 표시, 메모, A4 인쇄. 서버 전송 없는 단일 HTML.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230B2B26'/%3E%3Cpath d='M16 6l8 3.4v6c0 4.9-3.3 8.4-8 9.6-4.7-1.2-8-4.7-8-9.6v-6L16 6z' fill='none' stroke='%23C9A227' stroke-width='1.7'/%3E%3Cpath d='M11.8 15.6l3 3 5.4-5.6' fill='none' stroke='%23C9A227' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+/* ============================== 기본 ============================== */
+:root{
+  --ink:#0F1D1A; --ink2:#33463F; --muted:#66776F; --muted2:#93A29B;
+  --line:#E4E7E1; --line2:#D3D9D2; --bg:#F2F1EB; --card:#FFFFFF;
+  --brand:#0E3B36; --brand2:#16544A; --brand-ink:#08251F; --brand-soft:#EAF1EE;
+  --gold:#B5854A; --gold-2:#C9A227; --gold-soft:#F7F0E3;
+  --ok:#137054; --ok-soft:#EEF7F2; --ok-line:#CBE5D9;
+  --warn:#A6600A; --warn-soft:#FDF5E8; --warn-line:#EFD9B4;
+  --danger:#A82C22; --danger-soft:#FCF0EE; --danger-line:#F0CDC7;
+  --r-sm:8px; --r:12px; --r-lg:18px;
+  --shadow-sm:0 1px 2px rgba(12,32,26,.06);
+  --shadow:0 1px 2px rgba(12,32,26,.04), 0 16px 36px rgba(12,32,26,.07);
+  --font:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,"Segoe UI",Roboto,sans-serif;
+  --serif:Georgia,"Times New Roman","Nanum Myeongjo","Apple SD Gothic Neo",serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;color:var(--ink);font-size:15px;line-height:1.55;
+  font-family:var(--font);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  background:
+    radial-gradient(1100px 560px at 104% -12%, #E5EEE7 0%, rgba(229,238,231,0) 62%),
+    radial-gradient(820px 480px at -8% -6%, #F4ECDD 0%, rgba(244,236,221,0) 58%),
+    var(--bg);
+  overflow-wrap:break-word;
+}
+h1,h2,h3,p{margin:0}
+button{font-family:inherit;cursor:pointer}
+button:disabled{cursor:default}
+input,select,textarea{font-family:inherit;font-size:14px;color:var(--ink)}
+:focus-visible{outline:2.5px solid rgba(22,84,74,.5);outline-offset:2px;border-radius:6px}
+svg{display:block}
+.ico{width:16px;height:16px;flex:0 0 auto}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+
+/* ============================== 상단 바 ============================== */
+.topbar{
+  color:#fff;position:relative;
+  background:linear-gradient(118deg,#08211D 0%,#0E3B36 52%,#124A41 100%);
+  border-bottom:1px solid rgba(201,162,39,.35);
+}
+.topbar::after{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+  background-size:34px 34px;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent);
+}
+.topbar-in{position:relative;z-index:1;max-width:1320px;margin:0 auto;padding:11px 24px;display:flex;align-items:center;gap:14px;min-height:64px}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.brand-mark{width:38px;height:38px;flex:0 0 auto;border-radius:11px;display:grid;place-items:center;color:var(--gold-2);
+  background:rgba(255,255,255,.07);border:1px solid rgba(201,162,39,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.brand-txt{display:flex;flex-direction:column;line-height:1.18;min-width:0}
+.brand-txt strong{font-size:17px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.brand-txt span{font-size:9.8px;letter-spacing:.14em;color:#9FBFB4;text-transform:uppercase;white-space:nowrap}
+.top-actions{margin-left:auto;display:flex;align-items:center;gap:8px}
+.savechip{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;color:#A9C6BB;padding:0 8px;white-space:nowrap;transition:color .2s}
+.savechip .dot{width:6px;height:6px;border-radius:50%;background:#7FC7A9;box-shadow:0 0 0 3px rgba(127,199,169,.16)}
+.savechip.is-busy{color:var(--gold-2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid transparent;border-radius:10px;
+  font-size:13px;font-weight:700;padding:9px 14px;white-space:nowrap;transition:background .15s,border-color .15s,color .15s,transform .06s}
+.btn:active{transform:translateY(1px)}
+.btn-ghost{background:rgba(255,255,255,.07);color:#E7F0EC;border-color:rgba(255,255,255,.18)}
+.btn-ghost:hover{background:rgba(255,255,255,.15)}
+.btn-light{background:#fff;color:var(--brand-ink);border-color:#fff}
+.btn-light:hover{background:#F1F5F2}
+.btn-brand{background:var(--brand);color:#fff;border-color:var(--brand)}
+.btn-brand:hover{background:var(--brand2)}
+.btn-line{background:#fff;color:var(--brand);border-color:var(--line2)}
+.btn-line:hover{border-color:var(--brand);background:var(--brand-soft)}
+.btn-quiet{background:transparent;color:var(--muted);border-color:transparent;padding:7px 9px;font-size:12px;font-weight:700}
+.btn-quiet:hover{color:var(--danger);background:var(--danger-soft)}
+
+/* ============================== 탭 바 ============================== */
+.tabbar{position:sticky;top:0;z-index:50;background:rgba(242,241,235,.9);backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid rgba(20,50,42,.07)}
+.tabbar-in{max-width:1320px;margin:0 auto;padding:10px 24px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tab{
+  display:flex;align-items:center;gap:11px;text-align:left;min-width:0;
+  background:#FBFBF8;border:1px solid var(--line);border-radius:14px;padding:10px 13px;
+  color:var(--ink2);position:relative;transition:border-color .16s,background .16s,box-shadow .16s,transform .06s;
+}
+.tab:hover{border-color:#C8D2CB;background:#fff}
+.tab:active{transform:translateY(1px)}
+.tab.is-on{background:#fff;border-color:#9CBFB2;box-shadow:0 2px 4px rgba(12,32,26,.05),0 10px 24px rgba(12,32,26,.07)}
+.tab.is-on::before{content:"";position:absolute;left:-1px;top:12px;bottom:12px;width:3px;border-radius:0 3px 3px 0;background:linear-gradient(180deg,var(--brand),#2C7A67)}
+.tab-ico{width:34px;height:34px;flex:0 0 auto;border-radius:10px;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand)}
+.tab.is-on .tab-ico{background:var(--brand);color:#F2EFE4}
+.tab-txt{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.tab-txt strong{font-size:13.6px;font-weight:800;letter-spacing:-.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tab-txt small{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tab-prog{margin-left:auto;flex:0 0 auto;font-size:11px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--muted);
+  background:#F2F3EF;border:1px solid var(--line);border-radius:999px;padding:3px 8px}
+.tab.is-on .tab-prog{color:var(--brand);background:var(--brand-soft);border-color:#CFE1D9}
+
+/* ============================== 레이아웃 ============================== */
+.layout{max-width:1320px;margin:0 auto;padding:22px 24px 46px;display:grid;grid-template-columns:minmax(0,1fr) 364px;grid-template-areas:"main side";gap:22px;align-items:start}
+.panes{grid-area:main;min-width:0;display:flex;flex-direction:column;gap:14px}
+.summary{grid-area:side}
+.pane-lead{margin:0 2px -2px;font-size:12.6px;color:var(--muted);line-height:1.5}
+.pane-lead b{color:var(--brand);font-weight:800}
+
+/* ============================== 카드 공통 ============================== */
+.card{background:var(--card);border:1px solid rgba(20,50,42,.06);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:18px 20px 20px}
+.card-head{display:flex;align-items:center;gap:9px;margin-bottom:12px}
+.card-head .step{width:22px;height:22px;border-radius:7px;background:var(--gold-soft);color:#8A5F22;font-size:11px;font-weight:800;display:grid;place-items:center;flex:0 0 auto}
+.card-head h2{font-size:14.5px;font-weight:800;letter-spacing:-.01em;color:var(--brand-ink)}
+.card-head .opt{margin-left:auto;font-size:11.5px;color:var(--muted2);font-weight:600}
+.card-sub{margin:-5px 0 13px;font-size:12px;color:var(--muted)}
+
+/* 대상 정보 */
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px 14px}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.field.span2{grid-column:span 2}
+.flabel{font-size:11.4px;font-weight:700;color:var(--muted);letter-spacing:.01em}
+.field input,.field select{
+  width:100%;min-width:0;height:42px;border:1px solid var(--line2);border-radius:9px;background:#FDFDFB;
+  padding:9px 11px;transition:border-color .15s,box-shadow .15s,background .15s;
+}
+.field input:hover,.field select:hover{border-color:#BCC8C0;background:#fff}
+.field input:focus,.field select:focus{outline:none;border-color:var(--brand2);box-shadow:0 0 0 3px rgba(22,84,74,.12);background:#fff}
+.field input::placeholder{color:#ADB8B1}
+.field select{appearance:none;-webkit-appearance:none;padding-right:30px;cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5L6 8l3.5-3.5' fill='none' stroke='%2366776F' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 11px center}
+input[type="date"]{min-height:42px}
+
+/* ============================== 섹션 ============================== */
+.sections{display:flex;flex-direction:column;gap:14px}
+.sec{padding:16px 18px 8px}
+.sec-head{display:flex;align-items:flex-start;gap:11px;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.sec-no{width:30px;height:30px;flex:0 0 auto;border-radius:9px;display:grid;place-items:center;
+  font-family:var(--serif);font-size:12.5px;font-weight:700;color:#8A5F22;background:var(--gold-soft);border:1px solid #EBDCBF}
+.sec-tt{min-width:0;flex:1}
+.sec-tt h2{font-size:14.8px;font-weight:800;letter-spacing:-.015em;color:var(--brand-ink)}
+.sec-tt p{margin-top:2px;font-size:11.8px;color:var(--muted);line-height:1.45}
+.sec-count{flex:0 0 auto;font-size:11.5px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--muted);
+  background:#F5F5F0;border:1px solid var(--line);border-radius:999px;padding:3px 9px;margin-top:2px}
+.sec-count.is-full{color:var(--ok);background:var(--ok-soft);border-color:var(--ok-line)}
+
+.items{display:flex;flex-direction:column}
+.item{
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:start;
+  padding:11px 10px;border-radius:11px;border:1px solid transparent;border-bottom:1px solid #F0F1EC;
+  transition:background .14s,border-color .14s;
+}
+.item:last-child{border-bottom-color:transparent}
+.item:hover{background:#FAFAF6}
+.item.is-ok{background:var(--ok-soft);border-color:var(--ok-line)}
+.item.is-warn{background:var(--warn-soft);border-color:var(--warn-line)}
+.cbx{display:block;padding-top:1px;cursor:pointer}
+.cbx input{position:absolute;opacity:0;width:1px;height:1px}
+.cbx .box{width:23px;height:23px;border-radius:7px;border:1.7px solid #C3CCC4;background:#fff;display:grid;place-items:center;
+  color:#fff;transition:background .14s,border-color .14s,transform .1s}
+.cbx .box svg{width:14px;height:14px;opacity:0;transform:scale(.7);transition:opacity .14s,transform .14s}
+.cbx input:checked+.box{background:var(--ok);border-color:var(--ok)}
+.cbx input:checked+.box svg{opacity:1;transform:scale(1)}
+.cbx input:focus-visible+.box{outline:2.5px solid rgba(22,84,74,.45);outline-offset:2px}
+.item.is-warn .cbx .box{background:var(--warn);border-color:var(--warn)}
+.item.is-warn .cbx .box svg{opacity:0}
+.item.is-warn .cbx .box::after{content:"!";font-size:14px;font-weight:900;line-height:1;color:#fff}
+.itxt{cursor:pointer;min-width:0;display:block}
+.ititle{display:block;font-size:13.8px;font-weight:700;color:var(--ink);line-height:1.45;letter-spacing:-.01em}
+.ititle .badge{display:inline-block;vertical-align:1px;margin-right:5px}
+.item.is-warn .ititle{color:#7E3F04}
+.ihint{margin-top:3px;font-size:11.8px;color:var(--muted);line-height:1.45}
+.item.is-warn .ihint{color:#8A6330}
+.badge{font-size:10px;font-weight:800;letter-spacing:.02em;padding:1px 6px;border-radius:5px;border:1px solid;white-space:nowrap}
+.badge.req{color:var(--danger);background:var(--danger-soft);border-color:var(--danger-line)}
+.badge.opt{color:#6E7C75;background:#F4F5F1;border-color:#E2E5DE}
+.wbtn{display:inline-flex;align-items:center;gap:4px;flex:0 0 auto;margin-top:1px;
+  border:1px solid #E6DCC8;background:#FFFCF5;color:#8A6A35;border-radius:999px;padding:5px 9px;
+  font-size:10.8px;font-weight:800;letter-spacing:.01em;transition:background .14s,color .14s,border-color .14s}
+.wbtn svg{width:12px;height:12px}
+.wbtn:hover{border-color:#D8C49C;background:#FDF6E7}
+.wbtn[aria-pressed="true"]{background:var(--warn);border-color:var(--warn);color:#fff}
+
+/* 메모 */
+.memo-head{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+.memo-head h2{font-size:14px;font-weight:800;color:var(--brand-ink)}
+.memo-head span{margin-left:auto;font-size:11px;color:var(--muted2)}
+.memo-input{width:100%;min-height:118px;resize:vertical;border:1px solid var(--line2);border-radius:10px;background:#FDFDFB;
+  padding:11px 12px;line-height:1.6;font-size:13.6px;transition:border-color .15s,box-shadow .15s,background .15s}
+.memo-input:hover{border-color:#BCC8C0;background:#fff}
+.memo-input:focus{outline:none;border-color:var(--brand2);box-shadow:0 0 0 3px rgba(22,84,74,.12);background:#fff}
+.memo-input::placeholder{color:#ADB8B1}
+
+/* ============================== 요약 패널 ============================== */
+.summary{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 104px);display:flex;flex-direction:column;
+  background:var(--card);border:1px solid rgba(20,50,42,.07);border-radius:var(--r-lg);box-shadow:var(--shadow);overflow:hidden}
+.sum-body{padding:16px 16px 12px;overflow:auto;flex:1;min-height:0}
+.sum-head{display:flex;align-items:center;gap:14px}
+.ring-wrap{position:relative;width:94px;height:94px;flex:0 0 auto}
+.ring{width:94px;height:94px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:8;stroke-linecap:round}
+.ring-bg{stroke:#ECEFEA}
+.ring-fg{stroke:var(--brand2);stroke-dasharray:264;stroke-dashoffset:264;transition:stroke-dashoffset .45s cubic-bezier(.22,.7,.3,1)}
+.ring-txt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.ring-txt strong{font-family:var(--serif);font-size:23px;font-weight:700;color:var(--brand-ink);letter-spacing:-.02em}
+.ring-txt small{margin-top:3px;font-size:9.5px;font-weight:700;color:var(--muted2);letter-spacing:.02em}
+.sum-num{min-width:0}
+.sum-num .k{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.02em}
+.sum-num .v{display:block;margin-top:1px;font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--brand-ink);letter-spacing:-.02em}
+.sum-num .v em{font-style:normal;font-size:12px;font-weight:700;color:var(--muted2);margin-left:2px}
+.sum-num .s{margin-top:3px;font-size:11.2px;color:var(--muted)}
+.sum-req{margin-top:14px;padding-top:13px;border-top:1px solid var(--line)}
+.sum-req-top{display:flex;align-items:baseline;gap:6px;font-size:11.4px;color:var(--muted);font-weight:700}
+.sum-req-top b{margin-left:auto;color:var(--brand-ink);font-size:12px;font-variant-numeric:tabular-nums}
+.bar{height:7px;border-radius:99px;background:#EDF0EA;margin-top:7px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#1E6B59,#3F957D);transition:width .4s cubic-bezier(.22,.7,.3,1)}
+.banner{display:flex;gap:9px;align-items:flex-start;margin-top:13px;padding:10px 11px;border-radius:11px;border:1px solid;font-size:12.2px}
+.banner .b-ico{flex:0 0 auto;margin-top:1px}
+.banner .b-ico svg{width:15px;height:15px}
+.banner strong{display:block;font-size:12.4px;font-weight:800;letter-spacing:-.01em}
+.banner small{display:block;margin-top:2px;font-size:11.2px;line-height:1.4;opacity:.85}
+.banner.idle{color:#46564F;background:#F6F7F3;border-color:#E4E7DF}
+.banner.ok{color:#0D5C45;background:var(--ok-soft);border-color:var(--ok-line)}
+.banner.warn{color:#7A4A08;background:var(--warn-soft);border-color:var(--warn-line)}
+.banner.danger{color:#8B231B;background:var(--danger-soft);border-color:var(--danger-line)}
+.wgroup{margin-top:14px}
+.wgroup-head{display:flex;align-items:center;gap:7px;margin-bottom:6px}
+.wgroup-head h3{font-size:11.4px;font-weight:800;letter-spacing:.02em;color:var(--muted);text-transform:uppercase}
+.wgroup-head .n{margin-left:auto;font-size:11px;font-weight:800;font-variant-numeric:tabular-nums;padding:1px 7px;border-radius:99px;border:1px solid}
+.wgroup-head .n.danger{color:var(--danger);background:var(--danger-soft);border-color:var(--danger-line)}
+.wgroup-head .n.warn{color:var(--warn);background:var(--warn-soft);border-color:var(--warn-line)}
+.wgroup-head .n.zero{color:var(--muted2);background:#F5F6F2;border-color:var(--line)}
+.wlist{display:flex;flex-direction:column;gap:4px;max-height:188px;overflow:auto;padding-right:2px}
+.wlist.is-scroll{
+  -webkit-mask-image:linear-gradient(180deg,#000 0,#000 calc(100% - 11px),rgba(0,0,0,.55) 100%);
+  mask-image:linear-gradient(180deg,#000 0,#000 calc(100% - 11px),rgba(0,0,0,.55) 100%)}
+.wlink{display:grid;grid-template-columns:8px minmax(0,1fr);gap:7px;align-items:start;text-align:left;width:100%;
+  border:1px solid transparent;background:#FBFBF7;border-radius:8px;padding:6px 8px;transition:background .14s,border-color .14s}
+.wlink:hover{background:#F4F6F1;border-color:var(--line)}
+.wdot{width:6px;height:6px;border-radius:50%;margin-top:5px;background:var(--muted2)}
+.wlink.danger .wdot{background:var(--danger)}
+.wlink.warn .wdot{background:var(--warn)}
+.wtxt{font-size:11.7px;font-weight:700;color:var(--ink2);line-height:1.35;overflow-wrap:anywhere}
+.wsec{grid-column:2;font-size:10.4px;color:var(--muted2);margin-top:1px}
+.empty{font-size:11.4px;color:var(--muted2);padding:5px 2px 7px}
+.legend{margin-top:13px;padding:10px 0 12px;border-top:1px solid var(--line);font-size:10.7px;color:var(--muted);line-height:1.55}
+.legend b{color:var(--ink2)}
+.legend .li{display:flex;align-items:center;gap:6px;margin-top:3px}
+.lg{width:9px;height:9px;border-radius:3px;flex:0 0 auto;border:1px solid}
+.lg.ok{background:var(--ok);border-color:var(--ok)}
+.lg.warn{background:var(--warn);border-color:var(--warn)}
+.lg.none{background:#fff;border-color:#C3CCC4}
+.sum-actions{padding:12px 16px 14px;border-top:1px solid var(--line);background:#FCFCF9;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sum-actions .btn{width:100%;padding:10px 8px}
+.sum-actions .full{grid-column:span 2}
+
+/* ============================== 푸터 ============================== */
+.foot{max-width:1320px;margin:0 auto;padding:0 24px 44px;color:var(--muted);font-size:11.6px;line-height:1.6}
+.foot-in{border-top:1px solid rgba(20,50,42,.1);padding-top:16px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:flex-start}
+.foot strong{color:var(--ink2);font-weight:700}
+.foot .meta{margin-left:auto;color:var(--muted2);font-size:11px}
+
+/* ============================== 모달·토스트 ============================== */
+.modal{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:18px;background:rgba(8,30,25,.44);backdrop-filter:blur(3px)}
+.modal-card{width:min(420px,100%);background:#fff;border-radius:16px;box-shadow:0 24px 60px rgba(8,30,25,.3);padding:20px 20px 16px;border:1px solid rgba(20,50,42,.08)}
+.modal-card h2{font-size:16px;font-weight:800;letter-spacing:-.02em;color:var(--brand-ink)}
+.modal-card p{margin-top:7px;font-size:13px;color:var(--muted);line-height:1.55}
+.modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}
+.modal-actions .btn{padding:9px 15px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,14px);z-index:300;opacity:0;pointer-events:none;
+  background:#0B2B26;color:#F3F7F4;font-size:12.8px;font-weight:700;padding:11px 16px;border-radius:11px;
+  box-shadow:0 14px 34px rgba(8,30,25,.28);border:1px solid rgba(201,162,39,.3);transition:opacity .2s,transform .2s;max-width:calc(100vw - 32px);text-align:center}
+.toast.is-on{opacity:1;transform:translate(-50%,0)}
+.copy-buffer{position:fixed;left:-9999px;top:0;width:10px;height:10px;opacity:0}
+
+/* 항목 강조 */
+@keyframes flashRow{0%,100%{box-shadow:0 0 0 0 rgba(181,133,74,0)}18%{box-shadow:0 0 0 4px rgba(181,133,74,.35)}60%{box-shadow:0 0 0 4px rgba(181,133,74,.18)}}
+.item.flash{animation:flashRow 1.6s ease}
+
+/* ============================== 반응형 ============================== */
+@media (max-width:1160px){
+  .layout{grid-template-columns:minmax(0,1fr) 330px}
+}
+@media (max-width:980px){
+  .layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"side" "main";padding:16px 16px 40px;gap:14px}
+  .summary{position:static;max-height:none}
+  .sum-body{overflow:visible}
+  .wlist{max-height:200px}
+  .tabbar-in{padding:9px 16px}
+  .topbar-in{padding:10px 16px}
+  .foot{padding:0 16px 36px}
+}
+@media (max-width:720px){
+  body{font-size:14.5px}
+  .topbar-in{min-height:58px;padding:8px 14px;gap:10px}
+  .brand-mark{width:34px;height:34px;border-radius:10px}
+  .brand-txt strong{font-size:15.5px}
+  .brand-txt span{font-size:9px;letter-spacing:.1em}
+  .top-actions .btn{display:none}
+  .savechip{font-size:10.5px;padding:0}
+  .tabbar-in{padding:8px 12px;gap:8px}
+  .tab{padding:8px 10px;gap:8px;border-radius:12px}
+  .tab-ico{width:27px;height:27px;border-radius:8px}
+  .tab-ico svg{width:15px;height:15px}
+  .tab-txt strong{font-size:12.6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tab-txt small{display:none}
+  .tab-prog{display:none}
+  .layout{padding:12px 12px 34px;gap:12px}
+  .card{padding:15px 14px 16px;border-radius:16px}
+  .info-grid{grid-template-columns:1fr 1fr;gap:9px 10px}
+  .field.span2{grid-column:span 2}
+  .field input,.field select{height:40px;font-size:13.6px}
+  .sec{padding:14px 12px 6px}
+  .sec-head{gap:9px;padding-bottom:10px}
+  .sec-no{width:26px;height:26px;font-size:11.5px;border-radius:8px}
+  .sec-tt h2{font-size:13.8px}
+  .sec-tt p{font-size:11.2px}
+  .sec-count{font-size:10.8px;padding:3px 7px}
+  .item{grid-template-columns:auto minmax(0,1fr) auto;gap:9px;padding:10px 6px}
+  .cbx .box{width:22px;height:22px}
+  .ititle{font-size:13.2px}
+  .ihint{font-size:11.2px}
+  .badge{font-size:9.5px;padding:2px 5px}
+  .wbtn{padding:5px 8px;font-size:10.2px;gap:3px}
+  .wbtn svg{width:11px;height:11px}
+  .memo-input{font-size:13.2px;min-height:100px}
+  .summary{border-radius:16px}
+  .sum-body{padding:14px 14px 12px}
+  .ring-wrap,.ring{width:80px;height:80px}
+  .ring-txt strong{font-size:20px}
+  .sum-num .v{font-size:18px}
+  .sum-actions{padding:11px 14px 13px}
+  .wlist{max-height:110px}
+  .wlist.is-scroll{-webkit-mask-image:none;mask-image:none}
+  .legend{display:none}
+  .banner{margin-top:11px;padding:9px 10px}
+  .sum-req{margin-top:12px;padding-top:11px}
+  .wgroup{margin-top:12px}
+  .foot{font-size:11px;padding:0 14px 30px}
+  .foot .meta{margin-left:0}
+}
+@media (max-width:380px){
+  .tab-txt strong{font-size:11.6px}
+  .wbtn span{display:none}
+  .wbtn{padding:6px}
+}
+
+/* ============================== 인쇄 ============================== */
+#printRoot{display:none}
+@page{size:A4;margin:11mm 11mm 10mm}
+@media print{
+  html,body{background:#fff !important;color:#111}
+  body{font-size:9pt;line-height:1.35}
+  #app,.modal,.toast,.copy-buffer{display:none !important}
+  #printRoot{display:block !important;width:100%;color:#111;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .pr-top{border-bottom:1.4pt solid #0E3B36;padding-bottom:2.4mm;margin-bottom:3.4mm}
+  .pr-brandline{display:flex;align-items:baseline;gap:3mm;font-size:7.2pt;letter-spacing:.14em;color:#4C5C55;text-transform:uppercase}
+  .pr-brandline b{color:#0E3B36;font-weight:800;letter-spacing:.02em;font-size:8pt;text-transform:none}
+  .pr-title{font-size:15.5pt;font-weight:800;letter-spacing:-.02em;margin:1.4mm 0 1.6mm;color:#0B241F}
+  .pr-meta{display:flex;flex-wrap:wrap;gap:1mm 6mm;font-size:8pt;color:#3C4A44}
+  .pr-info{display:grid;grid-template-columns:1fr 1fr;gap:.8mm 6mm;margin-top:2.2mm;font-size:8.4pt}
+  .pr-i{display:flex;gap:2mm;min-width:0}
+  .pr-i span{color:#5E6C65;flex:0 0 auto}
+  .pr-i strong{font-weight:700;overflow-wrap:anywhere}
+  .pr-stats{margin-top:2.6mm;padding:1.8mm 2.4mm;background:#F2F5F2;border-left:1.6pt solid #0E3B36;font-size:8.2pt;color:#22322C}
+  .pr-stats b{color:#0B241F}
+  .pr-sec{margin:0 0 3mm;break-inside:auto}
+  .pr-sec h2{font-size:9.8pt;font-weight:800;margin:0 0 .8mm;padding-bottom:.9mm;border-bottom:.7pt solid #233A32;color:#0B241F;break-after:avoid}
+  .pr-sec .pr-sub{font-size:7.4pt;color:#5E6C65;margin:0 0 1.2mm;break-after:avoid}
+  table.pr-tbl{width:100%;border-collapse:collapse}
+  .pr-tbl tr{break-inside:avoid}
+  .pr-tbl td{vertical-align:top;padding:.65mm 0;border-bottom:.4pt dotted #C7CFC8;font-size:8.4pt}
+  .pr-tbl td.pr-s{width:17mm;text-align:right;white-space:nowrap;font-weight:800;font-size:7.8pt;padding-left:2mm}
+  .pr-h{font-size:7.1pt;color:#5A6A63;line-height:1.24;margin-top:.15mm}
+  .pr-item-t{font-weight:700;color:#16241F}
+  .pr-lv{font-size:6.4pt;font-weight:800;letter-spacing:.02em;color:#A82C22;border:.5pt solid #E3B8B2;border-radius:1mm;padding:0 1mm;margin-left:1.2mm;vertical-align:.5pt}
+  .s-ok{color:#0D6049}
+  .s-warn{color:#9A5700}
+  .s-none{color:#7E8A84}
+  .pr-warns{margin-top:1mm;padding:2.2mm 2.6mm;border:.7pt solid #D8DDD7;border-radius:1.6mm;background:#FAFBF8;break-inside:auto}
+  .pr-warns h2{font-size:9.4pt;font-weight:800;margin:0 0 1.2mm;color:#0B241F}
+  .pr-warns h3{font-size:8.2pt;font-weight:800;margin:1.4mm 0 .6mm;color:#8B231B}
+  .pr-warns h3.amber{color:#8A5700}
+  .pr-warns ul{margin:0;padding-left:4.2mm;column-count:2;column-gap:8mm}
+  .pr-warns li{font-size:7.7pt;line-height:1.32;margin-bottom:.3mm;break-inside:avoid}
+  .pr-warns .none{font-size:7.9pt;color:#5E6C65}
+  .pr-block{margin-top:3mm;break-inside:avoid}
+  .pr-block h2{font-size:9.4pt;font-weight:800;margin:0 0 1.2mm;padding-bottom:.8mm;border-bottom:.7pt solid #233A32;color:#0B241F}
+  .pr-memo{font-size:8.3pt;line-height:1.45;white-space:pre-wrap;min-height:12mm;padding:1.8mm 2.2mm;border:.5pt solid #D8DDD7;border-radius:1.2mm;background:#FCFCFA;overflow-wrap:anywhere}
+  .pr-note{margin-top:3.5mm;padding-top:1.8mm;border-top:.5pt solid #C7CFC8;font-size:7pt;color:#5E6C65;line-height:1.4}
+  .pr-sign{display:flex;gap:10mm;margin-top:2.4mm;font-size:8pt;color:#3C4A44}
+  .pr-sign span{display:inline-block;min-width:42mm;border-bottom:.5pt solid #99A49E;padding-bottom:1mm}
+}
+</style>
+</head>
+<body>
+
+<div id="app">
+  <header class="topbar">
+    <div class="topbar-in">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l7 3v5.4c0 4.4-2.9 7.6-7 8.6-4.1-1-7-4.2-7-8.6V6l7-3z"/>
+            <path d="M8.7 12.1l2.3 2.3 4.3-4.6"/>
+          </svg>
+        </span>
+        <span class="brand-txt">
+          <strong>10초 점검</strong>
+          <span>Contract &amp; Move-in Checklist</span>
+        </span>
+      </div>
+      <div class="top-actions">
+        <span class="savechip" id="saveChip"><span class="dot" aria-hidden="true"></span>자동 저장</span>
+        <button type="button" class="btn btn-ghost" data-act="copy">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5.5 15.5V6A1.5 1.5 0 0 1 7 4.5h9"/></svg>
+          결과 복사
+        </button>
+        <button type="button" class="btn btn-light" data-act="print">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="7" rx="2"/><path d="M7 14h10v6H7z"/></svg>
+          A4 인쇄
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabbar" aria-label="점검 종류 선택">
+    <div class="tabbar-in" role="tablist">
+      <button type="button" class="tab is-on" role="tab" id="tab-rent" aria-controls="pane-rent" aria-selected="true" data-tab="rent">
+        <span class="tab-ico" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.2L12 4l8 7.2"/><path d="M6.2 10.2V20h11.6v-9.8"/><path d="M10 20v-5h4v5"/></svg>
+        </span>
+        <span class="tab-txt"><strong>원룸·전월세 계약</strong><small>서류·특약·입주 하자</small></span>
+        <span class="tab-prog" data-tabprog="rent">0/36</span>
+      </button>
+      <button type="button" class="tab" role="tab" id="tab-car" aria-controls="pane-car" aria-selected="false" data-tab="car" tabindex="-1">
+        <span class="tab-ico" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 13.4l1.9-5.2A2 2 0 0 1 7 6.9h10a2 2 0 0 1 1.9 1.3l1.9 5.2v4.1h-2.6v-1.9H5.8v1.9H3.2z"/><circle cx="7.4" cy="15" r="1.1"/><circle cx="16.6" cy="15" r="1.1"/></svg>
+        </span>
+        <span class="tab-txt"><strong>중고차 구매 현장</strong><small>서류·이력·시운전</small></span>
+        <span class="tab-prog" data-tabprog="car">0/40</span>
+      </button>
+    </div>
+  </nav>
+
+  <main class="layout">
+    <aside class="summary" id="summary" aria-label="점검 요약">
+      <div class="sum-body">
+        <div class="sum-head">
+          <div class="ring-wrap">
+            <svg class="ring" viewBox="0 0 100 100" aria-hidden="true">
+              <circle class="ring-bg" cx="50" cy="50" r="42"></circle>
+              <circle class="ring-fg" id="ringFg" cx="50" cy="50" r="42"></circle>
+            </svg>
+            <div class="ring-txt"><strong id="pctText">0%</strong><small>확인 완료</small></div>
+          </div>
+          <div class="sum-num">
+            <span class="k">확인한 항목</span>
+            <span class="v" id="doneBig">0<em>/ 36</em></span>
+            <span class="s" id="subStat">정상 0 · 주의 0</span>
+          </div>
+        </div>
+
+        <div class="sum-req">
+          <div class="sum-req-top"><span>필수(위험) 항목</span><b id="reqTxt">0 / 22</b></div>
+          <div class="bar" role="progressbar" aria-label="필수 항목 확인률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="reqBarWrap"><i id="reqBar"></i></div>
+        </div>
+
+        <div class="banner idle" id="banner">
+          <span class="b-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v4.5M12 16h.01"/></svg></span>
+          <div><strong id="bannerTitle">점검을 시작하세요</strong><small id="bannerSub">필수(위험) 항목부터 확인하면 위험이 줄어듭니다.</small></div>
+        </div>
+
+        <div class="wgroup">
+          <div class="wgroup-head"><h3>주의 표시</h3><span class="n zero" id="warnCount">0</span></div>
+          <div class="wlist" id="warnList"><p class="empty">주의 표시가 없습니다.</p></div>
+        </div>
+
+        <div class="wgroup">
+          <div class="wgroup-head"><h3>미확인 필수 항목</h3><span class="n zero" id="missCount">0</span></div>
+          <div class="wlist" id="missList"><p class="empty">미확인 필수 항목이 없습니다.</p></div>
+        </div>
+
+        <div class="legend">
+          <b>표시 안내</b>
+          <div class="li"><span class="lg ok"></span>정상 — 확인했고 문제 없음</div>
+          <div class="li"><span class="lg warn"></span>주의 — 이상 있음, 계약 전 확인 필요</div>
+          <div class="li"><span class="lg none"></span>미확인 — 아직 보지 못함</div>
+          <div style="margin-top:5px"><b>필수</b> = 계약 판단에 결정적인 위험 항목 · <b>권장</b> = 여유가 되면 확인</div>
+        </div>
+      </div>
+
+      <div class="sum-actions">
+        <button type="button" class="btn btn-brand" data-act="copy">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5.5 15.5V6A1.5 1.5 0 0 1 7 4.5h9"/></svg>
+          결과 복사
+        </button>
+        <button type="button" class="btn btn-line" data-act="print">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="7" rx="2"/><path d="M7 14h10v6H7z"/></svg>
+          A4 인쇄
+        </button>
+        <button type="button" class="btn btn-quiet full" data-act="reset">이 탭 초기화</button>
+      </div>
+    </aside>
+
+    <div class="panes">
+      <section class="pane" id="pane-rent" role="tabpanel" aria-labelledby="tab-rent">
+        <p class="pane-lead"><b>계약 전 → 계약서 → 입주 현장 → 입주 후 7일</b> 순서로 확인하세요. 확인한 항목은 이 브라우저에 자동 저장됩니다.</p>
+        <section class="card info-card">
+          <div class="card-head">
+            <span class="step" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5L12 4l8 3.5v9L12 20l-8-3.5z"/><path d="M4 7.5L12 11l8-3.5M12 11v9"/></svg>
+            </span>
+            <h2>대상 정보</h2>
+            <span class="opt">인쇄·복사 시 함께 출력</span>
+          </div>
+          <div class="info-grid" id="info-rent"></div>
+        </section>
+        <div class="sections" id="sec-rent"></div>
+        <section class="card memo-card">
+          <div class="memo-head">
+            <h2>메모</h2>
+            <span>특약·현장 기록 · 인쇄에 포함</span>
+          </div>
+          <textarea class="memo-input" id="memo-rent" data-memo="rent" placeholder="예) 보일러 교체 약속, 잔금일 당일 전입신고 가능 확인, 관리비에 인터넷 포함 등"></textarea>
+        </section>
+      </section>
+
+      <section class="pane" id="pane-car" role="tabpanel" aria-labelledby="tab-car" hidden>
+        <p class="pane-lead"><b>서류·이력 → 외관·하부 → 실내 → 시운전 → 잔금·인수</b> 순서로 확인하세요. 시운전은 안전한 조건에서만 하세요.</p>
+        <section class="card info-card">
+          <div class="card-head">
+            <span class="step" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5L12 4l8 3.5v9L12 20l-8-3.5z"/><path d="M4 7.5L12 11l8-3.5M12 11v9"/></svg>
+            </span>
+            <h2>차량 정보</h2>
+            <span class="opt">인쇄·복사 시 함께 출력</span>
+          </div>
+          <div class="info-grid" id="info-car"></div>
+        </section>
+        <div class="sections" id="sec-car"></div>
+        <section class="card memo-card">
+          <div class="memo-head">
+            <h2>메모</h2>
+            <span>시운전·정비 기록 · 인쇄에 포함</span>
+          </div>
+          <textarea class="memo-input" id="memo-car" data-memo="car" placeholder="예) 2번 기어 변속 충격 있음, 타이어 2021년산 4짝, 성능보증보험 6개월 조건 확인 등"></textarea>
+        </section>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="foot-in">
+      <span><strong>본 체크리스트는 일반 정보 참고용이며 법률·부동산·정비 전문가의 공식 진단이나 보증을 대신하지 않습니다.</strong></span>
+      <span>모든 입력은 이 브라우저에만 저장되며 서버로 전송되지 않습니다. 외부 연결·추적 없이 오프라인에서도 동작합니다.</span>
+      <span class="meta">10초 점검 · 단일 HTML 유틸리티</span>
+    </div>
+  </footer>
+</div>
+
+<div id="printRoot" aria-hidden="true"></div>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalDesc">
+    <h2 id="modalTitle">이 탭을 초기화할까요?</h2>
+    <p id="modalDesc">현재 탭의 체크 상태·주의 표시·메모·대상 정보가 모두 지워지고, 브라우저에 저장된 내용도 함께 삭제됩니다. 다른 탭은 그대로 남습니다.</p>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-line" data-act="reset-cancel" id="modalCancel">취소</button>
+      <button type="button" class="btn btn-brand" data-act="reset-confirm" id="modalConfirm" style="background:#A82C22;border-color:#A82C22">초기화</button>
+    </div>
+  </div>
+</div>
+
+<textarea id="copyBuffer" class="copy-buffer" aria-hidden="true" tabindex="-1" readonly></textarea>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---------------------------------------------------------- 데이터 */
+  var DATA = {
+    rent: {
+      id: 'rent',
+      tabName: '원룸·전월세 계약',
+      printTitle: '원룸·전월세 계약 10초 점검표',
+      short: '전월세',
+      infoFields: [
+        {key:'addr', label:'매물 주소', ph:'예) ○○시 ○○구 ○○로 12, 302호', span2:true},
+        {key:'deal', label:'거래 유형', type:'select', options:['전세','반전세','월세','기타']},
+        {key:'date', label:'계약·잔금 예정일', type:'date'},
+        {key:'check', label:'점검일', type:'date'}
+      ],
+      sections: [
+        {id:'r1', title:'계약 전 · 권리관계 확인', sub:'등기부·건축물대장·보증보험으로 보증금을 돌려받을 수 있는지 먼저 봅니다.', items:[
+          {id:'r1-1', level:'req', t:'등기부등본 갑구 확인', h:'소유자 변동, 압류·가압류·경매개시결정·가처분이 있는지 봅니다.'},
+          {id:'r1-2', level:'req', t:'등기부등본 을구 확인 — 근저당·채권최고액', h:'채권최고액과 선순위 임차보증금을 합쳐 시세 대비 얼마인지 계산합니다.'},
+          {id:'r1-3', level:'req', t:'건축물대장 열람 — 위반건축물·용도', h:'용도가 주택인지, 불법 증축·무허가 면적이 표시되어 있는지 확인합니다.'},
+          {id:'r1-4', level:'req', t:'등기부 소유자와 계약 상대방 일치', h:'신분증과 등기부의 이름을 대조합니다. 대리인 계약이면 위임장·인감증명서를 받습니다.'},
+          {id:'r1-5', level:'req', t:'신탁 등기 여부 확인', h:'신탁원부가 있으면 수탁자(신탁회사) 동의 없이 계약금·보증금을 보내면 안 됩니다.'},
+          {id:'r1-6', level:'opt', t:'임대인 국세·지방세 완납증명서 요청', h:'세금 체납은 보증금 반환 위험의 신호입니다.'},
+          {id:'r1-7', level:'req', t:'전세보증금반환보증 가입 가능 여부 사전 확인', h:'HUG·HF 등 보증기관의 가입 조건(주택 가격·선순위 채권)과 보증료를 확인합니다.'},
+          {id:'r1-8', level:'opt', t:'공인중개사 등록 확인·중개대상물 확인설명서 교부', h:'중개업 등록번호와 보증보험 가입 여부, 설명서 사본을 보관합니다.'},
+          {id:'r1-9', level:'req', t:'보증금 대비 담보 비율 계산', h:'(근저당 채권최고액 + 선순위 보증금) ÷ 시세. 70%를 넘으면 경매 시 보증금 회수 위험이 큽니다.'},
+          {id:'r1-10', level:'opt', t:'전입세대 열람으로 선순위 임차인 확인', h:'주민센터에서 열람해 다른 임차인의 보증금 규모를 가늠합니다.'}
+        ]},
+        {id:'r2', title:'계약서 · 특약', sub:'구두 약속은 효력이 약합니다. 서면 특약으로 남기세요.', items:[
+          {id:'r2-1', level:'req', t:'계약금·잔금 계좌 명의가 임대인 본인인지 확인', h:'제3자·법인 계좌를 요구하면 사유를 서면으로 받고 특약에 남깁니다.'},
+          {id:'r2-2', level:'req', t:'보증보험 거절 시 계약 해제·보증금 반환 특약', h:'가입이 안 될 때 계약금을 돌려받는 조건과 기한을 정합니다.'},
+          {id:'r2-3', level:'req', t:'확정일자·전입신고 가능일 명시', h:'잔금일 당일 입주와 전입신고가 가능한지, 임대인이 막는 조항은 없는지 확인합니다.'},
+          {id:'r2-4', level:'opt', t:'수리·원상복구 기준 명시', h:'도배·장판·수전·보일러 교체와 퇴거 시 원상복구 범위를 정합니다.'},
+          {id:'r2-5', level:'opt', t:'관리비·공과금 포함 항목과 정산 기준', h:'인터넷·TV·수도·가스·청소비 포함 여부와 계량기 기준을 확인합니다.'},
+          {id:'r2-6', level:'opt', t:'반려동물·전대·인테리어 변경 조항', h:'구두 허락은 분쟁 시 증거가 되기 어렵습니다.'},
+          {id:'r2-7', level:'req', t:'구두 약속·옵션·수리 약속을 특약에 모두 기재', h:'통화·문자로 한 약속도 계약서에 남깁니다.'},
+          {id:'r2-8', level:'opt', t:'계약서 사본·등기부등본·영수증 보관', h:'계약금 영수증과 계약서 사본을 사진으로도 남깁니다.'}
+        ]},
+        {id:'r3', title:'입주 현장 · 설비·하자', sub:'입주 전 상태를 사진과 영상으로 남겨 퇴거 분쟁을 막습니다.', items:[
+          {id:'r3-1', level:'req', t:'수압·온수 확인 (주방·욕실 동시 사용)', h:'샤워기와 세면대를 함께 틀어 수압과 온도 변화를 봅니다.'},
+          {id:'r3-2', level:'req', t:'배수·역류·하수 냄새', h:'세면대·싱크·변기·바닥 배수구에 물을 흘려보내고 역류를 확인합니다.'},
+          {id:'r3-3', level:'req', t:'결로·곰팡이', h:'창틀·벽지 모서리·붙박이장 뒤·욕실 천장을 봅니다.'},
+          {id:'r3-4', level:'req', t:'옵션 가전 작동 확인', h:'에어컨·냉장고·세탁기·인덕션·후드를 직접 켜 보고 리모컨·설명서를 받습니다.'},
+          {id:'r3-5', level:'req', t:'전기·가스 계량기 번호와 검침값 사진', h:'입주일 기준으로 요금 분쟁을 막습니다.'},
+          {id:'r3-6', level:'req', t:'누수 흔적', h:'천장·벽 얼룩, 실리콘 들뜸, 마루 휨을 확인합니다.'},
+          {id:'r3-7', level:'req', t:'보일러·온수기 작동과 가스 누출', h:'난방 모드 전환과 가스 경보기 상태를 확인합니다.'},
+          {id:'r3-8', level:'opt', t:'도어락·창문 잠금·방충망', h:'비밀번호 변경 방법과 창 잠금장치 파손 여부를 확인합니다.'},
+          {id:'r3-9', level:'opt', t:'콘센트·차단기·누전차단기', h:'모든 콘센트에 간단한 기기를 꽂아 통전을 확인합니다.'},
+          {id:'r3-10', level:'req', t:'기존 하자 사진·영상 촬영', h:'벽·바닥·문·창·가전을 입주 전 상태로 모두 기록합니다. 날짜가 남게 찍습니다.'},
+          {id:'r3-11', level:'opt', t:'소음·층간·외부 환경', h:'낮과 밤, 창을 열고 닫고 각각 확인합니다. 공사·유흥시설 여부도 봅니다.'},
+          {id:'r3-12', level:'opt', t:'채광·환기·습도', h:'반지하·북향은 곰팡이 위험이 커서 특히 확인합니다.'}
+        ]},
+        {id:'r4', title:'입주 후 7일 안에', sub:'전입신고·확정일자는 잔금일 당일에 하는 것이 안전합니다.', items:[
+          {id:'r4-1', level:'req', t:'전입신고와 확정일자 받기', h:'주민센터 또는 정부24에서 처리합니다. 잔금일 당일이 안전합니다.'},
+          {id:'r4-2', level:'opt', t:'임대차 신고 대상 여부 확인', h:'대상이면 계약 후 30일 이내에 신고합니다.'},
+          {id:'r4-3', level:'req', t:'하자 보수 요청은 문자·사진으로 남기기', h:'구두 요청은 증거가 남지 않습니다. 요청 일시와 답변을 보관합니다.'},
+          {id:'r4-4', level:'opt', t:'관리실 입주 신고·주차 등록', h:'인터넷·수도 명의 변경도 함께 처리합니다.'},
+          {id:'r4-5', level:'opt', t:'보증금 반환 계좌·연락처 재확인', h:'계약서에 적힌 계좌와 실제 반환 계좌가 같은지 확인합니다.'},
+          {id:'r4-6', level:'opt', t:'화재보험·보증보험 가입 완료', h:'가입했다면 증권을 보관하고 보장 기간을 확인합니다.'}
+        ]}
+      ]
+    },
+    car: {
+      id: 'car',
+      tabName: '중고차 구매 현장',
+      printTitle: '중고차 구매 현장 10초 점검표',
+      short: '중고차',
+      infoFields: [
+        {key:'carno', label:'차량번호', ph:'예) 12가 3456'},
+        {key:'model', label:'차종·연식', ph:'예) 아반떼 CN7, 2021년'},
+        {key:'mileage', label:'주행거리', ph:'예) 48,200km'},
+        {key:'check', label:'점검일', type:'date'}
+      ],
+      sections: [
+        {id:'c1', title:'서류 · 이력 조회', sub:'등록원부와 카히스토리로 압류·침수·사고 이력을 먼저 확인합니다.', items:[
+          {id:'c1-1', level:'req', t:'자동차등록원부(갑·을) 확인', h:'소유자, 압류·저당, 번호 변경 이력을 봅니다.'},
+          {id:'c1-2', level:'req', t:'압류·저당 말소 확인', h:'잔금 직전에 등록원부를 다시 발급해 말소 여부를 확인합니다.'},
+          {id:'c1-3', level:'req', t:'성능·상태점검기록부 교부·열람', h:'사업자 매매 시 교부 의무입니다. 점검일·점검자·사고 이력을 봅니다.'},
+          {id:'c1-4', level:'req', t:'보험개발원 카히스토리 조회', h:'침수·전손·도난·렌트/영업용 이력과 보험금 지급 기록을 확인합니다.'},
+          {id:'c1-5', level:'req', t:'자동차세·과태료·범칙금 미납 확인', h:'미납이 있으면 이전등록이 막힐 수 있습니다.'},
+          {id:'c1-6', level:'req', t:'주행거리 이력과 계기판 일치', h:'카히스토리·정비이력의 거리와 계기판을 비교합니다.'},
+          {id:'c1-7', level:'opt', t:'매매업자 등록·사업자 정보 확인', h:'상호·등록번호·연락처와 계약서 도장을 확인합니다.'},
+          {id:'c1-8', level:'req', t:'자동차매매계약서 특약 기재', h:'사고·침수·주행거리 사실과 하자 발생 시 해제·감액 조건을 적습니다.'}
+        ]},
+        {id:'c2', title:'외관 · 하부 · 엔진룸', sub:'재도장·판금·누유·침수 흔적을 눈과 손으로 확인합니다.', items:[
+          {id:'c2-1', level:'req', t:'패널 단차·용접·판금 흔적', h:'도어·펜더·트렁크·본네트의 틈새와 용접 자국을 봅니다.'},
+          {id:'c2-2', level:'req', t:'재도장 흔적', h:'햇빛 반사로 도장 결을 확인합니다. 도장 두께 측정기가 있으면 활용합니다.'},
+          {id:'c2-3', level:'req', t:'하부 프레임 변형·부식', h:'차량을 들어올린 상태에서 하부를 직접 확인합니다.'},
+          {id:'c2-4', level:'req', t:'엔진오일 상태·누유', h:'오일 색(검정·우윳빛)과 엔진 아래·오일팬 주변을 봅니다.'},
+          {id:'c2-5', level:'req', t:'냉각수 색·량·누유', h:'녹물색·부유물과 라디에이터 주변 누유를 확인합니다.'},
+          {id:'c2-6', level:'req', t:'안전벨트 끝부분·시트 아래 흙·물 자국', h:'침수차 판별의 핵심입니다. 벨트를 끝까지 당겨 봅니다.'},
+          {id:'c2-7', level:'req', t:'퓨즈박스·커넥터 녹·흙', h:'실내 퓨즈박스와 배선 커넥터에 물·녹 흔적이 있는지 봅니다.'},
+          {id:'c2-8', level:'req', t:'타이어 마모·편마모·생산연도', h:'DOT 뒤 4자리(주차)를 확인하고 4짝 교체 비용을 계산합니다.'},
+          {id:'c2-9', level:'opt', t:'유리 생산연도·금·수리 흔적', h:'유리 모서리 숫자와 차량 연식을 비교합니다.'},
+          {id:'c2-10', level:'opt', t:'등화류·와이퍼·경음기 작동', h:'전조등·방향지시등·비상등·후진등을 모두 켜 봅니다.'}
+        ]},
+        {id:'c3', title:'실내 · 전자장치', sub:'냉간 시동과 경고등, 옵션 작동을 하나씩 확인합니다.', items:[
+          {id:'c3-1', level:'req', t:'냉간 시동 상태', h:'2시간 이상 식힌 뒤 시동을 걸어 흰 연기·이상 소음·진동을 봅니다.'},
+          {id:'c3-2', level:'req', t:'변속 충격·지연', h:'P→R→D 변속 시 충격과 주행 중 변속 지연을 확인합니다.'},
+          {id:'c3-3', level:'req', t:'공회전 소음·진동·배기가스 색', h:'파란 연기(오일 연소)·흰 연기·검은 연기를 구분해 봅니다.'},
+          {id:'c3-4', level:'req', t:'계기판 경고등 점등 여부', h:'시동 전 모든 등이 켜졌다가 꺼지는지(에어백·ABS·엔진) 확인합니다.'},
+          {id:'c3-5', level:'opt', t:'에어컨·히터·열선·김서림 방지', h:'냉방 온도, 히터 풍량, 열선시트·열선유리를 확인합니다.'},
+          {id:'c3-6', level:'opt', t:'후방카메라·주차센서·내비·블루투스', h:'화면·소리·연결 상태를 직접 확인합니다.'},
+          {id:'c3-7', level:'opt', t:'실내 냄새·곰팡이·담배 흔적', h:'시트·천장·트렁크 매트까지 봅니다.'},
+          {id:'c3-8', level:'opt', t:'실내 버튼·수납·시트 작동', h:'파워윈도·선루프·시트 조절을 모두 작동해 봅니다.'},
+          {id:'c3-9', level:'opt', t:'OBD 진단기 스캔 (가능하면)', h:'저장된 고장 코드를 확인합니다. 매매업자에게 요청해도 됩니다.'}
+        ]},
+        {id:'c4', title:'시운전', sub:'안전한 조건에서 10분 이상, 직진·제동·변속을 확인합니다.', items:[
+          {id:'c4-1', level:'req', t:'직진 쏠림·핸들 떨림', h:'평탄한 직선에서 안전한 조건일 때 확인합니다.'},
+          {id:'c4-2', level:'req', t:'브레이크 밟은 느낌·소음·ABS', h:'밀림·울컥거림·금속 소리를 확인합니다.'},
+          {id:'c4-3', level:'opt', t:'요철·과속방지턱에서 하체 소음', h:'덜컹·삐걱 소리와 승차감을 봅니다.'},
+          {id:'c4-4', level:'opt', t:'가속·변속 (가능한 안전한 조건)', h:'60~80km 구간에서 변속 충격과 가속 불량을 확인합니다.'},
+          {id:'c4-5', level:'opt', t:'후진·주차 시 기어·브레이크', h:'후진 기어 진입과 주차 브레이크를 확인합니다.'},
+          {id:'c4-6', level:'req', t:'시운전 중 경고등·이상음 재확인', h:'주행 후 계기판과 냄새·소리를 다시 점검합니다.'}
+        ]},
+        {id:'c5', title:'잔금 · 인수', sub:'잔금 직전 등록원부를 다시 확인하고 보험·이전등록을 챙깁니다.', items:[
+          {id:'c5-1', level:'req', t:'잔금 직전 압류·저당 말소 재확인', h:'등록원부를 새로 발급해 확인합니다. 말소 전 잔금은 위험합니다.'},
+          {id:'c5-2', level:'req', t:'자동차보험 가입·승계', h:'인수 당일부터 운행할 수 있도록 보험을 준비합니다.'},
+          {id:'c5-3', level:'req', t:'이전등록 접수 (15일 이내)', h:'매수자 명의로 접수합니다. 지연하면 과태료가 붙습니다.'},
+          {id:'c5-4', level:'req', t:'성능보증보험 가입·보장 범위', h:'엔진·변속기 보장 기간·한도와 자기부담금을 확인합니다.'},
+          {id:'c5-5', level:'opt', t:'키·스페어키·매뉴얼·정비이력 인수', h:'키 개수, 서비스북, 정비 기록을 받습니다.'},
+          {id:'c5-6', level:'req', t:'계약금 반환 조건 문서화', h:'성능점검 불량·서류 문제 시 반환 조건을 계약서에 적습니다.'},
+          {id:'c5-7', level:'opt', t:'등록증·계약서·영수증 수령', h:'매매 사실을 증빙할 서류를 모두 받습니다.'}
+        ]}
+      ]
+    }
+  };
+
+  /* ---------------------------------------------------------- 유틸 */
+  var KEY = 'contract-checklist:v1';
+  var $ = function(s, r){ return (r||document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+  var CIRC = 264;
+
+  function esc(s){
+    return String(s == null ? '' : s)
+      .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+      .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  }
+  function todayISO(){
+    var d = new Date(), p = function(n){ return (n<10?'0':'') + n; };
+    return d.getFullYear() + '-' + p(d.getMonth()+1) + '-' + p(d.getDate());
+  }
+  function prettyDate(iso){
+    if(!iso) return '';
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+    return m ? (m[1] + '. ' + m[2] + '. ' + m[3] + '.') : iso;
+  }
+  function blankTab(){ return { info:{}, states:{}, memo:'' }; }
+
+  /* ---------------------------------------------------------- 상태 */
+  function loadState(){
+    var base = { v:1, tab:'rent', rent:blankTab(), car:blankTab() };
+    var raw = null;
+    try { raw = localStorage.getItem(KEY); } catch(e){ return base; }
+    if(!raw) return base;
+    var o;
+    try { o = JSON.parse(raw); } catch(e){ return base; }
+    if(!o || typeof o !== 'object') return base;
+    var out = { v:1, tab: o.tab === 'car' ? 'car' : 'rent', rent:blankTab(), car:blankTab() };
+    ['rent','car'].forEach(function(k){
+      var t = o[k] || {};
+      if(t.info && typeof t.info === 'object'){
+        Object.keys(t.info).forEach(function(key){
+          if(typeof t.info[key] === 'string') out[k].info[key] = t.info[key];
+        });
+      }
+      if(t.states && typeof t.states === 'object'){
+        Object.keys(t.states).forEach(function(id){
+          var v = t.states[id];
+          if(v === 1 || v === 2 || v === 0) out[k].states[id] = v;
+        });
+      }
+      if(typeof t.memo === 'string') out[k].memo = t.memo;
+    });
+    return out;
+  }
+
+  var S = loadState();
+
+  function defaultInfo(f){
+    return f.type === 'date' && f.key === 'check' ? todayISO() : '';
+  }
+
+  var saveTimer = null;
+  function save(immediate){
+    if(saveTimer){ clearTimeout(saveTimer); saveTimer = null; }
+    var doSave = function(){
+      try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){}
+      var chip = $('#saveChip');
+      if(chip){
+        chip.classList.add('is-busy');
+        chip.lastChild.nodeValue = ' 저장됨';
+        setTimeout(function(){ chip.classList.remove('is-busy'); chip.lastChild.nodeValue = ' 자동 저장'; }, 1400);
+      }
+    };
+    if(immediate) doSave(); else saveTimer = setTimeout(doSave, 280);
+  }
+
+  /* ---------------------------------------------------------- 렌더 */
+  function infoHTML(tab){
+    var d = DATA[tab];
+    return d.infoFields.map(function(f){
+      var id = 'in-' + tab + '-' + f.key;
+      var val = S[tab].info[f.key];
+      if(val === undefined || val === null){
+        val = defaultInfo(f);
+        if(val) S[tab].info[f.key] = val;
+      }
+      var field;
+      if(f.type === 'select'){
+        field = '<select id="' + id + '" data-info="' + tab + ':' + f.key + '">' +
+          ['<option value="">선택 안 함</option>'].concat(f.options.map(function(o){
+            return '<option value="' + esc(o) + '"' + (o === val ? ' selected' : '') + '>' + esc(o) + '</option>';
+          })).join('') + '</select>';
+      } else if(f.type === 'date'){
+        field = '<input id="' + id + '" type="text" inputmode="numeric" maxlength="10" data-info="' + tab + ':' + f.key +
+          '" data-date="1" value="' + esc(val) + '" placeholder="YYYY-MM-DD" autocomplete="off">';
+      } else {
+        field = '<input id="' + id + '" type="' + (f.type || 'text') + '" data-info="' + tab + ':' + f.key +
+          '" value="' + esc(val) + '" placeholder="' + esc(f.ph || '') + '" autocomplete="off">';
+      }
+      return '<div class="field' + (f.span2 ? ' span2' : '') + '"><label class="flabel" for="' + id + '">' +
+        esc(f.label) + '</label>' + field + '</div>';
+    }).join('');
+  }
+
+  function itemHTML(it){
+    return '<div class="item" data-id="' + it.id + '" data-level="' + it.level + '">' +
+      '<label class="cbx" for="chk-' + it.id + '"><input type="checkbox" id="chk-' + it.id + '" data-check="' + it.id + '" aria-label="' + esc(it.t) + ' 확인">' +
+        '<span class="box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.6l4.4 4.4L19 7.4"/></svg></span>' +
+      '</label>' +
+      '<label class="itxt" for="chk-' + it.id + '"><span class="ititle">' +
+        '<span class="badge ' + (it.level === 'req' ? 'req' : 'opt') + '">' + (it.level === 'req' ? '필수' : '권장') + '</span>' + esc(it.t) + '</span>' +
+        '<span class="ihint">' + esc(it.h) + '</span></label>' +
+      '<button type="button" class="wbtn" data-warn="' + it.id + '" aria-pressed="false" aria-label="' + esc(it.t) + ' 이상 있음·주의로 표시">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5L21 19.5H3z"/><path d="M12 10v4M12 17h.01"/></svg><span>주의</span></button>' +
+    '</div>';
+  }
+
+  function sectionsHTML(tab){
+    return DATA[tab].sections.map(function(sec, si){
+      return '<section class="card sec" data-sec="' + sec.id + '">' +
+        '<header class="sec-head">' +
+          '<span class="sec-no" aria-hidden="true">' + (si < 9 ? '0' : '') + (si+1) + '</span>' +
+          '<div class="sec-tt"><h2>' + esc(sec.title) + '</h2><p>' + esc(sec.sub) + '</p></div>' +
+          '<span class="sec-count" data-seccount="' + sec.id + '">0/' + sec.items.length + '</span>' +
+        '</header>' +
+        '<div class="items">' + sec.items.map(itemHTML).join('') + '</div>' +
+      '</section>';
+    }).join('');
+  }
+
+  function build(){
+    ['rent','car'].forEach(function(tab){
+      $('#info-' + tab).innerHTML = infoHTML(tab);
+      $('#sec-' + tab).innerHTML = sectionsHTML(tab);
+      var memo = $('#memo-' + tab);
+      memo.value = S[tab].memo || '';
+    });
+  }
+
+  function statsFor(tab){
+    var st = { total:0, done:0, ok:0, warn:0, req:0, reqDone:0, flagged:[], missing:[], pct:0 };
+    DATA[tab].sections.forEach(function(sec){
+      sec.items.forEach(function(it){
+        var s = S[tab].states[it.id] || 0;
+        st.total++;
+        if(it.level === 'req'){ st.req++; if(s !== 0) st.reqDone++; }
+        if(s === 1) st.ok++;
+        else if(s === 2) st.warn++;
+        if(s !== 0) st.done++;
+        if(s === 2) st.flagged.push({ id:it.id, t:it.t, sec:sec.title });
+        if(s === 0 && it.level === 'req') st.missing.push({ id:it.id, t:it.t, sec:sec.title });
+      });
+    });
+    st.pct = st.total ? Math.round(st.done / st.total * 100) : 0;
+    return st;
+  }
+
+  function paintItems(tab){
+    DATA[tab].sections.forEach(function(sec){
+      var done = 0;
+      sec.items.forEach(function(it){
+        var s = S[tab].states[it.id] || 0;
+        var row = document.querySelector('.item[data-id="' + it.id + '"]');
+        if(!row) return;
+        var chk = row.querySelector('input[type="checkbox"]');
+        var btn = row.querySelector('.wbtn');
+        row.classList.toggle('is-ok', s === 1);
+        row.classList.toggle('is-warn', s === 2);
+        if(chk.checked !== (s !== 0)) chk.checked = (s !== 0);
+        btn.setAttribute('aria-pressed', s === 2 ? 'true' : 'false');
+        if(s !== 0) done++;
+      });
+      var c = document.querySelector('[data-seccount="' + sec.id + '"]');
+      if(c){
+        c.textContent = done + '/' + sec.items.length;
+        c.classList.toggle('is-full', done === sec.items.length);
+      }
+    });
+  }
+
+  function warnLink(w, kind){
+    return '<button type="button" class="wlink ' + kind + '" data-jump="' + w.id + '">' +
+      '<span class="wdot" aria-hidden="true"></span>' +
+      '<span class="wtxt">' + esc(w.t) + '</span>' +
+      '<span class="wsec">' + esc(w.sec) + '</span>' +
+    '</button>';
+  }
+
+  function shortSec(s){
+    return String(s || '').replace(/\s*·.*$/, '');
+  }
+
+  function renderSummary(){
+    var tab = S.tab, st = statsFor(tab);
+    $('#pctText').textContent = st.pct + '%';
+    $('#ringFg').style.strokeDashoffset = String(CIRC * (1 - st.pct / 100));
+    $('#doneBig').innerHTML = st.done + '<em> / ' + st.total + '</em>';
+    $('#subStat').textContent = '정상 ' + st.ok + ' · 주의 ' + st.warn;
+
+    var reqPct = st.req ? Math.round(st.reqDone / st.req * 100) : 0;
+    $('#reqTxt').textContent = st.reqDone + ' / ' + st.req;
+    $('#reqBar').style.width = reqPct + '%';
+    var wrap = $('#reqBarWrap');
+    if(wrap) wrap.setAttribute('aria-valuenow', String(reqPct));
+
+    var cls = 'idle', title = '점검을 시작하세요', sub = '필수(위험) 항목부터 확인하면 위험이 줄어듭니다.';
+    if(st.done > 0 && st.warn > 0){
+      cls = 'danger'; title = '주의 표시 ' + st.warn + '건';
+      sub = '표시한 항목을 계약·잔금 전에 반드시 확인하세요.';
+    } else if(st.done > 0 && st.missing.length > 0){
+      cls = 'warn'; title = '필수 항목 ' + st.missing.length + '개 미확인';
+      sub = '아직 보지 않은 필수(위험) 항목이 남아 있습니다.';
+    } else if(st.done > 0){
+      cls = 'ok'; title = '필수 항목을 모두 확인했습니다';
+      sub = '남은 권장 항목까지 보면 더 안전합니다.';
+    }
+    var banner = $('#banner');
+    banner.className = 'banner ' + cls;
+    $('#bannerTitle').textContent = title;
+    $('#bannerSub').textContent = sub;
+
+    var wc = $('#warnCount'), mc = $('#missCount');
+    wc.textContent = String(st.warn);
+    wc.className = 'n ' + (st.warn ? 'danger' : 'zero');
+    mc.textContent = String(st.missing.length);
+    mc.className = 'n ' + (st.missing.length ? 'warn' : 'zero');
+
+    $('#warnList').innerHTML = st.flagged.length
+      ? st.flagged.map(function(w){ return warnLink(w, 'danger'); }).join('')
+      : '<p class="empty">주의 표시가 없습니다.</p>';
+    $('#missList').innerHTML = st.missing.length
+      ? st.missing.map(function(w){ return warnLink(w, 'warn'); }).join('')
+      : '<p class="empty">미확인 필수 항목이 없습니다.</p>';
+
+    ['#warnList','#missList'].forEach(function(sel){
+      var el = $(sel);
+      if(el) el.classList.toggle('is-scroll', el.scrollHeight > el.clientHeight + 2);
+    });
+
+    ['rent','car'].forEach(function(t){
+      var s2 = statsFor(t);
+      var chip = document.querySelector('[data-tabprog="' + t + '"]');
+      if(chip) chip.textContent = s2.done + '/' + s2.total;
+    });
+  }
+
+  function infoValue(tab, key){
+    var v = (S[tab].info[key] || '').trim();
+    if(key === 'date' || key === 'check') return v ? prettyDate(v) : '—';
+    return v || '—';
+  }
+
+  function renderPrint(){
+    var tab = S.tab, d = DATA[tab], st = statsFor(tab);
+    var root = $('#printRoot');
+    var infoHTMLp = d.infoFields.map(function(f){
+      return '<div class="pr-i"><span>' + esc(f.label) + '</span><strong>' + esc(infoValue(tab, f.key)) + '</strong></div>';
+    }).join('');
+
+    var secsHTML = d.sections.map(function(sec){
+      var rows = sec.items.map(function(it){
+        var s = S[tab].states[it.id] || 0;
+        var stCls = s === 1 ? 's-ok' : (s === 2 ? 's-warn' : 's-none');
+        var stTxt = s === 1 ? '정상' : (s === 2 ? '주의' : '미확인');
+        return '<tr><td><div class="pr-item-t">' + esc(it.t) +
+          (it.level === 'req' ? '<span class="pr-lv">필수</span>' : '') +
+          '</div><div class="pr-h">' + esc(it.h) + '</div></td>' +
+          '<td class="pr-s ' + stCls + '">' + stTxt + '</td></tr>';
+      }).join('');
+      return '<section class="pr-sec"><h2>' + esc(sec.title) + '</h2>' +
+        '<p class="pr-sub">' + esc(sec.sub) + '</p>' +
+        '<table class="pr-tbl">' + rows + '</table></section>';
+    }).join('');
+
+    var warnHTML = st.flagged.length
+      ? '<ul>' + st.flagged.map(function(w){ return '<li>' + esc(w.t) + ' <span style="color:#5E6C65">— ' + esc(w.sec) + '</span></li>'; }).join('') + '</ul>'
+      : '<p class="none">없음</p>';
+    var missHTML = st.missing.length
+      ? '<ul>' + st.missing.map(function(w){ return '<li>' + esc(w.t) + ' <span style="color:#5E6C65">— ' + esc(w.sec) + '</span></li>'; }).join('') + '</ul>'
+      : '<p class="none">없음</p>';
+
+    var memo = (S[tab].memo || '').trim();
+
+    root.innerHTML =
+      '<div class="pr-top">' +
+        '<div class="pr-brandline"><b>10초 점검</b><span>계약·입주 체크리스트</span></div>' +
+        '<h1 class="pr-title">' + esc(d.printTitle) + '</h1>' +
+        '<div class="pr-meta"><span>점검 종류: ' + esc(d.tabName) + '</span></div>' +
+        '<div class="pr-info">' + infoHTMLp + '</div>' +
+        '<div class="pr-stats"><b>확인 완료 ' + st.done + '/' + st.total + ' (' + st.pct + '%)</b> · 정상 ' + st.ok + ' · 주의 ' + st.warn +
+          ' · 필수 항목 ' + st.reqDone + '/' + st.req + ' 확인' + (st.missing.length ? ' (미확인 ' + st.missing.length + ')' : '') + '</div>' +
+      '</div>' +
+      secsHTML +
+      '<div class="pr-warns"><h2>요약 — 확인이 필요한 항목</h2>' +
+        '<h3>주의 표시 ' + st.warn + '건</h3>' + warnHTML +
+        '<h3 class="amber">미확인 필수 항목 ' + st.missing.length + '건</h3>' + missHTML +
+      '</div>' +
+      '<div class="pr-block"><h2>메모</h2><div class="pr-memo">' + (memo ? esc(memo) : '<span style="color:#7E8A84">기록 없음</span>') + '</div></div>' +
+      '<div class="pr-sign"><div>점검자 서명 <span></span></div><div>확인일 <span></span></div></div>' +
+      '<p class="pr-note">본 체크리스트는 일반 정보 참고용이며 법률·부동산·정비 전문가의 공식 진단이나 보증을 대신하지 않습니다. 항목별 판단은 계약·차량 상태와 전문가 의견을 함께 확인하세요.</p>';
+  }
+
+  function paint(){
+    paintItems(S.tab);
+    renderSummary();
+    renderPrint();
+  }
+
+  /* ---------------------------------------------------------- 탭 */
+  function setTab(tab){
+    if(tab !== 'rent' && tab !== 'car') tab = 'rent';
+    S.tab = tab;
+    $$('.tab').forEach(function(btn){
+      var on = btn.getAttribute('data-tab') === tab;
+      btn.classList.toggle('is-on', on);
+      btn.setAttribute('aria-selected', on ? 'true' : 'false');
+      btn.tabIndex = on ? 0 : -1;
+    });
+    $('#pane-rent').hidden = tab !== 'rent';
+    $('#pane-car').hidden = tab !== 'car';
+    paint();
+    save();
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+
+  /* ---------------------------------------------------------- 상태 조작 */
+  function onCheck(id, checked){
+    var t = S.tab;
+    S[t].states[id] = checked ? 1 : 0;
+    paint();
+    save();
+  }
+  function onWarn(id){
+    var t = S.tab;
+    var cur = S[t].states[id] || 0;
+    S[t].states[id] = cur === 2 ? 1 : 2;
+    paint();
+    save();
+  }
+
+  /* ---------------------------------------------------------- 복사 */
+  function buildSummaryText(){
+    var tab = S.tab, d = DATA[tab], st = statsFor(tab);
+    var L = [];
+    L.push('[' + d.printTitle + ']');
+    d.infoFields.forEach(function(f){
+      L.push(f.label + ': ' + infoValue(tab, f.key));
+    });
+    L.push('확인 완료: ' + st.done + '/' + st.total + ' (' + st.pct + '%) · 정상 ' + st.ok + ' · 주의 ' + st.warn);
+    L.push('필수 항목: ' + st.reqDone + '/' + st.req + ' 확인' + (st.missing.length ? ' · 미확인 ' + st.missing.length : ''));
+    L.push('');
+    L.push('■ 주의 표시 (' + st.warn + ')');
+    if(st.flagged.length){
+      st.flagged.forEach(function(w){ L.push('- ' + w.t + ' — ' + w.sec); });
+    } else {
+      L.push('- 없음');
+    }
+    L.push('');
+    L.push('■ 미확인 필수 항목 (' + st.missing.length + ')');
+    if(st.missing.length){
+      st.missing.forEach(function(w){ L.push('- ' + w.t + ' — ' + w.sec); });
+    } else {
+      L.push('- 없음');
+    }
+    L.push('');
+    L.push('■ 메모');
+    L.push((S[tab].memo || '').trim() || '- 없음');
+    L.push('');
+    L.push('※ 본 체크리스트는 일반 정보 참고용이며 법률·부동산·정비 전문가의 공식 진단이나 보증을 대신하지 않습니다.');
+    return L.join('\n');
+  }
+
+  function copySummary(){
+    var text = buildSummaryText();
+    var buf = $('#copyBuffer');
+    buf.value = text;
+    var done = function(ok){
+      toast(ok ? '점검 요약을 복사했습니다.' : '복사하지 못했습니다. 브라우저 권한을 확인해 주세요.');
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ fallback(); });
+    } else {
+      fallback();
+    }
+    function fallback(){
+      var ok = false;
+      try {
+        buf.focus();
+        buf.select();
+        buf.setSelectionRange(0, text.length);
+        ok = document.execCommand('copy');
+      } catch(e){ ok = false; }
+      done(ok);
+    }
+  }
+
+  /* ---------------------------------------------------------- 토스트·모달 */
+  var toastTimer = null;
+  function toast(msg){
+    var el = $('#toast');
+    el.textContent = msg;
+    el.classList.add('is-on');
+    if(toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.classList.remove('is-on'); }, 2400);
+  }
+
+  function openModal(){
+    var m = $('#modal');
+    m.hidden = false;
+    $('#modalCancel').focus();
+  }
+  function closeModal(){
+    $('#modal').hidden = true;
+  }
+  function resetTab(){
+    var tab = S.tab;
+    S[tab] = blankTab();
+    S[tab].info.check = todayISO();
+    $$('[data-info]').forEach(function(el){
+      var parts = el.getAttribute('data-info').split(':');
+      if(parts[0] !== tab) return;
+      el.value = S[tab].info[parts[1]] || '';
+    });
+    var memo = $('#memo-' + tab);
+    if(memo) memo.value = '';
+    closeModal();
+    paint();
+    save(true);
+    toast('이 탭을 초기화했습니다.');
+  }
+
+  /* ---------------------------------------------------------- 이벤트 */
+  document.addEventListener('change', function(e){
+    var t = e.target;
+    if(t && t.matches('input[type="checkbox"][data-check]')){
+      onCheck(t.getAttribute('data-check'), t.checked);
+    }
+  });
+
+  document.addEventListener('click', function(e){
+    var warnBtn = e.target.closest ? e.target.closest('[data-warn]') : null;
+    if(warnBtn){
+      onWarn(warnBtn.getAttribute('data-warn'));
+      return;
+    }
+    var jump = e.target.closest ? e.target.closest('[data-jump]') : null;
+    if(jump){
+      var id = jump.getAttribute('data-jump');
+      var row = document.querySelector('.item[data-id="' + id + '"]');
+      if(row){
+        row.scrollIntoView({ behavior:'smooth', block:'center' });
+        row.classList.remove('flash');
+        void row.offsetWidth;
+        row.classList.add('flash');
+        setTimeout(function(){ row.classList.remove('flash'); }, 1700);
+      }
+      return;
+    }
+    var tabBtn = e.target.closest ? e.target.closest('[data-tab]') : null;
+    if(tabBtn){
+      setTab(tabBtn.getAttribute('data-tab'));
+      return;
+    }
+    var act = e.target.closest ? e.target.closest('[data-act]') : null;
+    if(!act) return;
+    var a = act.getAttribute('data-act');
+    if(a === 'copy'){ copySummary(); }
+    else if(a === 'print'){ window.print(); }
+    else if(a === 'reset'){ openModal(); }
+    else if(a === 'reset-cancel'){ closeModal(); }
+    else if(a === 'reset-confirm'){ resetTab(); }
+  });
+
+  document.addEventListener('input', function(e){
+    var t = e.target;
+    if(t.matches('[data-info]')){
+      var parts = t.getAttribute('data-info').split(':');
+      if(t.hasAttribute('data-date')){
+        var digits = t.value.replace(/\D/g, '').slice(0, 8);
+        var masked = digits.length > 6 ? digits.slice(0,4) + '-' + digits.slice(4,6) + '-' + digits.slice(6)
+          : digits.length > 4 ? digits.slice(0,4) + '-' + digits.slice(4)
+          : digits;
+        if(t.value !== masked){ t.value = masked; }
+      }
+      S[parts[0]].info[parts[1]] = t.value;
+      save();
+      renderPrint();
+    } else if(t.matches('[data-memo]')){
+      var tab = t.getAttribute('data-memo');
+      S[tab].memo = t.value;
+      save();
+      renderPrint();
+    }
+  });
+
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && !$('#modal').hidden){ closeModal(); }
+    var tabBtn = e.target.closest ? e.target.closest('[data-tab]') : null;
+    if(tabBtn && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')){
+      e.preventDefault();
+      var next = S.tab === 'rent' ? 'car' : 'rent';
+      setTab(next);
+      $('#tab-' + next).focus();
+    }
+  });
+
+  /* ---------------------------------------------------------- 시작 */
+  build();
+  setTab(S.tab);
+  renderPrint();
+})();
+</script>
+</body>
+</html>
