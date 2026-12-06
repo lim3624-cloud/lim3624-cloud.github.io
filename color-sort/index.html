@@ -9,7 +9,8 @@
   컬러 소트 퍼즐 (Color Sort) — 단일 HTML 오프라인 게임
   · 외부 CDN / 웹폰트 / 네트워크 요청 0건
   · AdMob 보상형 광고 훅: window.AdMobHooks.showRewarded(placement, onReward)
-    - placement: 'extra_bottle' | 'undo'
+    - placement: 'extra_bottle' | 'undo' | 'double_coin'
+  · 재미 요소: 5스테이지마다 보스판(물음표 칸) · 콤보/별 등급 · 코인 상점(스킨·테마) · 챌린지 미션
   · 테스트용 URL 파라미터: ?stage=12&seed=777
 -->
 <style>
@@ -47,20 +48,45 @@
   /* ── 상단 HUD ── */
   #hud{
     position:relative;z-index:3;flex:0 0 auto;
-    display:flex;align-items:center;justify-content:space-between;gap:10px;
-    padding:calc(8px + env(safe-area-inset-top)) 14px 2px;
+    display:flex;flex-direction:column;gap:4px;
+    padding:calc(6px + env(safe-area-inset-top)) 12px 2px;
   }
+  .hud-top{display:flex;align-items:center;gap:7px}
   .stage-box{display:flex;flex-direction:column;line-height:1}
-  .stage-label{font-size:9px;letter-spacing:.22em;color:var(--ink-dim);font-weight:800}
-  .stage-num{font-size:22px;font-weight:800;letter-spacing:-.02em;margin-top:3px;
+  .stage-label{font-size:8.5px;letter-spacing:.22em;color:var(--ink-dim);font-weight:800}
+  .stage-num{font-size:21px;font-weight:800;letter-spacing:-.02em;margin-top:2px;
     background:linear-gradient(180deg,#ffffff,#a8bbff);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .boss-badge{
+    font-size:8px;font-weight:900;letter-spacing:.16em;padding:3px 6px;border-radius:6px;line-height:1;align-self:center;
+    background:linear-gradient(180deg,#ff6b8a,#c01b46);color:#fff;
+    box-shadow:0 0 12px rgba(255,70,110,.55), inset 0 1px 0 rgba(255,255,255,.45);
+    animation:bossPulse 1.8s ease-in-out infinite;
+  }
+  .boss-badge[hidden]{display:none!important}
+  @keyframes bossPulse{0%,100%{transform:scale(1);filter:brightness(1)}50%{transform:scale(1.07);filter:brightness(1.18)}}
+  .hud-right{margin-left:auto;display:flex;align-items:center;gap:5px}
+  .coin-chip{
+    display:flex;align-items:center;gap:3px;font-size:10.5px;font-weight:800;color:#ffe6a8;
+    background:rgba(255,196,64,.12);border:1px solid rgba(255,196,64,.32);
+    border-radius:999px;padding:4px 7px;line-height:1;white-space:nowrap;
+  }
+  .coin-chip b{color:#fff3cf;font-weight:900}
+  .coin-chip.big{font-size:12px;padding:5px 9px}
+  .hud-sub{display:flex;align-items:center;gap:4px;overflow:hidden}
+  .mission-badge{
+    display:flex;align-items:center;font-size:9px;font-weight:800;color:#bfeeff;letter-spacing:-.02em;
+    background:rgba(70,200,255,.13);border:1px solid rgba(70,200,255,.38);
+    border-radius:999px;padding:3px 6px;line-height:1;white-space:nowrap;
+  }
+  .mission-badge.done{color:#b6ffcf;background:rgba(60,230,130,.16);border-color:rgba(60,230,130,.45)}
+  .mission-badge[hidden]{display:none!important}
   .meta{display:flex;align-items:center;gap:6px;flex-wrap:nowrap}
   .chip{
     font-size:10.5px;color:#aab6dd;background:rgba(255,255,255,.055);
     border:1px solid var(--line);border-radius:999px;padding:4px 8px;white-space:nowrap
   }
   .chip b{color:#eaf0ff;font-weight:800}
-  .hud-btns{display:flex;gap:6px}
+  .hud-top .icon-btn{width:31px;height:31px;border-radius:10px}
   .icon-btn{
     width:34px;height:34px;border-radius:11px;display:grid;place-items:center;
     background:rgba(255,255,255,.06);border:1px solid var(--line);color:#c9d5ff;
@@ -117,6 +143,22 @@
   }
   .u.top{border-radius:5px 5px 0 0;box-shadow:inset 0 3px 6px rgba(255,255,255,.45), inset 0 -6px 8px rgba(0,0,0,.22)}
   .u.pouring{opacity:0;transform:translateY(-9px) scaleY(.55)}
+  /* 물음표(블라인드) 칸 */
+  .u.hidden{
+    background:linear-gradient(180deg, rgba(138,158,208,.34), rgba(58,72,118,.62));
+    box-shadow:inset 0 2px 4px rgba(255,255,255,.10), inset 0 -4px 6px rgba(0,0,0,.26);
+    display:grid;place-items:center;
+  }
+  .u.hidden .qmark{
+    font-size:11px;font-weight:900;line-height:1;color:rgba(224,234,255,.75);
+    text-shadow:0 1px 2px rgba(0,0,0,.55);font-family:inherit;
+  }
+  .u.flip{animation:flipReveal .44s cubic-bezier(.34,1.4,.64,1)}
+  @keyframes flipReveal{
+    0%{transform:scaleY(.25) rotateX(-58deg);filter:brightness(2.1)}
+    60%{transform:scaleY(1.06) rotateX(8deg);filter:brightness(1.35)}
+    100%{transform:none;filter:none}
+  }
   .marks{position:absolute;inset:3px;pointer-events:none;z-index:2;border-radius:6px 6px 11px 11px;overflow:hidden}
   .marks i{position:absolute;left:0;right:0;height:1px;background:rgba(210,225,255,.16)}
 
@@ -238,7 +280,7 @@
   .kicker{font-size:9.5px;letter-spacing:.24em;font-weight:900;color:#9fb2ff}
   .panel h2{margin:8px 0 6px;font-size:21px;font-weight:900;letter-spacing:-.02em}
   .panel p{margin:0;font-size:12.5px;line-height:1.5;color:#a9b5da}
-  .panel .stats{display:flex;justify-content:center;gap:8px;margin:16px 0 18px;flex-wrap:wrap}
+  .panel .stats{display:flex;justify-content:center;gap:8px;margin:12px 0 12px;flex-wrap:wrap}
   .panel .stat{
     min-width:74px;padding:9px 10px;border-radius:13px;background:rgba(255,255,255,.055);
     border:1px solid rgba(255,255,255,.09)
@@ -279,6 +321,101 @@
     background:linear-gradient(90deg,#6a86ff,#b18cff);transition:width .18s linear}
   #adSim .hint{margin-top:10px;font-size:10px;color:#7b87ad;letter-spacing:.02em}
 
+  /* ── 별 등급 ── */
+  .stars{display:flex;justify-content:center;gap:6px;margin:8px 0 2px;height:26px}
+  .stars i{
+    width:26px;height:26px;display:block;
+    background:linear-gradient(180deg,#3c466f,#232b4d);
+    clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+    opacity:.5;transform:scale(.86);
+  }
+  .stars i.on{
+    background:linear-gradient(180deg,#ffe98a,#ffb01c);opacity:1;
+    animation:starPop .46s cubic-bezier(.34,1.6,.64,1) both;
+  }
+  .stars i:nth-child(2).on{animation-delay:.1s}
+  .stars i:nth-child(3).on{animation-delay:.2s}
+  @keyframes starPop{0%{transform:scale(.2) rotate(-32deg)}70%{transform:scale(1.16) rotate(7deg)}100%{transform:scale(1) rotate(0)}}
+
+  /* ── 콤보 배지 ── */
+  #comboBadge{
+    position:fixed;left:50%;top:33%;z-index:66;pointer-events:none;
+    transform:translate(-50%,-50%) scale(.35);opacity:0;
+    font-size:27px;font-weight:900;letter-spacing:-.02em;white-space:nowrap;color:#ffe27a;
+    text-shadow:0 0 18px rgba(255,180,60,.9), 0 3px 0 rgba(122,64,0,.55), 0 10px 20px rgba(0,0,0,.5);
+    transition:opacity .16s, transform .3s cubic-bezier(.34,1.7,.64,1);
+  }
+  #comboBadge.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+
+  /* ── 미션 결과 / 코인 버튼 ── */
+  .mission-result{
+    margin:0 0 11px;padding:7px 10px;border-radius:11px;font-size:11px;font-weight:800;line-height:1.3;
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#cfd8f5;
+  }
+  .mission-result.ok{background:rgba(60,230,130,.16);border-color:rgba(60,230,130,.42);color:#b6ffcf}
+  .mission-result.fail{background:rgba(255,140,120,.12);border-color:rgba(255,140,120,.32);color:#ffc9bd}
+  .mission-result[hidden]{display:none!important}
+  .btn.coin{
+    background:linear-gradient(180deg,#ffd873,#f0a11c);color:#3a2400;
+    border-color:rgba(255,255,255,.5);
+    box-shadow:0 6px 16px rgba(240,161,28,.38), inset 0 1px 0 rgba(255,255,255,.6);
+  }
+  .btn.coin.is-off{opacity:.5;filter:saturate(.5)}
+  .btn.coin b.double-amt{font-size:11px;font-weight:900}
+  .btn.coin .ad-badge{background:rgba(64,38,0,.82);color:#ffe9a8;box-shadow:none}
+
+  /* ── 상점 ── */
+  #shopOverlay .panel{
+    width:min(358px,92vw);padding:15px 13px 12px;text-align:left;
+    display:flex;flex-direction:column;max-height:88dvh;
+  }
+  .shop-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex:0 0 auto}
+  .shop-head h2{margin:3px 0 0;font-size:19px;font-weight:900;letter-spacing:-.02em}
+  #shopScroll{overflow-y:auto;-webkit-overflow-scrolling:touch;min-height:0;padding-right:2px;margin-top:6px}
+  .shop-sec{font-size:9.5px;letter-spacing:.18em;font-weight:900;color:#9fb2ff;margin:9px 0 6px}
+  .shop-sec:first-child{margin-top:2px}
+  .shop-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  .shop-item{
+    position:relative;display:flex;flex-direction:column;gap:4px;align-items:stretch;
+    padding:7px;border-radius:13px;cursor:pointer;font-family:inherit;text-align:left;
+    background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#e9efff;
+    transition:transform .1s,border-color .15s,background .15s;
+  }
+  .shop-item:active{transform:scale(.98)}
+  .shop-item.owned{border-color:rgba(120,255,170,.32)}
+  .shop-item.equipped{
+    border-color:rgba(150,180,255,.85);background:rgba(120,150,255,.16);
+    box-shadow:inset 0 0 0 1px rgba(150,180,255,.35);
+  }
+  .shop-prev{
+    width:100%;height:42px;border-radius:9px;overflow:hidden;position:relative;
+    background:linear-gradient(180deg,#2a3363,#141a37);display:grid;place-items:center;
+  }
+  .shop-prev .mini{
+    width:15px;height:31px;border-radius:4px 4px 7px 7px;position:relative;overflow:hidden;
+    border:1.5px solid rgba(212,226,255,.55);background:rgba(255,255,255,.07);
+  }
+  .shop-prev .mini i{position:absolute;left:1px;right:1px;bottom:1px;height:52%;
+    background:linear-gradient(180deg,#94b6ff,#5b7cfa)}
+  .shop-name{font-size:10.5px;font-weight:800;line-height:1.2}
+  .shop-meta{font-size:9px;font-weight:800;color:#ffd98a;letter-spacing:-.01em}
+  .shop-item.equipped .shop-meta{color:#b3c6ff}
+  .shop-tip{margin:10px 0 2px;font-size:9.5px;line-height:1.4;color:#8b98c0;font-weight:600}
+  .theme-swatch{width:100%;height:100%;border-radius:8px}
+  .theme-swatch[data-theme-prev="midnight"]{background:linear-gradient(180deg,#23306b,#0b1020)}
+  .theme-swatch[data-theme-prev="cream"]{background:linear-gradient(180deg,#fff6e2,#e6c9a2)}
+  .theme-swatch[data-theme-prev="ocean"]{background:linear-gradient(180deg,#1b6fa8,#04263f)}
+  .theme-swatch[data-theme-prev="blossom"]{background:linear-gradient(180deg,#f3a8c8,#3a1630)}
+  .mini[data-skin-prev="flask"]{border-radius:44% 44% 46% 46%/22% 22% 54% 54%}
+  .mini[data-skin-prev="milk"]{
+    clip-path:polygon(40% 0,60% 0,60% 17%,86% 25%,100% 42%,100% 82%,88% 97%,12% 97%,0 82%,0 42%,14% 25%,40% 17%);
+    border-radius:0
+  }
+  .mini[data-skin-prev="crystal"]{
+    clip-path:polygon(20% 0,80% 0,100% 12%,100% 88%,80% 100%,20% 100%,0 88%,0 12%);
+    border-radius:0;border-color:rgba(150,255,240,.7)
+  }
+
   #fx{position:fixed;inset:0;z-index:60;pointer-events:none;overflow:hidden}
   .drop{
     position:absolute;width:9px;height:9px;border-radius:50%;
@@ -289,28 +426,129 @@
     position:absolute;width:6px;height:6px;border-radius:50%;
     background:radial-gradient(circle,#fff,var(--c) 70%);will-change:transform,opacity
   }
+  /* ============================ 병 스킨 ============================ */
+  body[data-skin="flask"] .tube{border-radius:46% 46% 48% 48% / 24% 24% 56% 56%}
+  body[data-skin="flask"] .liquid{border-radius:42% 42% 45% 45% / 20% 20% 52% 52%}
+  body[data-skin="flask"] .rim{width:58%;height:6px}
+  body[data-skin="milk"] .tube,
+  body[data-skin="milk"] .liquid{
+    clip-path:polygon(40% 0,60% 0,60% 17%,86% 25%,100% 42%,100% 82%,88% 97%,12% 97%,0 82%,0 42%,14% 25%,40% 17%);
+    border-radius:0;
+  }
+  body[data-skin="milk"] .tube{border-color:rgba(228,238,255,.55)}
+  body[data-skin="milk"] .rim{width:36%;height:5px}
+  body[data-skin="crystal"] .tube,
+  body[data-skin="crystal"] .liquid{
+    clip-path:polygon(20% 0,80% 0,100% 12%,100% 88%,80% 100%,20% 100%,0 88%,0 12%);
+    border-radius:0;
+  }
+  body[data-skin="crystal"] .tube{
+    border-color:rgba(150,255,240,.6);
+    box-shadow:inset 0 0 18px rgba(90,255,235,.28), 0 0 16px rgba(80,240,220,.35);
+  }
+  body[data-skin="crystal"] .rim{
+    width:74%;height:5px;
+    background:linear-gradient(180deg,rgba(170,255,242,.85),rgba(60,200,190,.4));
+  }
+
+  /* ============================ 배경 테마 ============================ */
+  body[data-theme="ocean"]{background:#021019}
+  body[data-theme="ocean"] #app{
+    background:
+      radial-gradient(130% 70% at 50% -10%, #1b6fa8 0%, rgba(27,111,168,0) 62%),
+      radial-gradient(90% 60% at 50% 108%, rgba(12,140,150,.5) 0%, rgba(12,140,150,0) 60%),
+      linear-gradient(180deg,#04263f 0%, #052033 55%, #021019 100%);
+  }
+  body[data-theme="blossom"]{background:#170a16}
+  body[data-theme="blossom"] #app{
+    background:
+      radial-gradient(130% 70% at 50% -10%, #f3a8c8 0%, rgba(243,168,200,0) 62%),
+      radial-gradient(90% 60% at 50% 108%, rgba(180,120,220,.5) 0%, rgba(180,120,220,0) 60%),
+      linear-gradient(180deg,#3a1630 0%, #2a1024 55%, #170a16 100%);
+  }
+
+  body[data-theme="cream"]{background:#ead8bd;color:#3a2b1c}
+  body[data-theme="cream"] #app{
+    background:
+      radial-gradient(120% 70% at 50% -8%, #fff6e2 0%, rgba(255,246,226,0) 62%),
+      radial-gradient(90% 60% at 50% 106%, rgba(233,170,120,.45) 0%, rgba(233,170,120,0) 60%),
+      linear-gradient(180deg,#fdf3e3 0%, #f4e3cb 55%, #ead6b9 100%);
+  }
+  body[data-theme="cream"] #app::after{
+    background:radial-gradient(120% 90% at 50% 40%, rgba(0,0,0,0) 58%, rgba(120,80,40,.18) 100%);
+  }
+  body[data-theme="cream"] .stage-label{color:#9a7b58}
+  body[data-theme="cream"] .stage-num{
+    background:linear-gradient(180deg,#7a4d1c,#c98b3a);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  body[data-theme="cream"] .chip{background:rgba(255,255,255,.62);border-color:rgba(140,100,60,.22);color:#6b543c}
+  body[data-theme="cream"] .chip b{color:#3a2b1c}
+  body[data-theme="cream"] .icon-btn{background:rgba(255,255,255,.62);border-color:rgba(140,100,60,.22);color:#7a5a36}
+  body[data-theme="cream"] .coin-chip{background:rgba(255,214,140,.55);border-color:rgba(180,120,40,.4);color:#7a4a00}
+  body[data-theme="cream"] .coin-chip b{color:#5a3400}
+  body[data-theme="cream"] .mission-badge{background:rgba(60,160,220,.16);border-color:rgba(40,130,190,.4);color:#1d6b93}
+  body[data-theme="cream"] .btn{background:linear-gradient(180deg,#fffaf1,#f0dfc6);border-color:rgba(140,100,60,.24);color:#3a2b1c}
+  body[data-theme="cream"] .btn.primary{background:linear-gradient(180deg,#e8a952,#c07c22);color:#fff;border-color:rgba(255,255,255,.45)}
+  body[data-theme="cream"] .btn.ghost{background:linear-gradient(180deg,rgba(255,255,255,.72),rgba(240,225,200,.55))}
+  body[data-theme="cream"] .tube{
+    border-color:rgba(150,110,70,.45);
+    background:linear-gradient(100deg, rgba(255,255,255,.78) 0%, rgba(255,255,255,.34) 18%, rgba(255,255,255,.2) 55%, rgba(255,255,255,.62) 100%);
+    box-shadow:inset 0 0 14px rgba(140,100,60,.12), 0 8px 18px rgba(120,80,40,.22);
+  }
+  body[data-theme="cream"] .liquid{background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.16))}
+  body[data-theme="cream"] .marks i{background:rgba(140,100,60,.16)}
+  body[data-theme="cream"] .u.hidden{background:linear-gradient(180deg,rgba(196,172,138,.72),rgba(150,120,85,.82))}
+  body[data-theme="cream"] .u.hidden .qmark{color:rgba(255,250,240,.95)}
+  body[data-theme="cream"] #adBanner{border-color:rgba(150,110,70,.3);color:#9a7b58;background:rgba(255,255,255,.32)}
+  body[data-theme="cream"] #adBanner .slot-tag{color:#a3835f;border-color:rgba(150,110,70,.24)}
+  body[data-theme="cream"] .panel{
+    background:linear-gradient(180deg,#fffaf0 0%, #f6e8d2 60%, #efdcc2 100%);
+    border-color:rgba(150,110,70,.28);color:#3a2b1c;
+  }
+  body[data-theme="cream"] .panel h2{color:#332415}
+  body[data-theme="cream"] .panel p{color:#7a6146}
+  body[data-theme="cream"] .panel .stat{background:rgba(255,255,255,.55);border-color:rgba(150,110,70,.2)}
+  body[data-theme="cream"] .panel .stat span{color:#9a7b58}
+  body[data-theme="cream"] .kicker{color:#b07a2c}
+  body[data-theme="cream"] .stars i{background:linear-gradient(180deg,#d8c4a6,#c2a880)}
+  body[data-theme="cream"] .shop-item{background:rgba(255,255,255,.6);border-color:rgba(150,110,70,.22);color:#3a2b1c}
+  body[data-theme="cream"] .shop-sec{color:#b07a2c}
+  body[data-theme="cream"] .shop-prev{background:linear-gradient(180deg,#fff4e0,#f0dcc0)}
+  body[data-theme="cream"] .shop-tip{color:#8d7253}
+  body[data-theme="cream"] #toast{background:rgba(255,248,236,.97);border-color:rgba(150,110,70,.3);color:#3a2b1c}
+
   @media (prefers-reduced-motion: reduce){
     .bottle,.panel{transition:none}
     #stuckBar{transition:none}
+    #comboBadge{transition:none}
   }
 </style>
 </head>
 <body>
 <div id="app">
   <header id="hud">
-    <div class="stage-box">
-      <div class="stage-label">STAGE</div>
-      <div class="stage-num" id="stageNum">1</div>
+    <div class="hud-top">
+      <div class="stage-box">
+        <div class="stage-label" id="stageLabel">STAGE</div>
+        <div class="stage-num" id="stageNum">1</div>
+      </div>
+      <span class="boss-badge" id="bossBadge" hidden>BOSS</span>
+      <div class="hud-right">
+        <span class="coin-chip">🪙 <b id="coinCount">0</b></span>
+        <button class="icon-btn" id="btnShop" aria-label="꾸미기 상점">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16l-1.2 12.1a2 2 0 0 1-2 1.9H7.2a2 2 0 0 1-2-1.9L4 7z"/><path d="M9 7V5.5a3 3 0 0 1 6 0V7"/></svg>
+        </button>
+        <button class="icon-btn" id="btnSound" aria-label="효과음 끄기" aria-pressed="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path id="soundWave1" d="M15.5 8.5a5 5 0 0 1 0 7"/><path id="soundWave2" d="M18.5 5.5a9 9 0 0 1 0 13"/><path id="soundCross" d="M16 9l5 6M21 9l-5 6" style="display:none"/></svg>
+        </button>
+      </div>
     </div>
-    <div class="meta">
+    <div class="meta hud-sub">
       <span class="chip">색 <b id="colorCount">3</b></span>
       <span class="chip">이동 <b id="moveCount">0</b></span>
       <span class="chip">최고 <b id="bestStage">-</b></span>
-    </div>
-    <div class="hud-btns">
-      <button class="icon-btn" id="btnSound" aria-label="효과음 끄기" aria-pressed="true">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path id="soundWave1" d="M15.5 8.5a5 5 0 0 1 0 7"/><path id="soundWave2" d="M18.5 5.5a9 9 0 0 1 0 13"/><path id="soundCross" d="M16 9l5 6M21 9l-5 6" style="display:none"/></svg>
-      </button>
+      <span class="mission-badge" id="missionBadge" hidden></span>
     </div>
   </header>
 
@@ -348,6 +586,7 @@
   </div>
 
   <div id="toast" role="status"></div>
+  <div id="comboBadge" aria-live="polite"></div>
   <div id="fx"></div>
 
   <div class="overlay" id="clearOverlay">
@@ -356,16 +595,45 @@
       <div class="badge-done">
         <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg>
       </div>
-      <div class="kicker">STAGE CLEAR</div>
+      <div class="kicker" id="clearKicker">STAGE CLEAR</div>
       <h2 id="clearTitle">스테이지 1 클리어!</h2>
+      <div class="stars" id="clearStars"><i></i><i></i><i></i></div>
       <p id="clearSub">모든 물약을 색깔별로 정리했어요</p>
       <div class="stats">
         <div class="stat"><span>이동</span><b id="clearMoves">0</b></div>
-        <div class="stat"><span>사용한 되돌리기</span><b id="clearUndo">0</b></div>
-        <div class="stat"><span>빈 병</span><b id="clearExtra">0</b></div>
+        <div class="stat"><span>별</span><b id="clearStarsCount">3 / 3</b></div>
+        <div class="stat"><span>코인</span><b id="clearCoins">+20</b></div>
+      </div>
+      <div class="mission-result" id="clearMission" hidden></div>
+      <div class="row" style="margin-bottom:6px">
+        <button class="btn coin" id="btnDoubleCoin">
+          <span>광고 보고 코인 2배</span><span class="ad-badge">AD</span><b class="double-amt" id="doubleAmt"></b>
+        </button>
       </div>
       <div class="row">
         <button class="btn primary" id="btnNext">다음 스테이지 →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="shopOverlay">
+    <div class="panel">
+      <div class="shop-head">
+        <div>
+          <div class="kicker">SHOP</div>
+          <h2>꾸미기 상점</h2>
+        </div>
+        <span class="coin-chip big">🪙 <b id="shopCoins">0</b></span>
+      </div>
+      <div id="shopScroll">
+        <div class="shop-sec">병 스킨</div>
+        <div class="shop-grid" id="shopSkins"></div>
+        <div class="shop-sec">배경 테마</div>
+        <div class="shop-grid" id="shopThemes"></div>
+        <div class="shop-tip">스테이지를 깨면 코인을 받아요. 보스 스테이지는 코인 2배!</div>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <button class="btn ghost" id="btnCloseShop">닫기</button>
       </div>
     </div>
   </div>
@@ -409,6 +677,27 @@
   var LS_KEY = 'colorSort.v1';
   var MAX_EXTRA = 2;                // 스테이지당 빈 병 추가 횟수 상한
   var FREE_UNDO = 3;                // 스테이지당 무료 되돌리기 횟数
+  var BOSS_EVERY = 5;               // 5의 배수 = 보스 스테이지
+  var COIN_BASE = 20;               // 클리어 기본 코인
+  var COIN_STAR_STEP = 10;          // 별 1개 추가당 보너스
+  var COIN_MISSION_BONUS = 30;      // 챌린지 미션 성공 보너스
+
+  // 병 스킨 (코인 상점)
+  var SKINS = [
+    { id: 'classic', name: '클래식 시험관', price: 0 },
+    { id: 'flask', name: '둥근 플라스크', price: 120 },
+    { id: 'milk', name: '밀크 보틀', price: 220 },
+    { id: 'crystal', name: '네온 크리스탈', price: 320 }
+  ];
+  // 배경 테마 (코인 상점)
+  var THEMES = [
+    { id: 'midnight', name: '미드나잇 퍼플', price: 0 },
+    { id: 'cream', name: '코지 크림', price: 180 },
+    { id: 'ocean', name: '오션 딥블루', price: 260 },
+    { id: 'blossom', name: '체리 블라썸', price: 260 }
+  ];
+  function skinById(id) { for (var i = 0; i < SKINS.length; i++) if (SKINS[i].id === id) return SKINS[i]; return null; }
+  function themeById(id) { for (var i = 0; i < THEMES.length; i++) if (THEMES[i].id === id) return THEMES[i]; return null; }
   var reduceMotion = false;
   try { reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
 
@@ -646,26 +935,74 @@
     return { tubes: relabel, colors: cfg.colors, empties: cfg.empties, solLen: -1 };
   }
 
+  /* ── 재미 요소 규칙: 보스 · 블라인드 · 챌린지 미션 · 별 등급 ── */
+  function isBossStage(stage) { return stage % BOSS_EVERY === 0; }
+  function isBlindStage(stage) { return isBossStage(stage) || (stage >= 6 && stage % 7 === 0); }
+
+  function missionFor(stage, par, colors) {
+    if (stage % 3 === 0) return { type: 'time', limit: 25 + colors * 6 };       // ⏱️ 타임어택
+    if (stage % 4 === 0) return { type: 'moves', limit: par + Math.max(6, Math.round(par * 0.4)) }; // 🎯 이동 제한
+    return null;
+  }
+
+  function ratingFor(par, moves) {
+    if (moves <= par) return 3;
+    if (moves <= Math.ceil(par * 1.35) + 2) return 2;
+    return 1;
+  }
+
   /* =====================================================================
-     5. 저장소
+     5. 저장소 (기존 colorSort.v1 데이터와 호환되는 마이그레이션)
      ===================================================================== */
-  var saved = { stage: 1, best: 0, sound: true };
+  var saved = {
+    stage: 1, best: 0, sound: true,
+    coins: 0, skin: 'classic', theme: 'midnight',
+    ownedSkins: ['classic'], ownedThemes: ['midnight'], stars: {}
+  };
+  function hasItem(list, id) { return !!list && list.indexOf(id) >= 0; }
   function loadSave() {
     try {
       var raw = localStorage.getItem(LS_KEY);
-      if (raw) {
-        var o = JSON.parse(raw);
-        if (o && typeof o === 'object') {
-          if (typeof o.stage === 'number' && o.stage >= 1) saved.stage = Math.floor(o.stage);
-          if (typeof o.best === 'number' && o.best >= 0) saved.best = Math.floor(o.best);
-          if (typeof o.sound === 'boolean') saved.sound = o.sound;
+      if (!raw) return;
+      var o = JSON.parse(raw);
+      if (!o || typeof o !== 'object') return;
+      // 기존 3개 필드 유지
+      if (typeof o.stage === 'number' && o.stage >= 1) saved.stage = Math.floor(o.stage);
+      if (typeof o.best === 'number' && o.best >= 0) saved.best = Math.floor(o.best);
+      if (typeof o.sound === 'boolean') saved.sound = o.sound;
+      // 새 필드 — 없으면 기본값 유지
+      if (typeof o.coins === 'number' && o.coins >= 0 && isFinite(o.coins)) saved.coins = Math.floor(o.coins);
+      if (Object.prototype.toString.call(o.ownedSkins) === '[object Array]') {
+        for (var i = 0; i < o.ownedSkins.length; i++) {
+          var sid = o.ownedSkins[i];
+          if (skinById(sid) && !hasItem(saved.ownedSkins, sid)) saved.ownedSkins.push(sid);
+        }
+      }
+      if (Object.prototype.toString.call(o.ownedThemes) === '[object Array]') {
+        for (var j = 0; j < o.ownedThemes.length; j++) {
+          var tid = o.ownedThemes[j];
+          if (themeById(tid) && !hasItem(saved.ownedThemes, tid)) saved.ownedThemes.push(tid);
+        }
+      }
+      if (typeof o.skin === 'string' && skinById(o.skin) && hasItem(saved.ownedSkins, o.skin)) saved.skin = o.skin;
+      if (typeof o.theme === 'string' && themeById(o.theme) && hasItem(saved.ownedThemes, o.theme)) saved.theme = o.theme;
+      if (o.stars && typeof o.stars === 'object') {
+        for (var k in o.stars) {
+          if (!Object.prototype.hasOwnProperty.call(o.stars, k)) continue;
+          var stg = parseInt(k, 10);
+          var n = Math.floor(Number(o.stars[k]));
+          if (stg >= 1 && n >= 1 && n <= 3) saved.stars[stg] = n;
         }
       }
     } catch (e) {}
   }
   function writeSave() {
     try {
-      localStorage.setItem(LS_KEY, JSON.stringify({ stage: state.stage, best: saved.best, sound: state.sound }));
+      localStorage.setItem(LS_KEY, JSON.stringify({
+        stage: state.stage, best: saved.best, sound: state.sound,
+        coins: saved.coins, skin: saved.skin, theme: saved.theme,
+        ownedSkins: saved.ownedSkins, ownedThemes: saved.ownedThemes, stars: saved.stars
+      }));
     } catch (e) {}
   }
 
@@ -707,7 +1044,8 @@
     nope: function () { tone(150, 0.11, 'square', 0.035); },
     done: function () { [660, 880, 1320].forEach(function (f, i) { tone(f, 0.16, 'sine', 0.055, i * 0.07); }); },
     clear: function () { [523, 659, 784, 1046, 1318].forEach(function (f, i) { tone(f, 0.22, 'triangle', 0.05, i * 0.09); }); },
-    reward: function () { [880, 1174].forEach(function (f, i) { tone(f, 0.14, 'sine', 0.05, i * 0.08); }); }
+    reward: function () { [880, 1174].forEach(function (f, i) { tone(f, 0.14, 'sine', 0.05, i * 0.08); }); },
+    combo: function () { [784, 988, 1318].forEach(function (f, i) { tone(f, 0.13, 'triangle', 0.055, i * 0.06); }); }
   };
 
   /* =====================================================================
@@ -726,19 +1064,37 @@
     busy: false,
     cleared: false,
     sound: true,
-    seed: 1
+    seed: 1,
+    boss: false,
+    blind: false,
+    reveal: [],
+    flips: {},
+    combo: 0,
+    par: 10,
+    mission: null,
+    missionDone: false,
+    missionTimer: null,
+    startAt: 0,
+    rewardStars: 0,
+    lastReward: 0
   };
 
   var bottleEls = [];
+  var doubleUsed = false;
+  var shopOpen = false;
   var els = {
     board: $('#board'), bottles: $('#bottles'), fx: $('#fx'),
-    stageNum: $('#stageNum'), colorCount: $('#colorCount'), moveCount: $('#moveCount'),
-    bestStage: $('#bestStage'), btnSound: $('#btnSound'),
+    stageNum: $('#stageNum'), stageLabel: $('#stageLabel'), bossBadge: $('#bossBadge'),
+    colorCount: $('#colorCount'), moveCount: $('#moveCount'),
+    bestStage: $('#bestStage'), btnSound: $('#btnSound'), coinCount: $('#coinCount'),
+    missionBadge: $('#missionBadge'), btnShop: $('#btnShop'),
     btnAdd: $('#btnAddBottle'), addCount: $('#addCount'), addBadge: $('#addBadge'),
     btnUndo: $('#btnUndo'), undoCount: $('#undoCount'), undoBadge: $('#undoBadge'),
     btnRestart: $('#btnRestart'), adBanner: $('#adBanner'),
     toast: $('#toast'), stuckBar: $('#stuckBar'),
     clearOverlay: $('#clearOverlay'), confirmOverlay: $('#confirmOverlay'),
+    shopOverlay: $('#shopOverlay'), shopCoins: $('#shopCoins'),
+    shopSkins: $('#shopSkins'), shopThemes: $('#shopThemes'),
     adSim: $('#adSim'), adBar: $('#adBar'), adMsg: $('#adMsg'),
     adRing: $('#adRing'), adCheck: $('#adCheck')
   };
@@ -818,7 +1174,47 @@
     }
   }
 
+  /* 블라인드 칸: 맨 위 칸만 보이고, 한번 드러난 칸은 계속 공개된다 */
+  function syncReveal() {
+    var now = Date.now();
+    for (var key in state.flips) {
+      if (Object.prototype.hasOwnProperty.call(state.flips, key) && state.flips[key] <= now) delete state.flips[key];
+    }
+    var flips = state.flips;     // 방금 뒤집힌 칸은 잠시(0.6s) 유지해 재그리기에서도 애니메이션이 보이게
+    if (!state.blind) {
+      state.reveal = state.tubes.map(function (t) {
+        return t.map(function () { return true; });
+      });
+      return flips;
+    }
+    var next = [];
+    for (var i = 0; i < state.tubes.length; i++) {
+      var t = state.tubes[i];
+      var old = state.reveal[i] || [];
+      var mono = isComplete(t);   // 완성된 병은 전부 공개
+      var row = [];
+      for (var k = 0; k < t.length; k++) {
+        var isTop = (k === t.length - 1);
+        var vis = mono || isTop || old[k] === true;
+        row.push(vis);
+        if (vis && k < old.length && old[k] !== true) {
+          flips[i + ':' + k] = now + 600;
+        }
+      }
+      next.push(row);
+    }
+    state.reveal = next;
+    return flips;
+  }
+
+  function cellVisible(i, k) {
+    if (!state.blind) return true;
+    if (k === state.tubes[i].length - 1) return true;
+    return !!(state.reveal[i] && state.reveal[i][k] === true);
+  }
+
   function paint() {
+    var flips = syncReveal();
     for (var i = 0; i < state.tubes.length; i++) {
       var t = state.tubes[i];
       var el = bottleEls[i];
@@ -827,11 +1223,22 @@
       liq.innerHTML = '';
       for (var k = 0; k < t.length; k++) {
         var u = document.createElement('i');
-        u.className = 'u' + (k === t.length - 1 ? ' top' : '');
-        var p = PALETTE[t[k]] || PALETTE[0];
-        u.style.setProperty('--c', p.c);
-        u.style.setProperty('--hi', p.hi);
-        u.style.setProperty('--dk', p.dk);
+        var vis = cellVisible(i, k);
+        u.className = 'u' + (k === t.length - 1 ? ' top' : '') + (vis ? '' : ' hidden');
+        if (vis) {
+          var p = PALETTE[t[k]] || PALETTE[0];
+          u.style.setProperty('--c', p.c);
+          u.style.setProperty('--hi', p.hi);
+          u.style.setProperty('--dk', p.dk);
+        } else {
+          var q = document.createElement('span');
+          q.className = 'qmark';
+          q.textContent = '?';
+          u.appendChild(q);
+        }
+        if (flips[i + ':' + k]) u.classList.add('flip');
+        u.dataset.color = String(t[k]);
+        u.dataset.vis = vis ? '1' : '0';
         liq.appendChild(u);
       }
       var done = isComplete(t);
@@ -849,10 +1256,12 @@
 
   function updateHud() {
     els.stageNum.textContent = String(state.stage);
+    els.stageLabel.textContent = state.boss ? 'BOSS STAGE' : 'STAGE';
+    els.bossBadge.hidden = !state.boss;
     els.colorCount.textContent = String(state.colors);
     els.moveCount.textContent = String(state.moves);
     els.bestStage.textContent = saved.best > 0 ? String(saved.best) : '-';
-    // 빈 병 추가 버튼
+    els.coinCount.textContent = String(saved.coins);
     var extraLeft = MAX_EXTRA - state.extraUsed;
     els.addCount.textContent = String(Math.max(0, extraLeft));
     els.btnAdd.classList.toggle('is-off', extraLeft <= 0);
@@ -866,6 +1275,37 @@
       els.undoBadge.style.display = '';
     }
     els.btnUndo.classList.toggle('is-off', state.history.length === 0);
+    renderMission();
+  }
+
+  /* 챌린지 미션 배지 (⏱️ 남은 시간 / 🎯 이동 제한) */
+  function renderMission() {
+    var el = els.missionBadge;
+    if (!state.mission || state.cleared) { el.hidden = true; el.textContent = ''; return; }
+    var m = state.mission, txt, ok;
+    if (m.type === 'time') {
+      var left = Math.max(0, Math.ceil(m.limit - (Date.now() - state.startAt) / 1000));
+      ok = left > 0;
+      txt = '⏱️ ' + left + '초';
+    } else {
+      var leftM = m.limit - state.moves;
+      ok = leftM >= 0;
+      txt = ok ? '🎯 ' + m.limit + '수 이내' : '🎯 초과';
+    }
+    el.hidden = false;
+    el.textContent = txt;
+    el.classList.toggle('done', ok);
+  }
+  function startMissionTimer() {
+    stopMissionTimer();
+    if (!state.mission) return;
+    state.missionTimer = setInterval(function () {
+      if (state.cleared || !state.mission) { stopMissionTimer(); return; }
+      renderMission();
+    }, 1000);
+  }
+  function stopMissionTimer() {
+    if (state.missionTimer) { clearInterval(state.missionTimer); state.missionTimer = null; }
   }
 
   /* =====================================================================
@@ -914,6 +1354,7 @@
     if (state.busy || state.cleared) return;
     if (els.adSim.classList.contains('show')) return;
     if (els.confirmOverlay.classList.contains('show')) return;
+    if (shopOpen) return;
     ensureAudio();
 
     if (state.selected === idx) {
@@ -1011,6 +1452,58 @@
 
   var ANIM = reduceMotion ? { tilt: 0, drop: 40, tail: 20, stagger: 8 } : { tilt: 95, drop: 190, tail: 70, stagger: 38 };
 
+  /* 병 완성 순간: 물방울·스파클 파티클 + 햅틱 */
+  function burst(el, color) {
+    sparkle(el, color);
+    if (reduceMotion) return;
+    var p = PALETTE[color] || PALETTE[0];
+    var r = el.getBoundingClientRect();
+    var cx = r.left + r.width / 2, cy = r.top + r.height * 0.2;
+    for (var i = 0; i < 7; i++) {
+      var d = document.createElement('div');
+      d.className = 'drop';
+      d.style.setProperty('--c', p.c);
+      d.style.setProperty('--dk', p.dk);
+      d.style.position = 'absolute';
+      els.fx.appendChild(d);
+      var ang = -Math.PI / 2 + (Math.random() - 0.5) * 2.2;
+      var dist = 30 + Math.random() * 34;
+      var dx = Math.cos(ang) * dist, dy = Math.sin(ang) * dist;
+      d.style.transform = 'translate(' + (cx - 4.5) + 'px,' + (cy - 4.5) + 'px)';
+      if (d.animate) {
+        d.animate([
+          { transform: 'translate(' + (cx - 4.5) + 'px,' + (cy - 4.5) + 'px) scale(.6)', opacity: 1 },
+          { transform: 'translate(' + (cx - 4.5 + dx) + 'px,' + (cy - 4.5 + dy) + 'px) scale(1.1)', opacity: 0 }
+        ], { duration: 560 + Math.random() * 180, easing: 'cubic-bezier(.2,.7,.4,1)', fill: 'forwards' });
+      } else { d.style.opacity = '0'; }
+      (function (node) {
+        setTimeout(function () { if (node.parentNode) node.parentNode.removeChild(node); }, 820);
+      })(d);
+    }
+  }
+
+  function vibrate(ms) {
+    try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {}
+  }
+
+  /* 콤보 배지 팝업 */
+  function showCombo(n) {
+    var el = $('#comboBadge');
+    el.textContent = n + ' COMBO!';
+    el.classList.remove('show');
+    void el.offsetWidth;
+    el.classList.add('show');
+    clearTimeout(showCombo.t);
+    showCombo.t = setTimeout(function () { el.classList.remove('show'); }, 1000);
+    sfx.combo();
+  }
+
+  /* 스킨·테마 적용 */
+  function applyLook() {
+    document.body.setAttribute('data-skin', saved.skin || 'classic');
+    document.body.setAttribute('data-theme', saved.theme || 'midnight');
+  }
+
   function doPour(from, to) {
     var A = state.tubes[from], B = state.tubes[to];
     var color = A[A.length - 1];
@@ -1049,12 +1542,17 @@
         ], { duration: 200, delay: i * 30, easing: 'cubic-bezier(.3,1.4,.5,1)' });
       });
       srcEl.classList.remove('tilt-right', 'tilt-left');
-      // 완성 처리
-      if (isComplete(state.tubes[to]) && !dstEl.classList.contains('done')) {
+      // 완성 처리 — 콤보·파티클·햅틱 (canPour가 완성 병을 막므로 붓기 후 완성이면 새 완성)
+      if (isComplete(state.tubes[to])) {
         dstEl.classList.add('pop');
         setTimeout(function () { dstEl.classList.remove('pop'); }, 340);
-        sparkle(dstEl, color);
+        burst(dstEl, color);
         sfx.done();
+        state.combo++;
+        vibrate(15);
+        if (state.combo >= 2) showCombo(state.combo);
+      } else {
+        state.combo = 0;
       }
       return sleep(ANIM.tail);
     }).then(function () {
@@ -1085,9 +1583,24 @@
     state.busy = false;
     state.cleared = false;
     state.lastSolLen = board.solLen;
+    // ── 새 재미 요소 설정 ──
+    state.boss = isBossStage(stage);
+    state.blind = isBlindStage(stage);
+    state.reveal = [];
+    state.flips = {};
+    state.combo = 0;
+    state.par = board.solLen > 0 ? board.solLen : (board.colors + 4);
+    state.mission = missionFor(stage, state.par, board.colors);
+    state.missionDone = false;
+    state.startAt = Date.now();
+    state.rewardStars = 0;
+    state.lastReward = 0;
+    doubleUsed = false;
+    stopMissionTimer();
     hideStuck();
     buildBoard();
     updateHud();
+    startMissionTimer();
     writeSave();
   }
 
@@ -1100,17 +1613,84 @@
 
   function onStageClear() {
     state.cleared = true;
+    stopMissionTimer();
     if (state.stage > saved.best) saved.best = state.stage;
+
+    // ── 별 등급 ──
+    var par = state.par || (state.colors + 4);
+    var stars = ratingFor(par, state.moves);
+    state.rewardStars = stars;
+    var prevStars = saved.stars[state.stage] || 0;
+    if (stars > prevStars) saved.stars[state.stage] = stars;
+
+    // ── 챌린지 미션 판정 ──
+    var m = state.mission, done = false, detail = '';
+    if (m) {
+      if (m.type === 'time') {
+        var secs = (Date.now() - state.startAt) / 1000;
+        done = secs <= m.limit;
+        detail = done
+          ? '⏱️ ' + m.limit + '초 미션 성공! +' + COIN_MISSION_BONUS + '코인'
+          : '⏱️ ' + m.limit + '초 미션 실패 · 보너스 없음 (클리어는 그대로!)';
+      } else {
+        done = state.moves <= m.limit;
+        detail = done
+          ? '🎯 ' + m.limit + '수 미션 성공! +' + COIN_MISSION_BONUS + '코인'
+          : '🎯 ' + m.limit + '수 미션 실패 · 보너스 없음 (클리어는 그대로!)';
+      }
+    }
+    state.missionDone = done;
+
+    // ── 코인 지급 ──
+    var coins = COIN_BASE + (stars - 1) * COIN_STAR_STEP;
+    if (state.boss) coins *= 2;
+    if (done) coins += COIN_MISSION_BONUS;
+    state.lastReward = coins;
+    saved.coins += coins;
     writeSave();
     updateHud();
+
+    $('#clearKicker').textContent = state.boss ? 'BOSS STAGE CLEAR' : 'STAGE CLEAR';
     $('#clearTitle').textContent = '스테이지 ' + state.stage + ' 클리어!';
     $('#clearMoves').textContent = String(state.moves);
-    $('#clearUndo').textContent = String(state.undoUsed);
-    $('#clearExtra').textContent = String(state.extraUsed);
-    $('#clearSub').textContent = state.stage + '단계 완료 · 다음 병이 기다리고 있어요';
+    $('#clearStarsCount').textContent = stars + ' / 3';
+    $('#clearCoins').textContent = '+' + coins;
+    renderStars(stars);
+    var sub = state.stage + '단계 완료';
+    if (state.boss) sub = '보스 스테이지 격파 · 코인 2배!';
+    if (stars === 3) sub += ' · 완벽한 풀이!';
+    $('#clearSub').textContent = sub;
+
+    var mEl = $('#clearMission');
+    if (m) {
+      mEl.hidden = false;
+      mEl.className = 'mission-result ' + (done ? 'ok' : 'fail');
+      mEl.textContent = detail;
+    } else {
+      mEl.hidden = true;
+      mEl.textContent = '';
+    }
+
+    doubleUsed = false;
+    var db = $('#btnDoubleCoin');
+    db.disabled = false;
+    db.classList.remove('is-off');
+    db.querySelector('span').textContent = '광고 보고 코인 2배';
+    $('#doubleAmt').textContent = '+' + coins;
+
     buildSparkles();
     sfx.clear();
+    if (done) sfx.reward();
+    vibrate(done || state.boss ? 30 : 15);
     setTimeout(function () { els.clearOverlay.classList.add('show'); }, reduceMotion ? 120 : 420);
+  }
+
+  function renderStars(n) {
+    var host = $('#clearStars');
+    var items = host.querySelectorAll('i');
+    for (var i = 0; i < items.length; i++) {
+      items[i].classList.toggle('on', i < n);
+    }
   }
 
   function buildSparkles() {
@@ -1167,7 +1747,8 @@
   }
 
   function simulateAd(placement, onGranted) {
-    var label = placement === 'extra_bottle' ? '빈 병 추가' : '되돌리기';
+    var label = placement === 'extra_bottle' ? '빈 병 추가'
+      : (placement === 'double_coin' ? '코인 2배' : '되돌리기');
     els.adMsg.textContent = '광고 재생 중… (테스트 모드)';
     els.adBar.style.width = '0%';
     els.adRing.style.display = '';
@@ -1244,11 +1825,110 @@
   }
 
   /* =====================================================================
+     11-b. 코인 상점 (병 스킨 · 배경 테마)
+     ===================================================================== */
+  function openShop() {
+    if (state.busy) return;
+    shopOpen = true;
+    renderShop();
+    els.shopOverlay.classList.add('show');
+    sfx.pick();
+  }
+  function closeShop() {
+    shopOpen = false;
+    els.shopOverlay.classList.remove('show');
+  }
+
+  function renderShop() {
+    els.shopCoins.textContent = String(saved.coins);
+    els.shopSkins.innerHTML = '';
+    for (var i = 0; i < SKINS.length; i++) els.shopSkins.appendChild(shopCard('skin', SKINS[i]));
+    els.shopThemes.innerHTML = '';
+    for (var j = 0; j < THEMES.length; j++) els.shopThemes.appendChild(shopCard('theme', THEMES[j]));
+  }
+
+  function previewMarkup(kind, item) {
+    if (kind === 'theme') return '<div class="theme-swatch" data-theme-prev="' + item.id + '"></div>';
+    return '<div class="mini" data-skin-prev="' + item.id + '"><i></i></div>';
+  }
+
+  function shopCard(kind, item) {
+    var owned = hasItem(kind === 'skin' ? saved.ownedSkins : saved.ownedThemes, item.id);
+    var equipped = (kind === 'skin' ? saved.skin : saved.theme) === item.id;
+    var card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'shop-item' + (owned ? ' owned' : '') + (equipped ? ' equipped' : '');
+    card.dataset.kind = kind;
+    card.dataset.id = item.id;
+    card.dataset.owned = owned ? '1' : '0';
+    card.dataset.equipped = equipped ? '1' : '0';
+    var meta = equipped ? '사용 중' : (owned ? '보유 · 장착하기' : '🪙 ' + item.price);
+    card.innerHTML = '<div class="shop-prev">' + previewMarkup(kind, item) + '</div>' +
+      '<div class="shop-name">' + item.name + '</div>' +
+      '<div class="shop-meta">' + meta + '</div>';
+    card.addEventListener('click', function () { onShopTap(kind, item.id); });
+    return card;
+  }
+
+  function onShopTap(kind, id) {
+    var item = kind === 'skin' ? skinById(id) : themeById(id);
+    if (!item) return;
+    var list = kind === 'skin' ? saved.ownedSkins : saved.ownedThemes;
+    var cur = kind === 'skin' ? saved.skin : saved.theme;
+    if (cur === id) { showToast('이미 사용 중이에요'); return; }
+    if (hasItem(list, id)) {
+      if (kind === 'skin') saved.skin = id; else saved.theme = id;
+      writeSave(); applyLook(); renderShop(); updateHud();
+      showToast(item.name + ' 장착 완료');
+      sfx.done();
+      return;
+    }
+    if (saved.coins < item.price) {
+      showToast('코인이 ' + (item.price - saved.coins) + '개 부족해요 (' + item.price + '코인 필요)');
+      sfx.nope();
+      return;
+    }
+    saved.coins -= item.price;
+    list.push(id);
+    if (kind === 'skin') saved.skin = id; else saved.theme = id;
+    writeSave(); applyLook(); renderShop(); updateHud();
+    showToast(item.name + ' 구매 완료! 바로 착용했어요');
+    sfx.reward();
+  }
+
+  /* 클리어 화면: 광고 보고 코인 2배 */
+  function useDoubleCoin() {
+    if (doubleUsed || state.lastReward <= 0) return;
+    var gain = state.lastReward;
+    requestReward('double_coin', function () {
+      if (doubleUsed) return;
+      doubleUsed = true;
+      saved.coins += gain;
+      writeSave();
+      updateHud();
+      if (shopOpen) renderShop();
+      var db = $('#btnDoubleCoin');
+      db.disabled = true;
+      db.classList.add('is-off');
+      db.querySelector('span').textContent = '코인 2배 완료';
+      $('#doubleAmt').textContent = '';
+      $('#clearCoins').textContent = '+' + (gain * 2);
+      showToast('코인 ' + gain + '개를 더 받았어요!');
+    });
+  }
+
+  /* =====================================================================
      12. 이벤트 연결
      ===================================================================== */
   els.btnAdd.addEventListener('click', function () { ensureAudio(); useExtraBottle(); });
   els.btnUndo.addEventListener('click', function () { ensureAudio(); useUndo(); });
   els.btnRestart.addEventListener('click', function () { ensureAudio(); askRestart(); });
+  els.btnShop.addEventListener('click', function () { ensureAudio(); openShop(); });
+  $('#btnCloseShop').addEventListener('click', closeShop);
+  els.shopOverlay.addEventListener('click', function (ev) {
+    if (ev.target === els.shopOverlay) closeShop();
+  });
+  $('#btnDoubleCoin').addEventListener('click', function () { ensureAudio(); useDoubleCoin(); });
   els.stuckBar.addEventListener('click', function (ev) {
     var act = ev.target && ev.target.dataset ? ev.target.dataset.act : null;
     if (act === 'add') useExtraBottle();
@@ -1295,6 +1975,7 @@
      ===================================================================== */
   loadSave();
   state.sound = saved.sound;
+  applyLook();
   els.btnSound.setAttribute('aria-pressed', state.sound ? 'true' : 'false');
   if (!state.sound) {
     document.getElementById('soundWave1').style.display = 'none';
@@ -1320,12 +2001,23 @@
         stage: state.stage, tubes: clone(state.tubes), moves: state.moves,
         colors: state.colors, freeUndo: state.freeUndo, undoUsed: state.undoUsed,
         extraUsed: state.extraUsed,
-        cleared: state.cleared, busy: state.busy, selected: state.selected, best: saved.best
+        cleared: state.cleared, busy: state.busy, selected: state.selected, best: saved.best,
+        boss: state.boss, blind: state.blind, combo: state.combo, par: state.par,
+        mission: state.mission,
+        missionInfo: state.mission ? { type: state.mission.type, limit: state.mission.limit } : null,
+        missionDone: state.missionDone, stars: state.rewardStars, reward: state.lastReward,
+        coins: saved.coins, skin: saved.skin, theme: saved.theme,
+        ownedSkins: saved.ownedSkins.slice(), ownedThemes: saved.ownedThemes.slice(),
+        savedStars: JSON.parse(JSON.stringify(saved.stars)),
+        reveal: state.reveal.map(function (row) { return row.slice(); })
       };
     },
     legalMoves: function () { return legalMoves(); },
     solve: function () { return solvePuzzle(clone(state.tubes), 200000); },
     generate: function (stage, seed) { return generateBoard(stage, seed); },
+    previewRating: function (moves) { return ratingFor(state.par || (state.colors + 4), moves); },
+    isBossStage: isBossStage,
+    isBlindStage: isBlindStage,
     hasNativeHook: hasNativeHook
   };
 
@@ -1338,6 +2030,18 @@
       if (bottleEls.length !== state.tubes.length) buildBoard(); else paint();
       if (!legalMoves().length && !isCleared()) showStuck(); else hideStuck();
       return true;
+    };
+    window.ColorSortDebug.grantCoins = function (n) {
+      saved.coins = Math.max(0, saved.coins + Math.floor(n));
+      writeSave();
+      updateHud();
+      if (shopOpen) renderShop();
+      return saved.coins;
+    };
+    window.ColorSortDebug.backdateStage = function (seconds) {
+      state.startAt -= Math.max(0, Number(seconds) || 0) * 1000;
+      renderMission();
+      return state.startAt;
     };
   }
 })();
