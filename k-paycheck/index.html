@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Free Korea salary calculator: hourly or monthly pay, 4 major insurances, 3.3% withholding, daily-worker tax, and USD·VND·CNY·JPY conversion. Works offline, no sign-up.">
+<meta name="color-scheme" content="light">
+<title>K-Paycheck — Korea salary &amp; currency calculator</title>
+<style>
+:root{
+  --bg:#f5f4ef; --card:#ffffff; --ink:#151a1e; --muted:#6a7480; --line:#e5e3da;
+  --accent:#0f6b5a; --accent-2:#0c5a4c; --accent-soft:#e7f3ef; --accent-line:#bcdcd3;
+  --gold:#b98338; --warn:#9a5a12; --warn-bg:#fdf3e3;
+  --dark:#0f2f2a; --dark-2:#0a2420; --lime:#9fe8cf;
+  --r:18px; --shadow:0 1px 2px rgba(20,26,30,.04), 0 8px 24px rgba(20,26,30,.05);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",Roboto,"Helvetica Neue","Noto Sans KR","PingFang SC","Microsoft YaHei","Liberation Sans",Arial,sans-serif;
+  font-size:16px; line-height:1.55; -webkit-font-smoothing:antialiased;
+  font-variant-numeric:tabular-nums;
+}
+h1,h2,h3,p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+input,select{font:inherit;color:inherit}
+button:focus{outline:none}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+input:focus-visible,select:focus-visible{outline:none}
+.num, b, strong{font-variant-numeric:tabular-nums}
+.wrap{max-width:1160px;margin:0 auto;padding:0 18px 60px}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:30;background:rgba(245,244,239,.88);
+  backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid var(--line);
+}
+.topbar-in{max-width:1160px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:-.02em;font-size:17px}
+.brand .mark{
+  width:30px;height:30px;border-radius:9px;display:grid;place-items:center;
+  background:linear-gradient(150deg,#127a66,#0b4c40);color:#eafff7;font-size:15px;font-weight:800;
+}
+.brand small{font-weight:600;color:var(--muted);font-size:12px;letter-spacing:0}
+.langs{margin-left:auto;display:flex;gap:3px;background:#eceae2;padding:3px;border-radius:12px}
+.langs button{
+  border:0;background:transparent;border-radius:9px;padding:6px 11px;font-size:13.5px;
+  font-weight:600;color:#4b5560;white-space:nowrap;
+}
+.langs button[aria-pressed="true"]{background:#fff;color:var(--accent-2);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+
+/* ---------- hero ---------- */
+.hero{padding:30px 2px 22px;max-width:820px}
+.eyebrow{font-size:11.5px;font-weight:800;letter-spacing:.14em;color:var(--accent);text-transform:uppercase;margin-bottom:10px}
+.hero h1{font-size:clamp(27px,4.4vw,42px);line-height:1.16;letter-spacing:-.03em;font-weight:800}
+.lead{color:#4d5763;margin-top:12px;font-size:16px;max-width:660px}
+.chips-hero{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.chips-hero span{
+  font-size:12.5px;font-weight:650;color:#3c4a48;background:#fff;border:1px solid var(--line);
+  padding:5px 11px;border-radius:999px;display:inline-flex;align-items:center;gap:6px;
+}
+.chips-hero span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
+
+/* ---------- layout ---------- */
+.layout{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:18px;align-items:start}
+.col{display:flex;flex-direction:column;gap:16px;min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:20px;min-width:0}
+.card-head{display:flex;align-items:baseline;gap:10px;margin-bottom:14px}
+.card h2{font-size:15.5px;font-weight:750;letter-spacing:-.01em;display:flex;align-items:center;gap:9px}
+.card h2 .step{
+  width:22px;height:22px;border-radius:7px;display:grid;place-items:center;
+  background:#eef4f2;color:var(--accent-2);font-size:12px;font-weight:800;flex:none;
+}
+.topbar-reset{
+  border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 11px;
+  font-size:12.5px;font-weight:650;color:#56616c;
+}
+.topbar-reset:hover{border-color:var(--accent-line);color:var(--accent-2)}
+/* ---------- segmented ---------- */
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;background:#efeee8;border-radius:13px;padding:4px}
+.seg button{
+  border:0;background:transparent;border-radius:10px;padding:10px 8px;font-weight:650;font-size:14.5px;color:#56616c;
+  transition:background .15s,color .15s;
+}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--accent-2);box-shadow:0 1px 3px rgba(20,26,30,.1)}
+.seg.small button{padding:7px 10px;font-size:13.5px}
+
+/* ---------- fields ---------- */
+.field{margin-top:16px;min-width:0}
+.field > label,.field-label{display:block;font-size:13.5px;font-weight:650;color:#424c56;margin-bottom:7px}
+.input-money{display:flex;align-items:center;gap:8px;background:#fbfaf6;border:1.5px solid var(--line);border-radius:12px;padding:0 13px;transition:border-color .15s,background .15s}
+.input-money:focus-within{border-color:var(--accent);background:#fff}
+.input-money .won{font-weight:700;color:#8a938d;font-size:17px}
+.input-money input{border:0;background:transparent;outline:none;width:100%;padding:13px 0;font-size:20px;font-weight:750;letter-spacing:-.01em}
+.input-money input::placeholder{color:#b7bdb6;font-weight:600}
+.hint{font-size:12.5px;color:var(--muted);margin-top:7px;line-height:1.5}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+.chip{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 11px;font-size:12.5px;
+  display:inline-flex;align-items:center;gap:7px;color:#3f4a47;font-weight:600;
+}
+.chip b{font-weight:750;color:var(--accent-2)}
+.chip:hover{border-color:var(--accent-line);background:var(--accent-soft)}
+.chip.is-on{background:var(--accent-soft);border-color:var(--accent-line)}
+
+.cond{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;align-items:end}
+.cond input{
+  width:100%;border:1.5px solid var(--line);background:#fbfaf6;border-radius:12px;padding:12px 13px;
+  font-size:17px;font-weight:700;outline:none;
+}
+.cond input:focus{border-color:var(--accent);background:#fff}
+.weekly{
+  grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:#f2f7f5;border:1px dashed var(--accent-line);border-radius:12px;padding:10px 14px;
+  font-size:13.5px;color:#3f5450;
+}
+.weekly strong{font-size:15px;color:var(--accent-2)}
+
+/* switch */
+.switch-row{display:flex;align-items:flex-start;gap:14px;margin-top:16px;padding-top:16px;border-top:1px dashed var(--line)}
+.switch-row .txt{flex:1;min-width:0}
+.switch-title{font-size:14px;font-weight:700;margin-bottom:3px}
+.switch{
+  flex:none;width:50px;height:29px;border-radius:999px;border:0;background:#d7d6cd;position:relative;transition:background .2s;
+}
+.switch span{position:absolute;top:3px;left:3px;width:23px;height:23px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .2s}
+.switch[aria-checked="true"]{background:var(--accent)}
+.switch[aria-checked="true"] span{transform:translateX(21px)}
+.status{font-size:12.5px;margin-top:6px;font-weight:600}
+.status.ok{color:var(--accent-2)}
+.status.off{color:var(--warn)}
+
+/* ---------- deduction options ---------- */
+.opts{display:grid;grid-template-columns:1fr;gap:9px}
+.opt{
+  text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:13px 14px;
+  display:block;width:100%;transition:border-color .15s,background .15s;
+}
+.opt:hover{border-color:var(--accent-line)}
+.opt.is-on{border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}
+.opt-top{display:flex;align-items:center;gap:9px;justify-content:space-between}
+.opt-name{font-weight:700;font-size:14.5px;letter-spacing:-.01em}
+.badge{
+  font-size:11.5px;font-weight:750;color:var(--accent-2);background:#fff;border:1px solid var(--accent-line);
+  padding:2px 8px;border-radius:999px;white-space:nowrap;
+}
+.opt-desc{display:block;font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.45}
+
+#yearRow{margin-top:14px}
+#yearSeg{max-width:220px}
+#family{width:100%;border:1.5px solid var(--line);background:#fbfaf6;border-radius:12px;padding:11px 12px;font-weight:650;outline:none}
+#family:focus{border-color:var(--accent)}
+
+/* ---------- result ---------- */
+.result{
+  background:linear-gradient(165deg,#124039 0%,#0d302b 55%,#0a2723 100%);
+  border:0;color:#eaf6f2;padding:22px;position:relative;overflow:hidden;
+}
+.result::after{
+  content:"₩";position:absolute;right:-6px;bottom:-38px;font-size:150px;font-weight:800;color:rgba(255,255,255,.045);
+  line-height:1;pointer-events:none;
+}
+.res-label{font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8fc6b6}
+.res-net{font-size:clamp(30px,6.4vw,42px);font-weight:800;letter-spacing:-.035em;line-height:1.1;margin-top:6px;color:#fff}
+.res-sub{font-size:14px;color:#b6d9cd;margin-top:5px;display:flex;gap:8px;flex-wrap:wrap;align-items:baseline}
+.res-sub b{color:#fff;font-weight:700;font-size:15.5px}
+.res-rows{margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.14)}
+.res-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:5px 0;font-size:13.5px;color:#c7e2d9}
+.res-row b{color:#fff;font-weight:700;font-size:14.5px}
+.res-row.sub{padding:2px 0 2px 12px;font-size:12.5px;color:#93bfb2;border-left:2px solid rgba(255,255,255,.13)}
+.res-row.sub span:last-child{color:#d6ebe4}
+.res-mini{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px}
+.res-mini div{background:rgba(255,255,255,.075);border-radius:11px;padding:9px 10px}
+.res-mini span{display:block;font-size:11px;color:#9cc7ba;line-height:1.3;margin-bottom:3px}
+.res-mini b{font-size:14px;color:#fff;font-weight:700;white-space:nowrap}
+.res-actions{display:flex;gap:8px;margin-top:16px}
+.btn{
+  border:1.5px solid var(--line);background:#fff;border-radius:11px;padding:10px 15px;font-weight:700;font-size:13.5px;
+  display:inline-flex;align-items:center;gap:7px;justify-content:center;
+}
+.btn:hover{border-color:var(--accent-line);background:var(--accent-soft)}
+.btn.primary{background:var(--lime);border-color:var(--lime);color:#08352b;flex:1}
+.btn.primary:hover{filter:brightness(1.05)}
+.btn.ghost-dark{background:transparent;border-color:rgba(255,255,255,.28);color:#dff2eb}
+.btn.ghost-dark:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.5)}
+
+/* ---------- currencies ---------- */
+.cur-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.cur-card{border:1.5px solid var(--line);border-radius:13px;padding:11px 12px;background:#fbfaf6;min-width:0}
+.cur-card.is-on{border-color:var(--accent);background:var(--accent-soft)}
+.cur-code{font-size:11.5px;font-weight:800;letter-spacing:.06em;color:var(--accent-2);display:flex;justify-content:space-between;gap:6px}
+.cur-name{font-size:11px;color:var(--muted);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cur-amt{font-size:15.5px;font-weight:800;letter-spacing:-.02em;margin-top:5px;overflow-wrap:anywhere;line-height:1.3}
+.cur-pick{display:flex;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.cur-pick label{font-size:13px;font-weight:650;color:#424c56}
+#headCur{border:1.5px solid var(--line);background:#fbfaf6;border-radius:10px;padding:8px 10px;font-weight:650;min-width:150px;outline:none}
+#headCur:focus{border-color:var(--accent)}
+.rate-ref{font-size:11.5px;color:var(--muted);margin-top:10px;line-height:1.5}
+
+/* ---------- table ---------- */
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.ded{width:100%;border-collapse:collapse;font-size:13.5px;table-layout:fixed}
+table.ded th{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:750;text-align:left;padding:0 6px 8px;border-bottom:1px solid var(--line)}
+table.ded th:nth-child(2){width:74px;text-align:right}
+table.ded th:nth-child(3){width:112px;text-align:right}
+table.ded td{padding:9px 6px;border-bottom:1px solid #f0eee7;vertical-align:top;overflow-wrap:anywhere}
+table.ded td:nth-child(2){text-align:right;color:var(--muted);font-size:12.5px;white-space:nowrap}
+table.ded td:nth-child(3){text-align:right;font-weight:700;white-space:nowrap}
+table.ded tr.sum td{border-bottom:0;border-top:1.5px solid var(--line);font-weight:800;padding-top:10px}
+table.ded tr.sum td:nth-child(3){color:#b23b2e}
+table.ded tr.pay td{color:#4b5560}
+table.ded tr.pay td:nth-child(3){color:var(--ink)}
+
+/* ---------- explain ---------- */
+.explain{margin-top:18px}
+.explain h2{font-size:16px;margin-bottom:10px}
+.explain p{font-size:13.5px;color:#4d5763;max-width:860px}
+.rate-grid{display:grid;grid-template-columns:1fr auto auto;gap:0;margin-top:16px;font-size:13px;border-top:1px solid var(--line)}
+.rate-grid > div{padding:9px 8px;border-bottom:1px solid #f0eee7}
+.rate-grid .h{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:750}
+.rate-grid .v{text-align:right;font-weight:700;white-space:nowrap;min-width:74px}
+.rate-note{font-size:12px;color:var(--muted);margin-top:10px}
+
+/* ---------- footer ---------- */
+footer{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.disclaimer{font-size:12.5px;color:#5b6570;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;line-height:1.6}
+.disclaimer strong{color:#2b363f}
+.disclaimer .priv{margin-top:8px;color:var(--muted);font-size:12px}
+.save-note{font-size:11.5px;color:var(--muted);text-align:center}
+
+/* ---------- reset bar ---------- */
+.resetbar{
+  position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:60;width:min(560px,calc(100% - 24px));
+  background:#1c2430;color:#fff;border-radius:14px;padding:13px 15px;display:flex;gap:12px;align-items:center;
+  box-shadow:0 12px 34px rgba(8,15,25,.32);
+}
+.resetbar p{font-size:13.5px;flex:1;line-height:1.4}
+.resetbar button{border:0;border-radius:9px;padding:8px 13px;font-weight:700;font-size:13px}
+.resetbar .yes{background:#e46b57;color:#fff}
+.resetbar .no{background:rgba(255,255,255,.14);color:#fff}
+
+/* ---------- print ---------- */
+.print-head{display:none}
+@media print{
+  @page{size:A4;margin:14mm}
+  html,body{background:#fff!important}
+  .no-print{display:none!important}
+  .wrap{max-width:none;padding:0}
+  .hero{padding:0 0 10px}
+  .hero h1{font-size:22pt}
+  .layout{display:block}
+  .col{gap:10px}
+  .card{border:1px solid #c9c9c9;box-shadow:none;break-inside:avoid;page-break-inside:avoid;margin-bottom:9px;padding:14px}
+  .result{background:#fff!important;color:#111!important;border:1.5px solid #111}
+  .result::after{display:none}
+  .result *{color:#111!important}
+  .res-row.sub{border-left-color:#bbb}
+  .res-mini div{background:#f2f2f2}
+  .print-head{display:block;margin-bottom:8px}
+  .print-head .ph-brand{font-size:10pt;font-weight:800;color:#0f6b5a}
+  .print-head h1{font-size:16pt;letter-spacing:-.02em;margin-top:2px}
+  .print-head p{font-size:9pt;color:#555}
+  .explain{break-inside:avoid}
+  .cur-grid{grid-template-columns:repeat(4,1fr)}
+  a{color:inherit;text-decoration:none}
+}
+
+/* ---------- responsive ---------- */
+@media (max-width:980px){
+  .layout{grid-template-columns:1fr}
+  .hero{padding-top:22px}
+  .result{order:-1}
+  .col.right{display:contents}
+}
+@media (max-width:520px){
+  .wrap{padding:0 13px 48px}
+  .topbar-in{padding:9px 13px;gap:8px}
+  .brand{font-size:15.5px}
+  .brand small{display:none}
+  .langs button{padding:6px 8px;font-size:12.5px}
+  .hero h1{font-size:29px}
+  .lead{font-size:14.5px}
+  .card{padding:16px;border-radius:16px}
+  .res-net{font-size:33px}
+  .res-mini{grid-template-columns:1fr 1fr}
+  .res-mini div:last-child{grid-column:1/-1}
+  .cur-grid{grid-template-columns:1fr 1fr}
+  .seg button{padding:9px 6px;font-size:14px}
+  table.ded{font-size:12.5px}
+  table.ded th:nth-child(2){width:56px}
+  table.ded th:nth-child(3){width:92px}
+  table.ded td{padding:8px 4px}
+  .resetbar{bottom:10px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="topbar no-print">
+  <div class="topbar-in">
+    <div class="brand"><span class="mark">₩</span>K-Paycheck <small>Korea pay &amp; FX</small></div>
+    <nav class="langs" id="langNav" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="ko" aria-pressed="false">한국어</button>
+      <button type="button" data-lang="vi" aria-pressed="false">Tiếng Việt</button>
+      <button type="button" data-lang="zh" aria-pressed="false">中文</button>
+    </nav>
+
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="print-head">
+    <p class="ph-brand">K-Paycheck</p>
+    <h1 id="printTitle">Korea salary &amp; currency calculator</h1>
+    <p id="printMeta"></p>
+  </div>
+
+  <section class="hero no-print">
+    <p class="eyebrow" data-i18n="hero.eyebrow">Korea · pay &amp; FX</p>
+    <h1 data-i18n="hero.title">How much will you actually take home?</h1>
+    <p class="lead" data-i18n="hero.lede">Estimate your gross pay, every deduction and your take-home amount, then convert it into your own currency. Everything runs inside this page.</p>
+    <div class="chips-hero">
+      <span data-i18n="hero.chip1">No sign-up</span>
+      <span data-i18n="hero.chip2">Works offline</span>
+      <span data-i18n="hero.chip3">Nothing sent to a server</span>
+    </div>
+  </section>
+
+  <div class="layout">
+
+    <!-- =================== LEFT: inputs =================== -->
+    <div class="col left no-print">
+
+      <section class="card">
+        <div class="card-head"><h2><span class="step">1</span><span data-i18n="step.pay">Your pay</span></h2></div>
+
+        <div class="seg" role="group" id="modeSeg" aria-label="Pay basis">
+          <button type="button" data-mode="hourly" aria-pressed="true" data-i18n="mode.hourly">Hourly</button>
+          <button type="button" data-mode="monthly" aria-pressed="false" data-i18n="mode.monthly">Monthly</button>
+        </div>
+
+        <div class="field" id="hourlyField">
+          <label for="hourly" data-i18n="pay.hourly">Hourly wage (KRW)</label>
+          <div class="input-money"><span class="won">₩</span><input id="hourly" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" value="10,320"></div>
+          <p class="hint" data-i18n="pay.hourlyHint">The hourly rate written in your contract.</p>
+          <div class="chips">
+            <button type="button" class="chip" data-preset="10320"><span data-i18n="pay.preset2026">2026 minimum</span><b>₩10,320</b></button>
+            <button type="button" class="chip" data-preset="10700"><span data-i18n="pay.preset2027">2027 minimum</span><b>₩10,700</b></button>
+          </div>
+        </div>
+
+        <div class="field" id="monthlyField" hidden>
+          <label for="monthly" data-i18n="pay.monthly">Monthly salary before tax (KRW)</label>
+          <div class="input-money"><span class="won">₩</span><input id="monthly" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" value="0"></div>
+          <p class="hint" data-i18n="pay.monthlyHint">The gross amount written in your contract.</p>
+        </div>
+
+        <div class="cond">
+          <div class="field" style="margin-top:0">
+            <label for="hours" data-i18n="cond.hours">Hours per day</label>
+            <input id="hours" type="number" inputmode="decimal" min="0" max="24" step="0.5" value="8">
+          </div>
+          <div class="field" style="margin-top:0">
+            <label for="days" data-i18n="cond.days">Days per week</label>
+            <input id="days" type="number" inputmode="numeric" min="0" max="7" step="1" value="5">
+          </div>
+          <div class="weekly"><span data-i18n="cond.weekly">Weekly hours</span><strong id="weeklyChip">40 h</strong></div>
+          <p class="hint" id="otNote" style="grid-column:1/-1;margin-top:-2px;color:var(--warn)" hidden></p>
+        </div>
+
+        <div class="switch-row">
+          <div class="txt">
+            <p class="switch-title" data-i18n="holiday.title">Weekly holiday pay (주휴수당)</p>
+            <p class="status ok" id="holidayStatus"></p>
+          </div>
+          <button type="button" class="switch" id="holidaySwitch" role="switch" aria-checked="true" aria-label="Weekly holiday pay">
+            <span></span>
+          </button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><h2><span class="step">2</span><span data-i18n="step.ded">Deductions</span></h2></div>
+        <div class="opts" id="dedOpts">
+          <button type="button" class="opt is-on" data-ded="regular">
+            <span class="opt-top"><span class="opt-name" data-i18n="ded.regular">Regular employee · 4 major insurances</span><span class="badge" id="badgeRegular">4.75%</span></span>
+            <span class="opt-desc" data-i18n="ded.regularDesc">Pension, health, long-term care, employment insurance + income tax</span>
+          </button>
+          <button type="button" class="opt" data-ded="freelancer">
+            <span class="opt-top"><span class="opt-name" data-i18n="ded.freelancer">Freelancer · 3.3% withholding</span><span class="badge">3.3%</span></span>
+            <span class="opt-desc" data-i18n="ded.freelancerDesc">Income tax 3% + local income tax 0.3%</span>
+          </button>
+          <button type="button" class="opt" data-ded="daily">
+            <span class="opt-top"><span class="opt-name" data-i18n="ded.daily">Daily worker · 2.7% over ₩150,000</span><span class="badge">2.7%</span></span>
+            <span class="opt-desc" data-i18n="ded.dailyDesc">Tax only on the part of the daily pay above ₩150,000</span>
+          </button>
+          <button type="button" class="opt" data-ded="none">
+            <span class="opt-top"><span class="opt-name" data-i18n="ded.none">No deductions · gross only</span><span class="badge">0%</span></span>
+            <span class="opt-desc" data-i18n="ded.noneDesc">For comparing contract amounts</span>
+          </button>
+        </div>
+
+        <div class="field" id="yearRow">
+          <span class="field-label" data-i18n="ded.yearLabel">Rate year</span>
+          <div class="seg small" id="yearSeg" role="group">
+            <button type="button" data-year="2026" aria-pressed="true" data-i18n="ded.y2026">2026 (confirmed)</button>
+            <button type="button" data-year="2027" aria-pressed="false" data-i18n="ded.y2027">2027 (planned)</button>
+          </div>
+          <p class="hint" data-i18n="ded.yearNote">2026 rates are confirmed. 2027 reflects the planned pension rise to 5.0% and an employment insurance rise to 1.0% (not final). The 2027 withholding table is not published yet, so the 2026 table is used.</p>
+        </div>
+
+        <div class="field" id="familyRow">
+          <label for="family" data-i18n="ded.family">Dependents (incl. yourself)</label>
+          <select id="family">
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+          </select>
+          <p class="hint" data-i18n="ded.familyHint">Used for the withholding tax table. Choose 1 if you are single.</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><h2><span class="step">3</span><span data-i18n="step.rates">Exchange rates</span></h2></div>
+        <p class="hint" style="margin-top:0" data-i18n="cur.editHint">Edit any rate to use your own number. Changes are saved in this browser.</p>
+        <div id="rateRows" style="margin-top:12px"></div>
+        <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+          <button type="button" class="btn" id="resetRatesBtn" data-i18n="cur.reset">Reset rates</button>
+          <button type="button" class="btn" id="resetAllBtn" data-i18n="btn.resetAll">Reset all</button>
+        </div>
+        <p class="rate-ref" id="rateRef2"></p>
+      </section>
+
+      <p class="save-note" data-i18n="foot.saved">Saved automatically in this browser.</p>
+    </div>
+
+    <!-- =================== RIGHT: results =================== -->
+    <div class="col right">
+
+      <section class="card result" id="cardResult">
+        <p class="res-label" data-i18n="res.title">Estimated take-home pay</p>
+        <p class="res-net" id="netMain">₩0</p>
+        <p class="res-sub"><b id="netSub">≈ $0.00</b><span data-i18n="res.perMonth">per month</span></p>
+
+        <div class="res-rows">
+          <div class="res-row"><span data-i18n="res.gross">Gross pay</span><b id="grossVal">₩0</b></div>
+          <div class="res-row sub"><span data-i18n="res.base">Base pay</span><span id="baseVal">₩0</span></div>
+          <div class="res-row sub"><span data-i18n="res.holiday">Weekly holiday pay</span><span id="holidayVal">₩0</span></div>
+          <div class="res-row"><span data-i18n="res.ded">Total deductions</span><b id="dedVal">−₩0</b></div>
+        </div>
+
+        <div class="res-mini">
+          <div><span data-i18n="res.weekly">Per week</span><b id="weekVal">₩0</b></div>
+          <div><span data-i18n="res.effHourly">Effective hourly</span><b id="effVal">₩0</b></div>
+          <div><span data-i18n="res.annual">Per year (×12)</span><b id="annualVal">₩0</b></div>
+        </div>
+
+        <div class="res-actions no-print">
+          <button type="button" class="btn primary" id="copyBtn" data-i18n="btn.copy">Copy summary</button>
+          <button type="button" class="btn ghost-dark" id="printBtn" data-i18n="btn.print">Print</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><h2><span data-i18n="cur.compare">Your net pay in other currencies</span></h2></div>
+        <div class="cur-grid" id="curGrid"></div>
+        <div class="cur-pick no-print">
+          <label for="headCur" data-i18n="cur.pick">Show headline in</label>
+          <select id="headCur"></select>
+        </div>
+        <p class="rate-ref" id="rateRef"></p>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><h2><span data-i18n="tbl.title">Deduction details</span></h2></div>
+        <div class="table-wrap">
+          <table class="ded">
+            <thead><tr><th data-i18n="tbl.item">Item</th><th data-i18n="tbl.rate">Rate</th><th data-i18n="tbl.amount">Amount</th></tr></thead>
+            <tbody id="dedBody"></tbody>
+          </table>
+        </div>
+        <p class="hint" id="dedNote"></p>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><h2><span data-i18n="holiday.explainTitle">What is weekly holiday pay?</span></h2></div>
+        <p class="explain-p" style="font-size:13.5px;color:#4d5763" data-i18n="holiday.explain">Employees who work 15 hours or more a week get one paid day off each week.</p>
+      </section>
+
+    </div>
+  </div>
+
+  <section class="card explain">
+    <h2><span data-i18n="rate.title">Rates used in this calculator</span></h2>
+    <p data-i18n="rate.intro">Employee contributions for the 4 major insurances, as applied by this calculator. Employer contributions and other payroll items are not included.</p>
+    <div class="rate-grid">
+      <div class="h" data-i18n="tbl.item">Item</div>
+      <div class="h v" data-i18n="rate.y2026">2026</div>
+      <div class="h v" data-i18n="rate.y2027">2027</div>
+      <div data-i18n="row.pension">National Pension</div><div class="v">4.75%</div><div class="v">5.0%</div>
+      <div data-i18n="row.health">Health Insurance</div><div class="v">3.595%</div><div class="v">3.595%</div>
+      <div><span data-i18n="row.ltc">Long-term Care Insurance</span> <span style="color:var(--muted);font-size:11.5px" data-i18n="rate.ltcBasis">(of the health premium)</span></div><div class="v">13.14%</div><div class="v">13.90%</div>
+      <div data-i18n="row.ei">Employment Insurance</div><div class="v">0.9%</div><div class="v">1.0%</div>
+      <div><span data-i18n="row.tax">Income tax (estimated)</span></div><div class="v" style="grid-column:2/4;text-align:right" data-i18n="rate.taxCell">2026 withholding table (both years)</div>
+    </div>
+    <p class="rate-note" data-i18n="rate.note">Sources: 2026 rates are the confirmed employee rates (National Pension Act amendment, 2025; health insurance rate decision for 2026). The 2027 employment insurance rate is a legislated increase that is not final. The 2027 withholding tax table has not been published, so the 2026 table (in force since 2026-03-01) is used. Minimum wage: ₩10,320 per hour in 2026 and ₩10,700 in 2027.</p>
+  </section>
+
+  <footer>
+    <div class="disclaimer">
+      <strong data-i18n="foot.disclaimerTitle">For reference only.</strong>
+      <span data-i18n="foot.disclaimer">This is a simulation for reference. It does not replace an official payslip, tax advice or labour advice.</span>
+      <p class="priv" data-i18n="foot.privacy">Everything is calculated in your browser. No data is sent to a server; your inputs and rates are stored only in this browser.</p>
+    </div>
+  </footer>
+</main>
+
+<div class="resetbar no-print" id="resetBar" hidden>
+  <p data-i18n="reset.q">Reset all inputs and saved rates?</p>
+  <button type="button" class="yes" id="resetYes" data-i18n="btn.resetYes">Reset</button>
+  <button type="button" class="no" id="resetNo" data-i18n="btn.resetNo">Cancel</button>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* ============================================================= data */
+var TAX_RAW = "770,775,0,0,0,0,0;775,780,0,0,0,0,0;780,785,0,0,0,0,0;785,790,0,0,0,0,0;790,795,0,0,0,0,0;795,800,0,0,0,0,0;800,805,0,0,0,0,0;805,810,0,0,0,0,0;810,815,0,0,0,0,0;815,820,0,0,0,0,0;820,825,0,0,0,0,0;825,830,0,0,0,0,0;830,835,0,0,0,0,0;835,840,0,0,0,0,0;840,845,0,0,0,0,0;845,850,0,0,0,0,0;850,855,0,0,0,0,0;855,860,0,0,0,0,0;860,865,0,0,0,0,0;865,870,0,0,0,0,0;870,875,0,0,0,0,0;875,880,0,0,0,0,0;880,885,0,0,0,0,0;885,890,0,0,0,0,0;890,895,0,0,0,0,0;895,900,0,0,0,0,0;900,905,0,0,0,0,0;905,910,0,0,0,0,0;910,915,0,0,0,0,0;915,920,0,0,0,0,0;920,925,0,0,0,0,0;925,930,0,0,0,0,0;930,935,0,0,0,0,0;935,940,0,0,0,0,0;940,945,0,0,0,0,0;945,950,0,0,0,0,0;950,955,0,0,0,0,0;955,960,0,0,0,0,0;960,965,0,0,0,0,0;965,970,0,0,0,0,0;970,975,0,0,0,0,0;975,980,0,0,0,0,0;980,985,0,0,0,0,0;985,990,0,0,0,0,0;990,995,0,0,0,0,0;995,1000,0,0,0,0,0;1000,1005,0,0,0,0,0;1005,1010,0,0,0,0,0;1010,1015,0,0,0,0,0;1015,1020,0,0,0,0,0;1020,1025,0,0,0,0,0;1025,1030,0,0,0,0,0;1030,1035,0,0,0,0,0;1035,1040,0,0,0,0,0;1040,1045,0,0,0,0,0;1045,1050,0,0,0,0,0;1050,1055,0,0,0,0,0;1055,1060,0,0,0,0,0;1060,1065,1040,0,0,0,0;1065,1070,1110,0,0,0,0;1070,1075,1180,0,0,0,0;1075,1080,1250,0,0,0,0;1080,1085,1320,0,0,0,0;1085,1090,1390,0,0,0,0;1090,1095,1460,0,0,0,0;1095,1100,1530,0,0,0,0;1100,1105,1600,0,0,0,0;1105,1110,1670,0,0,0,0;1110,1115,1740,0,0,0,0;1115,1120,1810,0,0,0,0;1120,1125,1880,0,0,0,0;1125,1130,1950,0,0,0,0;1130,1135,2020,0,0,0,0;1135,1140,2090,0,0,0,0;1140,1145,2160,0,0,0,0;1145,1150,2230,0,0,0,0;1150,1155,2300,0,0,0,0;1155,1160,2370,0,0,0,0;1160,1165,2440,0,0,0,0;1165,1170,2500,0,0,0,0;1170,1175,2570,0,0,0,0;1175,1180,2640,0,0,0,0;1180,1185,2710,0,0,0,0;1185,1190,2780,0,0,0,0;1190,1195,2850,0,0,0,0;1195,1200,2920,0,0,0,0;1200,1205,2990,0,0,0,0;1205,1210,3060,0,0,0,0;1210,1215,3130,0,0,0,0;1215,1220,3200,0,0,0,0;1220,1225,3270,0,0,0,0;1225,1230,3340,0,0,0,0;1230,1235,3410,0,0,0,0;1235,1240,3480,0,0,0,0;1240,1245,3550,0,0,0,0;1245,1250,3620,0,0,0,0;1250,1255,3700,0,0,0,0;1255,1260,3810,0,0,0,0;1260,1265,3910,0,0,0,0;1265,1270,4010,0,0,0,0;1270,1275,4120,0,0,0,0;1275,1280,4220,0,0,0,0;1280,1285,4320,0,0,0,0;1285,1290,4430,0,0,0,0;1290,1295,4530,0,0,0,0;1295,1300,4630,0,0,0,0;1300,1305,4740,0,0,0,0;1305,1310,4840,0,0,0,0;1310,1315,4940,0,0,0,0;1315,1320,5050,0,0,0,0;1320,1325,5150,0,0,0,0;1325,1330,5250,0,0,0,0;1330,1335,5360,0,0,0,0;1335,1340,5460,0,0,0,0;1340,1345,5560,1060,0,0,0;1345,1350,5670,1170,0,0,0;1350,1355,5770,1270,0,0,0;1355,1360,5870,1370,0,0,0;1360,1365,5980,1480,0,0,0;1365,1370,6080,1580,0,0,0;1370,1375,6180,1680,0,0,0;1375,1380,6290,1790,0,0,0;1380,1385,6390,1890,0,0,0;1385,1390,6490,1990,0,0,0;1390,1395,6600,2100,0,0,0;1395,1400,6700,2200,0,0,0;1400,1405,6800,2300,0,0,0;1405,1410,6910,2410,0,0,0;1410,1415,7010,2510,0,0,0;1415,1420,7110,2610,0,0,0;1420,1425,7210,2710,0,0,0;1425,1430,7320,2820,0,0,0;1430,1435,7420,2920,0,0,0;1435,1440,7520,3020,0,0,0;1440,1445,7630,3130,0,0,0;1445,1450,7730,3230,0,0,0;1450,1455,7830,3330,0,0,0;1455,1460,7940,3440,0,0,0;1460,1465,8040,3540,0,0,0;1465,1470,8140,3640,0,0,0;1470,1475,8250,3750,0,0,0;1475,1480,8350,3850,0,0,0;1480,1485,8450,3950,0,0,0;1485,1490,8560,4060,0,0,0;1490,1495,8660,4160,0,0,0;1495,1500,8760,4260,0,0,0;1500,1510,8920,4420,0,0,0;1510,1520,9120,4620,0,0,0;1520,1530,9330,4830,0,0,0;1530,1540,9540,5040,0,0,0;1540,1550,9740,5240,0,0,0;1550,1560,9950,5450,0,0,0;1560,1570,10160,5660,0,0,0;1570,1580,10360,5860,0,0,0;1580,1590,10570,6070,0,0,0;1590,1600,10780,6280,0,0,0;1600,1610,10980,6480,0,0,0;1610,1620,11190,6690,0,0,0;1620,1630,11400,6900,0,0,0;1630,1640,11600,7100,0,0,0;1640,1650,11810,7310,0,0,0;1650,1660,12020,7520,0,0,0;1660,1670,12220,7720,0,0,0;1670,1680,12430,7930,0,0,0;1680,1690,12640,8140,0,0,0;1690,1700,12840,8340,0,0,0;1700,1710,13050,8550,0,0,0;1710,1720,13260,8760,0,0,0;1720,1730,13460,8960,1040,0,0;1730,1740,13670,9170,1240,0,0;1740,1750,13880,9380,1440,0,0;1750,1760,14080,9580,1640,0,0;1760,1770,14290,9790,1830,0,0;1770,1780,14500,10000,2030,0,0;1780,1790,14700,10200,2230,0,0;1790,1800,14910,10410,2430,0,0;1800,1810,15110,10610,2630,0,0;1810,1820,15320,10820,2830,0,0;1820,1830,15530,11030,3020,0,0;1830,1840,15730,11230,3220,0,0;1840,1850,15940,11440,3420,0,0;1850,1860,16150,11650,3620,0,0;1860,1870,16350,11850,3820,0,0;1870,1880,16560,12060,4020,0,0;1880,1890,16770,12270,4220,0,0;1890,1900,16970,12470,4410,1040,0;1900,1910,17180,12680,4610,1240,0;1910,1920,17390,12890,4810,1440,0;1920,1930,17590,13090,5010,1630,0;1930,1940,17800,13300,5210,1830,0;1940,1950,18010,13510,5410,2030,0;1950,1960,18210,13710,5600,2230,0;1960,1970,18420,13920,5800,2430,0;1970,1980,18630,14130,6000,2630,0;1980,1990,18880,14330,6200,2820,0;1990,2000,19200,14540,6400,3020,0;2000,2010,19520,14750,6600,3220,0;2010,2020,19850,14950,6800,3420,0;2020,2030,20170,15160,6990,3620,0;2030,2040,20490,15370,7190,3820,0;2040,2050,20810,15570,7390,4020,0;2050,2060,21130,15780,7590,4210,0;2060,2070,21450,15990,7790,4410,1040;2070,2080,21770,16190,7990,4610,1240;2080,2090,22090,16400,8180,4810,1430;2090,2100,22420,16600,8380,5010,1630;2100,2110,22740,16810,8580,5210,1830;2110,2120,23060,17020,8780,5400,2030;2120,2130,23380,17220,8980,5600,2230;2130,2140,23700,17430,9180,5800,2430;2140,2150,24020,17640,9380,6000,2630;2150,2160,24340,17840,9570,6200,2820;2160,2170,24660,18050,9770,6400,3020;2170,2180,24990,18260,9970,6600,3220;2180,2190,25310,18460,10170,6790,3420;2190,2200,25630,18670,10370,6990,3620;2200,2210,25950,18950,10570,7190,3820;2210,2220,26270,19270,10760,7390,4010;2220,2230,26590,19590,10960,7590,4210;2230,2240,26910,19910,11160,7790,4410;2240,2250,27240,20240,11360,7980,4610;2250,2260,27560,20560,11560,8180,4810;2260,2270,27880,20880,11760,8380,5010;2270,2280,28200,21200,11960,8580,5210;2280,2290,28520,21520,12150,8780,5400;2290,2300,28840,21840,12350,8980,5600;2300,2310,29160,22160,12550,9180,5800;2310,2320,29480,22480,12750,9370,6000;2320,2330,29810,22810,12950,9570,6200;2330,2340,30130,23130,13150,9770,6400;2340,2350,30450,23450,13340,9970,6590;2350,2360,30770,23770,13540,10170,6790;2360,2370,31090,24090,13740,10370,6990;2370,2380,31410,24410,13940,10560,7190;2380,2390,31730,24730,14140,10760,7390;2390,2400,32050,25050,14340,10960,7590;2400,2410,32380,25380,14530,11160,7780;2410,2420,32700,25700,14730,11360,7980;2420,2430,33020,26020,14930,11560,8180;2430,2440,33340,26340,15130,11760,8380;2440,2450,33660,26660,15330,11950,8580;2450,2460,33980,26980,15530,12150,8780;2460,2470,34300,27300,15730,12350,8980;2470,2480,34630,27630,15920,12550,9170;2480,2490,34950,27950,16120,12750,9370;2490,2500,35270,28270,16320,12950,9570;2500,2510,35600,28600,16530,13150,9780;2510,2520,35940,28940,16740,13360,9990;2520,2530,36280,29280,16950,13580,10200;2530,2540,36630,29630,17160,13790,10410;2540,2550,36970,29970,17370,14000,10620;2550,2560,37310,30310,17590,14210,10840;2560,2570,37650,30650,17800,14420,11050;2570,2580,38000,31000,18010,14630,11260;2580,2590,38340,31340,18220,14850,11470;2590,2600,38830,31680,18430,15060,11680;2600,2610,39690,32020,18650,15270,11900;2610,2620,40540,32360,18920,15480,12110;2620,2630,41400,32710,19250,15690,12320;2630,2640,42260,33050,19580,15910,12530;2640,2650,43110,33390,19910,16120,12740;2650,2660,43970,33730,20240,16330,12960;2660,2670,44820,34080,20570,16540,13170;2670,2680,45680,34420,20900,16750,13380;2680,2690,46540,34760,21230,16970,13590;2690,2700,47390,35100,21560,17180,13800;2700,2710,48250,35450,21890,17390,14020;2710,2720,49100,35790,22220,17600,14230;2720,2730,49960,36130,22550,17810,14440;2730,2740,50810,36470,22880,18030,14650;2740,2750,51670,36810,23210,18240,14860;2750,2760,52530,37160,23540,18450,15070;2760,2770,53380,37500,23870,18660,15290;2770,2780,54240,37840,24200,18950,15500;2780,2790,55090,38180,24520,19270,15710;2790,2800,55950,38530,24850,19600,15920;2800,2810,56800,39300,25180,19930,16130;2810,2820,57660,40160,25510,20260,16350;2820,2830,58520,41020,25840,20590,16560;2830,2840,59370,41870,26170,20920,16770;2840,2850,60230,42730,26500,21250,16980;2850,2860,61080,43580,26830,21580,17190;2860,2870,61940,44440,27160,21910,17410;2870,2880,62790,45290,27490,22240,17620;2880,2890,63650,46150,27820,22570,17830;2890,2900,64510,47010,28150,22900,18040;2900,2910,65360,47860,28480,23230,18250;2910,2920,66220,48720,28810,23560,18470;2920,2930,67070,49570,29140,23890,18680;2930,2940,67930,50430,29470,24220,18970;2940,2950,68780,51280,29800,24550,19300;2950,2960,69640,52140,30130,24880,19630;2960,2970,70500,53000,30460,25210,19960;2970,2980,71350,53850,30790,25540,20290;2980,2990,72210,54710,31120,25870,20620;2990,3000,73060,55560,31450,26200,20950;3000,3020,74350,56850,31940,26690,21440;3020,3040,76060,58560,32600,27350,22100;3040,3060,77770,60270,33260,28010,22760;3060,3080,79480,61980,33920,28670,23420;3080,3100,81190,63690,34580,29330,24080;3100,3120,82900,65400,35240,29990,24740;3120,3140,84620,67120,35900,30650,25400;3140,3160,86330,68830,36560,31310,26060;3160,3180,88040,70540,37220,31970,26720;3180,3200,89750,72250,37880,32630,27380;3200,3220,91460,73960,38540,33290,28040;3220,3240,93170,75670,40120,33950,28700;3240,3260,95430,77380,41770,34610,29360;3260,3280,97880,79100,43420,35270,30020;3280,3300,100320,80810,45070,35920,30670;3300,3320,102770,82520,46720,36580,31330;3320,3340,105210,84230,48370,37240,31990;3340,3360,107660,85940,49940,37870,32620;3360,3380,110100,87650,51510,38500,33250;3380,3400,112550,89370,53070,39950,33880;3400,3420,114990,91080,54640,41510,34500;3420,3440,117440,92790,56200,43080,35130;3440,3460,119880,94880,57770,44640,35750;3460,3480,122330,97330,59330,46210,36380;3480,3500,124770,99770,60900,47770,37010;3500,3520,127220,102220,62460,49340,37630;3520,3540,129660,104660,64030,50900,38260;3540,3560,132110,107110,65590,52460,39340;3560,3580,134550,109550,67150,54030,40900;3580,3600,137000,112000,68720,55590,42470;3600,3620,139440,114440,70280,57160,44030;3620,3640,141890,116890,71850,58720,45600;3640,3660,144330,119330,73410,60290,47160;3660,3680,146780,121780,74980,61850,48730;3680,3700,149220,124220,76540,63420,50290;3700,3720,151670,126670,78110,64980,51860;3720,3740,154110,129110,79670,66550,53420;3740,3760,156560,131560,81230,68110,54980;3760,3780,163920,136090,84260,71130,58010;3780,3800,166590,138740,85970,72850,59720;3800,3820,169260,141400,87680,74560,61430;3820,3840,171930,144050,89390,76270,63140;3840,3860,174600,146710,91100,77980,64850;3860,3880,177270,149360,92820,79690,66570;3880,3900,179940,152020,94920,81400,68280;3900,3920,182610,154670,97370,83110,69990;3920,3940,185280,157330,99810,84830,71700;3940,3960,187950,159980,102260,86540,73410;3960,3980,190620,162640,104700,88250,75120;3980,4000,193290,165290,107150,89960,76840;4000,4020,195960,167950,109590,91670,78550;4020,4040,198630,170600,112040,93380,80260;4040,4060,201300,173260,114480,95730,81970;4060,4080,203970,175910,116930,98180,83680;4080,4100,206640,178570,119370,100620,85390;4100,4120,209310,181220,121820,103070,87100;4120,4140,211980,183880,124260,105510,88820;4140,4160,214650,186530,126710,107960,90530;4160,4180,217320,189190,129150,110400,92240;4180,4200,219990,191840,131600,112850,94100;4200,4220,222660,194500,134040,115290,96540;4220,4240,225330,197150,136490,117740,98990;4240,4260,228000,199810,138930,120180,101430;4260,4280,230670,202460,141380,122630,103880;4280,4300,233340,205120,143820,125070,106320;4300,4320,236010,207770,146270,127520,108770;4320,4340,238680,210430,148710,129960,111210;4340,4360,241350,213080,151160,132410,113660;4360,4380,244020,215740,153600,134850,116100;4380,4400,246690,218390,156050,137300,118550;4400,4420,249360,221050,158490,139740,120990;4420,4440,252030,223700,160940,142190,123440;4440,4460,254700,226360,163380,144630,125880;4460,4480,257370,229010,165830,147080,128330;4480,4500,260040,231670,168270,149520,130770;4500,4520,262840,234460,170850,152100,133350;4520,4540,265650,237250,173430,154680,135930;4540,4560,268450,240040,176010,157260,138510;4560,4580,271260,242830,178590,159840,141090;4580,4600,276560,248120,183670,164920,146170;4600,4620,279370,250910,186250,167500,148750;4620,4640,282170,253700,188830,170080,151330;4640,4660,284980,256490,191410,172660,153910;4660,4680,287780,259280,193990,175240,156490;4680,4700,290590,262070,196570,177820,159070;4700,4720,293390,264860,199150,180400,161650;4720,4740,296200,267650,201730,182980,164230;4740,4760,299000,270440,204310,185560,166810;4760,4780,301810,273230,206890,188140,169390;4780,4800,304610,276020,209470,190720,171970;4800,4820,307420,278810,212050,193300,174550;4820,4840,310220,281600,214630,195880,177130;4840,4860,313030,284390,217210,198460,179710;4860,4880,315830,287180,219790,201040,182290;4880,4900,318640,289970,222370,203620,184870;4900,4920,321440,292760,224950,206200,187450;4920,4940,324250,295550,227530,208780,190030;4940,4960,327050,298340,230110,211360,192610;4960,4980,329860,301130,232690,213940,195190;4980,5000,332660,303920,235270,216520,197770;5000,5020,335470,306710,237850,219100,200350;5020,5040,338270,309500,240430,221680,202930;5040,5060,341080,312290,243010,224260,205510;5060,5080,343880,315080,245590,226840,208090;5080,5100,346690,317870,248170,229420,210670;5100,5120,349490,320660,250750,232000,213250;5120,5140,352300,323450,253330,234580,215830;5140,5160,355100,326240,255910,237160,218410;5160,5180,357910,329030,258490,239740,220990;5180,5200,360710,331820,261070,242320,223570;5200,5220,363520,334610,263650,244900,226150;5220,5240,366320,337400,266230,247480,228730;5240,5260,369130,340190,268810,250060,231310;5260,5280,371930,342980,271390,252640,233890;5280,5300,374740,345770,273970,255220,236470;5300,5320,377540,348560,276550,257800,239050;5320,5340,380350,351350,279130,260380,241630;5340,5360,383150,354140,281710,262960,244210;5360,5380,385960,356930,284290,265540,246790;5380,5400,388760,359720,286870,268120,249370;5400,5420,391570,362510,289450,270700,251950;5420,5440,394370,365300,292030,273280,254530;5440,5460,397180,368090,294610,275860,257110;5460,5480,399980,370880,297190,278440,259690;5480,5500,402790,373670,299770,281020,262270;5500,5520,405590,376460,302350,283600,264850;5520,5540,408400,379250,304930,286180,267430;5540,5560,411200,382040,307510,288760,270010;5560,5580,414010,384830,310090,291340,272590;5580,5600,416810,387620,312670,293920,275170;5600,5620,419620,390410,315250,296500,277750;5620,5640,422420,393200,317830,299080,280330;5640,5660,425230,395990,320410,301660,282910;5660,5680,428030,398780,322990,304240,285490;5680,5700,430840,401570,325570,306820,288070;5700,5720,433640,404360,328150,309400,290650;5720,5740,436450,407150,330730,311980,293230;5740,5760,439250,409940,333310,314560,295810;5760,5780,442060,412730,335890,317140,298390;5780,5800,444860,415520,338470,319720,300970;5800,5820,447670,418310,341050,322300,303550;5820,5840,450470,421100,343630,324880,306130;5840,5860,470380,441000,372100,353350,334600;5860,5880,475720,446320,377240,358490,339740;5880,5900,478690,449140,379880,361130,342380;5900,5920,483220,451960,382520,363770,345020;5920,5940,487760,454780,385160,366410,347660;5940,5960,492300,457600,387800,369050,350300;5960,5980,496830,460420,390440,371690,352940;5980,6000,501370,463240,393080,374330,355580;6000,6020,505900,466060,395720,376970,358220;6020,6040,510440,468880,398360,379610,360860;6040,6060,514980,471700,401000,382250,363500;6060,6080,519510,474520,403640,384890,366140;6080,6100,524050,477340,406280,387530,368780;6100,6120,528580,481250,408920,390170,371420;6120,6140,533120,485760,411560,392810,374060;6140,6160,537660,490280,414200,395450,376700;6160,6180,542190,494790,416840,398090,379340;6180,6200,546730,499300,419480,400730,381980;6200,6220,551260,503810,422120,403370,384620;6220,6240,555800,508320,424760,406010,387260;6240,6260,560340,512840,427400,408650,389900;6260,6280,564870,517350,430040,411290,392540;6280,6300,569410,521860,432680,413930,395180;6300,6320,573940,526370,435320,416570,397820;6320,6340,578480,530880,437960,419210,400460;6340,6360,583020,535400,440600,421850,403100;6360,6380,587550,539910,443240,424490,405740;6380,6400,592090,544420,445880,427130,408380;6400,6420,596620,548930,448520,429770,411020;6420,6440,601160,553440,451160,432410,413660;6440,6460,605700,557960,453800,435050,416300;6460,6480,610230,562470,456440,437690,418940;6480,6500,614770,566980,459080,440330,421580;6500,6520,619300,571490,461720,442970,424220;6520,6540,623840,576000,464360,445610,426860;6540,6560,628380,580520,467000,448250,429500;6560,6580,632910,585030,469640,450890,432140;6580,6600,637450,589540,472280,453530,434780;6600,6620,641980,594050,474920,456170,437420;6620,6640,646520,598560,477560,458810,440060;6640,6660,651060,603080,481320,461450,442700;6660,6680,655590,607590,485540,464090,445340;6680,6700,660130,612100,489760,466730,447980;6700,6720,664660,616610,493990,469370,450620;6720,6740,669200,621120,498210,472010,453260;6740,6760,673740,625640,502440,474650,455900;6760,6780,678270,630150,506660,477290,458540;6780,6800,682810,634660,510880,480880,461180;6800,6820,687340,639170,515110,485110,463820;6820,6840,691880,643680,519330,489330,466460;6840,6860,696420,648200,523560,493560,469100;6860,6880,700950,652710,527780,497780,471740;6880,6900,705490,657220,532000,502000,474380;6900,6920,710020,661730,536230,506230,477020;6920,6940,714560,666240,540450,510450,480450;6940,6960,719100,670760,544680,514680,484680;6960,6980,723630,675270,548900,518900,488900;6980,7000,728170,679780,553120,523120,493120;7000,7020,732700,684290,557350,527350,497350;7020,7040,737240,688800,561570,531570,501570;7040,7060,741780,693320,565800,535800,505800;7060,7080,746310,697830,570020,540020,510020;7080,7100,750850,702340,574240,544240,514240;7100,7120,755380,706850,578470,548470,518470;7120,7140,759920,711360,582690,552690,522690;7140,7160,764460,715880,586920,556920,526920;7160,7180,768990,720390,591140,561140,531140;7180,7200,773530,724900,595360,565360,535360;7200,7220,778060,729410,599590,569590,539590;7220,7240,782600,733920,603810,573810,543810;7240,7260,787140,738440,608040,578040,548040;7260,7280,791670,742950,612260,582260,552260;7280,7300,796210,747460,616480,586480,556480;7300,7320,800740,751970,620710,590710,560710;7320,7340,805280,756480,624930,594930,564930;7340,7360,809820,761000,629160,599160,569160;7360,7380,814350,765510,633380,603380,573380;7380,7400,818890,770020,637600,607600,577600;7400,7420,823420,774530,641830,611830,581830;7420,7440,827960,779040,646050,616050,586050;7440,7460,832500,783560,650280,620280,590280;7460,7480,837030,788070,654500,624500,594500;7480,7500,841570,792580,658720,628720,598720;7500,7520,846100,797090,662950,632950,602950;7520,7540,850640,801600,667170,637170,607170;7540,7560,855180,806120,671400,641400,611400;7560,7580,859710,810630,675620,645620,615620;7580,7600,864250,815140,679840,649840,619840;7600,7620,868780,819650,684070,654070,624070;7620,7640,873320,824160,688290,658290,628290;7640,7660,877860,828680,692520,662520,632520;7660,7680,882390,833190,696740,666740,636740;7680,7700,886930,837700,700960,670960,640960;7700,7720,891460,842210,705190,675190,645190;7720,7740,896000,846720,709410,679410,649410;7740,7760,900540,851240,713640,683640,653640;7760,7780,905070,855750,717860,687860,657860;7780,7800,909610,860260,722080,692080,662080;7800,7820,914140,864770,726310,696310,666310;7820,7840,918680,869280,730530,700530,670530;7840,7860,923220,873800,734760,704760,674760;7860,7880,927750,878310,738980,708980,678980;7880,7900,932290,882820,743200,713200,683200;7900,7920,936820,887330,747430,717430,687430;7920,7940,941360,891840,751650,721650,691650;7940,7960,945900,896360,755880,725880,695880;7960,7980,950430,900870,760100,730100,700100;7980,8000,954970,905380,764320,734320,704320;8000,8020,959500,909890,768550,738550,708550;8020,8040,964040,914400,772770,742770,712770;8040,8060,968580,918920,777000,747000,717000;8060,8080,973110,923430,781220,751220,721220;8080,8100,977650,927940,785440,755440,725440;8100,8120,982180,932450,789670,759670,729670;8120,8140,986720,936960,793890,763890,733890;8140,8160,991260,941480,798120,768120,738120;8160,8180,995790,945990,802340,772340,742340;8180,8200,1000330,950500,806560,776560,746560;8200,8220,1004860,955010,810790,780790,750790;8220,8240,1009400,959520,815010,785010,755010;8240,8260,1013940,964040,819240,789240,759240;8260,8280,1018470,968550,823460,793460,763460;8280,8300,1023010,973060,827680,797680,767680;8300,8320,1027540,977570,831910,801910,771910;8320,8340,1032080,982080,836130,806130,776130;8340,8360,1036740,986720,840480,810480,780480;8360,8380,1041420,991370,844840,814840,784840;8380,8400,1046100,996030,849210,819210,789210;8400,8420,1050780,1000680,853580,823580,793580;8420,8440,1055460,1005340,857950,827950,797950;8440,8460,1060140,1010000,862320,832320,802320;8460,8480,1064820,1014650,866680,836680,806680;8480,8500,1069500,1019310,871050,841050,811050;8500,8520,1074180,1023960,875420,845420,815420;8520,8540,1078860,1028620,879790,849790,819790;8540,8560,1083540,1033280,884160,854160,824160;8560,8580,1088220,1037930,888520,858520,828520;8580,8600,1092900,1042590,892890,862890,832890;8600,8620,1097580,1047240,897260,867260,837260;8620,8640,1102260,1051900,901630,871630,841630;8640,8660,1106940,1056560,906000,876000,846000;8660,8680,1111620,1061210,910360,880360,850360;8680,8700,1116300,1065870,914730,884730,854730;8700,8720,1120980,1070520,919100,889100,859100;8720,8740,1125660,1075180,923470,893470,863470;8740,8760,1130340,1079840,927840,897840,867840;8760,8780,1135020,1084490,932200,902200,872200;8780,8800,1139700,1089150,936570,906570,876570;8800,8820,1144380,1093800,940940,910940,880940;8820,8840,1149060,1098460,945310,915310,885310;8840,8860,1153740,1103120,949680,919680,889680;8860,8880,1158420,1107770,954040,924040,894040;8880,8900,1163100,1112430,958410,928410,898410;8900,8920,1167780,1117080,962780,932780,902780;8920,8940,1172460,1121740,967150,937150,907150;8940,8960,1177140,1126400,971520,941520,911520;8960,8980,1181820,1131050,975880,945880,915880;8980,9000,1186500,1135710,980250,950250,920250;9000,9020,1191180,1140360,984620,954620,924620;9020,9040,1195860,1145020,988990,958990,928990;9040,9060,1200540,1149680,993360,963360,933360;9060,9080,1205220,1154330,997720,967720,937720;9080,9100,1209900,1158990,1002090,972090,942090;9100,9120,1214580,1163640,1006460,976460,946460;9120,9140,1219260,1168300,1010830,980830,950830;9140,9160,1223940,1172960,1015200,985200,955200;9160,9180,1228620,1177610,1019560,989560,959560;9180,9200,1233300,1182270,1023930,993930,963930;9200,9220,1237980,1186920,1028300,998300,968300;9220,9240,1244640,1191580,1032670,1002670,972670;9240,9260,1251470,1196240,1037040,1007040,977040;9260,9280,1258290,1200890,1041400,1011400,981400;9280,9300,1265120,1205550,1045770,1015770,985770;9300,9320,1271940,1210200,1050140,1020140,990140;9320,9340,1278770,1214860,1054510,1024510,994510;9340,9360,1285590,1219520,1058880,1028880,998880;9360,9380,1292420,1224170,1063240,1033240,1003240;9380,9400,1299240,1228830,1067610,1037610,1007610;9400,9420,1306070,1233480,1071980,1041980,1011980;9420,9440,1312890,1238140,1076350,1046350,1016350;9440,9460,1319720,1244840,1080720,1050720,1020720;9460,9480,1326540,1251630,1085080,1055080,1025080;9480,9500,1333370,1258420,1089450,1059450,1029450;9500,9520,1340190,1265210,1093820,1063820,1033820;9520,9540,1347020,1272000,1098190,1068190,1038190;9540,9560,1353840,1278790,1102560,1072560,1042560;9560,9580,1360670,1285580,1106920,1076920,1046920;9580,9600,1367490,1292370,1111290,1081290,1051290;9600,9620,1374320,1299160,1115660,1085660,1055660;9620,9640,1381140,1305950,1120030,1090030,1060030;9640,9660,1387970,1312740,1124400,1094400,1064400;9660,9680,1394790,1319530,1128760,1098760,1068760;9680,9700,1401620,1326320,1133130,1103130,1073130;9700,9720,1408440,1333110,1137500,1107500,1077500;9720,9740,1415270,1339900,1141870,1111870,1081870;9740,9760,1422090,1346690,1146240,1116240,1086240;9760,9780,1428920,1353480,1150600,1120600,1090600;9780,9800,1435740,1360270,1154970,1124970,1094970;9800,9820,1442570,1367060,1159340,1129340,1099340;9820,9840,1449390,1373850,1163710,1133710,1103710;9840,9860,1456220,1380640,1168080,1138080,1108080;9860,9880,1463040,1387430,1172440,1142440,1112440;9880,9900,1469870,1394220,1176810,1146810,1116810;9900,9920,1476690,1401010,1181180,1151180,1121180;9920,9940,1483520,1407800,1185550,1155550,1125550;9940,9960,1490340,1414590,1189920,1159920,1129920;9960,9980,1497170,1421380,1194280,1164280,1134280;9980,10000,1503990,1428170,1198650,1168650,1138650";
+var ROW10 = [1507400,1431570,1200840,1170840,1140840];
+
+var RATES = {
+  '2026': {pension:0.0475, health:0.03595, ltc:0.1314, ei:0.0090},
+  '2027': {pension:0.0500, health:0.03595, ltc:0.1390, ei:0.0100}
+};
+var PENSION_MIN = 410000, PENSION_MAX = 6590000;
+var WEEKS = 4.345, HOLIDAY_MIN_HOURS = 15, DAILY_FREE = 150000;
+var LS_KEY = 'k-paycheck:v1';
+var REF_DATE = '2026-12-05';
+
+var CURRENCIES = [
+  {code:'USD', sym:'$',   pos:'pre',  dec:2, rate:1317.52},
+  {code:'VND', sym:'₫',   pos:'post', dec:0, rate:0.0507},
+  {code:'CNY', sym:'CN¥', pos:'pre',  dec:2, rate:197.50},
+  {code:'JPY', sym:'¥',   pos:'pre',  dec:0, rate:8.1946},
+  {code:'EUR', sym:'€',   pos:'pre',  dec:2, rate:1426.99},
+  {code:'THB', sym:'฿',   pos:'pre',  dec:2, rate:38.76},
+  {code:'PHP', sym:'₱',   pos:'pre',  dec:2, rate:20.62}
+];
+var CNAME = {
+  KRW:{en:'Korean won', ko:'대한민국 원', vi:'Won Hàn Quốc', zh:'韩元'},
+  USD:{en:'US dollar', ko:'미국 달러', vi:'Đô la Mỹ', zh:'美元'},
+  VND:{en:'Vietnamese dong', ko:'베트남 동', vi:'Đồng Việt Nam', zh:'越南盾'},
+  CNY:{en:'Chinese yuan', ko:'중국 위안', vi:'Nhân dân tệ', zh:'人民币'},
+  JPY:{en:'Japanese yen', ko:'일본 엔', vi:'Yên Nhật', zh:'日元'},
+  EUR:{en:'Euro', ko:'유로', vi:'Euro', zh:'欧元'},
+  THB:{en:'Thai baht', ko:'태국 바트', vi:'Baht Thái', zh:'泰铢'},
+  PHP:{en:'Philippine peso', ko:'필리핀 페소', vi:'Peso Philippines', zh:'菲律宾比索'}
+};
+
+/* ============================================================= i18n */
+var I18N = {
+  en: {
+    'page.title':'K-Paycheck — Korea salary & currency calculator',
+    'hero.eyebrow':'Korea · pay & FX',
+    'hero.title':'How much will you actually take home?',
+    'hero.lede':'Estimate your gross pay, every deduction and your take-home amount, then convert it into your own currency. Everything runs inside this page.',
+    'hero.chip1':'No sign-up','hero.chip2':'Works offline','hero.chip3':'Nothing sent to a server',
+    'step.pay':'Your pay','step.ded':'Deductions','step.rates':'Exchange rates',
+    'mode.hourly':'Hourly','mode.monthly':'Monthly',
+    'pay.hourly':'Hourly wage (KRW)','pay.hourlyHint':'The hourly rate written in your contract.',
+    'pay.monthly':'Monthly salary before tax (KRW)','pay.monthlyHint':'The gross amount written in your contract.',
+    'pay.preset2026':'2026 minimum','pay.preset2027':'2027 minimum',
+    'cond.hours':'Hours per day','cond.days':'Days per week','cond.weekly':'Weekly hours',
+    'cond.weeklyValue':'{h} h / week',
+    'cond.overtime':'Over 40 hours a week: the overtime premium (1.5×) is not included in this estimate.',
+    'holiday.title':'Weekly holiday pay (주휴수당)',
+    'holiday.statusOn':'Applied — {h} paid holiday hours per week',
+    'holiday.statusOff':'Not applied — under 15 hours a week',
+    'holiday.statusIncluded':'Included in your monthly salary',
+    'holiday.explainTitle':'What is weekly holiday pay?',
+    'holiday.explain':'Employees who work 15 hours or more a week get one paid day off each week. The allowance is up to 8 hours for a 40-hour week; a shorter week gets (weekly hours ÷ 40 × 8) hours. This calculator converts it into a monthly amount using 4.345 weeks per month, and adds it to your pay before deductions.',
+    'ded.regular':'Regular employee · 4 major insurances',
+    'ded.regularDesc':'Pension, health, long-term care, employment insurance + income tax',
+    'ded.freelancer':'Freelancer · 3.3% withholding',
+    'ded.freelancerDesc':'Income tax 3% + local income tax 0.3%',
+    'ded.daily':'Daily worker · 2.7% over ₩150,000',
+    'ded.dailyDesc':'Tax only on the part of the daily pay above ₩150,000',
+    'ded.none':'No deductions · gross only',
+    'ded.noneDesc':'For comparing contract amounts',
+    'ded.yearLabel':'Rate year','ded.y2026':'2026 (confirmed)','ded.y2027':'2027 (planned)',
+    'ded.yearNote':'2026 rates are confirmed. 2027 reflects the planned pension rise to 5.0% and an employment insurance rise to 1.0% (not final). The 2027 withholding table is not published yet, so the 2026 table is used.',
+    'ded.family':'Dependents (incl. yourself)','ded.familyHint':'Used for the withholding tax table. Choose 1 if you are single.',
+    'ded.estimateNote':'This is an estimate. Your workplace, contract type and tax office assessment can change the actual amounts.',
+    'res.title':'Estimated take-home pay','res.perMonth':'per month',
+    'res.gross':'Gross pay','res.base':'Base pay','res.holiday':'Weekly holiday pay',
+    'res.ded':'Total deductions','res.weekly':'Per week','res.effHourly':'Effective hourly','res.annual':'Per year (×12)',
+    'cur.compare':'Your net pay in other currencies','cur.pick':'Show headline in',
+    'cur.editHint':'Edit any rate to use your own number. Changes are saved in this browser.',
+    'cur.reset':'Reset rates',
+    'cur.ref':'Reference rates of {date}, bank quoted base rates, rounded. They are not live quotes — edit them above to match today.',
+    'tbl.title':'Deduction details','tbl.item':'Item','tbl.rate':'Rate','tbl.amount':'Amount',
+    'row.pension':'National Pension','row.health':'Health Insurance','row.ltc':'Long-term Care Insurance',
+    'row.ei':'Employment Insurance','row.tax':'Income tax (estimated)','row.local':'Local income tax','row.total':'Total',
+    'row.base':'Base pay','row.holiday':'Weekly holiday pay',
+    'note.regular':'Actual contributions depend on your workplace. Some part-time jobs are exempt from pension and health insurance, and weekly hours under 15 are outside unemployment insurance.',
+    'note.freelancer':'3.3% is withheld from the payment. Freelancers file a tax return later, so the final tax can differ.',
+    'note.daily':'Daily workers pay tax only on daily pay above ₩150,000: 2.7% income tax (6% after the 55% earned income deduction) plus local income tax of 10% of that.',
+    'note.none':'No tax or insurance is deducted. Use this to compare contract amounts.',
+    'rate.title':'Rates used in this calculator','rate.intro':'Employee contributions for the 4 major insurances, as applied by this calculator. Employer contributions and other payroll items are not included.',
+    'rate.y2026':'2026','rate.y2027':'2027','rate.ltcBasis':'(of the health premium)','rate.taxCell':'2026 withholding table (both years)',
+    'rate.note':'Sources: 2026 employee rates are confirmed (National Pension Act amendment of 2025; 2026 health insurance rate decision). The 2027 employment insurance rate is an increase in legislation and not final. The 2027 withholding table is not published, so the 2026 table (in force since 2026-03-01) is used. Minimum wage: ₩10,320 per hour in 2026, ₩10,700 in 2027.',
+    'btn.copy':'Copy summary','btn.copied':'Copied','btn.print':'Print','btn.reset':'Reset',
+    'btn.resetAll':'Reset all',
+    'btn.resetYes':'Reset','btn.resetNo':'Cancel',
+    'reset.q':'Reset all inputs and saved rates?',
+    'msg.enterWage':'Enter your pay to see the result.',
+    'foot.disclaimerTitle':'For reference only.',
+    'foot.disclaimer':'This is a simulation for reference. It does not replace an official payslip, tax advice or labour advice.',
+    'foot.privacy':'Everything is calculated in your browser. No data is sent to a server; your inputs and rates are stored only in this browser.',
+    'foot.saved':'Saved automatically in this browser.',
+    'copy.title':'K-Paycheck — Korea salary estimate',
+    'copy.gross':'Gross','copy.ded':'Deductions','copy.net':'Net pay','copy.week':'Per week',
+    'copy.eff':'Effective hourly','copy.rates':'Rates','copy.foot':'Reference simulation only, not an official payslip.'
+  },
+  ko: {
+    'page.title':'K-Paycheck · 한국 급여·환율 계산기',
+    'hero.eyebrow':'한국 · 급여 & 환율',
+    'hero.title':'이번 달, 실제로 받는 돈은?',
+    'hero.lede':'세전 급여와 공제 내역, 실수령액을 계산하고 내 나라 통화로 바꿔 보세요. 모든 계산은 이 페이지 안에서만 이루어집니다.',
+    'hero.chip1':'회원가입 없음','hero.chip2':'오프라인 동작','hero.chip3':'서버 전송 없음',
+    'step.pay':'급여','step.ded':'공제 유형','step.rates':'환율 설정',
+    'mode.hourly':'시급','mode.monthly':'월급',
+    'pay.hourly':'시급 (원)','pay.hourlyHint':'계약서에 적힌 시간당 임금을 입력하세요.',
+    'pay.monthly':'세전 월급 (원)','pay.monthlyHint':'계약서에 적힌 세전 금액을 입력하세요.',
+    'pay.preset2026':'2026 최저시급','pay.preset2027':'2027 최저시급',
+    'cond.hours':'하루 근무시간','cond.days':'주당 근무일수','cond.weekly':'주당 근무시간',
+    'cond.weeklyValue':'주 {h}시간',
+    'cond.overtime':'주 40시간 초과: 이 계산에는 연장근로 가산수당(1.5배)이 포함되지 않습니다.',
+    'holiday.title':'주휴수당',
+    'holiday.statusOn':'적용 — 주 {h}시간분 주휴수당 포함',
+    'holiday.statusOff':'미적용 — 주 15시간 미만',
+    'holiday.statusIncluded':'월급에 포함된 것으로 계산',
+    'holiday.explainTitle':'주휴수당이란?',
+    'holiday.explain':'주 15시간 이상 일하면 일주일에 하루 유급휴일이 주어지고, 그날만큼의 임금을 더 받습니다. 주 40시간 기준 최대 8시간이며, 더 짧게 일하면 (주당 근무시간 ÷ 40 × 8)시간분을 지급합니다. 이 계산기는 한 달을 4.345주로 환산해 월 금액을 구하고, 공제 전 급여에 더합니다.',
+    'ded.regular':'4대보험 직장가입',
+    'ded.regularDesc':'국민연금·건강보험·장기요양·고용보험 + 근로소득세 추정',
+    'ded.freelancer':'프리랜서 원천징수 3.3%',
+    'ded.freelancerDesc':'소득세 3% + 지방소득세 0.3%',
+    'ded.daily':'일용직 · 일급 15만 원 초과분 2.7%',
+    'ded.dailyDesc':'일급 15만 원을 넘는 금액에만 과세',
+    'ded.none':'공제 없음 · 세전 금액',
+    'ded.noneDesc':'계약 금액 비교용',
+    'ded.yearLabel':'요율 기준 연도','ded.y2026':'2026년 (확정)','ded.y2027':'2027년 (예정)',
+    'ded.yearNote':'2026년 요율은 확정치입니다. 2027년은 국민연금 5.0% 인상과 고용보험 1.0% 인상안을 반영한 예상치이며, 고용보험은 아직 확정 전입니다. 2027년 간이세액표가 나오지 않아 소득세는 2026년 표로 계산합니다.',
+    'ded.family':'부양가족 수 (본인 포함)','ded.familyHint':'간이세액표 조회에 쓰입니다. 혼자라면 1을 선택하세요.',
+    'ded.estimateNote':'추정치입니다. 사업장, 계약 형태, 세무서 결정에 따라 실제 금액은 달라질 수 있습니다.',
+    'res.title':'예상 실수령액','res.perMonth':'월 기준',
+    'res.gross':'세전 총액','res.base':'기본급','res.holiday':'주휴수당',
+    'res.ded':'총 공제액','res.weekly':'주당','res.effHourly':'실질 시급','res.annual':'연간 (×12)',
+    'cur.compare':'다른 통화로 보기','cur.pick':'실수령액 표시 통화',
+    'cur.editHint':'환율을 직접 고치면 바로 다시 계산되고 이 브라우저에 저장됩니다.',
+    'cur.reset':'환율 초기화',
+    'cur.ref':'{date} 기준 참고 환율(은행 매매기준율, 반올림)입니다. 실시간 시세가 아니므로 위에서 직접 수정하세요.',
+    'tbl.title':'공제 세부 내역','tbl.item':'항목','tbl.rate':'비율','tbl.amount':'금액',
+    'row.pension':'국민연금','row.health':'건강보험','row.ltc':'장기요양보험',
+    'row.ei':'고용보험','row.tax':'근로소득세 (추정)','row.local':'지방소득세','row.total':'합계',
+    'row.base':'기본급','row.holiday':'주휴수당',
+    'note.regular':'실제 가입 여부는 사업장에 따라 다릅니다. 일부 아르바이트는 국민연금·건강보험이 적용되지 않고, 주 15시간 미만은 고용보험(실업급여) 대상이 아닙니다.',
+    'note.freelancer':'지급액에서 3.3%를 원천징수합니다. 프리랜서는 나중에 종합소득세를 신고하므로 최종 세금은 달라질 수 있습니다.',
+    'note.daily':'일용직은 일급 15만 원을 넘는 금액에만 과세합니다. 소득세 2.7%(6%에서 근로소득공제 55% 적용)와 그 10%의 지방소득세를 뺍니다.',
+    'note.none':'세금과 보험료를 떼지 않습니다. 계약 금액을 비교할 때 쓰세요.',
+    'rate.title':'이 계산기에 적용한 요율','rate.intro':'4대보험 근로자 부담분 기준입니다. 사업주 부담분과 그 밖의 급여 항목은 포함하지 않았습니다.',
+    'rate.y2026':'2026년','rate.y2027':'2027년','rate.ltcBasis':'(건강보험료 대비)','rate.taxCell':'2026년 간이세액표 (두 해 공통)',
+    'rate.note':'근거: 2026년 근로자 요율은 확정치입니다(국민연금법 개정 2025, 2026년 건강보험료율 결정). 2027년 고용보험 1.0%는 입법 진행 중인 인상안으로 확정 전입니다. 2027년 간이세액표가 없어 2026년 3월 1일 시행 표로 계산합니다. 최저임금은 2026년 10,320원, 2027년 10,700원입니다.',
+    'btn.copy':'결과 요약 복사','btn.copied':'복사됨','btn.print':'인쇄','btn.reset':'초기화',
+    'btn.resetAll':'전체 초기화',
+    'btn.resetYes':'초기화','btn.resetNo':'취소',
+    'reset.q':'입력값과 저장된 환율을 모두 초기화할까요?',
+    'msg.enterWage':'급여를 입력하면 결과가 표시됩니다.',
+    'foot.disclaimerTitle':'참고용 안내.',
+    'foot.disclaimer':'본 계산기는 참고용 시뮬레이션이며 실제 급여명세서·세무·노무 자문을 대신하지 않습니다.',
+    'foot.privacy':'모든 계산은 브라우저 안에서 이루어집니다. 서버로 전송되는 정보는 없고, 입력값과 환율은 이 브라우저에만 저장됩니다.',
+    'foot.saved':'이 브라우저에 자동 저장됩니다.',
+    'copy.title':'K-Paycheck — 한국 급여 추정',
+    'copy.gross':'세전 총액','copy.ded':'공제 합계','copy.net':'실수령액','copy.week':'주당',
+    'copy.eff':'실질 시급','copy.rates':'환율','copy.foot':'참고용 시뮬레이션이며 공식 급여명세서가 아닙니다.'
+  },
+  vi: {
+    'page.title':'K-Paycheck — Máy tính lương và tỷ giá Hàn Quốc',
+    'hero.eyebrow':'Hàn Quốc · lương & tỷ giá',
+    'hero.title':'Mỗi tháng bạn thực nhận bao nhiêu?',
+    'hero.lede':'Tính lương gộp, từng khoản khấu trừ và lương thực nhận, rồi quy đổi sang tiền nước bạn. Mọi phép tính chạy ngay trong trang này.',
+    'hero.chip1':'Không cần đăng ký','hero.chip2':'Dùng được offline','hero.chip3':'Không gửi dữ liệu đi',
+    'step.pay':'Lương','step.ded':'Khoản khấu trừ','step.rates':'Tỷ giá',
+    'mode.hourly':'Theo giờ','mode.monthly':'Theo tháng',
+    'pay.hourly':'Lương theo giờ (KRW)','pay.hourlyHint':'Mức lương một giờ ghi trong hợp đồng.',
+    'pay.monthly':'Lương tháng trước thuế (KRW)','pay.monthlyHint':'Số tiền gộp ghi trong hợp đồng.',
+    'pay.preset2026':'Tối thiểu 2026','pay.preset2027':'Tối thiểu 2027',
+    'cond.hours':'Giờ mỗi ngày','cond.days':'Ngày mỗi tuần','cond.weekly':'Giờ mỗi tuần',
+    'cond.weeklyValue':'{h} giờ/tuần',
+    'cond.overtime':'Trên 40 giờ/tuần: công cụ chưa tính phụ cấp làm thêm (1,5 lần).',
+    'holiday.title':'Phụ cấp nghỉ tuần (주휴수당)',
+    'holiday.statusOn':'Đã cộng — {h} giờ nghỉ có lương mỗi tuần',
+    'holiday.statusOff':'Không cộng — dưới 15 giờ/tuần',
+    'holiday.statusIncluded':'Đã tính trong lương tháng',
+    'holiday.explainTitle':'Phụ cấp nghỉ tuần là gì?',
+    'holiday.explain':'Người làm từ 15 giờ/tuần trở lên được nghỉ một ngày có lương mỗi tuần. Mức tối đa 8 giờ cho tuần 40 giờ; tuần ngắn hơn được (giờ tuần ÷ 40 × 8) giờ. Công cụ quy đổi theo 4,345 tuần mỗi tháng và cộng vào lương trước khi khấu trừ.',
+    'ded.regular':'Nhân viên chính thức · 4 bảo hiểm',
+    'ded.regularDesc':'Hưu trí, y tế, chăm sóc dài hạn, thất nghiệp + thuế thu nhập',
+    'ded.freelancer':'Freelancer · khấu trừ 3,3%',
+    'ded.freelancerDesc':'Thuế thu nhập 3% + thuế địa phương 0,3%',
+    'ded.daily':'Lao động theo ngày · 2,7% phần vượt 150.000 KRW',
+    'ded.dailyDesc':'Chỉ tính thuế trên phần lương ngày vượt 150.000 KRW',
+    'ded.none':'Không khấu trừ · chỉ lương gộp',
+    'ded.noneDesc':'Dùng để so sánh mức lương trong hợp đồng',
+    'ded.yearLabel':'Năm áp dụng tỷ lệ','ded.y2026':'2026 (đã xác định)','ded.y2027':'2027 (dự kiến)',
+    'ded.yearNote':'Tỷ lệ 2026 đã xác định. Năm 2027 phản ánh mức tăng hưu trí lên 5,0% và đề xuất tăng bảo hiểm thất nghiệp lên 1,0% (chưa chốt). Bảng thuế 2027 chưa công bố nên dùng bảng 2026.',
+    'ded.family':'Số người phụ thuộc (gồm bản thân)','ded.familyHint':'Dùng cho bảng khấu trừ thuế. Nếu sống một mình, chọn 1.',
+    'ded.estimateNote':'Đây là con số ước tính. Nơi làm việc, loại hợp đồng và cơ quan thuế có thể làm thay đổi số tiền thực tế.',
+    'res.title':'Lương thực nhận (ước tính)','res.perMonth':'mỗi tháng',
+    'res.gross':'Tổng lương gộp','res.base':'Lương cơ bản','res.holiday':'Phụ cấp nghỉ tuần',
+    'res.ded':'Tổng khấu trừ','res.weekly':'Mỗi tuần','res.effHourly':'Lương giờ thực tế','res.annual':'Mỗi năm (×12)',
+    'cur.compare':'Thực nhận quy đổi sang ngoại tệ','cur.pick':'Hiển thị số chính theo',
+    'cur.editHint':'Sửa tỷ giá để dùng số của bạn. Thay đổi được lưu trong trình duyệt này.',
+    'cur.reset':'Đặt lại tỷ giá',
+    'cur.ref':'Tỷ giá tham khảo ngày {date} (tỷ giá cơ sở của ngân hàng, đã làm tròn). Không phải giá trực tuyến — hãy sửa ở trên theo hôm nay.',
+    'tbl.title':'Chi tiết khấu trừ','tbl.item':'Khoản','tbl.rate':'Tỷ lệ','tbl.amount':'Số tiền',
+    'row.pension':'Bảo hiểm hưu trí quốc gia','row.health':'Bảo hiểm y tế','row.ltc':'Bảo hiểm chăm sóc dài hạn',
+    'row.ei':'Bảo hiểm thất nghiệp','row.tax':'Thuế thu nhập (ước tính)','row.local':'Thuế thu nhập địa phương','row.total':'Tổng',
+    'row.base':'Lương cơ bản','row.holiday':'Phụ cấp nghỉ tuần',
+    'note.regular':'Việc đóng bảo hiểm tùy nơi làm việc. Một số việc bán thời gian không phải đóng hưu trí và y tế, và dưới 15 giờ/tuần không thuộc bảo hiểm thất nghiệp.',
+    'note.freelancer':'Khấu trừ 3,3% trên khoản thanh toán. Freelancer quyết toán thuế sau nên thuế cuối cùng có thể khác.',
+    'note.daily':'Lao động theo ngày chỉ bị tính thuế trên phần lương ngày vượt 150.000 KRW: thuế thu nhập 2,7% (6% sau khi trừ 55%) cộng thêm 10% thuế địa phương của khoản đó.',
+    'note.none':'Không trừ thuế hay bảo hiểm. Dùng để so sánh mức lương trong hợp đồng.',
+    'rate.title':'Tỷ lệ áp dụng trong công cụ này','rate.intro':'Phần người lao động đóng cho 4 bảo hiểm chính, theo cách công cụ này tính. Không gồm phần chủ sử dụng lao động và các khoản lương khác.',
+    'rate.y2026':'2026','rate.y2027':'2027','rate.ltcBasis':'(so với phí bảo hiểm y tế)','rate.taxCell':'Bảng thuế 2026 (dùng cho cả hai năm)',
+    'rate.note':'Nguồn: tỷ lệ 2026 là tỷ lệ đã xác định cho người lao động (sửa đổi Luật Hưu trí 2025; quyết định phí bảo hiểm y tế 2026). Tỷ lệ bảo hiểm thất nghiệp 2027 đang trong quá trình lập pháp, chưa chốt. Chưa có bảng thuế 2027 nên dùng bảng 2026 (hiệu lực từ 2026-03-01). Lương tối thiểu: 10.320 KRW/giờ năm 2026, 10.700 KRW năm 2027.',
+    'btn.copy':'Sao chép tóm tắt','btn.copied':'Đã sao chép','btn.print':'In','btn.reset':'Đặt lại',
+    'btn.resetAll':'Đặt lại tất cả',
+    'btn.resetYes':'Đặt lại','btn.resetNo':'Hủy',
+    'reset.q':'Đặt lại toàn bộ dữ liệu đã nhập và tỷ giá đã lưu?',
+    'msg.enterWage':'Nhập mức lương để xem kết quả.',
+    'foot.disclaimerTitle':'Chỉ để tham khảo.',
+    'foot.disclaimer':'Đây là công cụ mô phỏng tham khảo, không thay thế bảng lương chính thức hay tư vấn thuế, lao động.',
+    'foot.privacy':'Mọi tính toán diễn ra trong trình duyệt của bạn. Không dữ liệu nào được gửi đi; dữ liệu chỉ lưu trong trình duyệt này.',
+    'foot.saved':'Tự động lưu trong trình duyệt này.',
+    'copy.title':'K-Paycheck — Ước tính lương Hàn Quốc',
+    'copy.gross':'Lương gộp','copy.ded':'Khấu trừ','copy.net':'Thực nhận','copy.week':'Mỗi tuần',
+    'copy.eff':'Lương giờ thực tế','copy.rates':'Tỷ giá','copy.foot':'Chỉ là mô phỏng tham khảo, không phải bảng lương chính thức.'
+  },
+  zh: {
+    'page.title':'K-Paycheck — 韩国工资与汇率计算器',
+    'hero.eyebrow':'韩国 · 工资与汇率',
+    'hero.title':'每月实际到手多少？',
+    'hero.lede':'计算税前工资、各项扣除和实发工资，再换算成你熟悉的货币。全部计算都在本页面内完成。',
+    'hero.chip1':'无需注册','hero.chip2':'离线可用','hero.chip3':'不上传数据',
+    'step.pay':'工资','step.ded':'扣除类型','step.rates':'汇率设置',
+    'mode.hourly':'时薪','mode.monthly':'月薪',
+    'pay.hourly':'时薪（韩元）','pay.hourlyHint':'请输入合同约定的每小时工资。',
+    'pay.monthly':'税前月薪（韩元）','pay.monthlyHint':'请输入合同上的税前金额。',
+    'pay.preset2026':'2026最低时薪','pay.preset2027':'2027最低时薪',
+    'cond.hours':'每日工时','cond.days':'每周工作天数','cond.weekly':'每周工时',
+    'cond.weeklyValue':'每周 {h} 小时',
+    'cond.overtime':'每周超过40小时：本估算未包含加班加成（1.5倍）。',
+    'holiday.title':'周休津贴（주휴수당）',
+    'holiday.statusOn':'已计入 — 每周 {h} 小时带薪休息',
+    'holiday.statusOff':'未计入 — 每周不足15小时',
+    'holiday.statusIncluded':'已包含在月薪中',
+    'holiday.explainTitle':'什么是周休津贴？',
+    'holiday.explain':'每周工作15小时以上，可享每周一天带薪休息日。以每周40小时为基准最多8小时；工时更短则按（周工时÷40×8）小时计算。本工具按每月4.345周折算，并在扣除前计入工资。',
+    'ded.regular':'正式员工 · 四大保险',
+    'ded.regularDesc':'年金、健康、长期疗养、雇佣保险 + 所得税估算',
+    'ded.freelancer':'自由职业者 · 代扣3.3%',
+    'ded.freelancerDesc':'所得税3% + 地方所得税0.3%',
+    'ded.daily':'日工 · 超过15万韩元部分2.7%',
+    'ded.dailyDesc':'仅对日薪超过15万韩元的部分征税',
+    'ded.none':'不扣除 · 仅税前',
+    'ded.noneDesc':'用于比较合同金额',
+    'ded.yearLabel':'费率年份','ded.y2026':'2026年（已确定）','ded.y2027':'2027年（预计）',
+    'ded.yearNote':'2026年费率为确定值。2027年反映年金上调至5.0%和雇佣保险上调至1.0%的方案（后者尚未确定）。2027年税率表尚未公布，所得税按2026年表计算。',
+    'ded.family':'受抚养人数（含本人）','ded.familyHint':'用于代扣所得税表。独居请选择1。',
+    'ded.estimateNote':'此为估算值。工作单位、合同类型和税务处理都可能使实际金额不同。',
+    'res.title':'预计实发工资','res.perMonth':'每月',
+    'res.gross':'税前总额','res.base':'基本工资','res.holiday':'周休津贴',
+    'res.ded':'扣除合计','res.weekly':'每周','res.effHourly':'实际时薪','res.annual':'每年（×12）',
+    'cur.compare':'实发工资换算为其他货币','cur.pick':'主金额显示货币',
+    'cur.editHint':'可直接修改汇率，修改后立即重新计算，并保存在此浏览器中。',
+    'cur.reset':'重置汇率',
+    'cur.ref':'{date} 参考汇率（银行基准汇率，四舍五入），并非实时报价 — 请在上方按当天汇率修改。',
+    'tbl.title':'扣除明细','tbl.item':'项目','tbl.rate':'费率','tbl.amount':'金额',
+    'row.pension':'国民年金','row.health':'健康保险','row.ltc':'长期疗养保险',
+    'row.ei':'雇佣保险','row.tax':'所得税（估算）','row.local':'地方所得税','row.total':'合计',
+    'row.base':'基本工资','row.holiday':'周休津贴',
+    'note.regular':'实际参保取决于工作单位。部分兼职不参加年金和健康保险，每周不足15小时不属失业保险范围。',
+    'note.freelancer':'按付款额代扣3.3%。自由职业者之后需办理综合所得税申报，最终税额可能不同。',
+    'note.daily':'日工仅对日薪超过15万韩元的部分征税：所得税2.7%（6%扣除55%后）加上该金额10%的地方所得税。',
+    'note.none':'不扣除任何税款和保险，用于比较合同金额。',
+    'rate.title':'本计算器采用的费率','rate.intro':'四大保险的劳动者负担部分，按本计算器的方式计算。不含雇主负担和其他工资项目。',
+    'rate.y2026':'2026年','rate.y2027':'2027年','rate.ltcBasis':'(相对健康保险费)','rate.taxCell':'2026年税率表（两年通用）',
+    'rate.note':'依据：2026年劳动者费率为确定值（2025年国民年金法修订、2026年健康保险费率决定）。2027年雇佣保险1.0%为立法中的上调方案，尚未确定。2027年税率表未公布，故按2026年3月1日施行的税率表计算。最低时薪：2026年10,320韩元，2027年10,700韩元。',
+    'btn.copy':'复制摘要','btn.copied':'已复制','btn.print':'打印','btn.reset':'重置',
+    'btn.resetAll':'全部重置',
+    'btn.resetYes':'重置','btn.resetNo':'取消',
+    'reset.q':'要重置所有输入和已保存的汇率吗？',
+    'msg.enterWage':'请输入工资金额。',
+    'foot.disclaimerTitle':'仅供参考。',
+    'foot.disclaimer':'本计算器仅供参考模拟，不能替代正式工资单、税务或劳动咨询。',
+    'foot.privacy':'所有计算都在浏览器中完成，不会向服务器发送任何信息；输入和汇率仅保存在此浏览器中。',
+    'foot.saved':'自动保存在此浏览器中。',
+    'copy.title':'K-Paycheck — 韩国工资估算',
+    'copy.gross':'税前总额','copy.ded':'扣除','copy.net':'实发工资','copy.week':'每周',
+    'copy.eff':'实际时薪','copy.rates':'汇率','copy.foot':'仅供参考模拟，并非正式工资单。'
+  }
+};
+
+/* ============================================================= state */
+var defRates = {};
+CURRENCIES.forEach(function(c){ defRates[c.code] = c.rate; });
+
+var state = {
+  lang:'en', mode:'hourly', hourly:10320, hours:8, days:5, monthly:0,
+  holiday:true, ded:'regular', year:'2026', family:1, head:'USD',
+  rates: clone(defRates), headTouched:false
+};
+
+function clone(o){ var r={}; for(var k in o){ if(Object.prototype.hasOwnProperty.call(o,k)) r[k]=o[k]; } return r; }
+function $(id){ return document.getElementById(id); }
+function byCode(code){ for(var i=0;i<CURRENCIES.length;i++){ if(CURRENCIES[i].code===code) return CURRENCIES[i]; } return CURRENCIES[0]; }
+function t(key, vars){
+  var d = I18N[state.lang] || I18N.en;
+  var s = d[key];
+  if(s===undefined) s = I18N.en[key];
+  if(s===undefined) return key;
+  if(vars){ for(var k in vars){ s = s.replace(new RegExp('\\{'+k+'\\}','g'), vars[k]); } }
+  return s;
+}
+
+/* ============================================================= format */
+function grp(v){ return String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+function dec(v, d){
+  var s = (Math.abs(v)).toFixed(d), p = s.split('.');
+  p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  return (v<0?'-':'') + p.join('.');
+}
+function krw(v){ return '₩' + grp(v); }
+function money(code, krwAmt){
+  var c = byCode(code), rate = state.rates[code] || c.rate;
+  var v = rate > 0 ? krwAmt / rate : 0;
+  var s = dec(v, c.dec);
+  return c.pos === 'post' ? (s + ' ' + c.sym) : (c.sym + s);
+}
+function pct(v, d){
+  var s = (v*100).toFixed(d);
+  s = s.replace(/\.?0+$/, '');
+  return s + '%';
+}
+function num(v){
+  if(typeof v === 'number') return isFinite(v) ? v : 0;
+  var s = String(v == null ? '' : v).replace(/[^\d.]/g,'');
+  var n = parseFloat(s);
+  return isFinite(n) ? n : 0;
+}
+function clamp(n, lo, hi){ return Math.min(Math.max(n, lo), hi); }
+function floorUnit(n, u){ return Math.floor(n / u + 1e-9) * u; }
+
+/* ============================================================= tax table */
+var ROWS = (function(){
+  var out = [], parts = TAX_RAW.split(';');
+  for(var i=0;i<parts.length;i++){
+    var f = parts[i].split(',');
+    var v = [];
+    for(var j=2;j<f.length;j++) v.push(parseInt(f[j],10) || 0);
+    out.push({from:parseInt(f[0],10), to:parseInt(f[1],10), v:v});
+  }
+  return out;
+})();
+var STARTS = ROWS.map(function(r){ return r.from; });
+
+function famVal(vals, fam){
+  var i = clamp(Math.round(fam),1,5) - 1;
+  return vals[i] || 0;
+}
+function tableTax(monthly, fam){
+  var w = monthly / 1000;
+  if(w < ROWS[0].from) return 0;
+  if(w === 10000) return famVal(ROW10, fam);
+  if(w > 10000){
+    var base = famVal(ROW10, fam);
+    var ex = monthly - 10000000, add;
+    if(w <= 14000)      add = 25000 + ex * 0.98 * 0.35;
+    else if(w <= 28000) add = 1397000 + ex * 0.98 * 0.38;
+    else if(w <= 30000) add = 6610600 + ex * 0.98 * 0.40;
+    else if(w <= 45000) add = 7394600 + ex * 0.40;
+    else if(w <= 87000) add = 13394600 + ex * 0.42;
+    else                add = 31034600 + ex * 0.45;
+    return floorUnit(base + add, 10);
+  }
+  var lo = 0, hi = STARTS.length - 1;
+  while(lo < hi){
+    var mid = (lo + hi + 1) >> 1;
+    if(STARTS[mid] <= w) lo = mid; else hi = mid - 1;
+  }
+  var row = ROWS[lo];
+  if(!(w >= row.from && w < row.to)) return 0;
+  return famVal(row.v, fam);
+}
+
+/* ============================================================= compute */
+function compute(){
+  var hours = clamp(num(state.hours), 0, 24);
+  var days = clamp(Math.round(num(state.days)), 0, 7);
+  var weekly = hours * days;
+  var eligible = !!state.holiday && weekly >= HOLIDAY_MIN_HOURS;
+  var holWeek = eligible ? Math.min(weekly/40*8, 8) : 0;
+  var baseHours = Math.round(weekly * WEEKS);
+  var holHours = eligible ? Math.round(holWeek * WEEKS) : 0;
+  var monthHours = baseHours + holHours;
+
+  var gross, basePay, holPay, hourlyEq;
+  if(state.mode === 'monthly'){
+    gross = Math.max(0, num(state.monthly));
+    if(monthHours > 0){
+      hourlyEq = gross / monthHours;
+      basePay = gross * baseHours / monthHours;
+      holPay = gross - basePay;
+    } else { hourlyEq = 0; basePay = gross; holPay = 0; }
+  } else {
+    var W = Math.max(0, num(state.hourly));
+    hourlyEq = W;
+    basePay = W * baseHours;
+    holPay = W * holHours;
+    gross = basePay + holPay;
+  }
+
+  var daysPerMonth = Math.round(days * WEEKS);
+  var dailyWage = state.mode === 'monthly'
+    ? (daysPerMonth > 0 ? gross / daysPerMonth : 0)
+    : Math.max(0, num(state.hourly)) * hours;
+
+  var ded = deductions(gross, dailyWage, daysPerMonth);
+  var net = Math.max(0, gross - ded.total);
+  var weekPaidH = weekly + holWeek;
+  var weekNet = monthHours > 0 ? net * weekPaidH / monthHours : 0;
+  var effHourly = baseHours > 0 ? net / baseHours : 0;
+  var annual = net * 12;
+
+  return {
+    hours:hours, days:days, weekly:weekly, eligible:eligible, holWeek:holWeek,
+    baseHours:baseHours, holHours:holHours, monthHours:monthHours,
+    gross:gross, base:basePay, holiday:holPay, hourlyEq:hourlyEq,
+    daysPerMonth:daysPerMonth, dailyWage:dailyWage,
+    ded:ded, net:net, weekNet:weekNet, effHourly:effHourly, annual:annual
+  };
+}
+
+function deductions(gross, dailyWage, daysPerMonth){
+  var items = [], rate = RATES[state.year] || RATES['2026'], total = 0;
+  if(!(gross > 0)) return {items:items, total:0};
+  function add(key, rateText, amount, note){
+    amount = Math.max(0, Math.round(amount));
+    items.push({key:key, rate:rateText, amount:amount, note:note||''});
+    total += amount;
+  }
+
+  if(state.ded === 'regular'){
+    var pBase = clamp(Math.floor(gross/1000)*1000, PENSION_MIN, PENSION_MAX);
+    var pension = Math.floor(pBase * rate.pension);
+    var health = floorUnit(gross * rate.health, 10);
+    var ltc = floorUnit(health * rate.ltc, 10);
+    var ei = floorUnit(gross * rate.ei, 10);
+    var tax = tableTax(gross, state.family);
+    var local = Math.floor(tax * 0.1);
+    add('row.pension', pct(rate.pension,2), pension);
+    add('row.health', pct(rate.health,3), health);
+    add('row.ltc', pct(rate.ltc,2), ltc);
+    add('row.ei', pct(rate.ei,1), ei);
+    add('row.tax', gross > 0 ? pct(tax/gross, 2) : '', tax);
+    add('row.local', '10%', local);
+  } else if(state.ded === 'freelancer'){
+    var fTax = Math.floor(gross * 0.03);
+    var fLocal = Math.floor(gross * 0.003);
+    add('row.tax', '3%', fTax);
+    add('row.local', '0.3%', fLocal);
+  } else if(state.ded === 'daily'){
+    var over = Math.max(0, dailyWage - DAILY_FREE);
+    var dTax = Math.floor(over * 0.027);
+    var dLocal = Math.floor(dTax * 0.1);
+    add('row.tax', '2.7%', dTax * daysPerMonth);
+    add('row.local', '10%', dLocal * daysPerMonth);
+  }
+  return {items:items, total:total};
+}
+
+/* ============================================================= render */
+function applyStatic(){
+  document.documentElement.lang = state.lang;
+  document.title = t('page.title');
+  var nodes = document.querySelectorAll('[data-i18n]');
+  for(var i=0;i<nodes.length;i++){
+    var k = nodes[i].getAttribute('data-i18n');
+    nodes[i].textContent = t(k);
+  }
+  $('printTitle').textContent = t('page.title');
+  $('printMeta').textContent = fmtDate() + ' · ' + t('foot.disclaimerTitle');
+  var lb = document.querySelectorAll('[data-lang]');
+  for(var j=0;j<lb.length;j++){
+    lb[j].setAttribute('aria-pressed', lb[j].getAttribute('data-lang') === state.lang ? 'true' : 'false');
+  }
+  var mb = document.querySelectorAll('[data-mode]');
+  for(var m=0;m<mb.length;m++){
+    mb[m].setAttribute('aria-pressed', mb[m].getAttribute('data-mode') === state.mode ? 'true' : 'false');
+  }
+  var yb = document.querySelectorAll('[data-year]');
+  for(var y=0;y<yb.length;y++){
+    yb[y].setAttribute('aria-pressed', yb[y].getAttribute('data-year') === state.year ? 'true' : 'false');
+  }
+  var ob = document.querySelectorAll('[data-ded]');
+  for(var o=0;o<ob.length;o++){
+    ob[o].classList.toggle('is-on', ob[o].getAttribute('data-ded') === state.ded);
+  }
+  $('hourlyField').hidden = state.mode !== 'hourly';
+  $('monthlyField').hidden = state.mode !== 'monthly';
+  $('yearRow').hidden = state.ded !== 'regular';
+  $('familyRow').hidden = state.ded !== 'regular';
+  $('holidaySwitch').setAttribute('aria-checked', state.holiday ? 'true' : 'false');
+  $('badgeRegular').textContent = pct((RATES[state.year]||RATES['2026']).pension, 2);
+}
+
+function fmtDate(){
+  var p = REF_DATE.split('-');
+  if(state.lang === 'en') return p[0] + '-' + p[1] + '-' + p[2];
+  return p[0] + '. ' + p[1] + '. ' + p[2] + '.';
+}
+
+function renderRates(){
+  var box = $('rateRows');
+  box.innerHTML = '';
+  CURRENCIES.forEach(function(c){
+    var row = document.createElement('div');
+    row.className = 'rate-row';
+    row.style.cssText = 'display:grid;grid-template-columns:1fr 130px;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid #f0eee7';
+    var lab = document.createElement('div');
+    lab.style.cssText = 'min-width:0';
+    lab.innerHTML = '<div style="font-size:13px;font-weight:700">' + c.code + ' <span style="font-weight:500;color:#6a7480;font-size:11.5px">' + (CNAME[c.code][state.lang] || CNAME[c.code].en) + '</span></div>'
+      + '<div class="rate-hint" data-code="' + c.code + '" style="font-size:11px;color:#6a7480;margin-top:1px"></div>';
+    var inp = document.createElement('input');
+    inp.type = 'number';
+    inp.step = 'any';
+    inp.min = '0';
+    inp.className = 'rate-input';
+    inp.setAttribute('data-code', c.code);
+    inp.value = String(state.rates[c.code]);
+    inp.style.cssText = 'width:100%;border:1.5px solid #e5e3da;background:#fbfaf6;border-radius:10px;padding:8px 10px;font-weight:700;font-size:14px;text-align:right;outline:none';
+    row.appendChild(lab); row.appendChild(inp);
+    box.appendChild(row);
+    updateRateHint(c.code);
+  });
+}
+
+function updateRateHint(code){
+  var el = document.querySelector('.rate-hint[data-code="' + code + '"]');
+  if(!el) return;
+  var rate = state.rates[code];
+  el.textContent = (code === 'VND')
+    ? '1,000 ' + code + ' = ₩' + rateText(1000 * rate)
+    : '1 ' + code + ' = ₩' + rateText(rate);
+}
+function rateText(v){
+  if(v >= 1000) return dec(v, v % 1 ? 2 : 0);
+  if(v >= 10) return dec(v, 2);
+  if(v >= 1) { var s = dec(v, 4); return s.replace(/0+$/, '').replace(/\.$/, ''); }
+  return dec(v, 4);
+}
+
+function render(){
+  var r = compute();
+
+  $('weeklyChip').textContent = t('cond.weeklyValue', {h: (Math.round(r.weekly*10)/10)});
+  var ot = $('otNote');
+  ot.hidden = !(r.weekly > 40);
+  if(r.weekly > 40) ot.textContent = t('cond.overtime');
+
+  var st = $('holidayStatus');
+  st.className = 'status ' + (r.eligible ? 'ok' : 'off');
+  if(state.mode === 'monthly' && r.eligible){
+    st.textContent = t('holiday.statusOn', {h: (Math.round(r.holWeek*10)/10)}) + ' · ' + t('holiday.statusIncluded');
+  } else if(r.eligible){
+    st.textContent = t('holiday.statusOn', {h: (Math.round(r.holWeek*10)/10)});
+  } else {
+    st.textContent = t('holiday.statusOff');
+  }
+
+  $('netMain').textContent = r.gross > 0 ? krw(r.net) : krw(0);
+  $('netSub').textContent = '≈ ' + money(state.head, r.net);
+  $('grossVal').textContent = krw(r.gross);
+  $('baseVal').textContent = krw(r.base);
+  $('holidayVal').textContent = krw(r.holiday);
+  $('dedVal').textContent = '−' + krw(r.ded.total);
+  $('weekVal').textContent = krw(r.weekNet);
+  $('effVal').textContent = krw(r.effHourly);
+  $('annualVal').textContent = krw(r.annual);
+
+  // currency grid (KRW first, then the convertible currencies)
+  var grid = $('curGrid');
+  grid.innerHTML = '';
+  var baseCard = document.createElement('div');
+  baseCard.className = 'cur-card';
+  baseCard.innerHTML = '<div class="cur-code"><span>KRW</span></div>'
+    + '<div class="cur-name">' + (CNAME.KRW[state.lang] || CNAME.KRW.en) + '</div>'
+    + '<div class="cur-amt">' + krw(r.net) + '</div>';
+  grid.appendChild(baseCard);
+  CURRENCIES.forEach(function(c){
+    var d = document.createElement('div');
+    d.className = 'cur-card' + (state.head === c.code ? ' is-on' : '');
+    d.innerHTML = '<div class="cur-code"><span>' + c.code + '</span></div>'
+      + '<div class="cur-name">' + (CNAME[c.code][state.lang] || CNAME[c.code].en) + '</div>'
+      + '<div class="cur-amt">' + money(c.code, r.net) + '</div>';
+    grid.appendChild(d);
+  });
+
+  // detail table
+  var body = $('dedBody');
+  body.innerHTML = '';
+  function row(cls, label, rateTxt, amt){
+    var tr = document.createElement('tr');
+    if(cls) tr.className = cls;
+    tr.innerHTML = '<td>' + label + '</td><td>' + (rateTxt||'') + '</td><td>' + amt + '</td>';
+    body.appendChild(tr);
+  }
+  row('pay', t('row.base'), '', krw(r.base));
+  row('pay', t('row.holiday'), '', krw(r.holiday));
+  r.ded.items.forEach(function(it){
+    row('', t(it.key), it.rate, krw(it.amount));
+  });
+  row('sum', t('row.total'), '', krw(r.ded.total));
+
+  var noteMap = {regular:'note.regular', freelancer:'note.freelancer', daily:'note.daily', none:'note.none'};
+  $('dedNote').textContent = r.gross > 0 ? t(noteMap[state.ded]) + ' ' + t('ded.estimateNote') : t('msg.enterWage');
+
+  $('rateRef').textContent = t('cur.ref', {date:fmtDate()});
+  $('rateRef2').textContent = t('cur.ref', {date:fmtDate()});
+
+  // headline select (rebuilt on every render so names follow the language)
+  var sel = $('headCur');
+  sel.innerHTML = '';
+  CURRENCIES.forEach(function(c){
+    var o = document.createElement('option');
+    o.value = c.code; o.textContent = c.code + ' · ' + (CNAME[c.code][state.lang] || CNAME[c.code].en);
+    sel.appendChild(o);
+  });
+  sel.value = state.head;
+
+  $('printMeta').textContent = fmtDate() + ' · ' + t('foot.disclaimerTitle');
+}
+
+function syncInputs(){
+  $('hourly').value = grp(state.hourly);
+  $('monthly').value = grp(state.monthly);
+  $('hours').value = String(state.hours);
+  $('days').value = String(state.days);
+  $('family').value = String(state.family);
+  $('headCur').value = state.head;
+  var ri = document.querySelectorAll('.rate-input');
+  for(var i=0;i<ri.length;i++){ ri[i].value = String(state.rates[ri[i].getAttribute('data-code')]); }
+}
+
+/* ============================================================= storage */
+function save(){
+  try{
+    var payload = {
+      lang:state.lang, mode:state.mode, hourly:state.hourly, hours:state.hours, days:state.days,
+      monthly:state.monthly, holiday:state.holiday, ded:state.ded, year:state.year,
+      family:state.family, head:state.head, rates:state.rates, headTouched:state.headTouched
+    };
+    localStorage.setItem(LS_KEY, JSON.stringify(payload));
+  }catch(e){}
+}
+function load(){
+  try{
+    var raw = localStorage.getItem(LS_KEY);
+    if(!raw) return;
+    var p = JSON.parse(raw);
+    if(!p || typeof p !== 'object') return;
+    if(['en','ko','vi','zh'].indexOf(p.lang) >= 0) state.lang = p.lang;
+    if(p.mode === 'hourly' || p.mode === 'monthly') state.mode = p.mode;
+    if(isFinite(p.hourly)) state.hourly = Math.max(0, num(p.hourly));
+    if(isFinite(p.hours)) state.hours = clamp(num(p.hours), 0, 24);
+    if(isFinite(p.days)) state.days = clamp(Math.round(num(p.days)), 0, 7);
+    if(isFinite(p.monthly)) state.monthly = Math.max(0, num(p.monthly));
+    if(typeof p.holiday === 'boolean') state.holiday = p.holiday;
+    if(['regular','freelancer','daily','none'].indexOf(p.ded) >= 0) state.ded = p.ded;
+    if(p.year === '2026' || p.year === '2027') state.year = p.year;
+    if(isFinite(p.family)) state.family = clamp(Math.round(p.family), 1, 5);
+    if(p.head && byCode(p.head)) state.head = p.head;
+    if(typeof p.headTouched === 'boolean') state.headTouched = p.headTouched;
+    if(p.rates && typeof p.rates === 'object'){
+      CURRENCIES.forEach(function(c){
+        var v = num(p.rates[c.code]);
+        if(v > 0) state.rates[c.code] = v;
+      });
+    }
+  }catch(e){}
+}
+
+/* ============================================================= summary */
+function summaryText(){
+  var r = compute();
+  var L = [];
+  L.push(t('copy.title') + ' (' + fmtDate() + ')');
+  L.push('• ' + t('copy.gross') + ': ' + krw(r.gross) + ' (' + t('row.base') + ' ' + krw(r.base) + ' + ' + t('row.holiday') + ' ' + krw(r.holiday) + ')');
+  L.push('• ' + t('copy.ded') + ': ' + krw(r.ded.total));
+  L.push('• ' + t('copy.net') + ': ' + krw(r.net) + ' ≈ ' + money(state.head, r.net));
+  L.push('• ' + t('copy.week') + ': ' + krw(r.weekNet) + ' · ' + t('copy.eff') + ': ' + krw(r.effHourly));
+  L.push('• ' + t('copy.rates') + ': 1 USD = ' + grp(state.rates.USD) + ' KRW (' + REF_DATE + ')');
+  L.push(t('copy.foot'));
+  return L.join('\n');
+}
+
+function copySummary(){
+  var text = summaryText();
+  var done = function(){
+    var b = $('copyBtn');
+    b.textContent = t('btn.copied');
+    setTimeout(function(){ b.textContent = t('btn.copy'); }, 1700);
+  };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(text); done(); });
+  } else {
+    fallbackCopy(text); done();
+  }
+}
+function fallbackCopy(text){
+  var ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly','');
+  ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+  document.body.appendChild(ta);
+  ta.select();
+  try{ document.execCommand('copy'); }catch(e){}
+  document.body.removeChild(ta);
+}
+
+/* ============================================================= events */
+function bind(){
+  $('langNav').addEventListener('click', function(e){
+    var b = e.target.closest('[data-lang]');
+    if(!b) return;
+    var lang = b.getAttribute('data-lang');
+    if(lang === state.lang) return;
+    state.lang = lang;
+    if(!state.headTouched){
+      state.head = lang === 'vi' ? 'VND' : (lang === 'zh' ? 'CNY' : 'USD');
+    }
+    applyStatic(); renderRates(); render(); syncInputs(); save();
+  });
+
+  $('modeSeg').addEventListener('click', function(e){
+    var b = e.target.closest('[data-mode]');
+    if(!b) return;
+    var m = b.getAttribute('data-mode');
+    if(m === state.mode) return;
+    if(m === 'monthly' && !state.monthly){
+      var r = compute();
+      state.monthly = Math.round(r.gross);
+    }
+    state.mode = m;
+    applyStatic(); render(); syncInputs(); save();
+  });
+
+  $('hourly').addEventListener('input', function(e){
+    state.hourly = num(e.target.value);
+    render(); save();
+  });
+  $('hourly').addEventListener('blur', function(){ syncInputs(); });
+
+  $('monthly').addEventListener('input', function(e){
+    state.monthly = num(e.target.value);
+    render(); save();
+  });
+  $('monthly').addEventListener('blur', function(){ syncInputs(); });
+
+  var chips = document.querySelectorAll('[data-preset]');
+  for(var i=0;i<chips.length;i++){
+    chips[i].addEventListener('click', function(e){
+      var v = num(e.currentTarget.getAttribute('data-preset'));
+      state.hourly = v; state.mode = 'hourly';
+      applyStatic(); render(); syncInputs(); save();
+    });
+  }
+
+  $('hourly').addEventListener('focus', function(e){ e.target.select(); });
+  $('monthly').addEventListener('focus', function(e){ e.target.select(); });
+
+  $('hours').addEventListener('input', function(e){
+    state.hours = clamp(num(e.target.value), 0, 24);
+    render(); save();
+  });
+  $('days').addEventListener('input', function(e){
+    state.days = clamp(Math.round(num(e.target.value)), 0, 7);
+    render(); save();
+  });
+
+  $('holidaySwitch').addEventListener('click', function(){
+    state.holiday = !state.holiday;
+    applyStatic(); render(); save();
+  });
+
+  $('dedOpts').addEventListener('click', function(e){
+    var b = e.target.closest('[data-ded]');
+    if(!b) return;
+    state.ded = b.getAttribute('data-ded');
+    applyStatic(); render(); save();
+  });
+
+  $('yearSeg').addEventListener('click', function(e){
+    var b = e.target.closest('[data-year]');
+    if(!b) return;
+    state.year = b.getAttribute('data-year');
+    applyStatic(); render(); save();
+  });
+
+  $('family').addEventListener('change', function(e){
+    state.family = clamp(Math.round(num(e.target.value)), 1, 5);
+    render(); save();
+  });
+
+  $('rateRows').addEventListener('input', function(e){
+    var inp = e.target.closest('.rate-input');
+    if(!inp) return;
+    var code = inp.getAttribute('data-code');
+    var v = num(inp.value);
+    if(v > 0){ state.rates[code] = v; }
+    updateRateHint(code);
+    render(); save();
+  });
+
+  $('headCur').addEventListener('change', function(e){
+    state.head = e.target.value;
+    state.headTouched = true;
+    render(); save();
+  });
+
+  $('resetRatesBtn').addEventListener('click', function(){
+    state.rates = clone(defRates);
+    renderRates();
+    updateRateHints();
+    render(); save();
+  });
+
+  $('copyBtn').addEventListener('click', copySummary);
+  $('printBtn').addEventListener('click', function(){ window.print(); });
+
+  var rb = $('resetBar');
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && !rb.hidden){ rb.hidden = true; }
+  });
+  $('resetAllBtn').addEventListener('click', function(){ rb.hidden = false; });
+  window.__openReset = function(){ rb.hidden = false; };
+  $('resetNo').addEventListener('click', function(){ rb.hidden = true; });
+  $('resetYes').addEventListener('click', function(){
+    try{ localStorage.removeItem(LS_KEY); }catch(e){}
+    state = {lang:'en', mode:'hourly', hourly:10320, hours:8, days:5, monthly:0,
+      holiday:true, ded:'regular', year:'2026', family:1, head:'USD', rates:clone(defRates), headTouched:false};
+    rb.hidden = true;
+    applyStatic(); renderRates(); updateRateHints(); render(); syncInputs();
+    var b = $('copyBtn'); b.textContent = t('btn.copy');
+  });
+}
+
+function updateRateHints(){
+  CURRENCIES.forEach(function(c){ updateRateHint(c.code); });
+}
+
+/* ============================================================= boot */
+load();
+applyStatic();
+renderRates();
+render();
+syncInputs();
+bind();
+window.__state = state;
+window.__compute = compute;
+})();
+</script>
+</body>
+</html>
