@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a111f">
+<meta name="mobile-web-app-capable" content="yes">
+<title>행정 서류 자가접수 진단 · PDF 01~10권</title>
+<meta name="description" content="사건 유형·처분 단계·사정을 몇 번 탭하면 자가접수 PDF 01~10권 중 내 상황에 맞는 권과 대행 필요 여부를 10초에 진단합니다. 임채호 행정사 사무소.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffd400'/%3E%3Ctext x='32' y='43' font-family='sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='%23101418'%3E%EC%A7%84%EB%8B%A8%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#0a111f;
+  --panel:#131c2c;
+  --panel2:#1b2639;
+  --line:#28374f;
+  --text:#f2f6ff;
+  --muted:#9db0ce;
+  --yellow:#ffd400;
+  --green:#2fd47a;
+  --amber:#ffb020;
+  --red:#ff4d4d;
+  --radius:16px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background-color:var(--bg);
+  background-image:radial-gradient(900px 520px at 50% -10%, rgba(60,90,132,.32), rgba(10,17,31,0) 70%);
+  background-repeat:no-repeat;
+  color:var(--text);
+  font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-size:17px;
+  line-height:1.45;
+  padding-bottom:calc(104px + env(safe-area-inset-bottom));
+  overflow-x:hidden;
+}
+[hidden]{display:none !important}
+button{font-family:inherit}
+a{color:inherit}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* ── 상단 ── */
+.topbar{
+  position:sticky;top:0;z-index:20;
+  background:rgba(10,17,31,.95);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+  padding:10px 14px 8px;
+}
+.topbar .inner{max-width:560px;margin:0 auto}
+.brandrow{display:flex;align-items:center;gap:10px}
+.mark{
+  flex:0 0 auto;width:44px;height:44px;border-radius:13px;
+  background:var(--yellow);color:#101418;
+  display:grid;place-items:center;font-weight:900;font-size:14px;line-height:1;letter-spacing:-.03em;
+}
+.brandtxt{flex:1;min-width:0}
+.brandtxt h1{margin:0;font-size:17px;letter-spacing:-.02em;font-weight:800}
+.brandtxt p{margin:1px 0 0;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge-free{flex:0 0 auto;font-size:9.5px;font-weight:900;letter-spacing:.08em;color:#101418;background:rgba(255,212,0,.92);border-radius:999px;padding:5px 8px}
+.meter{height:5px;border-radius:999px;background:#1c2739;margin-top:10px;overflow:hidden}
+.meter-fill{height:100%;width:0;background:linear-gradient(90deg,var(--yellow),#ffe97a);transition:width .25s ease}
+.meterrow{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);margin-top:5px;gap:8px}
+.meterrow span:last-child{text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ── 단계 칩 ── */
+.steps{padding:8px 10px 10px;overflow-x:auto;scrollbar-width:none}
+.steps::-webkit-scrollbar{display:none}
+.steps .inner{display:flex;gap:4px;max-width:560px;margin:0 auto;justify-content:space-between}
+.step{
+  flex:0 0 auto;display:flex;align-items:center;gap:5px;
+  font-size:11px;font-weight:800;color:var(--muted);
+  background:transparent;border:1px solid var(--line);border-radius:999px;
+  padding:6px 8px;min-height:34px;cursor:pointer;
+}
+.step i{font-style:normal;width:16px;height:16px;border-radius:50%;background:var(--panel2);display:grid;place-items:center;font-size:10px;color:var(--muted)}
+.step[aria-current="step"]{color:#101418;background:var(--yellow);border-color:var(--yellow)}
+.step[aria-current="step"] i{background:rgba(0,0,0,.16);color:#101418}
+.step:disabled{opacity:.5;cursor:default}
+.step:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+
+/* ── 본문 공통 ── */
+main{max-width:560px;margin:0 auto;padding:0 14px 8px}
+.kicker{margin:0 0 6px;font-size:11.5px;font-weight:900;letter-spacing:.12em;color:var(--yellow)}
+.hero{
+  margin:14px 0 16px;padding:18px;border-radius:18px;
+  background:radial-gradient(120% 120% at 8% 0%,rgba(255,212,0,.18),rgba(255,212,0,0) 62%),var(--panel);
+  border:1px solid var(--line);
+}
+.hero-t{margin:0;font-size:21px;font-weight:800;line-height:1.38;letter-spacing:-.01em;word-break:keep-all}
+.hero-t b{color:var(--yellow)}
+.hero-s{margin:10px 0 0;font-size:13px;color:var(--muted);word-break:keep-all}
+.screenhead{margin:16px 0 4px}
+.h2{margin:2px 0 0;font-size:23px;letter-spacing:-.02em;font-weight:800;word-break:keep-all}
+.sub{margin:6px 0 0;font-size:13.5px;color:var(--muted);word-break:keep-all}
+.h3{margin:24px 0 8px;font-size:14px;color:var(--muted);font-weight:800;letter-spacing:.02em}
+.grouplabel{margin:18px 0 6px;font-size:11.5px;font-weight:900;letter-spacing:.1em;color:var(--muted)}
+
+/* ── 선택 카드(문항) ── */
+.qopt{
+  display:flex;align-items:center;gap:12px;width:100%;text-align:left;
+  background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  padding:14px 14px;margin:9px 0;min-height:66px;cursor:pointer;color:inherit;font-family:inherit;
+}
+.qopt:active{transform:translateY(1px)}
+.qopt[aria-pressed="true"]{
+  border-color:var(--yellow);
+  background:linear-gradient(0deg,rgba(255,212,0,.13),rgba(255,212,0,.13)),var(--panel);
+  box-shadow:inset 0 0 0 1px var(--yellow);
+}
+.qopt:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.qico{
+  flex:0 0 auto;width:44px;height:44px;border-radius:12px;background:var(--panel2);
+  display:grid;place-items:center;font-size:21px;line-height:1;
+}
+.qopt[aria-pressed="true"] .qico{background:rgba(255,212,0,.18)}
+.qmain{flex:1;min-width:0}
+.qname{display:block;font-weight:800;font-size:16px;line-height:1.3;letter-spacing:-.01em;word-break:keep-all}
+.qdesc{display:block;margin-top:3px;font-size:12.5px;color:var(--muted);line-height:1.35;word-break:keep-all}
+.qarrow{flex:0 0 auto;color:#5d7295;font-size:18px;font-weight:900}
+.qopt[aria-pressed="true"] .qarrow{color:var(--yellow)}
+
+/* ── 시작 화면 ── */
+.startbtns{display:grid;gap:8px;margin:16px 0 4px}
+.btn{
+  font-size:16.5px;font-weight:900;min-height:54px;padding:14px 18px;border-radius:14px;
+  border:1px solid var(--line);background:var(--panel2);color:var(--text);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;text-align:center;
+}
+.btn.primary{background:var(--yellow);border-color:var(--yellow);color:#101418}
+.btn.ghost{background:transparent;color:var(--muted)}
+.btn.small{font-size:14px;min-height:46px;padding:10px 14px;border-radius:12px}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.42;cursor:default;transform:none}
+.btn:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+
+.howto{margin:20px 0 0;padding:0;list-style:none;counter-reset:h}
+.howto li{display:flex;gap:10px;padding:9px 0;font-size:13.5px;color:#cdd8ea;border-bottom:1px solid rgba(40,55,79,.6)}
+.howto li:last-child{border-bottom:0}
+.howto li::before{
+  counter-increment:h;content:counter(h);
+  flex:0 0 auto;width:20px;height:20px;border-radius:50%;background:var(--panel2);border:1px solid var(--line);
+  color:var(--muted);font-size:11px;font-weight:900;display:grid;place-items:center;margin-top:1px;
+}
+.howto b{color:var(--text)}
+
+.volgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:8px;margin-top:8px}
+.volchip{
+  text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:12px;
+  padding:10px 11px;min-height:62px;cursor:pointer;color:inherit;font-family:inherit;
+}
+.volchip:active{transform:translateY(1px)}
+.volchip:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.volchip .no{display:block;font-size:10.5px;font-weight:900;letter-spacing:.08em;color:var(--yellow)}
+.volchip .nm{display:block;margin-top:2px;font-size:12.5px;font-weight:800;line-height:1.3;word-break:keep-all}
+
+.offer{
+  margin:18px 0 0;padding:16px;border-radius:16px;background:var(--panel);border:1px solid var(--line);
+}
+.offer b{display:block;font-size:13px;color:var(--muted);letter-spacing:.04em}
+.offer p{margin:6px 0 0;font-size:13px;color:#cdd8ea;line-height:1.5}
+.offer .tel{display:block;margin-top:8px;font-size:19px;font-weight:900;color:var(--yellow);text-decoration:none;letter-spacing:.01em}
+
+/* ── 결과 ── */
+.paper{
+  background:var(--panel);border:1px solid var(--line);border-radius:18px;
+  padding:18px;margin-top:6px;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;
+}
+.paper-kicker{margin:0;font-size:11.5px;font-weight:900;letter-spacing:.12em;color:var(--yellow)}
+.paper-title{margin:2px 0 0;font-size:21px;letter-spacing:-.02em;font-weight:800;word-break:keep-all}
+.paper-date{margin:4px 0 0;font-size:12.5px;color:var(--muted)}
+
+.verdict{margin:16px 0 0;padding:16px;border-radius:16px;border:1px solid var(--line);background:var(--panel2)}
+.verdict .vlabel{display:block;font-size:11px;font-weight:900;letter-spacing:.12em;color:var(--muted)}
+.verdict .vtitle{display:block;margin-top:4px;font-size:24px;font-weight:900;line-height:1.2;letter-spacing:-.02em}
+.verdict .vdesc{display:block;margin-top:6px;font-size:13.5px;line-height:1.45;color:#d7e1f0;word-break:keep-all}
+.verdict[data-level="self"]{border-color:rgba(47,212,122,.6);background:linear-gradient(0deg,rgba(47,212,122,.10),rgba(47,212,122,.10)),var(--panel)}
+.verdict[data-level="self"] .vtitle{color:var(--green)}
+.verdict[data-level="check"]{border-color:rgba(255,176,32,.62);background:linear-gradient(0deg,rgba(255,176,32,.10),rgba(255,176,32,.10)),var(--panel)}
+.verdict[data-level="check"] .vtitle{color:var(--amber)}
+.verdict[data-level="pro"]{border-color:rgba(255,77,77,.62);background:linear-gradient(0deg,rgba(255,77,77,.11),rgba(255,77,77,.11)),var(--panel)}
+.verdict[data-level="pro"] .vtitle{color:#ff7b7b}
+
+.kv{margin:14px 0 0;padding:0;border-top:1px solid var(--line)}
+.kv > div{display:flex;gap:10px;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)}
+.kv dt{margin:0;font-size:12.5px;color:var(--muted);font-weight:800;flex:0 0 66px}
+.kv dd{margin:0;font-size:13.5px;font-weight:800;text-align:right;line-height:1.4;word-break:keep-all;overflow-wrap:break-word}
+
+.volcard{
+  margin:16px 0 0;border:1px solid rgba(255,212,0,.38);border-radius:16px;
+  background:linear-gradient(0deg,rgba(255,212,0,.07),rgba(255,212,0,.07)),var(--panel);
+  padding:16px;
+}
+.volcard .vhead{display:flex;align-items:center;gap:10px}
+.vno{
+  flex:0 0 auto;width:46px;height:46px;border-radius:12px;background:var(--yellow);color:#101418;
+  display:grid;place-items:center;font-size:17px;font-weight:900;letter-spacing:-.02em;
+}
+.volcard .vname{margin:0;font-size:17px;font-weight:900;line-height:1.25;letter-spacing:-.01em;word-break:keep-all}
+.volcard .vmeta{margin:2px 0 0;font-size:11.5px;color:var(--muted)}
+.volcard .vwhy{margin:12px 0 0;font-size:13px;line-height:1.5;color:#d7e1f0;word-break:keep-all}
+.checks{margin:10px 0 0;padding:0;list-style:none}
+.checks li{position:relative;padding:5px 0 5px 20px;font-size:13px;line-height:1.45;color:#cbd7e9;word-break:keep-all}
+.checks li::before{content:"";position:absolute;left:4px;top:13px;width:6px;height:6px;border-radius:50%;background:var(--yellow)}
+
+.alsorow{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.alsobtn{
+  font-size:12px;font-weight:800;padding:8px 11px;border-radius:999px;min-height:38px;
+  border:1px solid var(--line);background:var(--panel2);color:var(--text);cursor:pointer;
+}
+.alsobtn:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+
+.nextbox{margin:16px 0 0;padding:14px;border-radius:14px;background:var(--panel2);border:1px solid var(--line)}
+.nextbox > b{display:block;font-size:12px;color:var(--muted);letter-spacing:.06em;margin-bottom:8px}
+.nextbox ol{margin:0;padding-left:20px}
+.nextbox li{font-size:13.5px;line-height:1.5;padding:3px 0;color:#dce5f3;word-break:keep-all}
+
+.deadline{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:rgba(255,212,0,.08);border:1px solid rgba(255,212,0,.35)}
+.deadline b{display:block;font-size:11.5px;font-weight:900;letter-spacing:.06em;color:var(--yellow)}
+.deadline p{margin:5px 0 0;font-size:13px;line-height:1.5;color:#f1e9c6;word-break:keep-all}
+
+.contact{margin:18px 0 0;padding-top:14px;border-top:1px dashed var(--line)}
+.contact .cline{margin:0 0 4px;font-size:12.5px;font-weight:900;color:var(--muted);letter-spacing:.04em}
+.contact .cname{margin:0 0 2px;font-size:14px;font-weight:900}
+.contact .caddr{margin:0 0 10px;font-size:12.5px;color:var(--muted);word-break:keep-all}
+.cbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cbtns .btn.wide{grid-column:1 / -1}
+
+.paper-foot{margin:16px 0 0;padding-top:12px;border-top:1px dashed var(--line);font-size:12.5px;font-weight:800;line-height:1.5;word-break:keep-all}
+.paper-fine{margin:4px 0 0;font-size:11px;color:var(--muted);line-height:1.5;word-break:keep-all}
+
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 0}
+.actions .btn.wide{grid-column:1 / -1}
+
+/* ── 카탈로그 ── */
+.catlist{margin-top:12px}
+.catcard{border:1px solid var(--line);border-radius:14px;background:var(--panel);margin:9px 0;overflow:hidden}
+.catcard[data-open="true"]{border-color:rgba(255,212,0,.5)}
+.cathead{
+  display:flex;align-items:center;gap:11px;width:100%;text-align:left;
+  background:none;border:0;color:inherit;font-family:inherit;padding:13px 14px;min-height:62px;cursor:pointer;
+}
+.cathead:focus-visible{outline:3px solid var(--yellow);outline-offset:-3px}
+.catno{
+  flex:0 0 auto;width:38px;height:38px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);
+  display:grid;place-items:center;font-size:13px;font-weight:900;color:var(--yellow);
+}
+.catcard[data-open="true"] .catno{background:var(--yellow);color:#101418;border-color:var(--yellow)}
+.catmain{flex:1;min-width:0}
+.cattitle{display:block;font-size:14.5px;font-weight:800;line-height:1.3;word-break:keep-all}
+.cattarget{display:block;margin-top:2px;font-size:12px;color:var(--muted);line-height:1.35;word-break:keep-all;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.catplus{flex:0 0 auto;color:var(--muted);font-size:16px;font-weight:900}
+.catbody{padding:0 14px 14px;border-top:1px solid var(--line)}
+.catbody .meta{margin:10px 0 0;font-size:12px;color:var(--muted);line-height:1.5;word-break:keep-all}
+.catbody .row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+
+.empty{padding:16px;border:1px dashed var(--line);border-radius:14px;color:var(--muted);font-size:13.5px;text-align:center}
+
+/* ── 하단 바 ── */
+.bottombar{
+  position:fixed;left:0;right:0;bottom:0;z-index:40;
+  padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+  background:linear-gradient(to top,#0a111f 62%,rgba(10,17,31,.86));
+  border-top:1px solid var(--line);
+}
+.bottombar .inner{max-width:560px;margin:0 auto;display:flex;gap:10px}
+.bottombar .btn{flex:1}
+
+.footer{max-width:560px;margin:22px auto 0;padding:0 14px 26px;color:var(--muted);font-size:12.5px;line-height:1.55}
+body[data-screen="4"] .footer{display:none}
+.footer .org{margin:0 0 4px;color:var(--text);font-weight:900;font-size:13.5px}
+.footer p{margin:4px 0;word-break:keep-all}
+.footer .fine{font-size:11px;color:#7f92b2}
+
+#toast{
+  position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));
+  transform:translate(-50%,14px);z-index:60;
+  background:#f2f6ff;color:#0a111f;font-weight:900;font-size:13.5px;
+  padding:12px 18px;border-radius:999px;max-width:86vw;text-align:center;
+  opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease;
+  box-shadow:0 12px 30px rgba(0,0,0,.45);
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (prefers-reduced-motion:reduce){*{transition:none !important}}
+
+@media (min-width:760px){
+  main{max-width:760px}
+  .topbar .inner,.steps .inner,.bottombar .inner,.footer{max-width:760px}
+  .hero-t{font-size:26px}
+  .hero{padding:24px}
+  .paper{padding:24px}
+  .volgrid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+  .catbody .row{grid-template-columns:1fr 1fr}
+}
+
+@media print{
+  html,body{background:#fff !important;color:#000 !important;padding:0 !important}
+  .no-print,.topbar,.steps,.bottombar,#toast,.footer{display:none !important}
+  .screen{display:none !important}
+  .screen[data-screen="4"]{display:block !important}
+  main{max-width:none;padding:0;margin:0}
+  .paper{background:#fff !important;color:#000 !important;border:1px solid #333 !important;border-radius:0 !important;padding:8mm !important;margin:0 !important}
+  .paper *{color:#000 !important}
+  .paper .verdict,.paper .volcard,.paper .nextbox,.paper .deadline,.paper .contact{background:#fff !important;border:1px solid #666 !important}
+  .paper .checks li::before{background:#000}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar no-print">
+  <div class="inner">
+    <div class="brandrow">
+      <span class="mark" aria-hidden="true">10초</span>
+      <div class="brandtxt">
+        <h1>행정 서류 자가접수 진단</h1>
+        <p>자가접수 세트 10권 · 내 상황에 맞는 권 찾기</p>
+      </div>
+      <span class="badge-free">무료</span>
+    </div>
+    <div class="meter" role="progressbar" aria-label="진단 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="meter">
+      <div class="meter-fill" id="meterFill"></div>
+    </div>
+    <div class="meterrow"><span id="meterText">3문항 · 10초</span><span id="meterHint">유형부터 골라 주세요</span></div>
+  </div>
+</header>
+
+<nav class="steps no-print" id="steps" aria-label="진단 단계">
+  <div class="inner">
+    <button class="step" type="button" data-act="goto" data-step="1"><i>1</i>유형</button>
+    <button class="step" type="button" data-act="goto" data-step="2"><i>2</i>단계</button>
+    <button class="step" type="button" data-act="goto" data-step="3"><i>3</i>사정</button>
+    <button class="step" type="button" data-act="goto" data-step="4"><i>4</i>결과</button>
+  </div>
+</nav>
+
+<main>
+
+  <!-- 0. 시작 -->
+  <section class="screen" data-screen="0">
+    <div class="hero">
+      <p class="kicker">행정 서류 · 10초 자가진단</p>
+      <p class="hero-t">몇 번만 탭하면<br><b>내 사안에 맞는 PDF 권</b>과<br>대행 필요 여부가 나옵니다.</p>
+      <p class="hero-s">과태료부터 인허가·내용증명·민원까지, 자가접수 세트 10권(각 24쪽) 중 정확한 권수와 핵심 체크리스트를 바로 보여드립니다.</p>
+    </div>
+
+    <div class="startbtns">
+      <button class="btn primary" type="button" data-act="start">진단 시작하기</button>
+      <button class="btn ghost" type="button" data-act="catalog">10권 전체 카탈로그 보기</button>
+    </div>
+
+    <h3 class="h3">이렇게 진단합니다</h3>
+    <ol class="howto">
+      <li><span><b>사건 유형</b> — 과태료, 영업정지, 인허가, 내용증명, 정보공개, 민원 등</span></li>
+      <li><span><b>처분 단계</b> — 사전통지 / 처분 후 / 준비 단계 / 기한 경과</span></li>
+      <li><span><b>사정</b> — 단순한 사실관계 / 기한 촉박 / 복잡한 소명·분쟁</span></li>
+    </ol>
+
+    <h3 class="h3">자가접수 세트 10권</h3>
+    <div class="volgrid" id="volGrid"></div>
+
+    <div class="offer">
+      <b>진단 결과가 애매하면</b>
+      <p>권수를 고르기 어렵거나 기한이 걸려 있다면, 전화 한 통으로 먼저 확인하세요. 진단 결과를 그대로 말씀하시면 됩니다.</p>
+      <a class="tel" href="tel:01033585668">☎ 010-3358-5668</a>
+      <p>임채호 행정사 사무소 · 인천광역시 계양구 아나지로 199</p>
+    </div>
+  </section>
+
+  <!-- 1. 사건 유형 -->
+  <section class="screen" data-screen="1" hidden>
+    <div class="screenhead">
+      <p class="kicker">STEP 1 · 사건 유형</p>
+      <h2 class="h2">어떤 일로 서류가 필요하신가요?</h2>
+      <p class="sub">가장 가까운 항목 하나를 골라 주세요. 고르면 바로 다음 단계로 넘어갑니다.</p>
+    </div>
+    <div id="q1List"></div>
+  </section>
+
+  <!-- 2. 처분 단계 -->
+  <section class="screen" data-screen="2" hidden>
+    <div class="screenhead">
+      <p class="kicker">STEP 2 · 처분 단계</p>
+      <h2 class="h2">지금 어느 단계인가요?</h2>
+      <p class="sub" id="q2Sub">서류를 받았는지에 따라 대응 기한과 방법이 달라집니다.</p>
+    </div>
+    <div id="q2List"></div>
+  </section>
+
+  <!-- 3. 사정 -->
+  <section class="screen" data-screen="3" hidden>
+    <div class="screenhead">
+      <p class="kicker">STEP 3 · 사정</p>
+      <h2 class="h2">사안이 어느 정도인가요?</h2>
+      <p class="sub" id="q3Sub">직접 접수할 수 있는지, 한 번 검토가 필요한지 가르는 마지막 질문입니다.</p>
+    </div>
+    <div id="q3List"></div>
+  </section>
+
+  <!-- 4. 결과 -->
+  <section class="screen" data-screen="4" hidden>
+    <div class="screenhead no-print">
+      <p class="kicker">STEP 4 · 진단 결과</p>
+      <h2 class="h2">내 사안 진단 결과</h2>
+      <p class="sub">요약을 복사해 두면 전화 상담 때 그대로 말씀하실 수 있습니다.</p>
+    </div>
+    <div class="paper" id="resultCard"></div>
+    <div class="actions no-print">
+      <button class="btn primary wide" type="button" data-act="copy">진단 결과 요약 복사</button>
+      <button class="btn" type="button" data-act="edit">답변 수정</button>
+      <button class="btn" type="button" data-act="again">다시 진단</button>
+      <button class="btn ghost wide" type="button" data-act="catalog">10권 카탈로그 보기</button>
+    </div>
+  </section>
+
+  <!-- 5. 카탈로그 -->
+  <section class="screen" data-screen="5" hidden>
+    <div class="screenhead no-print">
+      <p class="kicker">자가접수 세트</p>
+      <h2 class="h2">PDF 01~10권 전체</h2>
+      <p class="sub">권을 누르면 대상·기한·체크리스트가 열립니다. 각 권 24쪽(본문 21쪽) 전자책입니다.</p>
+    </div>
+    <div class="catlist" id="catList"></div>
+    <div class="actions no-print">
+      <button class="btn primary wide" type="button" data-act="start">진단으로 내 권 찾기</button>
+      <button class="btn ghost wide" type="button" data-act="home">처음으로</button>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer no-print">
+  <p class="org">임채호 행정사 사무소 · ☎ 010-3358-5668</p>
+  <p>인천광역시 계양구 아나지로 199</p>
+  <p class="fine">이 진단은 참고용 안내입니다. 법적 판단이나 대행 확인이 아니며, 실제 제출 서류의 조문·기한은 통지서와 원문으로 확인해야 합니다. 조문 요지는 2026-12-06 기준 국가법령정보센터에서 확인한 내용입니다.</p>
+  <p class="fine">변호사·법무사·세무사·노무사 고유 업무는 다루지 않습니다.</p>
+</footer>
+
+<div class="bottombar no-print" id="bottomBar">
+  <div class="inner">
+    <button class="btn ghost" type="button" data-act="prev" id="btnPrev">이전</button>
+    <button class="btn primary" type="button" data-act="next" id="btnNext">다음</button>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* =========================================================
+     링크 설정 — 바뀌면 여기만 고치면 됩니다.
+     참고: 제공받은 크몽 주소(#891986·#892009)는 2026-12-06 확인 시 비공개(404).
+     ========================================================= */
+  var CONTACT = {
+    tel: '010-3358-5668',
+    telHref: 'tel:01033585668',
+    smsHref: 'sms:01033585668?body=' + encodeURIComponent('[자가접수 진단] 결과 보고 문의드립니다.'),
+    name: '임채호 행정사 사무소',
+    addr: '인천광역시 계양구 아나지로 199',
+    map: 'https://map.kakao.com/?q=' + encodeURIComponent('인천광역시 계양구 아나지로 199')
+  };
+
+  /* 크몽 — 2026-12-06 현재 해당 상품 주소가 공개 전(404)이라 비워 둡니다.
+     공개 주소가 나오면 sanction·document 에 넣으면 버튼이 크몽으로 바뀝니다. */
+  var KMONG = {
+    sanction: '',   /* 과태료·영업정지 의견제출서 */
+    document: ''    /* 내용증명·사실확인서 */
+  };
+  /* 판매처 — 포스타입·리틀리 (2026-12-06 접속 확인) */
+  var STORE = {
+    postype: 'https://www.postype.com/@chaeho-admin',
+    littly: 'https://litt.ly/lim3624'
+  };
+
+  /* =========================================================
+     자가접수 세트 10권
+     ========================================================= */
+  var VOLS = [
+    {
+      no: '01', g: 'sanction', icon: '🚗',
+      title: '과태료 의견진술서·이의제기서',
+      short: '과태료·범칙금',
+      sub: '질서위반행위규제법',
+      file: '01_과태료_의견진술서_이의제기서_자가접수_세트.pdf',
+      store: 'https://www.postype.com/@chaeho-admin/post/23778231',
+      target: '과태료 사전통지서·고지서를 받은 개인·사업자',
+      deadline: '사전통지 후 10일 이상 의견제출 · 고지서 받은 날부터 60일 이내 이의제기',
+      checks: [
+        '통지서·고지서에 적힌 제출 기한과 위반 내용 확인',
+        '위반 사실을 인정할지, 다툴지 먼저 정하기',
+        '감경 사유(자진납부 시 20% 범위) 해당 여부 검토',
+        '이의제기 시 법원 통보(14일) 흐름 이해',
+        '사진·계약서·납부내역 등 증빙 준비'
+      ],
+      why: '과태료는 1차 서면 대응으로 결과가 갈리는 대표 사안입니다. 통지서 단계에서 의견을 내는 것과 고지서 이후 이의제기는 서식과 기한이 다릅니다.'
+    },
+    {
+      no: '02', g: 'sanction', icon: '⚖️',
+      title: '행정심판·이의신청',
+      short: '행정심판',
+      sub: '행정심판법·행정기본법',
+      file: '02_행정심판_이의신청_자가접수_세트.pdf',
+      store: 'https://www.postype.com/@chaeho-admin/post/23778305',
+      target: '영업정지·과징금 등 처분에 불복하려는 사업자·개인',
+      deadline: '처분이 있음을 안 날부터 90일 · 처분이 있은 날부터 180일 이내 청구(행정심판법 제27조)',
+      checks: [
+        '처분서 수령일과 처분 내용(기간·금액) 확인',
+        '집행정지 신청이 필요한지 판단',
+        '청구 취지와 이유를 한 장으로 정리',
+        '처분서 사본·증거자료 준비',
+        '온라인행정심판 전자접수 절차 확인'
+      ],
+      why: '처분을 다투는 절차는 기한이 지나면 문이 닫힙니다. 청구서 구성과 보정 대응, 집행정지까지 한 권에 담았습니다.'
+    },
+    {
+      no: '03', g: 'document', icon: '📂',
+      title: '정보공개청구',
+      short: '정보공개',
+      sub: '공공기관의 정보공개에 관한 법률',
+      file: '03_정보공개청구_자가접수_세트.pdf',
+      store: 'https://www.postype.com/@chaeho-admin/post/23778326',
+      target: '처분 근거자료·회의록 등 공공기관 보유 정보가 필요할 때',
+      deadline: '청구 후 10일 이내 결정(10일 연장 가능) · 이의신청 30일 이내',
+      checks: [
+        '원하는 정보를 문서 단위로 특정하기',
+        '공개 여부와 상관없이 청구 문장 먼저 작성',
+        '비공개·부분공개 사유에 대한 대비',
+        '이의신청 요건과 기한 확인'
+      ],
+      why: '다른 절차를 준비할 때 근거 자료를 확보하는 통로입니다. 좋은 청구 문장과 부분공개 대응이 결과를 바꿉니다.'
+    },
+    {
+      no: '04', g: 'permit', icon: '💇',
+      title: '생활인허가 · 미용업·숙박업',
+      short: '미용·숙박업',
+      sub: '공중위생관리법',
+      file: '04_생활인허가_미용업_숙박업_자가접수_세트.pdf',
+      store: 'https://www.postype.com/@chaeho-admin/post/23778357',
+      target: '미용실·네일·피부·숙박업을 열거나 폐업·승계할 때',
+      deadline: '폐업 20일 이내 · 지위승계 1개월 이내 · 신고 후 30일 내 시설 확인',
+      checks: [
+        '업종별 시설기준(시행규칙 별표 1) 충족 확인',
+        '위생교육 이수',
+        '신고증 게시·즉시 발급 여부 확인',
+        '지위승계 시 1개월 내 신고'
+      ],
+      why: '시설 점검에서 지적되는 항목이 정해져 있습니다. 업종별 체크리스트와 지위승계 서식으로 한 번에 정리합니다.'
+    },
+    {
+      no: '05', g: 'sanction', icon: '🏪',
+      title: '영업정지 사전통지 · 의견제출서',
+      short: '영업정지',
+      sub: '행정절차법·식품위생법',
+      file: '05_영업정지_사전통지서_의견제출서_자가접수_세트.pdf',
+      store: 'https://www.postype.com/@chaeho-admin/post/23778391',
+      target: '식품접객업 등 영업정지 사전통지서를 받은 사업자',
+      deadline: '사전통지서에 적힌 의견제출 기한(법령상 10일 이상)',
+      checks: [
+        '사전통지서의 위반 내용과 제출 기한 확인',
+        '감경·면제 사유(고의·과실 없음, 위반 정도) 정리',
+        '청문 대상 여부와 절차 확인',
+        '위반 전후 조치·증빙(영수증·교육이수) 준비',
+        '과징금 전환 가능성 검토'
+      ],
+      why: '영업정지는 의견제출서 한 장으로 기간이 줄거나 과징금으로 바뀔 수 있습니다. 라인별 해설과 사례 3편을 그대로 참고하세요.'
+    },
+    {
+      no: '06', g: 'permit', icon: '🍽️',
+      title: '일반음식점·카페 영업신고',
+      short: '음식점·카페',
+      sub: '식품위생법',
+      file: '06_일반음식점_카페_영업신고_자가접수_세트.pdf',
+      store: 'https://www.postype.com/@chaeho-admin/post/23778429',
+      target: '음식점·카페·휴게음식점을 새로 열거나 변경할 때',
+      deadline: '영업신고 후 3일 이내 수리 통지(미통지 시 수리 간주) · 신고증 발급 후 1개월 내 시설 확인',
+      checks: [
+        '시설기준 14항목 점검표 확인',
+        '위생교육 이수',
+        '다중이용업소 해당 여부(100㎡·지하 66㎡)',
+        '건축·하수도 인허가 확인'
+      ],
+      why: '신고 전에 어디서 걸리는지가 대부분 정해져 있습니다. 시설기준 점검표와 8주 일정표로 준비 순서를 잡습니다.'
+    },
+    {
+      no: '07', g: 'document', icon: '✉️',
+      title: '내용증명·이행최고서',
+      short: '내용증명',
+      sub: '우편법 시행규칙·민법',
+      file: '07_내용증명_이행최고서_자가작성_세트.pdf',
+      store: 'https://www.postype.com/@chaeho-admin/post/23778508',
+      target: '보증금 반환·미수금·원상복구·계약 해지를 통지로 남길 때',
+      deadline: '발송 즉시 도달 증빙 확보 · 최고 후 6개월 내 권리 행사 유의',
+      checks: [
+        '상대방의 정확한 주소 확인',
+        '원본 1통 + 등본 2통, A4로 작성',
+        '청구 취지와 이행 기한을 명확히',
+        '배달증명 등 도달 증빙 보관'
+      ],
+      why: '내용증명은 형식 요건에서 자주 탈락합니다. 창구·인터넷우체국 발송 절차와 반송 대응까지 담았습니다.'
+    },
+    {
+      no: '08', g: 'permit', icon: '🛒',
+      title: '온라인 창업 인허가',
+      short: '온라인 창업',
+      sub: '전자상거래법·건강기능식품법',
+      file: '08_온라인창업_인허가_자가접수_세트.pdf',
+      store: 'https://www.postype.com/@chaeho-admin/post/23778693',
+      target: '통신판매업 신고·건강기능식품·해외 구매대행을 시작할 때',
+      deadline: '변경신고 15일 이내 · 휴업·폐업 5일 전 신고',
+      checks: [
+        '통신판매업 신고 면제 기준 확인(직전연도 50회 미만 또는 간이과세자)',
+        '구매안전서비스(결제대금예치) 확인',
+        '표시·광고·청약철회 고지 정비',
+        '건강기능식품 등 별도 영업신고 확인'
+      ],
+      why: '면제 기준과 업종별 인허가가 겹쳐 헷갈리는 부분을 정리했습니다. 2020년에 폐지된 옛 기준도 바로잡아 두었습니다.'
+    },
+    {
+      no: '09', g: 'permit', icon: '📚',
+      title: '학원·교습소·독서실',
+      short: '학원·교습소',
+      sub: '학원의 설립·운영에 관한 법률',
+      file: '09_학원_교습소_독서실_설립신고_자가접수_세트.pdf',
+      store: 'https://www.postype.com/@chaeho-admin/post/23778739',
+      target: '보습학원·교습소·스터디카페를 설립할 때',
+      deadline: '교습소 신고·변경신고 8일 이내 통지(학원법 제14조)',
+      checks: [
+        '시설기준(시·도 조례) 확인',
+        '교육환경보호구역·유해업소 같은 건물 제한 확인',
+        '강사 자격·성범죄 경력 조회',
+        '교습비 게시·표시'
+      ],
+      why: '건축물 용도와 교육환경 규제에서 먼저 막히는 경우가 많습니다. 등록·신고별 서류와 시설 실측 기준을 담았습니다.'
+    },
+    {
+      no: '10', g: 'document', icon: '📝',
+      title: '민원·진정서·탄원서·사실확인서',
+      short: '민원·진정',
+      sub: '민원처리법·청원법',
+      file: '10_민원_진정서_탄원서_사실확인서_자가작성_세트.pdf',
+      store: 'https://www.postype.com/@chaeho-admin/post/23779388',
+      target: '기관에 요구·호소·사실확인을 문서로 남길 때',
+      deadline: '민원 처리기간 7~14일(유형별) · 거부 시 60일 이내 이의신청',
+      checks: [
+        '접수할 기관과 창구 특정',
+        '사실관계를 시간순으로 정리',
+        '요구사항을 한 문장으로 명확히',
+        '증빙과 연명부(다수인 민원) 준비'
+      ],
+      why: '어디에 내야 하고 무엇을 써야 하는지가 결과를 좌우합니다. 진정서·탄원서·사실확인서 서식 3종과 작성 요령을 담았습니다.'
+    }
+  ];
+
+  var BY = {};
+  for (var vi = 0; vi < VOLS.length; vi++) BY[VOLS[vi].no] = VOLS[vi];
+
+  var GROUPS = [
+    { key: 'sanction', label: '제재 · 처분', vols: ['01', '05', '02'] },
+    { key: 'permit', label: '인허가 · 창업', vols: ['04', '06', '08', '09'] },
+    { key: 'document', label: '자료 · 분쟁 통지', vols: ['03', '07', '10'] }
+  ];
+
+  var CATDESC = {
+    '01': '사전통지서·고지서를 받았어요',
+    '05': '영업정지 사전통지를 받았어요',
+    '02': '처분이 확정되어 다투려 해요',
+    '04': '미용실·숙박업을 열거나 정리해요',
+    '06': '음식점·카페를 새로 열어요',
+    '08': '쇼핑몰·건강기능식품·구매대행',
+    '09': '학원·교습소·독서실을 열어요',
+    '03': '기관 보유 자료를 받아야 해요',
+    '07': '보증금·미수금을 통지로 남겨요',
+    '10': '기관에 진정·탄원할 일이 있어요'
+  };
+
+  var STAGES = [
+    { id: 'pre', name: '사전통지·안내문을 받았어요', desc: '처분 전, 의견을 낼 수 있는 단계' },
+    { id: 'post', name: '고지서·처분서를 받았어요', desc: '처분이 확정되어 이의·불복을 검토' },
+    { id: 'prep', name: '아직 받은 서류가 없어요', desc: '미리 준비하거나 신고하려는 단계' },
+    { id: 'late', name: '제출 기한이 지났어요', desc: '기한 경과·늦은 대응' }
+  ];
+
+  var SPECS = [
+    { id: 'simple', name: '사실관계가 단순해요', desc: '위반 내용이 명확하고 다툴 게 적어요' },
+    { id: 'urgent', name: '기한이 3~7일로 촉박해요', desc: '며칠 안에 서류를 내야 해요' },
+    { id: 'complex', name: '소명·분쟁이 복잡해요', desc: '여러 당사자·금전 다툼·반복 민원' }
+  ];
+
+  var st = { screen: 0, cat: '', stage: '', spec: '', openVol: '' };
+
+  /* =========================================================
+     도우미
+     ========================================================= */
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function esc(v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  var DAYS = ['일', '월', '화', '수', '목', '금', '토'];
+  function fmtDate(d) {
+    return d.getFullYear() + '.' + pad(d.getMonth() + 1) + '.' + pad(d.getDate()) +
+      ' (' + DAYS[d.getDay()] + ') ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+  function stageName(id) {
+    for (var i = 0; i < STAGES.length; i++) if (STAGES[i].id === id) return STAGES[i].name;
+    return '';
+  }
+  function specName(id) {
+    for (var i = 0; i < SPECS.length; i++) if (SPECS[i].id === id) return SPECS[i].name;
+    return '';
+  }
+
+  /* =========================================================
+     판정
+     ========================================================= */
+  function diag() {
+    var v = BY[st.cat];
+    if (!v) return null;
+    var s = st.stage, p = st.spec;
+    var level, reason, also = [];
+
+    /* 1) 사정 기본값 */
+    if (p === 'complex') { level = 'pro'; }
+    else if (p === 'urgent') { level = 'check'; }
+    else { level = 'self'; }
+
+    /* 2) 단계 보정 */
+    if (s === 'late') {
+      if (v.g === 'permit') { level = 'pro'; also.push('01'); }
+      else if (v.no === '01') { level = (p === 'simple') ? 'check' : 'pro'; also.push('02'); }
+      else if (v.no === '05') { level = 'pro'; also.push('02'); }
+      else if (v.no === '02') { level = (p === 'simple') ? 'check' : 'pro'; }
+      else if (v.g === 'document') { level = (p === 'simple') ? 'self' : 'pro'; }
+    }
+    if (s === 'pre' && v.no === '05' && p === 'urgent') level = 'pro';
+    if (s === 'pre' && v.no === '02') {
+      level = (p === 'simple') ? 'check' : 'pro';
+      also.push('05');
+    }
+    if (s === 'prep') {
+      if (v.g === 'sanction') level = (p === 'complex') ? 'pro' : 'check';
+      else if (v.g === 'permit') level = (p === 'simple') ? 'self' : 'check';
+      else level = (p === 'complex') ? 'pro' : 'self';
+    }
+
+    /* 3) 함께 볼 권 */
+    if (s === 'post' && (v.no === '01' || v.no === '05')) also.push('02');
+    if (level === 'pro' && v.g === 'sanction') also.push('02');
+    if (level === 'pro' && v.g === 'permit') also.push('01');
+
+    var seen = {}, clean = [];
+    for (var i = 0; i < also.length; i++) {
+      var a = also[i];
+      if (a !== v.no && !seen[a] && BY[a]) { seen[a] = 1; clean.push(a); }
+    }
+
+    /* 4) 사유 문장 */
+    if (level === 'self') {
+      reason = '첫 서면 대응이 핵심인 사안입니다. 세트의 체크리스트와 서식 예시를 순서대로 따라 쓰면 직접 접수할 수 있습니다.';
+    } else if (level === 'check') {
+      reason = '서류는 직접 만들 수 있지만, 기한 계산과 요건 판단에서 한 번의 확인이 결과를 바꿉니다. 초안을 만든 뒤 전화로 확인하고 내는 쪽을 권합니다.';
+    } else {
+      reason = '복잡한 소명이나 다툼이 얽혀 있어 서식만으로 대응하면 불리해질 수 있습니다. 기한이 남아 있을 때 검토를 받는 편이 안전합니다.';
+    }
+    if (s === 'late') {
+      reason += ' 기한이 지난 경우에도 구제 절차가 남아 있을 수 있으니, 지난 날짜와 처분 내용을 가지고 먼저 확인하세요.';
+    }
+    if (p === 'urgent' && level !== 'self') {
+      reason += ' 남은 기한이 며칠 되지 않으므로 서류 준비와 확인을 동시에 진행해야 합니다.';
+    }
+
+    return { vol: v, level: level, reason: reason, also: clean };
+  }
+
+  function levelTitle(l) {
+    return l === 'self' ? '자가접수 가능' : l === 'check' ? '사무소 확인 후 접수' : '행정사 검토·대행 권장';
+  }
+  function levelColor(l) {
+    return l === 'self' ? '#2fd47a' : l === 'check' ? '#ffb020' : '#ff4d4d';
+  }
+  function stageNote(s) {
+    if (s === 'pre') return '아직 처분 전입니다. 통지서에 적힌 의견제출 기한이 기준입니다.';
+    if (s === 'post') return '처분서를 받은 뒤에는 이의·불복 기한이 따로 흐릅니다.';
+    if (s === 'prep') return '서류가 아직 없다면 어떤 서류가 올지에 맞춰 준비 순서를 잡으세요.';
+    return '기한이 지났어도 이의제기·행정심판 등 남은 절차가 있는지 확인해야 합니다.';
+  }
+  function nextSteps(level, v) {
+    if (level === 'self') {
+      return [
+        v.no + '권 체크리스트로 내 사안이 해당하는지 확인',
+        '서식 예시에 맞춰 초안 작성 (기한·요건 먼저 표시)',
+        '증빙자료 첨부 후 접수·발송, 접수증과 사본 보관',
+        '결과 통지 확인 후 필요하면 불복 기한 메모'
+      ];
+    }
+    if (level === 'check') {
+      return [
+        v.no + '권으로 초안을 먼저 만들어 두기',
+        '전화로 기한 계산·요건 한 번 확인 (' + CONTACT.tel + ')',
+        '확인된 내용으로 수정해 접수·발송',
+        '결과 통지 후 불복 절차 필요 여부 확인'
+      ];
+    }
+    return [
+      '처분서·통지서·증빙을 한 폴더에 모으기',
+      '전화로 기한과 대응 방향 확인 (' + CONTACT.tel + ')',
+      '검토·대행 범위와 비용 안내받기',
+      '대응 기한 안에 제출·발송'
+    ];
+  }
+
+  /* =========================================================
+     렌더
+     ========================================================= */
+  function render() {
+    document.body.setAttribute('data-screen', String(st.screen));
+    $$('.screen').forEach(function (el) {
+      el.hidden = Number(el.getAttribute('data-screen')) !== st.screen;
+    });
+    $$('.step').forEach(function (el) {
+      var n = Number(el.getAttribute('data-step'));
+      if (n === st.screen) el.setAttribute('aria-current', 'step');
+      else el.removeAttribute('aria-current');
+      el.disabled = (n !== 1 && n !== 4) && !(n < st.screen || (n === 2 && st.cat) || (n === 3 && st.cat && st.stage));
+    });
+    renderMeter();
+    renderVolGrid();
+    renderQ1();
+    renderQ2();
+    renderQ3();
+    renderResult();
+    renderCatalog();
+    renderNav();
+  }
+
+  function renderMeter() {
+    var answered = (st.cat ? 1 : 0) + (st.stage ? 1 : 0) + (st.spec ? 1 : 0);
+    var pct = Math.round(answered / 3 * 100);
+    $('#meterFill').style.width = pct + '%';
+    $('#meter').setAttribute('aria-valuenow', String(pct));
+    $('#meterText').textContent = answered + ' / 3 문항';
+    $('#meterHint').textContent =
+      st.screen === 4 ? '진단 완료' :
+      st.screen === 5 ? '10권 카탈로그' :
+      answered === 0 ? '유형부터 골라 주세요' :
+      answered === 1 ? '처분 단계를 골라 주세요' :
+      answered === 2 ? '사정을 골라 주세요' : '결과를 확인하세요';
+  }
+
+  function renderNav() {
+    var bar = $('#bottomBar');
+    var hide = (st.screen === 4 || st.screen === 5 || st.screen === 0);
+    bar.hidden = hide;
+    if (hide) return;
+    $('#btnPrev').disabled = false;
+    $('#btnNext').disabled = (st.screen === 1 && !st.cat) || (st.screen === 2 && !st.stage) || (st.screen === 3 && !st.spec);
+    $('#btnNext').textContent = st.screen === 3 ? '결과 보기' : '다음';
+  }
+
+  function renderVolGrid() {
+    $('#volGrid').innerHTML = VOLS.map(function (v) {
+      return '<button class="volchip" type="button" data-act="vol" data-vol="' + v.no + '">' +
+        '<span class="no">' + v.no + '권</span>' +
+        '<span class="nm">' + esc(v.short) + '</span>' +
+      '</button>';
+    }).join('');
+  }
+
+  function renderQ1() {
+    var html = '';
+    GROUPS.forEach(function (g) {
+      html += '<p class="grouplabel">' + esc(g.label) + '</p>';
+      g.vols.forEach(function (no) {
+        var v = BY[no];
+        html += '<button class="qopt" type="button" data-act="cat" data-cat="' + v.no + '" aria-pressed="' + (st.cat === v.no) + '">' +
+          '<span class="qico" aria-hidden="true">' + v.icon + '</span>' +
+          '<span class="qmain"><span class="qname">' + esc(v.title) + '</span>' +
+          '<span class="qdesc">' + esc(CATDESC[v.no]) + '</span></span>' +
+          '<span class="qarrow" aria-hidden="true">›</span>' +
+        '</button>';
+      });
+    });
+    $('#q1List').innerHTML = html;
+  }
+
+  function renderQ2() {
+    $('#q2Sub').textContent = st.cat
+      ? BY[st.cat].title + ' · 서류를 받았는지에 따라 대응 기한과 방법이 달라집니다.'
+      : '서류를 받았는지에 따라 대응 기한과 방법이 달라집니다.';
+    $('#q2List').innerHTML = STAGES.map(function (s) {
+      return '<button class="qopt" type="button" data-act="stage" data-stage="' + s.id + '" aria-pressed="' + (st.stage === s.id) + '">' +
+        '<span class="qmain"><span class="qname">' + esc(s.name) + '</span>' +
+        '<span class="qdesc">' + esc(s.desc) + '</span></span>' +
+        '<span class="qarrow" aria-hidden="true">›</span>' +
+      '</button>';
+    }).join('');
+  }
+
+  function renderQ3() {
+    $('#q3Sub').textContent = st.cat && st.stage
+      ? BY[st.cat].short + ' · ' + stageName(st.stage) + ' — 직접 접수할 수 있는지 가르는 마지막 질문입니다.'
+      : '직접 접수할 수 있는지, 한 번 검토가 필요한지 가르는 마지막 질문입니다.';
+    $('#q3List').innerHTML = SPECS.map(function (s) {
+      return '<button class="qopt" type="button" data-act="spec" data-spec="' + s.id + '" aria-pressed="' + (st.spec === s.id) + '">' +
+        '<span class="qmain"><span class="qname">' + esc(s.name) + '</span>' +
+        '<span class="qdesc">' + esc(s.desc) + '</span></span>' +
+        '<span class="qarrow" aria-hidden="true">›</span>' +
+      '</button>';
+    }).join('');
+  }
+
+  function gigUrl(v) {
+    if (v.g === 'document') return KMONG.document || '';
+    return KMONG.sanction || '';
+  }
+  /* 권별 포스타입 상품 → 크몽 → 전화 문의 순으로 구매 링크를 고릅니다. */
+  function buyUrl(v) {
+    return v.store || gigUrl(v) || '';
+  }
+
+  function renderResult() {
+    if (!st.cat || !st.stage || !st.spec) {
+      $('#resultCard').innerHTML = '<p class="empty">세 문항을 모두 고르면 결과가 나옵니다.</p>';
+      return;
+    }
+    var d = diag();
+    var v = d.vol;
+    var steps = nextSteps(d.level, v);
+    var buy = buyUrl(v);
+
+    var alsoHtml = '';
+    if (d.also.length) {
+      alsoHtml = '<div style="margin-top:14px"><p class="cline" style="margin:0 0 2px;font-size:12.5px;font-weight:900;color:var(--muted);letter-spacing:.04em">함께 보면 좋은 권</p>' +
+        '<div class="alsorow">' + d.also.map(function (no) {
+          return '<button class="alsobtn" type="button" data-act="vol" data-vol="' + no + '">' + no + ' ' + esc(BY[no].short) + '</button>';
+        }).join('') + '</div></div>';
+    }
+
+    var storeBtns = '';
+    if (STORE.littly) storeBtns += '<a class="btn small wide" href="' + esc(STORE.littly) + '" target="_blank" rel="noopener">리틀리 전체 보기</a>';
+    if (!v.store && STORE.postype) storeBtns += '<a class="btn small wide" href="' + esc(STORE.postype) + '" target="_blank" rel="noopener">포스타입 전체 보기</a>';
+
+    $('#resultCard').innerHTML = '' +
+      '<p class="paper-kicker">진단 결과</p>' +
+      '<h2 class="paper-title">행정 서류 자가접수 진단</h2>' +
+      '<p class="paper-date">' + fmtDate(new Date()) + '</p>' +
+
+      '<div class="verdict" data-level="' + d.level + '">' +
+        '<span class="vlabel">진단</span>' +
+        '<span class="vtitle">' + levelTitle(d.level) + '</span>' +
+        '<span class="vdesc">' + esc(d.reason) + '</span>' +
+      '</div>' +
+
+      '<dl class="kv">' +
+        '<div><dt>사건 유형</dt><dd>' + esc(v.title) + '</dd></div>' +
+        '<div><dt>처분 단계</dt><dd>' + esc(stageName(st.stage)) + '</dd></div>' +
+        '<div><dt>사정</dt><dd>' + esc(specName(st.spec)) + '</dd></div>' +
+      '</dl>' +
+
+      '<div class="deadline"><b>기한 기준</b><p>' + esc(v.deadline) + '<br>' + esc(stageNote(st.stage)) + '</p></div>' +
+
+      '<div class="volcard">' +
+        '<div class="vhead">' +
+          '<span class="vno" aria-hidden="true">' + v.no + '</span>' +
+          '<div><p class="vname">' + esc(v.title) + '</p>' +
+          '<p class="vmeta">자가접수 세트 ' + v.no + '권 · 24쪽 전자책 · ' + esc(v.sub) + '</p></div>' +
+        '</div>' +
+        '<p class="vwhy">' + esc(v.why) + '</p>' +
+        '<p class="vmeta" style="margin-top:10px;color:#cdd8ea;font-size:12.5px">접수 전 체크리스트</p>' +
+        '<ul class="checks">' + v.checks.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul>' +
+        alsoHtml +
+      '</div>' +
+
+      '<div class="nextbox"><b>다음 할 일</b><ol>' +
+        steps.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') +
+      '</ol></div>' +
+
+      '<div class="contact">' +
+        '<p class="cline">상담 · 구매 연결</p>' +
+        '<p class="cname">' + esc(CONTACT.name) + '</p>' +
+        '<p class="caddr">' + esc(CONTACT.addr) + '</p>' +
+        '<div class="cbtns">' +
+          '<a class="btn primary" href="' + CONTACT.telHref + '">☎ 전화 상담</a>' +
+          '<a class="btn ghost" href="' + esc(CONTACT.smsHref) + '">문자 보내기</a>' +
+          (buy ? '<a class="btn small" href="' + esc(buy) + '" target="_blank" rel="noopener">' + (v.store ? '포스타입에서 구매' : '크몽 서비스 보기') + '</a>' : '<a class="btn small" href="' + CONTACT.telHref + '">구매 문의</a>') +
+          '<a class="btn small" href="' + esc(CONTACT.map) + '" target="_blank" rel="noopener">위치 보기</a>' +
+          (storeBtns ? storeBtns : '') +
+        '</div>' +
+      '</div>' +
+
+      '<p class="paper-foot">' + esc(CONTACT.name) + ' · ☎ ' + esc(CONTACT.tel) + '<br>' + esc(CONTACT.addr) + '</p>' +
+      '<p class="paper-fine">이 진단은 참고용이며 법적 판단·대행 확인이 아닙니다. 기한과 요건은 받으신 통지서와 법령 원문으로 확인하세요.</p>';
+  }
+
+  function renderCatalog() {
+    $('#catList').innerHTML = VOLS.map(function (v) {
+      var open = (st.openVol === v.no);
+      var buy = buyUrl(v);
+      return '<article class="catcard" data-open="' + open + '">' +
+        '<button class="cathead" type="button" data-act="vol" data-vol="' + v.no + '" aria-expanded="' + open + '">' +
+          '<span class="catno" aria-hidden="true">' + v.no + '</span>' +
+          '<span class="catmain"><span class="cattitle">' + esc(v.title) + '</span>' +
+          '<span class="cattarget">' + esc(v.target) + '</span></span>' +
+          '<span class="catplus" aria-hidden="true">' + (open ? '−' : '+') + '</span>' +
+        '</button>' +
+        (open ? '<div class="catbody">' +
+          '<p class="meta"><b style="color:#cbd7e9">기한</b> · ' + esc(v.deadline) + '</p>' +
+          '<ul class="checks">' + v.checks.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul>' +
+          '<p class="meta">구성 · 24쪽(본문 21쪽) · ' + esc(v.file) + '</p>' +
+          '<div class="row">' +
+            '<button class="btn small primary" type="button" data-act="pick" data-vol="' + v.no + '">이 권으로 진단</button>' +
+            (buy ? '<a class="btn small" href="' + esc(buy) + '" target="_blank" rel="noopener">' + (v.store ? '포스타입에서 구매' : '크몽 서비스') + '</a>'
+                 : '<a class="btn small" href="' + CONTACT.telHref + '">구매 문의</a>') +
+          '</div>' +
+        '</div>' : '') +
+      '</article>';
+    }).join('');
+  }
+
+  /* =========================================================
+     동작
+     ========================================================= */
+  var toastTimer = null;
+  function toast(msg) {
+    var t = $('#toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2200);
+  }
+
+  function go(n) {
+    st.screen = n;
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function start() {
+    st = { screen: 1, cat: '', stage: '', spec: '', openVol: '' };
+    go(1);
+  }
+
+  function pickCat(no) {
+    st.cat = no;
+    st.stage = '';
+    st.spec = '';
+    renderQ1();
+    renderMeter();
+    setTimeout(function () { go(2); }, 170);
+  }
+
+  function pickStage(id) {
+    st.stage = id;
+    st.spec = '';
+    renderQ2();
+    renderMeter();
+    setTimeout(function () { go(3); }, 170);
+  }
+
+  function pickSpec(id) {
+    st.spec = id;
+    renderQ3();
+    renderMeter();
+    setTimeout(function () { go(4); }, 170);
+  }
+
+  function openVol(no) {
+    if (!BY[no]) return;
+    st.openVol = no;
+    st.cat = no;
+    if (st.screen !== 5) { st.screen = 5; render(); }
+    else render();
+    setTimeout(function () {
+      var el = $('[data-act="vol"][data-vol="' + no + '"].cathead');
+      if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 60);
+  }
+
+  function summaryText() {
+    if (!st.cat || !st.stage || !st.spec) return '';
+    var d = diag();
+    var v = d.vol;
+    var L = [];
+    L.push('[행정 서류 자가접수 진단]');
+    L.push(fmtDate(new Date()));
+    L.push('- 사건 유형: ' + v.title);
+    L.push('- 처분 단계: ' + stageName(st.stage));
+    L.push('- 사정: ' + specName(st.spec));
+    L.push('- 진단: ' + levelTitle(d.level));
+    L.push('- 추천: ' + v.no + '권 ' + v.title + ' 자가접수 세트 (24쪽)');
+    if (d.also.length) {
+      L.push('- 함께 볼 권: ' + d.also.map(function (no) { return no + ' ' + BY[no].title; }).join(', '));
+    }
+    L.push('- 기한 기준: ' + v.deadline);
+    L.push('');
+    L.push('체크리스트');
+    v.checks.forEach(function (c, i) { L.push(' ' + (i + 1) + '. ' + c); });
+    L.push('');
+    L.push('다음 할 일');
+    nextSteps(d.level, v).forEach(function (t, i) { L.push(' ' + (i + 1) + '. ' + t); });
+    L.push('');
+    L.push('문의: ' + CONTACT.name + ' ' + CONTACT.tel);
+    L.push(CONTACT.addr);
+    L.push('※ 참고용 진단이며 법적 판단이 아닙니다.');
+    return L.join('\n');
+  }
+
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-2000px';
+    ta.style.left = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, ta.value.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    if (!ok) throw new Error('copy failed');
+  }
+
+  function copySummary() {
+    var text = summaryText();
+    if (!text) { toast('세 문항을 먼저 골라 주세요'); return; }
+    function done() { toast('진단 결과를 복사했어요'); }
+    function fail() { toast('복사가 안 됐어요. 결과 카드를 길게 눌러 복사해 주세요'); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () {
+        try { legacyCopy(text); done(); } catch (e) { fail(); }
+      });
+    } else {
+      try { legacyCopy(text); done(); } catch (e) { fail(); }
+    }
+  }
+
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest ? e.target.closest('[data-act]') : null;
+    if (!el) return;
+    var act = el.getAttribute('data-act');
+
+    if (act === 'start') { start(); return; }
+    if (act === 'home') { st.screen = 0; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+    if (act === 'goto') {
+      var n = Number(el.getAttribute('data-step'));
+      if (n === 1) { go(1); return; }
+      if (n === 2 && st.cat) { go(2); return; }
+      if (n === 3 && st.cat && st.stage) { go(3); return; }
+      if (n === 4 && st.spec) { go(4); return; }
+      toast(n === 1 ? '유형부터 골라 주세요' : '앞 단계를 먼저 골라 주세요');
+      return;
+    }
+    if (act === 'next') {
+      if (st.screen === 1 && !st.cat) { toast('사건 유형을 먼저 골라 주세요'); return; }
+      if (st.screen === 2 && !st.stage) { toast('처분 단계를 먼저 골라 주세요'); return; }
+      if (st.screen === 3 && !st.spec) { toast('사정을 먼저 골라 주세요'); return; }
+      if (st.screen < 4) go(st.screen + 1);
+      return;
+    }
+    if (act === 'prev') { if (st.screen > 1) go(st.screen - 1); return; }
+
+    if (act === 'cat') { pickCat(el.getAttribute('data-cat')); return; }
+    if (act === 'stage') { pickStage(el.getAttribute('data-stage')); return; }
+    if (act === 'spec') { pickSpec(el.getAttribute('data-spec')); return; }
+
+    if (act === 'vol') { openVol(el.getAttribute('data-vol')); return; }
+    if (act === 'pick') { st.cat = el.getAttribute('data-vol'); st.stage = ''; st.spec = ''; go(2); return; }
+    if (act === 'catalog') { st.screen = 5; st.openVol = st.openVol || ''; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+    if (act === 'copy') { copySummary(); return; }
+    if (act === 'edit') { go(3); return; }
+    if (act === 'again') {
+      st = { screen: 1, cat: '', stage: '', spec: '', openVol: '' };
+      go(1);
+      toast('새로 진단합니다');
+      return;
+    }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
