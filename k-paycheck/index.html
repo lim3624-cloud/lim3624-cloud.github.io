@@ -584,6 +584,7 @@ var I18N = {
     'holiday.title':'Weekly holiday pay (주휴수당)',
     'holiday.statusOn':'Applied — {h} paid holiday hours per week',
     'holiday.statusOff':'Not applied — under 15 hours a week',
+    'holiday.statusOffManual':'Not included — turned off',
     'holiday.statusIncluded':'Included in your monthly salary',
     'holiday.explainTitle':'What is weekly holiday pay?',
     'holiday.explain':'Employees who work 15 hours or more a week get one paid day off each week. The allowance is up to 8 hours for a 40-hour week; a shorter week gets (weekly hours ÷ 40 × 8) hours. This calculator converts it into a monthly amount using 4.345 weeks per month, and adds it to your pay before deductions.',
@@ -647,6 +648,7 @@ var I18N = {
     'holiday.title':'주휴수당',
     'holiday.statusOn':'적용 — 주 {h}시간분 주휴수당 포함',
     'holiday.statusOff':'미적용 — 주 15시간 미만',
+    'holiday.statusOffManual':'미포함 — 직접 끔',
     'holiday.statusIncluded':'월급에 포함된 것으로 계산',
     'holiday.explainTitle':'주휴수당이란?',
     'holiday.explain':'주 15시간 이상 일하면 일주일에 하루 유급휴일이 주어지고, 그날만큼의 임금을 더 받습니다. 주 40시간 기준 최대 8시간이며, 더 짧게 일하면 (주당 근무시간 ÷ 40 × 8)시간분을 지급합니다. 이 계산기는 한 달을 4.345주로 환산해 월 금액을 구하고, 공제 전 급여에 더합니다.',
@@ -710,6 +712,7 @@ var I18N = {
     'holiday.title':'Phụ cấp nghỉ tuần (주휴수당)',
     'holiday.statusOn':'Đã cộng — {h} giờ nghỉ có lương mỗi tuần',
     'holiday.statusOff':'Không cộng — dưới 15 giờ/tuần',
+    'holiday.statusOffManual':'Không bao gồm — đã tắt',
     'holiday.statusIncluded':'Đã tính trong lương tháng',
     'holiday.explainTitle':'Phụ cấp nghỉ tuần là gì?',
     'holiday.explain':'Người làm từ 15 giờ/tuần trở lên được nghỉ một ngày có lương mỗi tuần. Mức tối đa 8 giờ cho tuần 40 giờ; tuần ngắn hơn được (giờ tuần ÷ 40 × 8) giờ. Công cụ quy đổi theo 4,345 tuần mỗi tháng và cộng vào lương trước khi khấu trừ.',
@@ -773,6 +776,7 @@ var I18N = {
     'holiday.title':'周休津贴（주휴수당）',
     'holiday.statusOn':'已计入 — 每周 {h} 小时带薪休息',
     'holiday.statusOff':'未计入 — 每周不足15小时',
+    'holiday.statusOffManual':'不包含 — 已手动关闭',
     'holiday.statusIncluded':'已包含在月薪中',
     'holiday.explainTitle':'什么是周休津贴？',
     'holiday.explain':'每周工作15小时以上，可享每周一天带薪休息日。以每周40小时为基准最多8小时；工时更短则按（周工时÷40×8）小时计算。本工具按每月4.345周折算，并在扣除前计入工资。',
@@ -1094,6 +1098,8 @@ function render(){
     st.textContent = t('holiday.statusOn', {h: (Math.round(r.holWeek*10)/10)}) + ' · ' + t('holiday.statusIncluded');
   } else if(r.eligible){
     st.textContent = t('holiday.statusOn', {h: (Math.round(r.holWeek*10)/10)});
+  } else if(!state.holiday && r.weekly >= HOLIDAY_MIN_HOURS){
+    st.textContent = t('holiday.statusOffManual');
   } else {
     st.textContent = t('holiday.statusOff');
   }
