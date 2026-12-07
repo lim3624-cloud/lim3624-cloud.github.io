@@ -1,0 +1,1466 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>장기요양기관 인허가·인력배치 자가진단 | 임채호 행정사 사무소</title>
+<meta name="description" content="노인요양시설·노인요양공동생활가정·주·야간보호의 법정 연면적과 직종별 필요 인력을 정원으로 계산하고, 지정심사 준비 상태와 지도점검·행정처분 리스크를 자가진단합니다. 2026년 법령 기준.">
+<meta name="author" content="임채호 행정사 사무소">
+<meta name="theme-color" content="#0F2C4C">
+<meta name="robots" content="index,follow">
+<meta name="format-detection" content="telephone=no">
+
+<!-- Open Graph / SNS 미리보기 -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="임채호 행정사 사무소">
+<meta property="og:title" content="장기요양기관 인허가·인력배치 자가진단 | 임채호 행정사 사무소">
+<meta property="og:description" content="기관 유형과 정원을 넣으면 법정 연면적과 직종별 필요 인력이 바로 나옵니다. 지정심사 준비 상태와 지도점검 리스크까지 확인하세요.">
+<meta property="og:image" content="https://lim3624-cloud.github.io/inhuga-hub/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="장기요양기관 인허가·인력배치 자가진단 — 임채호 행정사 사무소">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="장기요양기관 인허가·인력배치 자가진단 | 임채호 행정사 사무소">
+<meta name="twitter:description" content="기관 유형과 정원으로 법정 연면적과 직종별 필요 인력을 계산하고, 지정심사·지도점검 준비 상태를 확인합니다.">
+<meta name="twitter:image" content="https://lim3624-cloud.github.io/inhuga-hub/assets/og-image.png">
+<link rel="canonical" href="https://lim3624-cloud.github.io/ltci-facility-diagnosis/">
+<meta property="og:url" content="https://lim3624-cloud.github.io/ltci-facility-diagnosis/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230F2C4C'/%3E%3Cpath d='M6.5 15.5 16 8l9.5 7.5' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M9.5 15.8V23h13v-7.2' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linejoin='round'/%3E%3Cpath d='M14 23v-4.2h4V23' fill='none' stroke='%238FB7F2' stroke-width='1.6'/%3E%3C/svg%3E">
+<style>
+:root{
+  --navy:#0F2C4C;--navy-800:#0B223C;--navy-700:#122F51;--navy-100:#E7EEF7;--navy-50:#F2F6FC;
+  --blue:#1F6FEB;--blue-700:#1A5ED0;--blue-100:#D7E6FF;--blue-50:#EEF4FF;
+  --ink:#17212E;--ink-soft:#31414F;--muted:#5A6B7F;
+  --line:#E3E9F1;--line-strong:#CFDAE8;--bg:#F6F8FC;--white:#fff;
+  --ok:#0F7A57;--ok-bg:#E8F7F1;--warn:#A75B07;--warn-bg:#FFF6E6;--risk:#B42318;--risk-bg:#FDECEA;
+  --r-sm:10px;--r:16px;--r-lg:22px;
+  --sh-sm:0 1px 2px rgba(15,44,76,.06);--sh:0 12px 32px rgba(15,44,76,.08);--sh-lg:0 26px 60px rgba(15,44,76,.16);
+  --wrap:1080px;
+  --font:"Pretendard Variable",Pretendard,"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:74px}
+body{margin:0;font-family:var(--font);font-size:16px;line-height:1.7;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
+img,svg{max-width:100%;display:block}
+h1,h2,h3,h4{margin:0;line-height:1.32;letter-spacing:-.02em;font-weight:800}
+p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+a{color:var(--blue);text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+input,select{font-family:inherit;font-size:1rem}
+[hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+:focus-visible{outline:3px solid rgba(31,111,235,.45);outline-offset:2px;border-radius:6px}
+.wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 20px}
+
+/* 기준 띠 */
+.band{background:var(--navy-800);color:#C9D8EC;font-size:.78rem;letter-spacing:.01em}
+.band .wrap{display:flex;gap:6px 18px;flex-wrap:wrap;align-items:center;padding-top:7px;padding-bottom:7px}
+.band b{color:#fff;font-weight:700}
+.band .dot{opacity:.45}
+
+/* 헤더 */
+.site-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.3) blur(10px);-webkit-backdrop-filter:saturate(1.3) blur(10px);border-bottom:1px solid var(--line)}
+.header-inner{display:flex;align-items:center;gap:14px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--navy);min-width:0}
+.brand-mark{flex:0 0 auto;display:flex}
+.brand-text{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+.brand-text strong{font-size:.98rem;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.brand-text span{font-size:.72rem;color:var(--muted);font-weight:600;white-space:nowrap}
+.nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+.nav a{color:var(--ink-soft);font-weight:700;font-size:.86rem;padding:7px 10px;border-radius:8px;white-space:nowrap}
+.nav a:hover{background:var(--navy-50);color:var(--navy)}
+.header-call{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;background:var(--navy);color:#fff;font-weight:700;font-size:.86rem;padding:9px 13px;border-radius:10px}
+.header-call .lbl-num{display:inline}
+.header-call .lbl{display:none}
+@media (max-width:1160px){.header-call .lbl-num{display:none}.header-call .lbl{display:inline}}
+@media (max-width:980px){.nav a.tool{display:none}}
+
+/* 히어로 */
+.hero{position:relative;background:linear-gradient(160deg,#0F2C4C 0%,#123A63 58%,#1A4C7D 100%);color:#fff;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto -10% -55% 55%;width:70vw;height:70vw;max-width:720px;max-height:720px;background:radial-gradient(circle,rgba(143,183,242,.22),rgba(143,183,242,0) 62%);pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.25fr .85fr;gap:38px;padding:52px 20px 56px;align-items:start}
+.eyebrow{display:inline-block;font-size:.76rem;font-weight:800;letter-spacing:.14em;color:#8FB7F2;text-transform:uppercase;margin-bottom:12px}
+.hero h1{font-size:clamp(1.85rem,3.3vw,2.6rem);letter-spacing:-.03em;line-height:1.25}
+.hero h1 .accent{color:#FFD97A}
+.hero-sub{margin-top:14px;color:#C9D8EC;font-size:1rem;max-width:46ch}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.hero-tags li{font-size:.8rem;font-weight:700;color:#DCE8F8;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);padding:5px 11px;border-radius:999px}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:800;border:1px solid transparent;border-radius:12px;padding:12px 18px;font-size:.95rem;transition:background .16s,color .16s,border-color .16s,transform .16s}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--blue);color:#fff}
+.btn-primary:hover{background:var(--blue-700);color:#fff}
+.btn-light{background:#fff;color:var(--navy)}
+.btn-light:hover{background:#E9F1FC;color:var(--navy)}
+.btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+.btn-ghost:hover{background:rgba(255,255,255,.1);color:#fff}
+.btn-outline{background:#fff;color:var(--navy);border-color:var(--line-strong)}
+.btn-outline:hover{border-color:var(--navy);color:var(--navy)}
+.btn-soft{background:var(--navy-50);color:var(--navy);border-color:var(--line)}
+.btn-soft:hover{background:var(--navy-100)}
+.hero-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:var(--r);padding:20px 20px 18px;backdrop-filter:blur(4px)}
+.hero-card h2{font-size:.94rem;color:#fff;display:flex;align-items:center;gap:8px}
+.hero-card h2 span{font-size:.68rem;font-weight:800;color:#0F2C4C;background:#8FB7F2;border-radius:999px;padding:2px 8px;letter-spacing:.06em}
+.hero-card ul{margin-top:12px;display:grid;gap:9px}
+.hero-card li{font-size:.82rem;color:#C9D8EC;line-height:1.55;padding-left:14px;position:relative}
+.hero-card li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:#8FB7F2}
+.hero-card li b{color:#fff;font-weight:700}
+.hero-card-foot{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.14);font-size:.76rem;color:#A9BFDA}
+
+/* 알림 */
+.alertbar{margin-top:-1px;background:#FFF8E8;border-bottom:1px solid #F2DFB4}
+.alertbar .wrap{display:flex;gap:14px;align-items:flex-start;padding-top:15px;padding-bottom:15px}
+.alert-ico{flex:0 0 auto;width:34px;height:34px;border-radius:10px;background:#B7791F;color:#fff;display:grid;place-items:center;font-weight:900;font-size:.9rem}
+.alert-body{font-size:.9rem;color:#5C4210;line-height:1.6}
+.alert-body strong{color:#3E2A05}
+.alert-dday{display:inline-block;margin-left:6px;background:#3E2A05;color:#FFE1A3;border-radius:999px;padding:1px 9px;font-weight:800;font-size:.78rem;white-space:nowrap}
+
+/* 섹션 */
+.section{padding:56px 0}
+.section-alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.section-head{max-width:760px;margin-bottom:26px}
+.kicker{font-size:.75rem;font-weight:800;letter-spacing:.14em;color:var(--blue);text-transform:uppercase;margin-bottom:8px}
+.section-head h2{font-size:clamp(1.45rem,2.3vw,1.9rem)}
+.section-head .lead{margin-top:10px;color:var(--muted);font-size:.98rem}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+.reveal.is-in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
+
+/* 단계 탭 */
+.tabbar{position:sticky;top:64px;z-index:30;background:rgba(246,248,252,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.tabbar .wrap{display:flex;gap:6px;padding-top:10px;padding-bottom:10px;overflow-x:auto;scrollbar-width:none}
+.tabbar .wrap::-webkit-scrollbar{display:none}
+.tabstep{flex:0 0 auto;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:800;font-size:.85rem;color:var(--ink-soft)}
+.tabstep i{font-style:normal;width:20px;height:20px;border-radius:50%;background:var(--navy-50);color:var(--navy);display:grid;place-items:center;font-size:.72rem;font-weight:900}
+.tabstep[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.tabstep[aria-selected="true"] i{background:rgba(255,255,255,.18);color:#fff}
+.tabstep span{white-space:nowrap}
+
+/* 패널 */
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--sh);padding:26px}
+.panel + .panel{margin-top:18px}
+.step-lead{display:flex;gap:14px;align-items:flex-start;margin-bottom:20px}
+.step-num{flex:0 0 auto;width:40px;height:40px;border-radius:12px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:900;font-size:1rem}
+.step-lead h3{font-size:1.22rem}
+.step-lead p{margin-top:5px;color:var(--muted);font-size:.9rem}
+@media (max-width:700px){.panel{padding:20px 16px;border-radius:var(--r)}}
+
+/* 입력 */
+.field-block + .field-block{margin-top:22px}
+.field-title{display:flex;align-items:baseline;gap:8px;font-weight:800;font-size:.95rem;margin-bottom:8px}
+.field-title em{font-style:normal;font-size:.74rem;font-weight:800;color:var(--blue);background:var(--blue-50);border-radius:6px;padding:1px 7px}
+.typegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.typecard{position:relative;display:block;border:1.5px solid var(--line);border-radius:14px;background:#fff;padding:14px 14px 12px;cursor:pointer;transition:border-color .16s,background .16s}
+.typecard input{position:absolute;opacity:0;width:1px;height:1px}
+.typecard strong{display:block;font-size:.95rem;line-height:1.4}
+.typecard em{display:block;font-style:normal;font-size:.78rem;color:var(--muted);margin-top:4px}
+.typecard .tag{display:inline-block;margin-top:8px;font-size:.7rem;font-weight:800;color:var(--navy);background:var(--navy-50);border-radius:6px;padding:1px 7px}
+.typecard:has(input:checked){border-color:var(--blue);background:linear-gradient(0deg,rgba(31,111,235,.06),rgba(31,111,235,.06)),#fff;box-shadow:inset 0 0 0 1px var(--blue)}
+.typecard:has(input:focus-visible){outline:3px solid rgba(31,111,235,.35);outline-offset:2px}
+.typecard.is-off{opacity:.55;cursor:not-allowed}
+.fieldrow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.field label,.field .flabel{display:block;font-weight:700;font-size:.86rem;color:var(--ink-soft);margin-bottom:6px}
+.field input[type=number],.field input[type=text]{width:100%;border:1.5px solid var(--line-strong);border-radius:10px;padding:10px 12px;background:#fff;color:var(--ink)}
+.field input:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 3px rgba(31,111,235,.15)}
+.field .hint{margin-top:5px;font-size:.74rem;color:var(--muted);line-height:1.5}
+.switches{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.switch{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:.82rem;font-weight:700;color:var(--ink-soft);background:#fff;cursor:pointer}
+.switch:has(input:checked){border-color:var(--navy);background:var(--navy-50);color:var(--navy)}
+.switch input{width:15px;height:15px;accent-color:var(--navy);margin:0}
+@media (max-width:820px){.typegrid{grid-template-columns:1fr}.fieldrow{grid-template-columns:1fr 1fr}.fieldrow .field:last-child{grid-column:1/-1}}
+@media (max-width:520px){.fieldrow{grid-template-columns:1fr}}
+
+/* KPI */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:24px}
+.kpi{background:var(--navy-50);border:1px solid var(--line);border-radius:14px;padding:14px 15px}
+.kpi .k{font-size:.76rem;font-weight:800;color:var(--muted);letter-spacing:.02em}
+.kpi .v{margin-top:4px;font-size:1.42rem;font-weight:900;color:var(--navy);letter-spacing:-.02em;line-height:1.2}
+.kpi .v small{font-size:.78rem;font-weight:800;margin-left:2px}
+.kpi .s{margin-top:3px;font-size:.74rem;color:var(--muted);line-height:1.45}
+.kpi.is-good{background:var(--ok-bg);border-color:#BFE6D6}
+.kpi.is-good .v{color:var(--ok)}
+.kpi.is-bad{background:var(--risk-bg);border-color:#F3C9C5}
+.kpi.is-bad .v{color:var(--risk)}
+@media (max-width:860px){.kpis{grid-template-columns:1fr 1fr}}
+@media (max-width:400px){.kpis{gap:9px}.kpi{padding:12px}.kpi .v{font-size:1.22rem}}
+
+/* 면적 상세 */
+.detail{margin-top:18px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.detail-head{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--navy-50);padding:11px 16px;border-bottom:1px solid var(--line)}
+.detail-head h4{font-size:.9rem}
+.detail-head span{font-size:.74rem;color:var(--muted);font-weight:700}
+.detail-body{padding:14px 16px}
+.linelist{display:grid;gap:8px}
+.linelist li{display:flex;justify-content:space-between;gap:12px;font-size:.87rem;color:var(--ink-soft);border-bottom:1px dashed var(--line);padding-bottom:8px}
+.linelist li:last-child{border-bottom:0;padding-bottom:0}
+.linelist b{color:var(--ink);font-weight:800;white-space:nowrap}
+.verdict{margin-top:12px;border-radius:10px;padding:10px 13px;font-size:.86rem;font-weight:700;line-height:1.55}
+.verdict.ok{background:var(--ok-bg);color:var(--ok)}
+.verdict.bad{background:var(--risk-bg);color:var(--risk)}
+.verdict.unk{background:var(--navy-50);color:var(--ink-soft);font-weight:600}
+.mini-note{margin-top:10px;font-size:.76rem;color:var(--muted);line-height:1.6}
+
+/* 인력 목록 */
+.staff{margin-top:22px}
+.staff-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.staff-head h4{font-size:1rem}
+.staff-head p{font-size:.78rem;color:var(--muted)}
+.shead{display:grid;grid-template-columns:1.45fr .85fr .95fr;gap:10px;padding:0 14px 6px;font-size:.72rem;font-weight:800;color:var(--muted);letter-spacing:.04em}
+.srow{display:grid;grid-template-columns:1.45fr .85fr .95fr;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:11px 14px;margin-bottom:8px;background:#fff}
+.srow .sname strong{display:block;font-size:.92rem}
+.srow .sname em{display:block;font-style:normal;font-size:.75rem;color:var(--muted);margin-top:2px;line-height:1.45}
+.srow .sneed{font-size:.86rem;color:var(--ink-soft)}
+.srow .sneed b{font-size:1.05rem;color:var(--navy);font-weight:900;margin-right:2px}
+.srow .sneed .exc{display:inline-block;margin-left:4px;font-size:.7rem;font-weight:800;color:var(--warn);background:var(--warn-bg);border-radius:5px;padding:1px 6px}
+.srow .scur{display:flex;align-items:center;gap:8px}
+.srow input[type=number]{width:64px;border:1.5px solid var(--line-strong);border-radius:8px;padding:6px 8px;text-align:center;font-weight:700}
+.srow input:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 3px rgba(31,111,235,.15)}
+.srow .gap{font-size:.74rem;font-weight:800;white-space:nowrap;color:var(--muted)}
+.srow .gap.bad{color:var(--risk)}
+.srow .gap.good{color:var(--ok)}
+.srow.is-short{border-color:#F3C9C5;background:#FFFBFB}
+@media (max-width:700px){
+  .shead{display:none}
+  .srow{grid-template-columns:1fr auto;row-gap:7px;padding:12px 14px}
+  .srow .sname{grid-column:1/-1}
+  .srow .sname strong{font-size:.95rem}
+  .srow .sneed{grid-column:1;grid-row:2;display:flex;align-items:baseline;gap:6px}
+  .srow .sneed::before{content:"법정 필요";font-size:.72rem;font-weight:800;color:var(--muted)}
+  .srow .scur{grid-column:2;grid-row:2;justify-content:flex-end}
+  .srow .scur::before{content:"현재";font-size:.72rem;font-weight:800;color:var(--muted);margin-right:2px}
+  .srow input[type=number]{width:58px}
+}
+
+/* 토글/요약 */
+.result-foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.result-foot .note{flex:1 1 320px;font-size:.78rem;color:var(--muted);line-height:1.6}
+
+/* 체크리스트 */
+.progress-card{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;background:var(--navy-50);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:6px}
+.pc-badge{width:74px;height:74px;border-radius:50%;display:grid;place-items:center;background:#fff;border:6px solid var(--line-strong);font-weight:900;font-size:1.1rem;color:var(--navy)}
+.pc-badge.ok{border-color:#8FD3B8;color:var(--ok)}
+.pc-badge.bad{border-color:#EFA9A3;color:var(--risk)}
+.pc-body{min-width:0}
+.pc-body strong{display:block;font-size:1rem}
+.pc-body p{font-size:.82rem;color:var(--muted);margin-top:2px}
+.pc-counts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.pc-counts span{font-size:.74rem;font-weight:800;border-radius:999px;padding:2px 9px;background:#fff;border:1px solid var(--line);color:var(--ink-soft)}
+.pc-counts span.ok{background:var(--ok-bg);border-color:#BFE6D6;color:var(--ok)}
+.pc-counts span.bad{background:var(--risk-bg);border-color:#F3C9C5;color:var(--risk)}
+.grouphead{display:flex;align-items:center;gap:8px;margin:24px 0 8px;font-size:.82rem;font-weight:900;letter-spacing:.08em;color:var(--navy)}
+.grouphead::after{content:"";flex:1;height:1px;background:var(--line)}
+.chk{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px;background:#fff;transition:border-color .16s,background .16s}
+.chk-body strong{display:block;font-size:.9rem;line-height:1.45}
+.chk-body p{font-size:.78rem;color:var(--muted);margin-top:3px;line-height:1.5}
+.chk-body .basis{display:inline-block;margin-top:5px;font-size:.7rem;font-weight:700;color:var(--ink-soft);background:var(--navy-50);border-radius:5px;padding:1px 7px}
+.chk-btns{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.chk-btns button{border:1px solid var(--line-strong);background:#fff;color:var(--ink-soft);border-radius:8px;padding:6px 9px;font-size:.75rem;font-weight:800}
+.chk-btns button:hover{border-color:var(--navy);color:var(--navy)}
+.chk[data-state="ok"]{border-color:#BFE6D6;background:#FAFFFC}
+.chk[data-state="ok"] .chk-btns button[data-val="ok"]{background:var(--ok);border-color:var(--ok);color:#fff}
+.chk[data-state="no"]{border-color:#F3C9C5;background:#FFFAFA}
+.chk[data-state="no"] .chk-btns button[data-val="no"]{background:var(--risk);border-color:var(--risk);color:#fff}
+.chk[data-state="na"]{opacity:.72}
+.chk[data-state="na"] .chk-btns button[data-val="na"]{background:var(--navy-100);border-color:var(--line-strong);color:var(--navy)}
+.chk .auto{display:inline-block;margin-top:5px;font-size:.72rem;font-weight:800;color:var(--blue)}
+@media (max-width:700px){.chk{grid-template-columns:1fr}.chk-btns{justify-content:flex-start}}
+
+/* 리스크 */
+.risk-top{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;background:var(--navy-50);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.risk-gauge{width:92px;height:92px;border-radius:16px;display:grid;place-items:center;background:#fff;border:1px solid var(--line);text-align:center}
+.risk-gauge b{display:block;font-size:1.5rem;line-height:1.1;color:var(--navy)}
+.risk-gauge span{font-size:.68rem;font-weight:800;color:var(--muted)}
+.risk-gauge.lv-low b{color:var(--ok)}
+.risk-gauge.lv-mid b{color:var(--warn)}
+.risk-gauge.lv-high b,.risk-gauge.lv-max b{color:var(--risk)}
+.risk-top .rtxt strong{display:block;font-size:1rem}
+.risk-top .rtxt p{font-size:.83rem;color:var(--muted);margin-top:3px}
+.risk-meter{margin-top:10px;height:9px;border-radius:999px;background:#DCE6F2;overflow:hidden}
+.risk-meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2FA36B,#E0A100,#C2413A);transition:width .3s ease}
+.rrow{display:grid;grid-template-columns:auto 1fr;gap:12px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px;background:#fff;align-items:start}
+.rrow input{width:19px;height:19px;margin-top:3px;accent-color:var(--risk)}
+.rrow .rbody strong{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:.9rem}
+.sev{font-size:.66rem;font-weight:900;letter-spacing:.04em;border-radius:5px;padding:1px 6px}
+.sev.h{background:var(--risk-bg);color:var(--risk)}
+.sev.m{background:var(--warn-bg);color:var(--warn)}
+.sev.l{background:var(--navy-50);color:var(--ink-soft)}
+.rrow p{font-size:.79rem;color:var(--muted);margin-top:3px;line-height:1.55}
+.rrow .act{display:none;margin-top:8px;background:var(--ok-bg);border-left:3px solid #2FA36B;border-radius:0 8px 8px 0;padding:8px 11px;font-size:.79rem;color:#175E45;line-height:1.6}
+.rrow.is-on{border-color:#EFA9A3;background:#FFFAFA}
+.rrow.is-on .act{display:block}
+.actionlist{margin-top:10px;display:grid;gap:8px}
+.actionlist li{font-size:.82rem;line-height:1.6;border-left:3px solid #2FA36B;padding:2px 0 2px 10px;color:var(--ink-soft)}
+.actionlist li b{color:var(--ink)}
+.emptybox{border:1px dashed var(--line-strong);border-radius:12px;padding:16px;text-align:center;font-size:.84rem;color:var(--muted)}
+
+/* 표 */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:#fff;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:.84rem}
+caption{text-align:left;padding:12px 16px 0;font-weight:800;font-size:.86rem;color:var(--navy)}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.55}
+thead th{background:var(--navy-50);color:var(--navy);font-weight:800;font-size:.78rem;letter-spacing:.02em;white-space:nowrap}
+tbody th{font-weight:700;color:var(--ink);white-space:nowrap;background:#FBFCFE}
+tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+td.num{white-space:nowrap;font-variant-numeric:tabular-nums}
+.table-hint{margin-top:8px;font-size:.75rem;color:var(--muted)}
+
+/* 타임라인 */
+.timeline{display:grid;gap:0;margin-top:8px}
+.tl{display:grid;grid-template-columns:34px 1fr;gap:14px;position:relative;padding-bottom:22px}
+.tl:last-child{padding-bottom:0}
+.tl::before{content:"";position:absolute;left:16px;top:34px;bottom:0;width:2px;background:var(--line-strong)}
+.tl:last-child::before{display:none}
+.tl-dot{width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:900;font-size:.82rem;z-index:1}
+.tl-body strong{display:block;font-size:.95rem}
+.tl-body p{font-size:.84rem;color:var(--muted);margin-top:3px;line-height:1.6}
+.tl-body .meta{display:inline-block;margin-top:6px;font-size:.72rem;font-weight:800;color:var(--navy);background:var(--navy-50);border-radius:5px;padding:1px 7px}
+
+/* 자료/FAQ */
+.notecard{border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:0 12px 12px 0;background:#fff;padding:14px 16px;font-size:.86rem;color:var(--ink-soft);line-height:1.65}
+.notecard b{color:var(--navy)}
+.faq{display:grid;gap:8px}
+.faq details{border:1px solid var(--line);border-radius:12px;background:#fff;padding:0}
+.faq summary{cursor:pointer;font-weight:800;font-size:.9rem;padding:14px 16px;list-style:none;position:relative;padding-right:40px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);font-weight:800;color:var(--muted);font-size:1.1rem}
+.faq details[open] summary::after{content:"–"}
+.faq details p{padding:0 16px 15px;font-size:.86rem;color:var(--muted);line-height:1.7}
+
+/* 사무소/푸터 */
+.office{display:grid;grid-template-columns:1.2fr .8fr;gap:20px;align-items:start}
+.office-card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--sh-sm)}
+.office-card h3{font-size:1.05rem}
+.office-card p{margin-top:8px;font-size:.87rem;color:var(--muted);line-height:1.7}
+.office-list{margin-top:14px;display:grid;gap:7px}
+.office-list li{display:flex;gap:10px;font-size:.85rem;color:var(--ink-soft)}
+.office-list .k{flex:0 0 74px;font-weight:800;color:var(--navy);font-size:.8rem}
+.site-footer{background:var(--navy-800);color:#A9BFDA;padding:34px 0 40px;font-size:.82rem}
+.site-footer .fgrid{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.site-footer strong{color:#fff;display:block;font-size:.95rem;margin-bottom:4px}
+.site-footer a{color:#C9D8EC}
+.site-footer .legal{margin-top:20px;padding-top:16px;border-top:1px solid rgba(255,255,255,.14);font-size:.76rem;line-height:1.7;color:#8FA8C6}
+.disclaimer{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:.82rem;color:var(--muted);line-height:1.65}
+
+/* 토스트, 맨위로 */
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);background:var(--navy);color:#fff;padding:11px 18px;border-radius:999px;font-size:.84rem;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:80;max-width:calc(100vw - 32px);text-align:center}
+.toast.is-on{opacity:1;transform:translate(-50%,0)}
+.to-top{position:fixed;right:18px;bottom:18px;z-index:60;width:44px;height:44px;border-radius:50%;border:1px solid var(--line-strong);background:#fff;color:var(--navy);display:grid;place-items:center;box-shadow:var(--sh);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.to-top.is-on{opacity:1;visibility:visible}
+
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr;padding:40px 20px 44px;gap:26px}
+  .office{grid-template-columns:1fr}
+}
+@media (max-width:700px){.band .opt,.band .dot.opt{display:none}.band .wrap{font-size:.72rem}}
+.nb{white-space:nowrap}
+@media (max-width:640px){
+  .section{padding:42px 0}
+  .brand-text span{display:none}
+  .header-call{padding:9px 11px}
+  .progress-card{grid-template-columns:60px 1fr;gap:12px;align-items:start}
+  .pc-badge{width:60px;height:60px;font-size:.95rem;border-width:5px}
+  .risk-top{grid-template-columns:78px 1fr;gap:14px;align-items:start}
+  .risk-gauge{width:78px;height:78px;border-radius:14px}
+  .risk-gauge b{font-size:1.28rem}
+}
+@media print{
+  .site-header,.tabbar,.band,.alertbar,.to-top,.toast,.hero-actions,.result-foot .btn{display:none}
+  body{background:#fff}
+  .panel,.detail,.kpi{box-shadow:none}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="band">
+  <div class="wrap">
+    <span><b>법령 기준일</b> 2026. 12. 7.</span>
+    <span class="dot">·</span>
+    <span>노인복지법 시행규칙 별표 4·별표 9</span>
+    <span class="dot opt">·</span>
+    <span class="opt">노인장기요양보험법 제31조·제37조</span>
+    <span class="dot opt">·</span>
+    <span class="opt">급여고시 제2026-189호</span>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="임채호 행정사 사무소 — 맨 위로">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="28" height="28" fill="none"><rect width="32" height="32" rx="9" fill="#0F2C4C"/><path d="M6.5 15.5 16 8l9.5 7.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.5 15.8V23h13v-7.2" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 23v-4.2h4V23" stroke="#8FB7F2" stroke-width="1.6"/></svg>
+      </span>
+      <span class="brand-text">
+        <strong>임채호 행정사 사무소</strong>
+        <span>장기요양기관 인허가 자가진단</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="다른 도구">
+      <a class="tool" href="../inhuga-hub/index.html">① 창업 인허가</a>
+      <a class="tool" href="../inhuga-hub/relief.html">② 처분 구제</a>
+      <a class="tool" href="../inhuga-hub/pay.html">③ 일용직 정산</a>
+      <a class="tool" href="../inhuga-hub/text.html">④ 글자수·서식</a>
+      <a href="../inhuga-hub/index.html">인허가 허브</a>
+    </nav>
+    <a class="header-call" href="tel:01033585668" aria-label="전화 010-3358-5668"><span aria-hidden="true">☎</span><span class="lbl">전화</span><span class="lbl-num">010-3358-5668</span></a>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">요양원 · 공동생활가정 · 주야간보호</p>
+        <h1>장기요양기관 <span class="accent nb">인허가·인력배치</span> 자가진단</h1>
+        <p class="hero-sub">기관 유형과 정원을 넣으면 법정 연면적과 직종별 필요 인력이 바로 나옵니다. 지정심사에서 흔들리는 항목과 지도점검에서 지적받기 쉬운 부분도 함께 확인하세요.</p>
+        <ul class="hero-tags">
+          <li>정원 입력 → 면적·인력 자동 계산</li>
+          <li>지정심사 준비 체크리스트</li>
+          <li>지도점검·처분 리스크 진단</li>
+        </ul>
+        <div class="hero-actions">
+          <a class="btn btn-light" href="#diag">진단 시작하기</a>
+          <a class="btn btn-ghost" href="#basis">법정 기준 먼저 보기</a>
+        </div>
+      </div>
+      <aside class="hero-card" aria-labelledby="basis-title">
+        <h2 id="basis-title">이 진단에 쓴 기준 <span>2026</span></h2>
+        <ul>
+          <li><b>시설급여</b> 노인복지법 시행규칙 별표 4 (2024. 12. 31. 개정, 2025. 1. 1. 시행)</li>
+          <li><b>재가급여</b> 같은 규칙 별표 9 (2021. 6. 30. 개정)</li>
+          <li><b>지정·처분</b> 노인장기요양보험법 제31조·제32조의2·제37조, 시행규칙 제23조와 별표 2</li>
+          <li><b>수가·인력 산정</b> 장기요양급여 제공기준 및 급여비용 산정방법 등에 관한 고시 제2026-189호</li>
+        </ul>
+        <p class="hero-card-foot">법령은 2026년 12월 7일 현행본으로 확인했습니다. 이후 개정은 반영되지 않습니다.</p>
+      </aside>
+    </div>
+  </section>
+
+  <div class="alertbar" role="note">
+    <div class="wrap">
+      <span class="alert-ico" aria-hidden="true">!</span>
+      <p class="alert-body"><strong>요양보호사 2.1명당 1명, 유예가 2026년 12월 31일에 끝납니다.</strong><span class="alert-dday" id="dday">D-24</span><br>2025년 1월 1일 전부터 운영하던 노인요양시설은 그날까지 2.1명당 1명을 갖춰야 합니다(시행규칙 부칙 제2조). 새로 여는 시설은 처음부터 적용됩니다.</p>
+    </div>
+  </div>
+
+  <nav class="tabbar" aria-label="진단 단계">
+    <div class="wrap" role="tablist">
+      <button class="tabstep" role="tab" id="tab-1" aria-controls="step-1" aria-selected="true" data-step="1"><i>1</i><span>유형·정원 → 면적·인력</span></button>
+      <button class="tabstep" role="tab" id="tab-2" aria-controls="step-2" aria-selected="false" tabindex="-1" data-step="2"><i>2</i><span>지정심사·시설 요건</span></button>
+      <button class="tabstep" role="tab" id="tab-3" aria-controls="step-3" aria-selected="false" tabindex="-1" data-step="3"><i>3</i><span>지도점검·처분 리스크</span></button>
+    </div>
+  </nav>
+
+  <section class="section" id="diag">
+    <div class="wrap">
+
+      <!-- 1단계 -->
+      <div class="panel" id="step-1" role="tabpanel" aria-labelledby="tab-1" tabindex="0">
+        <div class="step-lead">
+          <span class="step-num" aria-hidden="true">1</span>
+          <div>
+            <h3>기관 유형과 정원을 넣으세요</h3>
+            <p>정원을 바꾸면 아래 면적과 인력이 바로 다시 계산됩니다. 현재 인력을 함께 적으면 부족한 직종이 표시됩니다.</p>
+          </div>
+        </div>
+
+        <div class="field-block">
+          <p class="field-title">기관 유형 <em>필수</em></p>
+          <div class="typegrid" role="radiogroup" aria-label="기관 유형">
+            <label class="typecard">
+              <input type="radio" name="ftype" value="nursing" checked>
+              <strong>노인요양시설</strong>
+              <em>요양원. 입소정원 10명 이상</em>
+              <span class="tag">1인당 연면적 23.6㎡</span>
+            </label>
+            <label class="typecard">
+              <input type="radio" name="ftype" value="group">
+              <strong>노인요양공동생활가정</strong>
+              <em>소규모 가정형. 정원 5~9명</em>
+              <span class="tag">1인당 연면적 20.5㎡</span>
+            </label>
+            <label class="typecard">
+              <input type="radio" name="ftype" value="day">
+              <strong>주·야간보호</strong>
+              <em>주간보호센터. 재가급여</em>
+              <span class="tag">연면적 90㎡ + 생활실</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="field-block">
+          <p class="field-title">정원과 시설 정보</p>
+          <div class="fieldrow">
+            <div class="field">
+              <label for="cap">정원(입소·이용 인원)</label>
+              <input id="cap" type="number" inputmode="numeric" min="10" max="300" step="1" value="30">
+              <p class="hint" id="cap-hint">노인요양시설은 10명 이상입니다.</p>
+            </div>
+            <div class="field">
+              <label for="dem">치매전담실 정원</label>
+              <input id="dem" type="number" inputmode="numeric" min="0" step="1" value="0">
+              <p class="hint" id="dem-hint">없으면 0. 1실당 16명 이하로 나눠 넣으세요.</p>
+            </div>
+            <div class="field">
+              <label for="area-have">보유 연면적(㎡)</label>
+              <input id="area-have" type="number" inputmode="decimal" min="0" step="0.1" placeholder="모르면 비워 두세요">
+              <p class="hint">건축물대장 전용면적 기준. 주차장 초과분은 제외합니다.</p>
+            </div>
+          </div>
+          <div class="switches" role="group" aria-label="위탁·협약 선택">
+            <label class="switch"><input type="checkbox" id="sw-food"> 급식 위탁 (영양사·조리원 없음)</label>
+            <label class="switch"><input type="checkbox" id="sw-laundry"> 세탁 전량 위탁 (위생원 없음)</label>
+            <label class="switch"><input type="checkbox" id="sw-doctor"> 의료기관 협약 (의사·계약의사 없음)</label>
+            <label class="switch" id="wrap-dementia-type" hidden><input type="checkbox" id="sw-dtype"> 치매전담형 공동생활가정</label>
+          </div>
+        </div>
+
+        <div class="kpis" aria-live="polite">
+          <div class="kpi" id="kpi-area-box">
+            <div class="k">법정 최소 연면적</div>
+            <div class="v"><span id="kpi-area">708</span><small>㎡</small></div>
+            <div class="s" id="kpi-area-sub">30명 × 23.6㎡</div>
+          </div>
+          <div class="kpi" id="kpi-staff-box">
+            <div class="k">필요 인력 합계</div>
+            <div class="v"><span id="kpi-staff">16</span><small>명</small></div>
+            <div class="s" id="kpi-staff-sub">직종 8개 · 요양보호사 포함</div>
+          </div>
+          <div class="kpi" id="kpi-bed-box">
+            <div class="k">침실 면적</div>
+            <div class="v"><span id="kpi-bed">198</span><small>㎡</small></div>
+            <div class="s" id="kpi-bed-sub">1인당 6.6㎡ · 4인실 기준 8실</div>
+          </div>
+          <div class="kpi" id="kpi-gap-box">
+            <div class="k">현재 인력 부족</div>
+            <div class="v"><span id="kpi-gap">–</span></div>
+            <div class="s" id="kpi-gap-sub">아래 표에 현재 인력을 적으면 계산합니다.</div>
+          </div>
+        </div>
+
+        <div class="detail">
+          <div class="detail-head">
+            <h4>면적 계산 내역</h4>
+            <span id="area-basis-label">별표 4 제1호</span>
+          </div>
+          <div class="detail-body">
+            <ul class="linelist" id="area-lines"></ul>
+            <div class="verdict unk" id="area-verdict">보유 연면적을 입력하면 기준과 비교해 드립니다.</div>
+            <p class="mini-note" id="area-note"></p>
+          </div>
+        </div>
+
+        <div class="staff">
+          <div class="staff-head">
+            <h4>직종별 법정 최소 인력</h4>
+            <p>입소자·이용자 수 기준이며, 정원이 아니라 실제 인원으로 세는 것이 원칙입니다.</p>
+          </div>
+          <div class="shead" aria-hidden="true">
+            <span>직종 · 근거</span><span>법정 필요</span><span>현재 인력</span>
+          </div>
+          <div id="staff-list"></div>
+          <p class="mini-note" id="staff-note"></p>
+        </div>
+
+        <div class="result-foot">
+          <p class="note">필요 인원은 법령의 비율을 그대로 나눈 값입니다. 소수점은 고시 제48조에 따라 반올림하고 0.5 미만이면 1명으로 봅니다. 지자체가 배치기준 준수 여부를 셀 때는 올림으로 보는 경우도 있어, 실제 판정은 관할 시·군·구에 확인하세요.</p>
+          <button class="btn btn-outline" type="button" id="btn-copy">진단 결과 복사</button>
+          <button class="btn btn-primary" type="button" id="btn-next">② 지정심사 점검으로</button>
+        </div>
+      </div>
+
+      <!-- 2단계 -->
+      <div class="panel" id="step-2" role="tabpanel" aria-labelledby="tab-2" tabindex="0" hidden>
+        <div class="step-lead">
+          <span class="step-num" aria-hidden="true">2</span>
+          <div>
+            <h3>지정심사와 시설 요건을 확인하세요</h3>
+            <p>1단계에서 고른 유형과 정원에 맞춰 항목이 바뀝니다. 충족·미충족을 누르면 위 판정이 바로 갱신됩니다.</p>
+          </div>
+        </div>
+
+        <div class="progress-card">
+          <div class="pc-badge" id="pc-badge">0%</div>
+          <div class="pc-body">
+            <strong id="pc-title">아직 판정하지 않았습니다</strong>
+            <p id="pc-sub">항목마다 충족·미충족을 눌러 주세요. 판정하지 않은 항목은 '미확인'으로 남습니다.</p>
+            <div class="pc-counts">
+              <span class="ok" id="cnt-ok">충족 0</span>
+              <span class="bad" id="cnt-no">미충족 0</span>
+              <span id="cnt-na">해당 없음 0</span>
+              <span id="cnt-todo">미확인 0</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="checklist"></div>
+        <p class="mini-note">이 목록은 시설급여·재가급여의 법정 시설·인력 기준과 지정신청 서류를 실무 순서로 묶은 것입니다. 지자체 지정심사 배점과 서류는 조례·규칙에 따라 다르므로 관할 기준을 함께 확인하세요.</p>
+      </div>
+
+      <!-- 3단계 -->
+      <div class="panel" id="step-3" role="tabpanel" aria-labelledby="tab-3" tabindex="0" hidden>
+        <div class="step-lead">
+          <span class="step-num" aria-hidden="true">3</span>
+          <div>
+            <h3>지도점검·행정처분 리스크를 보세요</h3>
+            <p>해당하는 항목에 표시하면 위험도와 대응 우선순위가 정리됩니다. 표시한 내용은 저장되지 않습니다.</p>
+          </div>
+        </div>
+
+        <div class="risk-top">
+          <div class="risk-gauge lv-low" id="risk-gauge"><div><b id="risk-score">0</b><span id="risk-label">낮음</span></div></div>
+          <div class="rtxt">
+            <strong id="risk-title">표시한 항목이 없습니다</strong>
+            <p id="risk-sub">기관 운영에서 실제로 문제가 된 항목만 골라 표시하세요.</p>
+            <div class="risk-meter" aria-hidden="true"><i id="risk-bar"></i></div>
+          </div>
+        </div>
+
+        <div class="grouphead">점검 항목</div>
+        <div id="risk-list"></div>
+
+        <div class="grouphead">대응 우선순위</div>
+        <div id="risk-actions"><div class="emptybox">표시한 항목이 없습니다. 위에서 해당 항목을 체크하면 대응 순서가 나옵니다.</div></div>
+
+        <div class="grouphead">처분 기준 요약</div>
+        <div class="table-wrap">
+          <table>
+            <caption>노인장기요양보험법 시행규칙 별표 2 (행정처분의 기준)</caption>
+            <thead><tr><th scope="col">위반 유형</th><th scope="col">1차</th><th scope="col">2차</th><th scope="col">3차</th><th scope="col">4차</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">지정기준 미적합 (제31조제1항 위반)</th><td>경고</td><td>업무정지 7일</td><td>업무정지 15일</td><td>지정취소</td></tr>
+              <tr><th scope="row">부당청구 (거짓·부정 청구)</th><td>월평균 부당금액과 비율에 따라 업무정지 10~90일</td><td colspan="3">2차 위반부터 지정취소</td></tr>
+              <tr><th scope="row">본인부담금 면제·감경</th><td>업무정지 1개월</td><td>업무정지 3개월</td><td colspan="2">지정취소</td></tr>
+              <tr><th scope="row">수급자 소개·알선·유인</th><td>업무정지 1개월</td><td>업무정지 3개월</td><td colspan="2">지정취소</td></tr>
+              <tr><th scope="row">자료제출 거부·조사 방해</th><td>업무정지 6개월</td><td colspan="3">지정취소</td></tr>
+              <tr><th scope="row">수급자 학대·방임 (폭행·성폭력)</th><td>업무정지 6개월~지정취소</td><td colspan="3">지정취소</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-hint">위반이 4종 이상이면 개별 기준과 상관없이 지정취소할 수 있습니다(별표 2 제1호다목). 과징금은 업무정지를 갈음해 2억원 이하, 부당청구는 청구액의 5배 이하로 부과할 수 있습니다(법 제37조의2).</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 절차 -->
+  <section class="section section-alt" id="process">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker">진행 순서</p>
+        <h2>설치신고부터 지정까지</h2>
+        <p class="lead">시설을 갖추는 일과 지정을 받는 일은 따로 진행됩니다. 신고와 지정 사이에 시설검사와 서류 심사가 들어갑니다.</p>
+      </div>
+      <ol class="timeline">
+        <li class="tl"><span class="tl-dot" aria-hidden="true">1</span><div class="tl-body"><strong>시설 설치신고</strong><p>노인의료복지시설은 시장·군수·구청장에게 설치신고를 합니다(노인복지법 제35조, 시행규칙 제20조). 주·야간보호는 재가노인복지시설 설치신고입니다(법 제39조제2항, 시행규칙 제28조). 처리 기간은 7일이고, 수리되면 설치신고확인증이 나옵니다.</p><span class="meta">정부24 · 처리기간 7일</span></div></li>
+        <li class="tl"><span class="tl-dot" aria-hidden="true">2</span><div class="tl-body"><strong>시설 기준 충족과 현장 확인</strong><p>연면적, 침실, 필수 공간, 소방·피난 설비를 갖춥니다. 신고 때 평면도와 설비구조내역서를 내고, 담당 공무원의 현장 확인을 거칩니다.</p><span class="meta">별표 4 · 별표 9</span></div></li>
+        <li class="tl"><span class="tl-dot" aria-hidden="true">3</span><div class="tl-body"><strong>장기요양기관 지정신청</strong><p>지정신청서에 일반현황·인력현황·시설현황, 사업자등록증, 사업계획서와 운영규정을 붙여 관할 시·군·구에 냅니다(시행규칙 제23조제1항).</p><span class="meta">별지 제19호서식</span></div></li>
+        <li class="tl"><span class="tl-dot" aria-hidden="true">4</span><div class="tl-body"><strong>지정심사위원회 심사</strong><p>공무원 1명과 노인복지·장기요양 전문가 4명 이내로 위원회를 구성합니다. 시설·인력 기준과 급여 제공 이력, 행정처분 내용, 운영 계획, 지역 수요를 심사합니다(법 제31조제3항, 시행규칙 제23조제3항).</p><span class="meta">지자체 심사기준 적용</span></div></li>
+        <li class="tl"><span class="tl-dot" aria-hidden="true">5</span><div class="tl-body"><strong>지정서 발급과 급여 개시</strong><p>지정되면 지정서를 받고 급여를 시작합니다. 지정 유효기간은 6년이고, 계속 운영하려면 끝나기 90일 전까지 갱신을 신청해야 합니다(법 제32조의3·제32조의4).</p><span class="meta">유효기간 6년</span></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 법정 기준 -->
+  <section class="section" id="basis">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker">근거 확인</p>
+        <h2>법정 기준 표</h2>
+        <p class="lead">진단에 쓴 숫자를 그대로 옮겼습니다. 조문과 별표를 함께 확인하실 수 있게 근거를 적었습니다.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>시설 규모와 면적 (노인복지법 시행규칙 별표 4·별표 9)</caption>
+          <thead><tr><th scope="col">기관 유형</th><th scope="col">정원</th><th scope="col">연면적 기준</th><th scope="col">침실·생활실</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">노인요양시설</th><td class="num">10명 이상</td><td>입소정원 1명당 23.6㎡ 이상</td><td>1명당 6.6㎡ 이상, 1실 4명 이하</td></tr>
+            <tr><th scope="row">노인요양공동생활가정</th><td class="num">5~9명</td><td>입소정원 1명당 20.5㎡ 이상</td><td>1명당 6.6㎡ 이상, 1실 4명 이하</td></tr>
+            <tr><th scope="row">주·야간보호</th><td class="num">제한 없음</td><td>시설 연면적 90㎡ 이상 + 정원 6명 이상이면 1명당 6.6㎡ 생활실 추가</td><td>생활실 1명당 6.6㎡ (침실 아님)</td></tr>
+            <tr><th scope="row">치매전담실</th><td class="num">요양시설 1실 16명 이하<br>주야간 1실 25명 이하</td><td>공동거실 정원 1명당 1.65㎡ 이상</td><td>요양시설 가형 1인 9.9㎡·2인 16.5㎡·3인 23.1㎡·4인 29.7㎡</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-hint">연면적에서 「주차장법」 설치기준을 넘는 주차장 면적은 뺍니다(별표 4 제1호가목). 주·야간보호의 '시설 연면적'은 시설 바깥 복도·계단을 포함하지 않는다는 법제처 해석이 있습니다(2024. 8. 2., 안건 24-0563).</p>
+
+      <div class="table-wrap" style="margin-top:22px">
+        <table>
+          <caption>직종별 인력 기준 요약</caption>
+          <thead><tr><th scope="col">직종</th><th scope="col">노인요양시설 (30명 이상)</th><th scope="col">노인요양시설 (10~29명)</th><th scope="col">공동생활가정</th><th scope="col">주·야간보호</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">시설장</th><td>1명</td><td>1명</td><td>1명*</td><td>1명 (상근)</td></tr>
+            <tr><th scope="row">사무국장</th><td>입소자 50명 이상 1명</td><td>1명*</td><td>*에 포함</td><td>—</td></tr>
+            <tr><th scope="row">사회복지사</th><td>1명 + 100명 초과마다 1명</td><td>*에 포함</td><td>*에 포함</td><td>이용자 10명 이상 1명</td></tr>
+            <tr><th scope="row">의사·계약의사</th><td>1명 이상</td><td>1명</td><td>—</td><td>—</td></tr>
+            <tr><th scope="row">간호사·간호조무사</th><td>입소자 25명당 1명</td><td>1명</td><td>1명**</td><td>1명**</td></tr>
+            <tr><th scope="row">물리·작업치료사</th><td>1명 + 100명 초과마다 1명</td><td>—</td><td>**에 포함</td><td>**에 포함</td></tr>
+            <tr><th scope="row">요양보호사</th><td>2.1명당 1명 (치매전담실 2명당 1명)</td><td>2.1명당 1명 (치매전담실 2명당 1명)</td><td>3명당 1명 (치매전담형 2.5명당 1명)</td><td>7명당 1명 (치매전담실 4명당 1명)</td></tr>
+            <tr><th scope="row">사무원</th><td>입소자 50명 이상 1명</td><td>—</td><td>—</td><td>이용자 25명 이상 1명</td></tr>
+            <tr><th scope="row">영양사</th><td>1회 급식 50명 이상 1명</td><td>—</td><td>—</td><td>—</td></tr>
+            <tr><th scope="row">조리원</th><td>입소자 25명당 1명</td><td>1명</td><td>—</td><td>1명</td></tr>
+            <tr><th scope="row">위생원</th><td>1명 + 100명 초과마다 1명</td><td>—</td><td>—</td><td>—</td></tr>
+            <tr><th scope="row">관리인</th><td>입소자 50명 이상 1명</td><td>—</td><td>—</td><td>—</td></tr>
+            <tr><th scope="row">보조원(운전사)</th><td>—</td><td>—</td><td>—</td><td>이용자 10명 이상 1명</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-hint">* 노인요양시설 10~29명과 공동생활가정은 시설장·사무국장·사회복지사 칸이 합쳐져 1명입니다. ** 간호(조무)사와 물리(작업)치료사 중 1명 이상입니다. 요양보호사 2.1명당 1명은 2024. 12. 31. 개정(보건복지부령 제1082호)으로 2.3명당에서 바뀌었고 2025. 1. 1. 시행됐습니다. 급식·세탁을 위탁하면 해당 직종을 두지 않을 수 있고, 의료기관과 협약하면 의사·계약의사를 두지 않을 수 있습니다.</p>
+
+      <div class="notecard" style="margin-top:22px">
+        <b>겸직 제한.</b> 주·야간보호에 근무하는 사회복지사, 간호(조무)사, 물리(작업)치료사, 요양보호사 1급은 다른 업무를 겸할 수 없습니다(별표 9 제4호라목). 단독주택·공동주택에서 이용자 10명 미만으로 운영하면 시설장이 해당 자격을 가진 경우 겸직할 수 있고, 이때 상시 종사자는 시설장을 포함해 2명 이상이어야 합니다. 노인요양시설은 의료기관의 일부를 시설로 신고한 경우에만 의료기관장이 시설장을 겸할 수 있습니다(별표 4 비고 1).
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section-alt" id="faq">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker">자주 묻는 질문</p>
+        <h2>준비하면서 많이 묻는 것</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>정원으로 계산했는데 실제 인력 기준과 다를 수 있나요?</summary>
+          <p>네. 법은 정원이 아니라 그달의 실제 입소자·이용자 수로 셉니다. 급여비용을 산정할 때는 날짜별 인원을 더해 급여제공일수로 나눈 평균을 씁니다(고시 제47조). 이 진단은 설립 단계에서 규모를 잡는 용도이므로 정원으로 계산했습니다. 운영을 시작한 뒤에는 월별 실인원으로 다시 확인하세요.</p>
+        </details>
+        <details>
+          <summary>연면적은 어떤 면적으로 보나요?</summary>
+          <p>노인요양시설과 공동생활가정은 입소정원 1명당 연면적 기준을 씁니다. 이때 「주차장법」 설치기준을 넘는 주차장 면적은 제외합니다(별표 4 제1호가목). 주·야간보호는 시설 연면적 90㎡ 이상에 정원 6명 이상이면 1명당 6.6㎡ 생활실을 더한 기준을 적용합니다. 시설 바깥 복도·계단은 포함하지 않는다는 해석이 있으니 계약 전에 관할에 평면도를 보여 주고 확인하는 편이 안전합니다.</p>
+        </details>
+        <details>
+          <summary>요양보호사 2.1명당 1명, 언제까지 맞추면 되나요?</summary>
+          <p>2025년 1월 1일 전부터 운영하던 노인요양시설은 2026년 12월 31일까지 맞추면 됩니다(시행규칙 부칙 제2조). 그 뒤에 문을 여는 시설은 처음부터 2.1명당 1명입니다. 기존 시설도 올해를 넘기면 유예가 없으니, 12월 안에 채용 계획과 근무표를 정리해 두세요.</p>
+        </details>
+        <details>
+          <summary>인력이 기준에 못 미치면 바로 지정취소인가요?</summary>
+          <p>아닙니다. 지정기준에 적합하지 않으면 1차 경고, 2차 업무정지 7일, 3차 15일, 4차 지정취소 순으로 처분합니다(시행규칙 별표 2). 다만 요양보호사 배치가 2.1명당 1명에 못 미치면 급여비용 자체가 낮은 수가로 산정되고, 한 번 지급된 뒤에는 바꿔 산정할 수 없습니다(고시 제44조제1항).</p>
+        </details>
+        <details>
+          <summary>급식이나 세탁을 맡기면 조리원·위생원을 안 둬도 되나요?</summary>
+          <p>됩니다. 영양사와 조리원이 소속된 업체에 급식을 위탁하면 영양사·조리원을 두지 않을 수 있고, 세탁물을 전량 위탁하면 위생원을 두지 않을 수 있습니다(별표 4 비고 6·7). 다만 위탁계약서와 이행 자료를 갖춰 두어야 하고, 실제로는 다른 직원이 그 업무를 대신하면서 원래 직종으로 신고하면 인력 기준 위반이 됩니다.</p>
+        </details>
+        <details>
+          <summary>지정 유효기간이 지나면 어떻게 되나요?</summary>
+          <p>지정 유효기간은 6년입니다(법 제32조의3). 계속 운영하려면 끝나기 90일 전까지 갱신을 신청해야 하고, 기간 안에 심사가 끝나지 않으면 결정이 날 때까지 지정이 유효한 것으로 봅니다(법 제32조의4). 갱신 심사에서는 행정처분 이력, 시설·인력 기준, 평가 결과, 급여 제공 이력을 봅니다.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 사무소 -->
+  <section class="section" id="office">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker">사무소 안내</p>
+        <h2>임채호 행정사 사무소</h2>
+        <p class="lead">장기요양기관 설치신고와 지정신청 서류, 인력·시설 기준 확인을 함께 정리합니다.</p>
+      </div>
+      <div class="office">
+        <div class="office-card">
+          <h3>서류를 만들기 전에 기준부터 맞춰 드립니다</h3>
+          <p>건물을 계약하기 전에 연면적과 침실 구성이 기준에 맞는지 확인하는 것이 가장 빠릅니다. 이미 운영 중이라면 인력 배치와 근무 신고가 실제와 맞는지부터 살펴보는 편이 좋습니다.</p>
+          <ul class="office-list">
+            <li><span class="k">업무 범위</span><span>시설 설치신고·변경신고, 장기요양기관 지정·갱신 신청 서류 작성과 접수</span></li>
+            <li><span class="k">확인 사항</span><span>연면적·침실·필수 공간, 직종별 인력 기준, 운영규정과 사업계획서</span></li>
+            <li><span class="k">진행 방식</span><span>진단 결과를 가지고 오시면 빠진 항목부터 정리합니다. 관할 부서 확인이 필요한 부분은 확인 방법을 안내합니다.</span></li>
+          </ul>
+        </div>
+        <div class="office-card">
+          <h3>사무소 정보</h3>
+          <ul class="office-list">
+            <li><span class="k">상호</span><span>임채호 행정사 사무소</span></li>
+            <li><span class="k">주소</span><span>인천광역시 계양구 아나지로 199</span></li>
+            <li><span class="k">전화</span><span><a href="tel:01033585668">010-3358-5668</a></span></li>
+            <li><span class="k">메일</span><span><a href="mailto:lim3624@naver.com">lim3624@naver.com</a></span></li>
+          </ul>
+          <p class="mini-note">상담은 무료입니다. 서류 작성과 접수 대행은 업무 범위와 보수를 먼저 안내하고 동의를 받은 뒤 시작합니다.</p>
+        </div>
+      </div>
+
+      <div class="disclaimer" style="margin-top:22px">
+        <strong>본 자가진단은 법령 기준 참고용이며, 실제 지정심사·행정처분 판단은 관할 지자체 및 공단 기준에 따라 달라질 수 있습니다.</strong><br>
+        법령은 2026년 12월 7일 현행본(노인복지법 시행규칙 2025. 12. 29. 시행, 노인장기요양보험법 2026. 11. 27. 시행, 급여고시 제2026-189호)을 기준으로 했습니다. 입력한 값은 브라우저 안에서만 계산하며 서버로 보내지 않습니다. 세무·회계·법률 자문이 아닙니다.
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <strong>임채호 행정사 사무소</strong>
+        <p>인천광역시 계양구 아나지로 199 · 010-3358-5668</p>
+      </div>
+      <ul>
+        <li><a href="../inhuga-hub/index.html">인허가 허브</a></li>
+        <li><a href="#basis">법정 기준</a></li>
+        <li><a href="#faq">자주 묻는 질문</a></li>
+      </ul>
+    </div>
+    <p class="legal">본 페이지의 진단 결과는 일반적인 안내로 법적 효력이 없습니다. 실제 인허가·지정 가능 여부와 구비서류는 관할 기관의 확인이 필요합니다. 기준일 2026년 12월 7일 · © 임채호 행정사 사무소</p>
+  </div>
+</footer>
+
+<button class="to-top" id="to-top" type="button" aria-label="맨 위로"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------------- 기준 데이터 ---------------- */
+var TYPES = {
+  nursing:{name:"노인요양시설", unit:"입소자", min:10, max:300, perPerson:23.6, basis:"별표 4 제1호가목"},
+  group:{name:"노인요양공동생활가정", unit:"입소자", min:5, max:9, perPerson:20.5, basis:"별표 4 제1호가목"},
+  day:{name:"주·야간보호", unit:"이용자", min:5, max:120, perPerson:null, basis:"별표 9 제1호나목"}
+};
+
+var state = {
+  step:1, type:"nursing", cap:30, dem:0, dtype:false,
+  areaHave:null, food:false, laundry:false, doctor:false,
+  cur:{}, check:{}, risk:{}
+};
+
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function rh(x){return Math.floor(x+0.5);}
+function ceil(x){return Math.ceil(x-1e-9);}
+function fmt(n){return Number(n).toLocaleString("ko-KR");}
+function m1(x){
+  var r = Math.round(x*10)/10;
+  return Number(r).toLocaleString("ko-KR",{minimumFractionDigits:0,maximumFractionDigits:1});
+}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];});}
+
+/* ---------------- 계산 ---------------- */
+function extra100(n){ return n>100 ? ceil((n-100)/100) : 0; }
+
+function careStaff(type, cap, dem, dtype){
+  dem = Math.max(0, Math.min(dem, cap));
+  var gen = cap - dem;
+  if(type==="nursing"){
+    var g = gen>0 ? Math.max(1, rh(gen/2.1)) : 0;
+    var d = dem>0 ? Math.max(1, rh(dem/2)) : 0;
+    return {total:g+d, gen:g, dem:d, ratio:"2.1"};
+  }
+  if(type==="group"){
+    var ratio = dtype ? 2.5 : 3;
+    return {total:Math.max(1, rh(cap/ratio)), gen:Math.max(1,rh(cap/ratio)), dem:0, ratio:String(ratio)};
+  }
+  var g2 = gen>0 ? Math.max(1, rh(gen/7)) : 0;
+  var d2 = dem>0 ? Math.max(1, rh(dem/4)) : 0;
+  return {total:g2+d2, gen:g2, dem:d2, ratio:"7"};
+}
+
+function computeModel(){
+  var t = state.type, cap = state.cap, dem = Math.max(0, Math.min(state.dem||0, cap));
+  var m = {type:t, cap:cap, dem:dem, rows:[], area:null, areaLines:[], bed:0, rooms:0, care:null, areaHave:state.areaHave};
+  var care = careStaff(t, cap, dem, state.dtype);
+  m.care = care;
+
+  if(t==="nursing"){
+    m.area = Math.round(cap*23.6*10)/10;
+    m.areaLines = [
+      ["기준", "입소정원 1명당 23.6㎡"],
+      [cap+"명 × 23.6㎡", m1(m.area)+"㎡"]
+    ];
+    m.bed = Math.round(cap*6.6*10)/10;
+    m.rooms = ceil(cap/4);
+
+    m.rows.push({k:"director",n:"시설장",need:1,b:"1명",note:"사회복지사 자격증 또는 의료인. 상근(1일 8시간·월 20일 이상)"});
+    if(cap>=30){
+      if(cap>=50) m.rows.push({k:"officeHead",n:"사무국장",need:1,b:"입소자 50명 이상 1명",note:"50명 미만이면 두지 않습니다"});
+      m.rows.push({k:"social",n:"사회복지사",need:1+extra100(cap),b:cap>100?("1명 + 100명 초과 "+extra100(cap)+"명"):"1명",note:"입소자 100명 초과마다 1명 추가"});
+      m.rows.push({k:"doctor",n:"의사 또는 계약의사",need:state.doctor?0:1,b:"1명 이상",note:state.doctor?"의료기관 협약으로 면제":"의사는 한의사, 계약의사는 치과의사 포함",exc:state.doctor});
+      m.rows.push({k:"nurse",n:"간호사 또는 간호조무사",need:ceil(cap/25),b:"입소자 25명당 1명",note:""});
+      m.rows.push({k:"therapy",n:"물리치료사 또는 작업치료사",need:1+extra100(cap),b:"1명"+(extra100(cap)?" + "+extra100(cap)+"명":""),note:"입소자 100명 초과마다 1명 추가"});
+      m.rows.push({k:"care",n:"요양보호사",need:care.total,b:care.ratio==="2.1"?"입소자 2.1명당 1명":care.ratio+"명당 1명",note:dem>0?("일반실 "+care.gen+"명 + 치매전담실 "+care.dem+"명(2명당 1명) / 올림 기준 "+ceil(cap/2.1)+"명"):("고시 반올림 "+care.total+"명 / 올림 기준 "+ceil(cap/2.1)+"명")});
+      m.rows.push({k:"clerk",n:"사무원",need:cap>=50?1:0,b:"입소자 50명 이상 1명",note:"",hide:cap<50});
+      m.rows.push({k:"diet",n:"영양사",need:(cap>=50&&!state.food)?1:0,b:"1회 급식 50명 이상 1명",note:state.food?"급식 위탁으로 면제":(cap<50?"1회 급식인원 50명 미만이면 두지 않습니다":""),exc:state.food});
+      m.rows.push({k:"cook",n:"조리원",need:state.food?0:ceil(cap/25),b:"입소자 25명당 1명",note:state.food?"급식 위탁으로 면제":"",exc:state.food});
+      m.rows.push({k:"hygiene",n:"위생원",need:state.laundry?0:1+extra100(cap),b:"1명"+(extra100(cap)?" + "+extra100(cap)+"명":""),note:state.laundry?"세탁 전량 위탁으로 면제":"입소자 100명 초과마다 1명 추가",exc:state.laundry});
+      if(cap>=50) m.rows.push({k:"manager",n:"관리인",need:1,b:"입소자 50명 이상 1명",note:""});
+    }else{
+      m.rows.push({k:"officeSocial",n:"사무국장·사회복지사",need:1,b:"합쳐 1명",note:"30명 미만은 두 칸이 한 칸으로 합쳐집니다"});
+      m.rows.push({k:"doctor",n:"의사 또는 계약의사",need:state.doctor?0:1,b:"1명",note:state.doctor?"의료기관 협약으로 면제":"",exc:state.doctor});
+      m.rows.push({k:"nurse",n:"간호사 또는 간호조무사",need:1,b:"1명",note:""});
+      m.rows.push({k:"care",n:"요양보호사",need:care.total,b:"입소자 2.1명당 1명",note:"고시 반올림 "+care.total+"명 / 올림 기준 "+ceil(cap/2.1)+"명"});
+      m.rows.push({k:"cook",n:"조리원",need:state.food?0:1,b:"1명",note:state.food?"급식 위탁으로 면제":"",exc:state.food});
+    }
+  }
+
+  if(t==="group"){
+    m.area = Math.round(cap*20.5*10)/10;
+    m.areaLines = [["기준","입소정원 1명당 20.5㎡"],[cap+"명 × 20.5㎡",m1(m.area)+"㎡"]];
+    m.bed = Math.round(cap*6.6*10)/10;
+    m.rooms = ceil(cap/4);
+    m.rows.push({k:"director",n:"시설장",need:1,b:"1명",note:"시설장·사무국장·사회복지사 칸이 합쳐져 1명입니다"});
+    m.rows.push({k:"nurseTherapy",n:"간호(조무)사 또는 물리(작업)치료사",need:1,b:"합쳐 1명",note:""});
+    m.rows.push({k:"care",n:"요양보호사",need:care.total,b:state.dtype?"입소자 2.5명당 1명":"입소자 3명당 1명",note:state.dtype?"치매전담형 공동생활가정":"치매전담형은 2.5명당 1명"});
+  }
+
+  if(t==="day"){
+    var extra = cap>=6 ? cap*6.6 : 0;
+    m.area = Math.round((90+extra)*10)/10;
+    m.areaLines = [["기본 연면적","90㎡"]];
+    if(cap>=6) m.areaLines.push(["생활실 "+cap+"명 × 6.6㎡", m1(extra)+"㎡"]);
+    m.areaLines.push(["합계", m1(m.area)+"㎡"]);
+    m.bed = Math.round(extra*10)/10;
+    m.rooms = 0;
+    m.rows.push({k:"director",n:"시설장",need:1,b:"1명",note:"상근(1일 8시간·월 20일 이상). 관리책임자를 겸합니다"});
+    m.rows.push({k:"social",n:"사회복지사",need:cap>=10?1:0,b:"이용자 10명 이상 1명",note:"10명 미만이면 두지 않습니다",hide:cap<10});
+    m.rows.push({k:"nurseTherapy",n:"간호(조무)사·물리(작업)치료사 중",need:1,b:"1명 이상",note:"네 직종을 합쳐 1명이면 됩니다"});
+    m.rows.push({k:"care",n:"요양보호사",need:care.total,b:dem>0?"이용자 7명당 1명":"이용자 7명당 1명",note:dem>0?("일반실 "+care.gen+"명 + 치매전담실 "+care.dem+"명(4명당 1명)"):("고시 반올림 "+care.total+"명 / 올림 기준 "+ceil(cap/7)+"명")});
+    m.rows.push({k:"clerk",n:"사무원",need:cap>=25?1:0,b:"이용자 25명 이상 1명",note:"",hide:cap<25});
+    m.rows.push({k:"cook",n:"조리원",need:state.food?0:1,b:"1명",note:state.food?"급식 위탁으로 면제":"",exc:state.food});
+    m.rows.push({k:"driver",n:"보조원(운전사)",need:cap>=10?1:0,b:"이용자 10명 이상 1명",note:"10명 미만이면 두지 않습니다",hide:cap<10});
+  }
+
+  m.rows = m.rows.filter(function(r){ return !r.hide && (r.need>0 || r.exc); });
+  m.total = m.rows.reduce(function(s,r){ return s + r.need; },0);
+  m.roleCount = m.rows.filter(function(r){ return r.need>0; }).length;
+  m.gap = 0;
+  m.rows.forEach(function(r){
+    var c = state.cur[r.k];
+    if(typeof c === "number" && c>0 && r.need>0) m.gap += Math.max(0, r.need - c);
+  });
+  m.gapKnown = m.rows.some(function(r){ return typeof state.cur[r.k] === "number"; });
+  return m;
+}
+
+/* ---------------- 1단계 렌더 ---------------- */
+function renderStep1(){
+  var m = computeModel();
+  state.model = m;
+
+  $("#kpi-area").textContent = m1(m.area);
+  $("#kpi-area-sub").textContent = m.type==="day"
+    ? "90㎡ + 생활실 " + m1(m.bed) + "㎡"
+    : m.cap + "명 × " + TYPES[m.type].perPerson + "㎡";
+
+  $("#kpi-staff").textContent = m.total;
+  $("#kpi-staff-sub").textContent = "직종 " + m.roleCount + "개 · 요양보호사 " + m.care.total + "명 포함";
+
+  $("#kpi-bed").textContent = m1(m.bed);
+  $("#kpi-bed-sub").textContent = m.type==="day"
+    ? (m.cap>=6 ? "생활실 1인당 6.6㎡" : "정원 6명 미만은 추가 기준 없음")
+    : "1인당 6.6㎡ · 4인실 기준 " + m.rooms + "실";
+
+  var gapBox = $("#kpi-gap-box");
+  if(!m.gapKnown){
+    $("#kpi-gap").textContent = "–";
+    $("#kpi-gap-sub").textContent = "아래 표에 현재 인력을 적으면 계산합니다.";
+    gapBox.classList.remove("is-good","is-bad");
+  }else if(m.gap>0){
+    $("#kpi-gap").textContent = m.gap + "명";
+    $("#kpi-gap-sub").textContent = "법정 필요 인력보다 부족합니다.";
+    gapBox.classList.add("is-bad"); gapBox.classList.remove("is-good");
+  }else{
+    $("#kpi-gap").textContent = "0명";
+    $("#kpi-gap-sub").textContent = "적어 주신 인력으로 기준을 채웁니다.";
+    gapBox.classList.add("is-good"); gapBox.classList.remove("is-bad");
+  }
+
+  // 면적 내역
+  var lines = m.areaLines.map(function(l){ return "<li><span>"+esc(l[0])+"</span><b>"+esc(l[1])+"</b></li>"; }).join("");
+  if(m.bed>0 && m.type!=="day"){
+    lines += "<li><span>침실 면적(1인당 6.6㎡)</span><b>"+m1(m.bed)+"㎡</b></li>";
+    lines += "<li><span>4인 1실 기준 최소 침실 수</span><b>"+m.rooms+"실</b></li>";
+  }
+  if(m.type==="day"){
+    lines += "<li><span>생활실 1인당 기준</span><b>6.6㎡ 이상</b></li>";
+  }
+  $("#area-lines").innerHTML = lines;
+  $("#area-basis-label").textContent = TYPES[m.type].basis;
+
+  var v = $("#area-verdict");
+  v.className = "verdict";
+  if(!m.areaHave || !(m.areaHave>0)){
+    v.className += " unk";
+    v.textContent = "보유 연면적을 입력하면 기준과 비교해 드립니다. 계약 전이라면 이 숫자를 기준으로 건물을 보세요.";
+  }else if(m.areaHave >= m.area){
+    v.className += " ok";
+    v.textContent = "충족합니다. 보유 " + m1(m.areaHave) + "㎡ ≥ 기준 " + m1(m.area) + "㎡ (여유 " + m1(m.areaHave-m.area) + "㎡)";
+  }else{
+    v.className += " bad";
+    v.textContent = "부족합니다. 보유 " + m1(m.areaHave) + "㎡ < 기준 " + m1(m.area) + "㎡ (약 " + m1(m.area-m.areaHave) + "㎡ 부족)";
+  }
+
+  var note = "";
+  if(m.type==="nursing") note = "입소정원 1명당 연면적 23.6㎡ 이상(별표 4 제1호가목). 「주차장법」 설치기준을 넘는 주차장 면적은 빼고 계산합니다. 치매전담실을 두면 1실당 정원은 16명 이하입니다.";
+  if(m.type==="group") note = "입소정원 1명당 연면적 20.5㎡ 이상(별표 4 제1호가목). 정원은 5명 이상 9명 이하이고, 공동주택에 설치하면 침실은 1층에 두어야 합니다. 치매전담형은 1층 또는 엘리베이터가 있는 건물이어야 합니다.";
+  if(m.type==="day") note = "시설 연면적 90㎡ 이상에, 이용정원 6명 이상이면 1명당 6.6㎡ 생활실을 더합니다(별표 9 제1호나목). 조문은 ‘추가로 확보’라고만 적혀 있어 더하는 방식이 공식 산식으로 정해진 것은 아닙니다. 계약 전 관할에 평면도를 보여 주고 확인하세요.";
+  $("#area-note").textContent = note;
+
+  // 인력 행
+  var html = m.rows.map(function(r){
+    var cur = typeof state.cur[r.k]==="number" ? state.cur[r.k] : "";
+    var gapTxt = "", gapCls = "";
+    if(typeof state.cur[r.k]==="number" && r.need>0){
+      var g = r.need - state.cur[r.k];
+      if(g>0){ gapTxt = "부족 "+g+"명"; gapCls="bad"; }
+      else{ gapTxt = "충족"; gapCls="good"; }
+    }else if(r.need===0){
+      gapTxt = "면제"; gapCls="";
+    }
+    return '<div class="srow'+(gapCls==="bad"?" is-short":"")+'" data-key="'+r.k+'">'
+      +'<div class="sname"><strong>'+esc(r.n)+(r.need===0?' <span class="exc">면제</span>':'')+'</strong><em>'+esc(r.b||"")+(r.note?" · "+esc(r.note):"")+'</em></div>'
+      +'<div class="sneed"><b>'+r.need+'</b>명</div>'
+      +'<div class="scur"><label class="sr-only" for="cur-'+r.k+'">'+esc(r.n)+' 현재 인력</label>'
+      +'<input type="number" id="cur-'+r.k+'" data-cur="'+r.k+'" min="0" step="1" inputmode="numeric" value="'+cur+'" placeholder="-">'
+      +'<span class="gap '+gapCls+'" data-gap="'+r.k+'">'+gapTxt+'</span></div></div>';
+  }).join("");
+  $("#staff-list").innerHTML = html;
+
+  var sn = "";
+  if(m.type==="nursing") sn = "요양보호사는 입소자 2.1명당 1명입니다(2025. 1. 1. 시행). 2025년 1월 1일 전부터 운영하던 시설은 2026년 12월 31일까지 유예가 있습니다. 조리원·영양사·위생원은 위탁 시 면제되고, 의사는 의료기관 협약으로 면제됩니다.";
+  if(m.type==="group") sn = "공동생활가정은 시설장·사무국장·사회복지사가 한 칸으로 합쳐져 1명입니다. 치매전담형은 요양보호사 2.5명당 1명이고, 1층(엘리베이터가 있으면 2층 이상도 가능)에 설치해야 합니다.";
+  if(m.type==="day") sn = "주·야간보호는 이용자 7명당 요양보호사 1명입니다(치매전담실 4명당 1명). 사회복지사, 간호(조무)사, 물리(작업)치료사, 요양보호사 1급은 다른 업무와 겸직할 수 없습니다.";
+  $("#staff-note").textContent = sn;
+
+  renderChecklist(m);
+}
+
+/* ---------------- 체크리스트 구성 ---------------- */
+function buildChecklist(m){
+  var t = m.type, cap = m.cap, dem = m.dem;
+  var G = [];
+
+  // 시설
+  var fac = {title:"시설 기준", items:[]};
+  fac.items.push({k:"area",n:"연면적이 법정 기준 이상",d:"기준 "+m1(m.area)+"㎡ 이상. 건축물대장상 전용면적과 평면도로 확인합니다.",b:TYPES[t].basis,auto:(m.areaHave>0)});
+  if(t!=="day"){
+    fac.items.push({k:"bedroom",n:"침실 면적과 정원",d:"입소자 1명당 6.6㎡ 이상, 합숙용 침실은 1실 4명 이하. 침실 바닥면적의 7분의 1 이상을 창으로 열 수 있어야 합니다.",b:"별표 4 제4호가목"});
+    fac.items.push({k:"bedrooms-n",n:"최소 침실 "+m.rooms+"실 확보",d:"4인 1실 기준으로 계산한 값입니다. 실제 배치는 남실·여실 구분과 특별침실(정원의 5% 이내)을 함께 봅니다.",b:"별표 4 제4호가목"});
+  }else{
+    fac.items.push({k:"bedroom",n:"생활실 면적",d:"이용자 1명당 6.6㎡ 이상의 생활실(침실이 아님)을 확보합니다.",b:"별표 9 제1호나목"});
+  }
+  if(t==="nursing"){
+    fac.items.push({k:"sp-bed",n:"침실",d:"독신·합숙·동거형 침실을 둘 수 있고, 남녀공용이면 합숙용 침실을 남실·여실로 나눕니다.",b:"별표 4 제2호"});
+    fac.items.push({k:"sp-office",n:"사무실",d:"",b:"별표 4 제2호"});
+    fac.items.push({k:"sp-med",n:"의료 및 간호사실",d:"진료·간호에 필요한 상용의약품, 위생재료, 의료기구를 갖춥니다.",b:"별표 4 제4호바목"});
+    fac.items.push({k:"sp-therapy",n:"물리(작업)치료실",d:"기능회복 훈련에 지장이 없는 면적과 장비를 갖춥니다.",b:"별표 4 제4호마목"});
+    fac.items.push({k:"sp-program",n:"프로그램실",d:"자유롭게 이용할 수 있는 문화시설과 오락기구를 둡니다.",b:"별표 4 제4호라목"});
+    fac.items.push({k:"sp-dining",n:"식당 및 조리실",d:"조리실 바닥은 내수 소재이고 세척·배수가 쉬운 구조여야 합니다.",b:"별표 4 제4호나목"});
+    fac.items.push({k:"sp-toilet",n:"화장실",d:"휠체어가 지나갈 수 있는 폭과 문턱 제거가 필요합니다.",b:"별표 4 제1호나목"});
+    fac.items.push({k:"sp-bath",n:"세면장 및 목욕실",d:"바닥은 미끄럽지 않은 소재, 욕조에는 보조봉과 수직 손잡이, 급탕은 40℃를 넘지 않게 합니다.",b:"별표 4 제4호다목"});
+    if(cap>=30){
+      fac.items.push({k:"sp-care-staff",n:"요양보호사실",d:"입소자 30명 이상 시설의 필수 공간입니다.",b:"별표 4 제2호"});
+      fac.items.push({k:"sp-volunteer",n:"자원봉사자실",d:"입소자 30명 이상 시설의 필수 공간입니다.",b:"별표 4 제2호"});
+      fac.items.push({k:"sp-disaster",n:"비상재해대비시설",d:"입소자 30명 이상 시설에 필요합니다. 30명 미만이어도 소화용구와 비상구는 공통으로 갖춥니다.",b:"별표 4 제2호·제1호나목"});
+      fac.items.push({k:"sp-laundry",n:"세탁장 및 세탁물 건조장",d:"세탁물을 전량 위탁하면 두지 않을 수 있습니다.",b:"별표 4 비고 1",na:state.laundry});
+    }
+  }
+  if(t==="group"){
+    fac.items.push({k:"sp-bed",n:"침실",d:"1인당 6.6㎡ 이상. 공동주택에 설치하면 침실은 1층에 둡니다.",b:"별표 4 제4호가목"});
+    fac.items.push({k:"sp-office",n:"사무실",d:"",b:"별표 4 제2호"});
+    fac.items.push({k:"sp-therapy",n:"물리(작업)치료실",d:"",b:"별표 4 제2호"});
+    fac.items.push({k:"sp-dining",n:"식당 및 조리실",d:"",b:"별표 4 제2호"});
+    fac.items.push({k:"sp-toilet",n:"화장실",d:"",b:"별표 4 제2호"});
+    fac.items.push({k:"sp-disaster",n:"비상재해대비시설",d:"소화용구와 비상구를 갖춥니다.",b:"별표 4 제2호"});
+    fac.items.push({k:"sp-bath",n:"세면·목욕·세탁 설비",d:"설비기준에 맞춰 갖춥니다. 세탁물을 전량 위탁하면 세탁장은 두지 않을 수 있습니다.",b:"별표 4 제4호"});
+  }
+  if(t==="day"){
+    fac.items.push({k:"sp-living",n:"생활실",d:"자유롭게 활동할 수 있는 공간과 안전설비를 갖춥니다.",b:"별표 9 제2호나목"});
+    fac.items.push({k:"sp-office",n:"사무실 또는 의료 및 간호사실",d:"두 공간을 함께 쓸 수 있지만 각 기능은 모두 갖춰야 합니다.",b:"별표 9 제2호나목"});
+    fac.items.push({k:"sp-therapy",n:"프로그램실 또는 물리(작업)치료실",d:"함께 쓸 수 있고, 두 기능을 모두 갖춥니다.",b:"별표 9 제2호나목"});
+    fac.items.push({k:"sp-dining",n:"식당 및 조리실",d:"급식을 외부에 위탁하면 조리실을 두지 않을 수 있습니다.",b:"별표 9 제2호나목·비고 7"});
+    fac.items.push({k:"sp-toilet",n:"화장실",d:"",b:"별표 9 제2호나목"});
+    fac.items.push({k:"sp-bath",n:"세면장 및 목욕실",d:"",b:"별표 9 제2호나목"});
+    fac.items.push({k:"sp-laundry",n:"세탁장 및 건조장",d:"세탁물을 전량 위탁하면 두지 않을 수 있습니다.",b:"별표 9 제2호나목",na:state.laundry});
+  }
+  fac.items.push({k:"fire",n:"소화용구와 비상구",d:"소방시설법에 따라 소화용구를 두고 비상구를 설치합니다. 입소자가 10명 미만이면 시설 실정에 맞게 대비합니다.",b:"별표 4 제1호나목(3)"});
+  fac.items.push({k:"access",n:"무장애 구조",d:"문턱 제거, 손잡이, 바닥 미끄럼 방지. 복도와 화장실은 휠체어가 지나갈 수 있어야 합니다.",b:"별표 4 제1호나목(2)"});
+  fac.items.push({k:"nightlight",n:"야간 상용등",d:"복도, 화장실 등 필요한 곳에 야간 상용등을 설치합니다.",b:"별표 4 제4호사목"});
+  if(dem>0){
+    fac.items.push({k:"dementia-room",n:"치매전담실 요건",d:"정원 1명당 1.65㎡ 이상 공동거실, 출입문 구분(비상시 개방), 공용 화장실과 간이욕실을 갖춥니다. "+(t==="nursing"?"1실 정원 16명 이하":"1실 정원 25명 이하"),b:t==="nursing"?"별표 4 제2호 비고 3":"별표 9 제1호나목"});
+    fac.items.push({k:"dementia-safety",n:"치매 대비 안전장치",d:"계단 출입문과 외부 출입구에 잠금장치를 두되 화재 등 비상시 자동으로 열리게 합니다.",b:"별표 4 제4호사목"});
+  }
+  if(t==="group" && state.dtype){
+    fac.items.push({k:"dtype-floor",n:"1층 설치(또는 엘리베이터)",d:"치매전담형 공동생활가정은 1층에 설치합니다. 엘리베이터가 있으면 2층 이상도 가능합니다.",b:"별표 4 제2호 비고 4"});
+    fac.items.push({k:"dtype-room",n:"1인실 1실 이상과 공동거실",d:"정원 1명당 1.65㎡ 이상 공동거실을 두고, 1인실을 1실 이상 확보합니다.",b:"별표 4 제4호가목·비고 4"});
+  }
+  G.push(fac);
+
+  // 인력
+  var st = {title:"인력·자격", items:[]};
+  st.items.push({k:"director-qual",n:"시설장 자격과 상근",d:t==="day"?"사회복지사·의료인, 또는 물리(작업)치료사 1년·요양보호사 5년·간호조무사 5년 경력에 교육 이수. 1일 8시간, 월 20일 이상 근무합니다.":"사회복지사 자격증 또는 의료인. 1일 8시간, 월 20일 이상 상근해야 합니다.",b:t==="day"?"별표 9 제3호·제4호나목":"별표 4 제5호"});
+  st.items.push({k:"quals",n:"직종별 자격증·면허 사본",d:"요양보호사, 간호(조무)사, 물리(작업)치료사, 사회복지사, 영양사 자격을 서류로 확인합니다.",b:"별표 4 제5호"});
+  st.items.push({k:"contract",n:"전 종사자 근로계약",d:"모든 종사자는 시설 설치·운영자와 근로계약을 맺은 사람이어야 합니다. 건강보험 사업장가입자 명부로 확인하기도 합니다.",b:"별표 4 비고 8 / 별표 9 제4호바목"});
+  st.items.push({k:"no-dual",n:"겸직 제한 준수",d:t==="day"?"사회복지사, 간호(조무)사, 물리(작업)치료사, 요양보호사 1급은 다른 업무를 겸할 수 없습니다. 이용자 10명 미만 단독·공동주택은 예외가 있습니다.":"시설장은 해당 시설에 상근해야 하고, 의료기관의 일부를 시설로 신고한 경우에만 의료기관장이 겸직할 수 있습니다.",b:t==="day"?"별표 9 제4호라목·마목":"별표 4 비고 1"});
+  st.items.push({k:"subcontract",n:"위탁·협약 서류",d:"급식·세탁 위탁계약서, 의료기관 협약서를 갖춥니다. 위탁하면 해당 직종을 두지 않을 수 있습니다.",b:"별표 4 비고 4·6·7"});
+  if(t==="nursing") st.items.push({k:"ratio",n:"요양보호사 2.1명당 1명",d:"2025년 1월 1일 전부터 운영하던 시설은 2026년 12월 31일까지 맞춰야 합니다. 신규 시설은 처음부터 적용됩니다.",b:"별표 4 제6호·부칙 제2조"});
+  if(dem>0 || (t==="group"&&state.dtype)) st.items.push({k:"dementia-edu",n:"프로그램관리자와 치매전문교육",d:"프로그램관리자를 두고, 시설장·요양보호사·프로그램관리자는 치매전문교육을 이수합니다.",b:"별표 4 비고 9·10 / 별표 9 비고 5·6"});
+  G.push(st);
+
+  // 지정
+  var de = {title:"지정심사 준비", items:[]};
+  de.items.push({k:"disq",n:"대표자 결격사유 없음",d:"미성년자, 피성년·피한정후견인, 정신질환자, 마약류 중독자, 파산 미복권자, 금고 이상 실형 5년 미경과, 집행유예 기간 중인 사람은 지정받을 수 없습니다. 법인은 대표자가 해당하면 안 됩니다.",b:"법 제32조의2"});
+  de.items.push({k:"report",n:"시설 설치신고확인증",d:t==="day"?"재가노인복지시설 설치신고를 마치고 확인증을 받습니다.":"노인의료복지시설 설치신고를 마치고 확인증을 받습니다.",b:t==="day"?"법 제39조제2항":"법 제35조"});
+  de.items.push({k:"apply",n:"지정신청서와 현황 서류",d:"지정신청서에 일반현황·인력현황·시설현황을 붙입니다.",b:"시행규칙 제23조제1항"});
+  de.items.push({k:"plan",n:"사업계획서와 운영규정",d:"제공 서비스, 인력 운용, 비용 부담, 고충 처리 절차를 담습니다. 지자체 심사에서 충실성을 봅니다.",b:"시행규칙 제23조제1항제3호"});
+  de.items.push({k:"biz",n:"사업자등록증 또는 고유번호증",d:"",b:"시행규칙 제23조제1항제2호"});
+  de.items.push({k:"history",n:"행정처분 이력 확인",d:"대표자와 종사자의 최근 처분 이력을 봅니다. 지자체 심사에서 감점 사유가 됩니다.",b:"법 제31조제3항제2호"});
+  de.items.push({k:"local",n:"관할 지자체 심사기준 확인",d:"배점 항목과 면접 방식은 시·군·구 규칙으로 정합니다. 100점 만점에 평균 80점 이상을 요구하는 지자체가 많습니다.",b:"시행규칙 제23조제7항"});
+  de.items.push({k:"renew",n:"지정 유효기간과 갱신",d:"유효기간은 6년이고, 계속 운영하려면 끝나기 90일 전까지 갱신을 신청합니다.",b:"법 제32조의3·제32조의4"});
+  G.push(de);
+  return G;
+}
+
+function renderChecklist(m){
+  var groups = buildChecklist(m);
+  var total=0, ok=0, no=0, na=0, todo=0;
+  var html = groups.map(function(g){
+    var items = g.items.map(function(it){
+      total++;
+      var st = state.check[it.k];
+      if(!st && it.k==="area" && m.areaHave>0){
+        st = m.areaHave >= m.area ? "ok" : "no";
+      }
+      if(!st && it.na && state.laundry) st = "na";
+      if(!st) st = "todo";
+      if(st==="ok") ok++;
+      else if(st==="no") no++;
+      else if(st==="na") na++;
+      else todo++;
+      var btns = it.k==="area" && m.areaHave>0
+        ? '<span class="auto">보유 면적으로 자동 판정</span>'
+        : '<div class="chk-btns" role="group" aria-label="'+esc(it.n)+' 판정">'
+          +'<button type="button" data-val="ok" aria-pressed="'+(st==="ok")+'">충족</button>'
+          +'<button type="button" data-val="no" aria-pressed="'+(st==="no")+'">미충족</button>'
+          +'<button type="button" data-val="na" aria-pressed="'+(st==="na")+'">해당 없음</button></div>';
+      return '<div class="chk" data-key="'+it.k+'" data-state="'+st+'">'
+        +'<div class="chk-body"><strong>'+esc(it.n)+'</strong>'+(it.d?'<p>'+esc(it.d)+'</p>':'')+'<span class="basis">'+esc(it.b)+'</span></div>'
+        +btns+'</div>';
+    }).join("");
+    return '<div class="grouphead">'+esc(g.title)+'</div>'+items;
+  }).join("");
+  $("#checklist").innerHTML = html;
+
+  var judged = total - na;
+  var pct = judged>0 ? Math.round(ok/judged*100) : 0;
+  var badge = $("#pc-badge"), title=$("#pc-title"), sub=$("#pc-sub");
+  badge.textContent = pct+"%";
+  badge.className = "pc-badge" + (no>0?" bad":(todo===0&&judged>0?" ok":""));
+  if(no>0){
+    title.textContent = "보완 필요 "+no+"건";
+    sub.textContent = "미충족으로 표시한 항목부터 정리하세요. 미확인 "+todo+"건도 남아 있습니다.";
+  }else if(todo>0){
+    title.textContent = "확인 중 · 미확인 "+todo+"건";
+    sub.textContent = "판정하지 않은 항목이 남아 있습니다. 충족·미충족을 눌러 주세요.";
+  }else if(judged>0){
+    title.textContent = "입력한 범위에서 통과";
+    sub.textContent = "표시한 항목은 모두 충족입니다. 실제 심사는 관할 지자체 기준과 현장 확인으로 판정됩니다.";
+  }else{
+    title.textContent = "아직 판정하지 않았습니다";
+    sub.textContent = "항목마다 충족·미충족을 눌러 주세요. 판정하지 않은 항목은 '미확인'으로 남습니다.";
+  }
+  $("#cnt-ok").textContent = "충족 "+ok;
+  $("#cnt-no").textContent = "미충족 "+no;
+  $("#cnt-na").textContent = "해당 없음 "+na;
+  $("#cnt-todo").textContent = "미확인 "+todo;
+  state.checkStats = {total:total, ok:ok, no:no, na:na, todo:todo, pct:pct};
+}
+
+/* ---------------- 리스크 ---------------- */
+var RISKS = [
+  {k:"staff", w:3, s:"h", n:"인력배치기준 미달·겸직 위반", d:"직종별 최소 인력이 모자라거나, 겸직이 금지된 직종이 다른 업무를 맡고 있는 경우입니다.", a:"월별 근무편성표와 신고 인력을 대조하고, 부족 직종은 채용이나 위탁으로 채웁니다. 겸직은 업무분장을 다시 나눠 해소합니다.", b:"지정기준 미적합: 경고 → 업무정지 7일 → 15일 → 지정취소"},
+  {k:"fake", w:3, s:"h", n:"인력 허위신고·근무시간 부풀리기", d:"실제로 근무하지 않은 인력을 신고하거나 근무시간을 늘려 배치기준과 가산을 맞춘 경우입니다.", a:"신고한 직종과 실제 근무가 같은지 매달 확인합니다. 휴게시간을 뺀 실근무로 다시 계산해 두세요.", b:"부당청구: 1차 업무정지(부당액 비율) → 2차 지정취소"},
+  {k:"days", w:3, s:"h", n:"입소일수·외박·입원 중 청구 부풀리기", d:"퇴소 후에도 청구하거나, 외박·입원 기간을 입소한 것으로 100% 청구한 경우입니다.", a:"입·퇴소 당일 12시간 기준과 외박·입원 50% 기준을 청구 프로그램에 반영하고, 외박 일시와 사유를 기록지에 남깁니다.", b:"부당청구: 업무정지 → 2차 지정취소"},
+  {k:"copay", w:2, s:"m", n:"본인부담금 면제·할인", d:"법정 감경 외에 입소자 본인부담금을 깎아 준 경우입니다. 입소자 유인으로 이어지기 쉽습니다.", a:"할인·면제는 즉시 중단하고, 계약서와 안내문에 법정 감경만 적용한다는 점을 명시합니다.", b:"업무정지 1개월 → 3개월 → 지정취소"},
+  {k:"induce", w:3, s:"h", n:"수급자 소개·알선·유인", d:"소개비나 상품권 등으로 입소자를 데려오거나, 병원·요양병원과 연계해 소개받는 구조입니다.", a:"소개비성 지출을 없애고, 입소 경로를 기록으로 남깁니다. 협력 기관과의 계약도 다시 봅니다.", b:"업무정지 1개월 → 3개월 → 지정취소"},
+  {k:"record", w:2, s:"m", n:"급여제공기록지 미작성·거짓 작성", d:"제공한 급여를 기록하지 않거나 사실과 다르게 적은 경우입니다. 청구 근거가 무너집니다.", a:"제공 즉시 기록하는 절차로 바꾸고, 월 1회 이상 수급자에게 제공 내역을 확인받습니다.", b:"500만원 이하 과태료, 평가 감점"},
+  {k:"director", w:2, s:"m", n:"시설장 비상근", d:"시설장이 상근하지 않거나 다른 기관 일을 겸하는 경우입니다.", a:"근무일지와 출입 기록으로 상근을 증명할 수 있게 정리합니다. 겸직이 있으면 정리합니다.", b:"인력기준 위반 + 급여비용 감액"},
+  {k:"safety", w:2, s:"m", n:"안전·위생 관리 소홀", d:"낙상·욕창 예방, 감염관리, 급식 위생, 화재 대피훈련이 기록으로 남지 않은 경우입니다.", a:"점검표와 교육일지를 월별로 쌓고, 현장 상태와 기록이 맞는지 확인합니다. 종사자가 절차를 설명할 수 있어야 합니다.", b:"지도점검 지적, 사고 시 처분 가중"},
+  {k:"abuse", w:3, s:"h", n:"수급자 학대·방임·폭언", d:"폭행, 성희롱, 방임, 정서적 학대가 확인된 경우입니다. 기관장의 감독 책임도 함께 문제 됩니다.", a:"인권·학대예방 교육을 정기적으로 하고, 신고 절차와 보호 조치를 문서로 둡니다.", b:"업무정지 6개월~지정취소, 성폭력은 지정취소"},
+  {k:"obstruct", w:3, s:"h", n:"자료제출 거부·조사 방해", d:"현지조사에서 자료를 내지 않거나 거짓으로 내고, 질문·검사를 피한 경우입니다.", a:"조사 요청이 오면 담당자와 보관 위치를 정해 두고 요구 자료를 그대로 제출합니다.", b:"업무정지 6개월 → 지정취소"},
+  {k:"eval", w:1, s:"l", n:"평가 거부·방해", d:"공단의 정기·수시 평가를 정당한 사유 없이 거부하거나 방해한 경우입니다.", a:"평가 일정을 미리 잡고, 지표별 증빙을 상시 폴더로 관리합니다.", b:"경고 → 업무정지 1개월 → 3개월 → 지정취소"},
+  {k:"renew", w:1, s:"l", n:"지정 갱신 누락", d:"유효기간 6년이 지나기 전에 갱신을 신청하지 않은 경우입니다.", a:"지정일을 달력에 표시하고 90일 전 알림을 걸어 둡니다.", b:"갱신 신청 없이는 지정 효력이 끝납니다"},
+  {k:"labor", w:1, s:"l", n:"근로계약·4대보험·임금 관리", d:"표준근로계약서를 쓰지 않거나 4대보험·퇴직금·최저임금 관리가 부실한 경우입니다.", a:"표준근로계약서로 다시 작성하고, 임금대장과 보험 가입 내역을 맞춰 둡니다.", b:"평가 감점, 근로감독 지적"}
+];
+
+function renderRisk(){
+  var html = RISKS.map(function(r){
+    var on = !!state.risk[r.k];
+    return '<div class="rrow'+(on?" is-on":"")+'" data-risk="'+r.k+'">'
+      +'<input type="checkbox" id="risk-'+r.k+'" data-riskbox="'+r.k+'"'+(on?" checked":"")+'>'
+      +'<div class="rbody"><label for="risk-'+r.k+'"><strong>'+esc(r.n)+'<span class="sev '+r.s+'">'+(r.s==="h"?"높음":r.s==="m"?"중간":"낮음")+'</span></strong></label>'
+      +'<p>'+esc(r.d)+'</p><div class="act"><b>대응</b> · '+esc(r.a)+'<br><b>가능한 처분</b> · '+esc(r.b)+'</div></div></div>';
+  }).join("");
+  $("#risk-list").innerHTML = html;
+  updateRisk();
+}
+
+function updateRisk(){
+  var score = 0, picked = [];
+  RISKS.forEach(function(r){
+    if(state.risk[r.k]){ score += r.w; picked.push(r); }
+  });
+  var max = RISKS.reduce(function(s,r){return s+r.w;},0);
+  var level = score===0?"낮음":score<=4?"보통":score<=9?"높음":"매우 높음";
+  var cls = score===0?"lv-low":score<=4?"lv-mid":score<=9?"lv-high":"lv-max";
+  $("#risk-score").textContent = score;
+  $("#risk-label").textContent = level;
+  $("#risk-gauge").className = "risk-gauge " + cls;
+  $("#risk-bar").style.width = Math.min(100, Math.round(score/max*100)) + "%";
+
+  var t=$("#risk-title"), s=$("#risk-sub");
+  if(picked.length===0){
+    t.textContent = "표시한 항목이 없습니다";
+    s.textContent = "기관 운영에서 실제로 문제가 된 항목만 골라 표시하세요.";
+    $("#risk-actions").innerHTML = '<div class="emptybox">표시한 항목이 없습니다. 위에서 해당 항목을 체크하면 대응 순서가 나옵니다.</div>';
+  }else{
+    t.textContent = picked.length + "개 항목이 취약합니다";
+    var high = picked.filter(function(r){return r.s==="h";}).length;
+    s.textContent = (high>0? "위험도 높은 항목 "+high+"개를 먼저 처리하세요." : "표시한 항목을 순서대로 정리하세요.") + " 위험도 " + level + ".";
+    var sorted = picked.slice().sort(function(a,b){ return b.w-a.w; });
+    $("#risk-actions").innerHTML = '<ul class="actionlist">' + sorted.map(function(r,i){
+      return '<li><b>'+(i+1)+'. '+esc(r.n)+'</b> — '+esc(r.a)+'</li>';
+    }).join("") + '</ul>';
+  }
+}
+
+/* ---------------- 탭 ---------------- */
+function goStep(n){
+  state.step = n;
+  [1,2,3].forEach(function(i){
+    var tab = document.getElementById("tab-"+i);
+    var panel = document.getElementById("step-"+i);
+    var on = i===n;
+    tab.setAttribute("aria-selected", on?"true":"false");
+    tab.tabIndex = on?0:-1;
+    panel.hidden = !on;
+  });
+  if(n===2) renderChecklist(computeModel());
+  if(n===3) updateRisk();
+  var y = $(".tabbar").getBoundingClientRect().top + window.pageYOffset;
+  window.scrollTo({top: y - 4, behavior:"smooth"});
+}
+
+$$(".tabstep").forEach(function(b){
+  b.addEventListener("click", function(){ goStep(Number(b.dataset.step)); });
+  b.addEventListener("keydown", function(e){
+    var i = Number(b.dataset.step);
+    if(e.key==="ArrowRight"){ e.preventDefault(); var nx=i%3+1; goStep(nx); document.getElementById("tab-"+nx).focus(); }
+    if(e.key==="ArrowLeft"){ e.preventDefault(); var pv=(i+1)%3+1; goStep(pv); document.getElementById("tab-"+pv).focus(); }
+  });
+});
+
+/* ---------------- 입력 이벤트 ---------------- */
+function clampCap(){
+  var T = TYPES[state.type];
+  if(state.cap < T.min) state.cap = T.min;
+  if(state.cap > T.max) state.cap = T.max;
+  $("#cap").value = state.cap;
+  var maxDem = state.cap;
+  $("#dem").max = state.cap;
+  if(state.type==="group"){ state.dem = 0; $("#dem").value = 0; }
+  if(state.dem > maxDem){ state.dem = maxDem; }
+  if(state.dem > state.cap){ state.dem = state.cap; }
+  $("#dem").value = state.dem;
+}
+
+function syncTypeUI(){
+  var t = state.type;
+  $("#cap").min = TYPES[t].min;
+  $("#cap").max = TYPES[t].max;
+  var ch = $("#cap-hint"), dh = $("#dem-hint");
+  if(t==="nursing"){ ch.textContent = "노인요양시설은 10명 이상입니다."; dh.textContent = "없으면 0. 1실당 16명 이하로 나눠 넣으세요."; }
+  if(t==="group"){ ch.textContent = "공동생활가정은 5명 이상 9명 이하입니다."; dh.textContent = "공동생활가정은 치매전담형 여부로 비율이 달라집니다."; }
+  if(t==="day"){ ch.textContent = "주·야간보호는 정원 제한이 없습니다(5명 이상으로 계산)."; dh.textContent = "없으면 0. 1실당 25명 이하로 나눠 넣으세요."; }
+  $("#wrap-dementia-type").hidden = t!=="group";
+  $("#dem").disabled = t==="group";
+}
+
+function refresh(){
+  clampCap();
+  renderStep1();
+}
+
+$$('input[name="ftype"]').forEach(function(r){
+  r.addEventListener("change", function(){
+    state.type = r.value;
+    if(state.type==="group"){
+      state.dem = 0; state.dtype = false; $("#sw-dtype").checked = false;
+      if(state.cap<5||state.cap>9) state.cap = 9;
+    }
+    if(state.type==="nursing" && state.cap<10) state.cap = 30;
+    if(state.type==="day" && state.cap<5) state.cap = 20;
+    syncTypeUI();
+    refresh();
+  });
+});
+
+$("#cap").addEventListener("input", function(){
+  var v = parseInt(this.value,10);
+  state.cap = isNaN(v)?TYPES[state.type].min:v;
+  refresh();
+});
+$("#dem").addEventListener("input", function(){
+  var v = parseInt(this.value,10);
+  state.dem = isNaN(v)?0:Math.max(0,v);
+  refresh();
+});
+$("#area-have").addEventListener("input", function(){
+  var v = parseFloat(this.value);
+  state.areaHave = isNaN(v)?null:v;
+  refresh();
+});
+$("#sw-food").addEventListener("change", function(){ state.food=this.checked; refresh(); });
+$("#sw-laundry").addEventListener("change", function(){ state.laundry=this.checked; refresh(); });
+$("#sw-doctor").addEventListener("change", function(){ state.doctor=this.checked; refresh(); });
+$("#sw-dtype").addEventListener("change", function(){ state.dtype=this.checked; refresh(); });
+
+// 현재 인력
+$("#staff-list").addEventListener("input", function(e){
+  var inp = e.target.closest("[data-cur]");
+  if(!inp) return;
+  var key = inp.dataset.cur;
+  var v = parseInt(inp.value,10);
+  state.cur[key] = isNaN(v)?0:v;
+  var m = state.model;
+  var row = m.rows.filter(function(r){return r.k===key;})[0];
+  var gapEl = document.querySelector('[data-gap="'+key+'"]');
+  var box = inp.closest(".srow");
+  if(row && gapEl){
+    if(row.need===0){ gapEl.textContent="면제"; gapEl.className="gap"; box.classList.remove("is-short"); }
+    else if(row.need-v>0){ gapEl.textContent="부족 "+(row.need-v)+"명"; gapEl.className="gap bad"; box.classList.add("is-short"); }
+    else{ gapEl.textContent="충족"; gapEl.className="gap good"; box.classList.remove("is-short"); }
+  }
+  var gap = 0;
+  m.rows.forEach(function(r){
+    var c = state.cur[r.k];
+    if(typeof c==="number" && c>0 && r.need>0) gap += Math.max(0, r.need-c);
+  });
+  var kp = $("#kpi-gap"), ks = $("#kpi-gap-sub"), kbox = $("#kpi-gap-box");
+  if(gap>0){ kp.textContent=gap+"명"; ks.textContent="법정 필요 인력보다 부족합니다."; kbox.classList.add("is-bad"); kbox.classList.remove("is-good"); }
+  else{ kp.textContent="0명"; ks.textContent="적어 주신 인력으로 기준을 채웁니다."; kbox.classList.add("is-good"); kbox.classList.remove("is-bad"); }
+});
+
+// 체크리스트
+$("#checklist").addEventListener("click", function(e){
+  var btn = e.target.closest("button[data-val]");
+  if(!btn) return;
+  var row = btn.closest(".chk");
+  var key = row.dataset.key;
+  var val = btn.dataset.val;
+  if(state.check[key]===val){ delete state.check[key]; } else { state.check[key]=val; }
+  renderChecklist(state.model);
+});
+
+// 리스크
+$("#risk-list").addEventListener("change", function(e){
+  var box = e.target.closest("[data-riskbox]");
+  if(!box) return;
+  var key = box.dataset.riskbox;
+  state.risk[key] = box.checked;
+  var row = box.closest(".rrow");
+  row.classList.toggle("is-on", box.checked);
+  updateRisk();
+});
+
+/* ---------------- 복사 ---------------- */
+function buildSummary(){
+  var m = state.model;
+  var T = TYPES[m.type];
+  var lines = [];
+  lines.push("[장기요양기관 인허가·인력배치 자가진단]");
+  lines.push("기관 유형: "+T.name+" / 정원 "+m.cap+"명"+(m.dem>0?" (치매전담실 "+m.dem+"명)":""));
+  lines.push("법정 최소 연면적: "+m1(m.area)+"㎡" + (m.areaHave>0 ? " / 보유 "+m1(m.areaHave)+"㎡ ("+(m.areaHave>=m.area?"충족":"부족")+")" : ""));
+  lines.push("침실·생활실 면적: "+m1(m.bed)+"㎡" + (m.rooms>0?" / 4인실 기준 "+m.rooms+"실":""));
+  lines.push("");
+  lines.push("직종별 필요 인력");
+  m.rows.forEach(function(r){
+    var c = state.cur[r.k];
+    lines.push("- "+r.n+": "+r.need+"명"+(typeof c==="number"?" (현재 "+c+"명"+(r.need>0?(r.need-c>0?" / "+Math.abs(r.need-c)+"명 부족":" / 충족"):"")+")":""));
+  });
+  lines.push("합계: "+m.total+"명");
+  var cs = state.checkStats;
+  if(cs) lines.push("\n체크리스트: 충족 "+cs.ok+" / 미충족 "+cs.no+" / 해당 없음 "+cs.na+" / 미확인 "+cs.todo+" (준비율 "+cs.pct+"%)");
+  var score=0, picked=[];
+  RISKS.forEach(function(r){ if(state.risk[r.k]){ score+=r.w; picked.push(r.n); } });
+  lines.push("지도점검 리스크: "+(picked.length? score+"점 · "+picked.join(", ") : "표시 없음"));
+  lines.push("\n기준일 2026. 12. 7. · 임채호 행정사 사무소");
+  lines.push("본 자가진단은 법령 기준 참고용이며, 실제 지정심사·행정처분 판단은 관할 지자체 및 공단 기준에 따라 달라질 수 있습니다.");
+  return lines.join("\n");
+}
+
+function toast(msg){
+  var t = $("#toast");
+  t.textContent = msg;
+  t.classList.add("is-on");
+  clearTimeout(t._tm);
+  t._tm = setTimeout(function(){ t.classList.remove("is-on"); }, 2200);
+}
+
+$("#btn-copy").addEventListener("click", function(){
+  var text = buildSummary();
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(text).then(function(){ toast("진단 결과를 복사했습니다."); }, function(){ fallbackCopy(text); });
+  }else{
+    fallbackCopy(text);
+  }
+});
+function fallbackCopy(text){
+  var ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position="fixed"; ta.style.top="-9999px";
+  document.body.appendChild(ta);
+  ta.select();
+  try{ document.execCommand("copy"); toast("진단 결과를 복사했습니다."); }
+  catch(err){ toast("복사가 차단되었습니다. 화면에서 직접 선택해 주세요."); }
+  document.body.removeChild(ta);
+}
+$("#btn-next").addEventListener("click", function(){ goStep(2); });
+
+/* ---------------- D-day ---------------- */
+(function(){
+  var target = new Date(2026, 11, 31);
+  var today = new Date();
+  today.setHours(0,0,0,0);
+  var days = Math.round((target - today) / 86400000);
+  var el = $("#dday");
+  if(days>0) el.textContent = "D-"+days;
+  else if(days===0) el.textContent = "D-DAY";
+  else el.textContent = "유예 종료";
+})();
+
+/* ---------------- 스크롤 모션 ---------------- */
+(function(){
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var items = $$(".reveal");
+  if(reduce || !("IntersectionObserver" in window)){
+    items.forEach(function(el){ el.classList.add("is-in"); });
+  }else{
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add("is-in"); io.unobserve(en.target); }
+      });
+    }, {rootMargin:"0px 0px -8% 0px", threshold:0.15});
+    items.forEach(function(el){ io.observe(el); });
+  }
+  var top = $("#to-top");
+  function onScroll(){
+    if(window.pageYOffset>600) top.classList.add("is-on");
+    else top.classList.remove("is-on");
+  }
+  window.addEventListener("scroll", onScroll, {passive:true});
+  onScroll();
+  top.addEventListener("click", function(){ window.scrollTo({top:0,behavior:reduce?"auto":"smooth"}); });
+})();
+
+/* ---------------- 초기화 ---------------- */
+syncTypeUI();
+renderRisk();
+refresh();
+})();
+</script>
+</body>
+</html>
