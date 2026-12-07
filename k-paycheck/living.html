@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Living in Korea: how to register your address, open a phone and a bank account, and the pay rules that matter. English · 한국어 · Tiếng Việt · 中文. No sign-up, works offline.">
+<meta name="color-scheme" content="light">
+<title>K-Paycheck · First months in Korea</title>
+<style>
+:root{
+  --bg:#f5f4ef; --card:#ffffff; --ink:#151a1e; --muted:#6a7480; --line:#e5e3da;
+  --accent:#0f6b5a; --accent-2:#0c5a4c; --accent-soft:#e7f3ef; --accent-line:#bcdcd3;
+  --gold:#b98338; --warn:#9a5a12; --warn-bg:#fdf3e3;
+  --dark:#0f2f2a; --dark-2:#0a2420; --lime:#9fe8cf;
+  --r:18px; --shadow:0 1px 2px rgba(20,26,30,.04), 0 8px 24px rgba(20,26,30,.05);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",Roboto,"Helvetica Neue","Noto Sans KR","PingFang SC","Microsoft YaHei","Liberation Sans",Arial,sans-serif;
+  font-size:16px; line-height:1.55; -webkit-font-smoothing:antialiased;
+  font-variant-numeric:tabular-nums;
+}
+h1,h2,h3,p{margin:0}
+/* Korean: break at word boundaries, not inside a word */
+html[lang="ko"] body{word-break:keep-all;overflow-wrap:anywhere}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+button:focus{outline:none}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.num, b, strong{font-variant-numeric:tabular-nums}
+.wrap{max-width:1160px;margin:0 auto;padding:0 18px 60px}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:30;background:rgba(245,244,239,.9);
+  backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid var(--line);
+}
+.topbar-in{max-width:1160px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:-.02em;font-size:17px}
+.brand .mark{
+  width:30px;height:30px;border-radius:9px;display:grid;place-items:center;
+  background:linear-gradient(150deg,#127a66,#0b4c40);color:#eafff7;font-size:15px;font-weight:800;
+}
+.brand small{font-weight:600;color:var(--muted);font-size:12px;letter-spacing:0}
+.langs{margin-left:auto;display:flex;gap:3px;background:#eceae2;padding:3px;border-radius:12px}
+.langs button{
+  border:0;background:transparent;border-radius:9px;padding:6px 11px;font-size:13.5px;
+  font-weight:600;color:#4b5560;white-space:nowrap;
+}
+.langs button[aria-pressed="true"]{background:#fff;color:var(--accent-2);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+
+/* page tabs */
+.pagenav{display:flex;gap:4px;background:#eceae2;padding:3px;border-radius:12px}
+.pnav{
+  display:inline-flex;align-items:center;gap:6px;border-radius:9px;padding:6px 11px;
+  font-size:13px;font-weight:650;color:#4b5560;text-decoration:none;white-space:nowrap;
+}
+.pnav:hover{color:var(--accent-2)}
+.pnav.is-on{background:#fff;color:var(--accent-2);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+
+/* section jump (scrollspy) */
+.jumpnav{flex-basis:100%;display:flex;gap:6px;flex-wrap:wrap;margin-top:1px}
+.jumpnav a{
+  font-size:12.5px;font-weight:650;text-decoration:none;color:#5b656f;
+  border:1px solid transparent;border-radius:999px;padding:4px 11px;transition:background .18s,color .18s,border-color .18s;
+}
+.jumpnav a:hover{background:#fff;border-color:var(--line);color:var(--accent-2)}
+.jumpnav a.is-active{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent-2)}
+
+/* ---------- hero ---------- */
+.hero{padding:32px 2px 10px;max-width:820px}
+.eyebrow{font-size:11.5px;font-weight:800;letter-spacing:.14em;color:var(--accent);text-transform:uppercase;margin-bottom:10px}
+.hero h1{font-size:clamp(27px,4.4vw,42px);line-height:1.16;letter-spacing:-.03em;font-weight:800}
+.lead{color:#4d5763;margin-top:12px;font-size:16px;max-width:660px}
+.chips-hero{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.chips-hero span{
+  font-size:12.5px;font-weight:650;color:#3c4a48;background:#fff;border:1px solid var(--line);
+  padding:5px 11px;border-radius:999px;display:inline-flex;align-items:center;gap:6px;
+}
+.chips-hero span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
+
+/* ---------- blocks ---------- */
+.block{margin-top:38px;scroll-margin-top:108px}
+.block-head{display:flex;gap:14px;align-items:flex-start;margin-bottom:16px;max-width:760px}
+.bnum{
+  flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
+  background:var(--dark);color:var(--lime);font-size:16px;font-weight:800;letter-spacing:-.02em;
+}
+.kicker{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--accent);text-transform:uppercase;margin-bottom:4px}
+.block h2{font-size:clamp(21px,3vw,26px);letter-spacing:-.02em;font-weight:800}
+.bsub{color:#4d5763;font-size:14.5px;margin-top:5px}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.span2{grid-column:1/-1}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:20px;min-width:0}
+.card h3{font-size:16px;font-weight:750;letter-spacing:-.01em;margin-bottom:9px}
+.card p.body{font-size:14px;color:#4d5763}
+.card p.body + p.body{margin-top:9px}
+
+.facts{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.facts li{display:flex;gap:9px;font-size:13.5px;color:#3c4750;line-height:1.5}
+.facts li::before{content:"";flex:none;width:6px;height:6px;border-radius:2px;background:var(--accent-line);margin-top:7px}
+
+.mini-title{
+  font-size:13px;font-weight:800;letter-spacing:.01em;color:#2b363f;
+  margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);
+}
+.check{list-style:none;padding:0;margin:11px 0 0;display:grid;gap:10px}
+.check li{display:flex;gap:10px;font-size:13.5px;line-height:1.5;color:#3c4750}
+.check li .n{
+  flex:none;width:21px;height:21px;border-radius:7px;background:var(--accent-soft);
+  color:var(--accent-2);font-size:11.5px;font-weight:800;display:grid;place-items:center;margin-top:1px;
+}
+
+.note{
+  background:var(--warn-bg);border:1px solid #f0dcb8;border-radius:11px;
+  padding:10px 12px;font-size:12.5px;color:#7a4a0f;margin-top:14px;line-height:1.55;
+}
+.note.green{background:var(--accent-soft);border-color:var(--accent-line);color:#1d4f45}
+
+/* marker highlight */
+.kline{font-size:15px;font-weight:750;color:#173a34;letter-spacing:-.01em;margin-top:12px;line-height:1.75}
+.hl{
+  background-image:linear-gradient(transparent 60%,rgba(159,232,207,.9) 60%);
+  background-repeat:no-repeat;background-size:0 100%;
+  transition:background-size .6s cubic-bezier(.2,.7,.2,1);
+}
+.hl.on{background-size:100% 100%}
+
+/* compare */
+.cmp{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:14px}
+.cmp > div{padding:13px 14px;min-width:0}
+.cmp > div + div{border-left:1px solid var(--line)}
+.cmp h4{margin:0;font-size:12.5px;font-weight:800;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.cmp .tag{font-size:10.5px;font-weight:800;letter-spacing:.03em;padding:2px 8px;border-radius:999px;background:#efeee8;color:#5b636b}
+.cmp .tag.ok{background:var(--accent-soft);color:var(--accent-2)}
+.cmp .facts{margin-top:10px;gap:7px}
+.cmp .facts li{font-size:12.5px}
+
+/* call cards */
+.calls{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:14px}
+.call{
+  display:block;text-decoration:none;border:1.5px solid var(--line);border-radius:16px;
+  padding:15px 16px;background:#fbfaf6;transition:border-color .15s,background .15s,transform .15s;
+}
+.call:hover{border-color:var(--accent);background:#fff;transform:translateY(-1px)}
+.call .num{display:block;font-size:27px;font-weight:800;letter-spacing:-.03em;color:var(--accent-2);line-height:1.1}
+.call .nm{display:block;font-size:13px;font-weight:700;margin-top:7px}
+.call .ds{display:block;font-size:12px;color:var(--muted);margin-top:3px;line-height:1.45}
+
+/* partner slot */
+.card.partner{
+  border:1.5px dashed var(--accent-line);background:#f7faf8;box-shadow:none;
+  display:flex;gap:14px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;
+}
+.partner .ttl{font-size:14.5px;font-weight:750;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.badge-soon{
+  font-size:11px;font-weight:800;color:#8a6a1f;background:#fdf3e3;border:1px solid #f0dcb8;
+  border-radius:999px;padding:2px 9px;white-space:nowrap;
+}
+.partner .body{margin-top:6px}
+.partner .hint{font-size:12px;color:var(--muted);margin-top:6px}
+.partner-link{color:var(--accent-2);text-decoration:none;border-bottom:1px solid var(--accent-line)}
+.partner-link:hover{border-bottom-color:var(--accent)}
+.slot-ghost{
+  flex:none;width:66px;height:66px;border-radius:16px;border:1.5px dashed var(--accent-line);
+  display:grid;place-items:center;color:var(--accent);font-size:20px;font-weight:700;background:#fff;align-self:center;
+}
+
+/* cta */
+.cta{
+  background:linear-gradient(165deg,#124039 0%,#0d302b 55%,#0a2723 100%);
+  color:#eaf6f2;border-radius:var(--r);padding:24px;display:flex;gap:18px;align-items:center;
+  justify-content:space-between;flex-wrap:wrap;box-shadow:var(--shadow);position:relative;overflow:hidden;
+}
+.cta::after{
+  content:"₩";position:absolute;right:-6px;bottom:-42px;font-size:150px;font-weight:800;
+  color:rgba(255,255,255,.045);line-height:1;pointer-events:none;
+}
+.cta > div{position:relative;z-index:1;min-width:220px;flex:1}
+.cta h3{font-size:19px;letter-spacing:-.02em;color:#fff;font-weight:800}
+.cta p{font-size:13.5px;color:#b6d9cd;margin-top:6px;max-width:600px}
+.btn{
+  border:1.5px solid var(--line);background:#fff;border-radius:11px;padding:10px 15px;
+  font-weight:700;font-size:13.5px;display:inline-flex;align-items:center;gap:7px;justify-content:center;
+  text-decoration:none;
+}
+.btn.primary{background:var(--lime);border-color:var(--lime);color:#08352b;font-size:14px;padding:12px 18px;position:relative;z-index:1;flex:none}
+.btn.primary:hover{filter:brightness(1.05)}
+
+/* ---------- footer ---------- */
+footer{margin-top:34px;padding-top:20px;border-top:1px solid var(--line)}
+.footnav{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.fn-label{font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.fbtn{
+  display:inline-flex;align-items:center;gap:7px;text-decoration:none;background:#fff;border:1px solid var(--line);
+  border-radius:11px;padding:8px 13px;font-size:13px;font-weight:700;color:#3d4844;
+}
+.fbtn:hover{border-color:var(--accent-line);background:var(--accent-soft);color:var(--accent-2)}
+.fbtn.is-on{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent-2)}
+.fbtn .arw{color:var(--accent);font-weight:800}
+.disclaimer{font-size:12.5px;color:#5b6570;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;line-height:1.65}
+.disclaimer strong{color:#2b363f}
+.disclaimer .priv{margin-top:8px;color:var(--muted);font-size:12px}
+.sources{margin-top:11px;padding-top:9px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted)}
+.sources b{display:block;color:#4d5763;font-size:11.5px;margin-bottom:3px;letter-spacing:.02em}
+
+/* ---------- print ---------- */
+@media print{
+  @page{size:A4;margin:14mm}
+  html,body{background:#fff!important}
+  .topbar,.footnav,.jumpnav,.note a{display:none!important}
+  html{scroll-behavior:auto}
+  .wrap{max-width:none;padding:0}
+  .hero{padding:0 0 8px}
+  .hero h1{font-size:22pt}
+  .block{margin-top:14px;break-inside:avoid}
+  .grid2{display:block}
+  .card{box-shadow:none;border:1px solid #c9c9c9;margin-bottom:9px;padding:13px;break-inside:avoid}
+  .card.partner{border-style:dashed}
+  .cmp{border-color:#c9c9c9}
+  .cta{background:#fff!important;color:#111!important;border:1.5px solid #111;box-shadow:none}
+  .cta::after{display:none}
+  .cta *{color:#111!important}
+  .hl{background-size:100% 100%}
+  a{color:inherit;text-decoration:none}
+}
+
+/* ---------- responsive ---------- */
+@media (max-width:980px){
+  .grid2{grid-template-columns:1fr}
+  .span2{grid-column:auto}
+  .pagenav{order:3;flex-basis:100%;margin-top:2px}
+  .pnav{flex:1;justify-content:center;font-size:12.5px;padding:7px 8px}
+  .langs{order:2}
+  .jumpnav{display:none}
+  .block{margin-top:30px;scroll-margin-top:84px}
+  .calls{grid-template-columns:1fr}
+  .hero{padding-top:24px}
+  .cta{padding:20px}
+  .btn.primary{width:100%}
+}
+@media (max-width:520px){
+  .wrap{padding:0 13px 48px}
+  .topbar-in{padding:9px 13px;gap:8px}
+  .brand{font-size:15.5px}
+  .brand small{display:none}
+  .langs button{padding:6px 8px;font-size:12.5px}
+  .hero h1{font-size:28px}
+  .lead{font-size:14.5px}
+  .card{padding:16px;border-radius:16px}
+  .block-head{gap:11px}
+  .bnum{width:33px;height:33px;border-radius:10px;font-size:14px}
+  .cmp{grid-template-columns:1fr}
+  .cmp > div + div{border-left:0;border-top:1px solid var(--line)}
+  .call .num{font-size:24px}
+  .fbtn{flex:1;justify-content:center}
+  .fn-label{flex-basis:100%;margin:0 0 2px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand"><span class="mark">🏠</span>K-Paycheck <small data-i18n="brand.sub">Living guide</small></div>
+    <nav class="pagenav" aria-label="Pages">
+      <a class="pnav" href="index.html"><span aria-hidden="true">₩</span><span data-i18n="nav.calc">Calculator</span></a>
+      <a class="pnav is-on" href="living.html" aria-current="page"><span aria-hidden="true">🏠</span><span data-i18n="nav.living">Living guide</span></a>
+    </nav>
+    <nav class="langs" id="langNav" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="ko" aria-pressed="false">한국어</button>
+      <button type="button" data-lang="vi" aria-pressed="false">Tiếng Việt</button>
+      <button type="button" data-lang="zh" aria-pressed="false">中文</button>
+    </nav>
+    <nav class="jumpnav" id="jumpNav" aria-label="Sections">
+      <a href="#home" data-i18n="nav.jump1">Room &amp; address</a>
+      <a href="#phone" data-i18n="nav.jump2">Phone &amp; bank</a>
+      <a href="#pay" data-i18n="nav.jump3">Pay rights</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow" data-i18n="hero.eyebrow">Korea · living guide</p>
+    <h1 data-i18n="hero.title">A room, a phone, a payslip that adds up</h1>
+    <p class="lead" data-i18n="hero.lede">Only the parts that actually block you in your first weeks here. Address registration, phone and bank, pay rights. Three blocks, no sign-up.</p>
+    <div class="chips-hero">
+      <span data-i18n="hero.chip1">No sign-up</span>
+      <span data-i18n="hero.chip2">Works offline</span>
+      <span data-i18n="hero.chip3">Nothing sent to a server</span>
+    </div>
+  </section>
+
+  <!-- =================== 1. room & address =================== -->
+  <section class="block" id="home" aria-labelledby="homeTitle">
+    <div class="block-head">
+      <span class="bnum" aria-hidden="true">1</span>
+      <div>
+        <p class="kicker" data-i18n="b1.kicker">01 · Room &amp; address</p>
+        <h2 id="homeTitle" data-i18n="b1.title">Room &amp; address</h2>
+        <p class="bsub" data-i18n="b1.sub">Check these before you sign. The first question is whether the address can be registered at all.</p>
+      </div>
+    </div>
+
+    <div class="grid2">
+
+      <section class="card">
+        <h3 data-i18n="house.arc.title">Can this address be registered?</h3>
+        <p class="body" data-i18n="house.arc.p">Once you are registered as a foreign resident, you must report a new address within 15 days of moving in. Sign for a place that cannot be reported and the deadline passes you by. The penalty is a fine of up to 1,000,000 won, not a reminder.</p>
+        <p class="kline"><span class="hl"><span data-i18n="house.arc.kline">15 days from moving in. Miss it and it is a fine.</span></span></p>
+        <ul class="facts">
+          <li><span data-i18n="house.arc.f1">Alien registration: within 90 days of arrival, if you stay longer than 90 days</span></li>
+          <li><span data-i18n="house.arc.f2">Change of address: within 15 days of moving in (Immigration Act, Article 36)</span></li>
+          <li><span data-i18n="house.arc.f3">Where: the community service centre or district office for the new address, or the local immigration office</span></li>
+          <li><span data-i18n="house.arc.f4">Proof of address: lease contract, accommodation confirmation, dormitory certificate, goshiwon payment receipt</span></li>
+        </ul>
+        <p class="mini-title" data-i18n="house.arc.checkTitle">Three questions before you sign</p>
+        <ol class="check">
+          <li><span class="n" aria-hidden="true">1</span><span data-i18n="house.arc.c1">Does the contract show the full street address? A contract with only the building name is weak proof.</span></li>
+          <li><span class="n" aria-hidden="true">2</span><span data-i18n="house.arc.c2">Will the landlord sign an accommodation confirmation? Get a text message, not a promise.</span></li>
+          <li><span class="n" aria-hidden="true">3</span><span data-i18n="house.arc.c3">Is the building registered for residential use? Places registered as lodging, and short-stay booking platforms, can refuse the confirmation.</span></li>
+        </ol>
+        <p class="note" data-i18n="house.arc.tip">A goshiwon payment receipt also counts as proof of address. Check before you pay that your name and the address print correctly. For a specific address, call 1345.</p>
+      </section>
+
+      <section class="card">
+        <h3 data-i18n="house.fee.title">Maintenance fees and deposits: terms over numbers</h3>
+        <p class="body" data-i18n="house.fee.p">A cheap rent can leak money through maintenance fees. The contract has to say what is included, and whether the fee is flat or metered.</p>
+        <ul class="facts">
+          <li><span data-i18n="house.fee.l1">Maintenance: which of water, electricity, gas, internet and cleaning are included, and what happens above the cap</span></li>
+          <li><span data-i18n="house.fee.l2">Deposit: when it comes back and what can be deducted (cleaning, restoration). If it is not written down, the story changes later</span></li>
+          <li><span data-i18n="house.fee.l3">Payment: refuse any request to send cash before a contract. A bank transfer leaves a record</span></li>
+        </ul>
+        <p class="mini-title" data-i18n="house.scam.title">Rental fraud: block it in this order</p>
+        <p class="kline"><span class="hl"><span data-i18n="house.scam.kline">Do the fixed date and the address report on the day you sign.</span></span></p>
+        <ul class="facts">
+          <li><span data-i18n="house.scam.i1">Pull the property register and the building register. Both are free before you sign.</span></li>
+          <li><span data-i18n="house.scam.i2">Check that the owner on the register matches the landlord on the contract. Look for existing mortgages too.</span></li>
+          <li><span data-i18n="house.scam.i3">For a large deposit, check whether the home qualifies for a deposit guarantee. A home that cannot be insured carries that much more risk.</span></li>
+          <li><span data-i18n="house.scam.i4">Report the address and get a fixed date right after signing. Delay and you drop down the queue when the deposit is returned.</span></li>
+          <li><span data-i18n="house.scam.i5">Never send money after seeing photos only. See the room, and see the landlord or the ID.</span></li>
+          <li><span data-i18n="house.scam.i6">If the bank account name differs from the landlord on the contract, stop there.</span></li>
+        </ul>
+      </section>
+
+      <section class="card partner span2" id="partnerSlot">
+        <div>
+          <p class="ttl"><span data-i18n="partner.title">Incheon rooms · property partner slot</span><span class="badge-soon" data-i18n="partner.badge">Coming soon</span></p>
+          <p class="body" data-i18n="partner.p">This slot opens when a partner is confirmed. Nothing is collected here yet.</p>
+          <p class="hint" data-i18n="partner.note">Details will appear in this block once it starts.</p>
+        </div>
+        <span class="slot-ghost" aria-hidden="true">＋</span>
+      </section>
+
+    </div>
+  </section>
+
+  <!-- =================== 2. phone, bank, emergency =================== -->
+  <section class="block" id="phone" aria-labelledby="phoneTitle">
+    <div class="block-head">
+      <span class="bnum" aria-hidden="true">2</span>
+      <div>
+        <p class="kicker" data-i18n="b2.kicker">02 · Phone, bank, emergency</p>
+        <h2 id="phoneTitle" data-i18n="b2.title">Phone, bank, emergency numbers</h2>
+        <p class="bsub" data-i18n="b2.sub">You need to be reachable and paid. Opening a phone and a bank account has an order to it.</p>
+      </div>
+    </div>
+
+    <div class="grid2">
+
+      <section class="card">
+        <h3 data-i18n="sim.title">A phone: passport, or ARC</h3>
+        <p class="body" data-i18n="sim.p">What you can do depends on which ID you hold. You can still get a number before the card arrives.</p>
+        <div class="cmp">
+          <div>
+            <h4><span class="tag" data-i18n="sim.passport.h">Passport only</span></h4>
+            <ul class="facts">
+              <li><span data-i18n="sim.passport.l1">Prepaid plans only, in store.</span></li>
+              <li><span data-i18n="sim.passport.l2">Valid 90 days from activation, then it is cut off.</span></li>
+              <li><span data-i18n="sim.passport.l3">It cannot be used for bank or app identity checks.</span></li>
+              <li><span data-i18n="sim.passport.l4">Switch the name on the number to your ARC within 90 days and keep the number.</span></li>
+            </ul>
+          </div>
+          <div>
+            <h4><span class="tag ok" data-i18n="sim.arc.h">With an ARC</span></h4>
+            <ul class="facts">
+              <li><span data-i18n="sim.arc.l1">Prepaid and postpaid both possible.</span></li>
+              <li><span data-i18n="sim.arc.l2">With a Korean account in your name and a bank authentication certificate, you can activate online.</span></li>
+              <li><span data-i18n="sim.arc.l3">Without them, go to a store. Many require a booking.</span></li>
+              <li><span data-i18n="sim.arc.l4">Postpaid can be refused if your stay ends within 60 days.</span></li>
+            </ul>
+          </div>
+        </div>
+        <ul class="facts">
+          <li><span data-i18n="sim.c1">Only one new line across all carriers in any 180 days. Prepaid and postpaid count together.</span></li>
+          <li><span data-i18n="sim.c2">Using a line registered to someone else breaks the Telecommunications Business Act. The name must be yours.</span></li>
+          <li><span data-i18n="sim.c3">Based on carrier guidance at the end of 2026. Plans and stores differ.</span></li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h3 data-i18n="bank.title">A bank account and sending money home</h3>
+        <p class="body" data-i18n="bank.p">To be paid and to send money, you need an account in your own name. A passport alone closes most doors.</p>
+        <ul class="facts">
+          <li><span data-i18n="bank.l1">Opening: an ARC (or permanent resident card, or overseas Korean ID) plus a phone in your name. With only a passport you cannot open online; go to a branch.</span></li>
+          <li><span data-i18n="bank.l2">Name: the English spelling and spacing must match across your ID, carrier and bank. Fix it at the carrier or bank first.</span></li>
+          <li><span data-i18n="bank.l3">Stay period: once it expires, opening accounts and issuing cards stops. After an extension, register the new dates with your bank and carrier.</span></li>
+          <li><span data-i18n="bank.l4">Remittance: you need the recipient's English name, account number and SWIFT code. Fees and rates differ by bank, so compare before sending.</span></li>
+          <li><span data-i18n="bank.l5">Your pay goes to your own account. Refuse a company offer to open one for you or to pay into someone else's account.</span></li>
+        </ul>
+      </section>
+
+      <section class="card span2">
+        <h3 data-i18n="call.title">Numbers to call when it matters</h3>
+        <div class="calls">
+          <a class="call" href="tel:1345">
+            <span class="num">1345</span>
+            <span class="nm" data-i18n="call.1345.name">Immigration contact centre</span>
+            <span class="ds" data-i18n="call.1345.desc">Alien registration, address reports, stay period</span>
+          </a>
+          <a class="call" href="tel:1350">
+            <span class="num">1350</span>
+            <span class="nm" data-i18n="call.1350.name">Labour ministry helpline</span>
+            <span class="ds" data-i18n="call.1350.desc">Unpaid wages, contracts, holiday pay, severance</span>
+          </a>
+          <a class="call" href="tel:119">
+            <span class="num">119</span>
+            <span class="nm" data-i18n="call.119.name">Fire and ambulance</span>
+            <span class="ds" data-i18n="call.119.desc">Fire, medical emergency, 24 hours</span>
+          </a>
+        </div>
+        <p class="note green" data-i18n="call.note">All three are free. 1345 and 1350 advise in foreign languages.</p>
+        <p class="hint no-print" data-i18n="call.hint" style="font-size:12px;color:var(--muted);margin-top:8px">Tap a number to call.</p>
+      </section>
+
+    </div>
+  </section>
+
+  <!-- =================== 3. pay rights =================== -->
+  <section class="block" id="pay" aria-labelledby="payTitle">
+    <div class="block-head">
+      <span class="bnum" aria-hidden="true">3</span>
+      <div>
+        <p class="kicker" data-i18n="b3.kicker">03 · Pay rights</p>
+        <h2 id="payTitle" data-i18n="b3.title">Pay rights, short version</h2>
+        <p class="bsub" data-i18n="b3.sub">Minimum wage, weekly holiday pay, severance. With these three, most of a payslip makes sense.</p>
+      </div>
+    </div>
+
+    <div class="grid2">
+
+      <section class="card">
+        <h3 data-i18n="rights.min.title">Minimum wage</h3>
+        <p class="body" data-i18n="rights.min.p">10,320 won an hour in 2026. At 8 hours a day, 5 days a week, that is 209 hours a month and 2,156,880 won as the floor. For 2027 it is gazetted at 10,700 won.</p>
+        <p class="note" data-i18n="rights.min.n">A trainee rate can cut pay for up to 3 months, and only to 90%. Below that is a breach of the Minimum Wage Act.</p>
+      </section>
+
+      <section class="card">
+        <h3 data-i18n="rights.hol.title">Weekly holiday pay</h3>
+        <p class="body" data-i18n="rights.hol.p">Work 15 hours or more a week on average over 4 weeks and attend every agreed workday, and you earn one paid day off a week. For a 40-hour week that is 8 hours of pay.</p>
+        <p class="note" data-i18n="rights.hol.n">Even when the contract sets only an hourly rate, holiday pay is calculated separately. Many workplaces fold it into the monthly figure and never pay it.</p>
+      </section>
+
+      <section class="card">
+        <h3 data-i18n="rights.sev.title">Severance</h3>
+        <p class="body" data-i18n="rights.sev.p">After a year of continuous work at 15 hours or more a week on average, severance accrues: 30 days of average wage per year.</p>
+        <p class="kline"><span class="hl"><span data-i18n="rights.sev.kline">It is due within 14 days of your last day.</span></span></p>
+      </section>
+
+      <section class="card">
+        <h3 data-i18n="rights.ct.title">Contract and payday</h3>
+        <p class="body" data-i18n="rights.ct.p">Wages are paid at least once a month, on the agreed date. The contract has to state pay, hours and holidays, and you keep a copy.</p>
+        <p class="note" data-i18n="rights.ct.n">A 3.3% freelancer contract does not settle it. If the company set your hours and directed the work, you can count as an employee. How you actually worked matters more than the label.</p>
+      </section>
+
+      <div class="cta span2">
+        <div>
+          <h3 data-i18n="cta.title">Want the take-home number?</h3>
+          <p data-i18n="cta.p">Enter an hourly or monthly wage and it deducts the four insurances and tax, then converts to your currency. Same approach as this page: no server, it runs in your browser.</p>
+        </div>
+        <a class="btn primary" href="index.html"><span data-i18n="cta.btn">Open the pay and FX calculator</span><span aria-hidden="true">→</span></a>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <nav class="footnav no-print" aria-label="Pages">
+      <span class="fn-label" data-i18n="foot.navLabel">Other pages</span>
+      <a class="fbtn" href="index.html"><span aria-hidden="true">₩</span><span data-i18n="nav.calc">Calculator</span><span class="arw" aria-hidden="true">→</span></a>
+      <a class="fbtn is-on" href="living.html" aria-current="page"><span aria-hidden="true">🏠</span><span data-i18n="nav.living">Living guide</span></a>
+    </nav>
+    <div class="disclaimer">
+      <strong data-i18n="foot.disclaimerTitle">For reference only.</strong>
+      <span data-i18n="foot.disclaimer">This is not legal, labour or administrative advice. Conditions and personal situations change the outcome, so check with 1345 or 1350, or the office in charge, before you decide.</span>
+      <p class="priv" data-i18n="foot.privacy">Nothing on this page is sent to a server. Only the language you chose is kept in this browser.</p>
+      <p class="sources">
+        <b data-i18n="foot.sourcesTitle">Sources checked 2026-12-07</b>
+        <span data-i18n="foot.s1">Immigration Act, Article 36; Enforcement Rule, Form 34</span> ·
+        <span data-i18n="foot.s2">Labour Standards Act, Articles 55 and 43</span> ·
+        <span data-i18n="foot.s3">Guarantee of Workers Retirement Benefits Act, Articles 4, 8 and 9</span> ·
+        <span data-i18n="foot.s4">Minimum Wage Notice for 2026 and 2027</span> ·
+        <span data-i18n="foot.s5">Carrier and bank guidance for foreign residents, late 2026</span>
+      </p>
+    </div>
+  </footer>
+</main>
+
+<script>
+(function(){
+'use strict';
+
+/* ============================================================= i18n */
+var I18N = {
+  en: {
+    "page.title":"K-Paycheck · First months in Korea",
+    "brand.sub":"Living guide",
+    "nav.calc":"Calculator",
+    "nav.living":"Living guide",
+    "nav.jump1":"Room & address",
+    "nav.jump2":"Phone & bank",
+    "nav.jump3":"Pay rights",
+
+    "hero.eyebrow":"Korea · living guide",
+    "hero.title":"A room, a phone, a payslip that adds up",
+    "hero.lede":"Only the parts that actually block you in your first weeks here. Address registration, phone and bank, pay rights. Three blocks, no sign-up.",
+    "hero.chip1":"No sign-up",
+    "hero.chip2":"Works offline",
+    "hero.chip3":"Nothing sent to a server",
+
+    "b1.kicker":"01 · Room & address",
+    "b1.title":"Room & address",
+    "b1.sub":"Check these before you sign. The first question is whether the address can be registered at all.",
+
+    "house.arc.title":"Can this address be registered?",
+    "house.arc.p":"Once you are registered as a foreign resident, you must report a new address within 15 days of moving in. Sign for a place that cannot be reported and the deadline passes you by. The penalty is a fine of up to 1,000,000 won, not a reminder.",
+    "house.arc.kline":"15 days from moving in. Miss it and it is a fine.",
+    "house.arc.f1":"Alien registration: within 90 days of arrival, if you stay longer than 90 days",
+    "house.arc.f2":"Change of address: within 15 days of moving in (Immigration Act, Article 36)",
+    "house.arc.f3":"Where: the community service centre or district office for the new address, or the local immigration office",
+    "house.arc.f4":"Proof of address: lease contract, accommodation confirmation, dormitory certificate, goshiwon payment receipt",
+    "house.arc.checkTitle":"Three questions before you sign",
+    "house.arc.c1":"Does the contract show the full street address? A contract with only the building name is weak proof.",
+    "house.arc.c2":"Will the landlord sign an accommodation confirmation? Get a text message, not a promise.",
+    "house.arc.c3":"Is the building registered for residential use? Places registered as lodging, and short-stay booking platforms, can refuse the confirmation.",
+    "house.arc.tip":"A goshiwon payment receipt also counts as proof of address. Check before you pay that your name and the address print correctly. For a specific address, call 1345.",
+
+    "house.fee.title":"Maintenance fees and deposits: terms over numbers",
+    "house.fee.p":"A cheap rent can leak money through maintenance fees. The contract has to say what is included, and whether the fee is flat or metered.",
+    "house.fee.l1":"Maintenance: which of water, electricity, gas, internet and cleaning are included, and what happens above the cap",
+    "house.fee.l2":"Deposit: when it comes back and what can be deducted (cleaning, restoration). If it is not written down, the story changes later",
+    "house.fee.l3":"Payment: refuse any request to send cash before a contract. A bank transfer leaves a record",
+
+    "house.scam.title":"Rental fraud: block it in this order",
+    "house.scam.kline":"Do the fixed date and the address report on the day you sign.",
+    "house.scam.i1":"Pull the property register and the building register. Both are free before you sign.",
+    "house.scam.i2":"Check that the owner on the register matches the landlord on the contract. Look for existing mortgages too.",
+    "house.scam.i3":"For a large deposit, check whether the home qualifies for a deposit guarantee. A home that cannot be insured carries that much more risk.",
+    "house.scam.i4":"Report the address and get a fixed date right after signing. Delay and you drop down the queue when the deposit is returned.",
+    "house.scam.i5":"Never send money after seeing photos only. See the room, and see the landlord or the ID.",
+    "house.scam.i6":"If the bank account name differs from the landlord on the contract, stop there.",
+
+    "partner.title":"Incheon rooms · property partner slot",
+    "partner.badge":"Coming soon",
+    "partner.p":"This slot opens when a partner is confirmed. Nothing is collected here yet.",
+    "partner.note":"Details will appear in this block once it starts.",
+
+    "b2.kicker":"02 · Phone, bank, emergency",
+    "b2.title":"Phone, bank, emergency numbers",
+    "b2.sub":"You need to be reachable and paid. Opening a phone and a bank account has an order to it.",
+
+    "sim.title":"A phone: passport, or ARC",
+    "sim.p":"What you can do depends on which ID you hold. You can still get a number before the card arrives.",
+    "sim.passport.h":"Passport only",
+    "sim.passport.l1":"Prepaid plans only, in store.",
+    "sim.passport.l2":"Valid 90 days from activation, then it is cut off.",
+    "sim.passport.l3":"It cannot be used for bank or app identity checks.",
+    "sim.passport.l4":"Switch the name on the number to your ARC within 90 days and keep the number.",
+    "sim.arc.h":"With an ARC",
+    "sim.arc.l1":"Prepaid and postpaid both possible.",
+    "sim.arc.l2":"With a Korean account in your name and a bank authentication certificate, you can activate online.",
+    "sim.arc.l3":"Without them, go to a store. Many require a booking.",
+    "sim.arc.l4":"Postpaid can be refused if your stay ends within 60 days.",
+    "sim.c1":"Only one new line across all carriers in any 180 days. Prepaid and postpaid count together.",
+    "sim.c2":"Using a line registered to someone else breaks the Telecommunications Business Act. The name must be yours.",
+    "sim.c3":"Based on carrier guidance at the end of 2026. Plans and stores differ.",
+
+    "bank.title":"A bank account and sending money home",
+    "bank.p":"To be paid and to send money, you need an account in your own name. A passport alone closes most doors.",
+    "bank.l1":"Opening: an ARC (or permanent resident card, or overseas Korean ID) plus a phone in your name. With only a passport you cannot open online; go to a branch.",
+    "bank.l2":"Name: the English spelling and spacing must match across your ID, carrier and bank. Fix it at the carrier or bank first.",
+    "bank.l3":"Stay period: once it expires, opening accounts and issuing cards stops. After an extension, register the new dates with your bank and carrier.",
+    "bank.l4":"Remittance: you need the recipient's English name, account number and SWIFT code. Fees and rates differ by bank, so compare before sending.",
+    "bank.l5":"Your pay goes to your own account. Refuse a company offer to open one for you or to pay into someone else's account.",
+
+    "call.title":"Numbers to call when it matters",
+    "call.1345.name":"Immigration contact centre",
+    "call.1345.desc":"Alien registration, address reports, stay period",
+    "call.1350.name":"Labour ministry helpline",
+    "call.1350.desc":"Unpaid wages, contracts, holiday pay, severance",
+    "call.119.name":"Fire and ambulance",
+    "call.119.desc":"Fire, medical emergency, 24 hours",
+    "call.note":"All three are free. 1345 and 1350 advise in foreign languages.",
+    "call.hint":"Tap a number to call.",
+
+    "b3.kicker":"03 · Pay rights",
+    "b3.title":"Pay rights, short version",
+    "b3.sub":"Minimum wage, weekly holiday pay, severance. With these three, most of a payslip makes sense.",
+
+    "rights.min.title":"Minimum wage",
+    "rights.min.p":"10,320 won an hour in 2026. At 8 hours a day, 5 days a week, that is 209 hours a month and 2,156,880 won as the floor. For 2027 it is gazetted at 10,700 won.",
+    "rights.min.n":"A trainee rate can cut pay only in the first 3 months of a contract lasting a year or more, and only to 90%. Below that is a breach of the Minimum Wage Act.",
+
+    "rights.hol.title":"Weekly holiday pay",
+    "rights.hol.p":"Work 15 hours or more a week on average over 4 weeks and attend every agreed workday, and you earn one paid day off a week. For a 40-hour week that is 8 hours of pay.",
+    "rights.hol.n":"Even when the contract sets only an hourly rate, holiday pay is calculated separately. Many workplaces fold it into the monthly figure and never pay it.",
+
+    "rights.sev.title":"Severance",
+    "rights.sev.p":"After a year of continuous work at 15 hours or more a week on average, severance accrues: 30 days of average wage per year.",
+    "rights.sev.kline":"It is due within 14 days of your last day.",
+
+    "rights.ct.title":"Contract and payday",
+    "rights.ct.p":"Wages are paid at least once a month, on the agreed date. The contract has to state pay, hours and holidays, and you keep a copy.",
+    "rights.ct.n":"A 3.3% freelancer contract does not settle it. If the company set your hours and directed the work, you can count as an employee. How you actually worked matters more than the label.",
+
+    "cta.title":"Want the take-home number?",
+    "cta.p":"Enter an hourly or monthly wage and it deducts the four insurances and tax, then converts to your currency. Same approach as this page: no server, it runs in your browser.",
+    "cta.btn":"Open the pay and FX calculator",
+
+    "foot.navLabel":"Other pages",
+    "foot.disclaimerTitle":"For reference only.",
+    "foot.disclaimer":"This is not legal, labour or administrative advice. Conditions and personal situations change the outcome, so check with 1345 or 1350, or the office in charge, before you decide.",
+    "foot.privacy":"Nothing on this page is sent to a server. Only the language you chose is kept in this browser.",
+    "foot.sourcesTitle":"Sources checked 2026-12-07",
+    "foot.s1":"Immigration Act, Article 36; Enforcement Rule, Form 34",
+    "foot.s2":"Labour Standards Act, Articles 55 and 43",
+    "foot.s3":"Guarantee of Workers Retirement Benefits Act, Articles 4, 8 and 9",
+    "foot.s4":"Minimum Wage Notice for 2026 and 2027",
+    "foot.s5":"Carrier and bank guidance for foreign residents, late 2026"
+  },
+
+  ko: {
+    "page.title":"K-Paycheck · 한국 생활 첫걸음",
+    "brand.sub":"생활가이드",
+    "nav.calc":"계산기",
+    "nav.living":"생활가이드",
+    "nav.jump1":"방·숙소",
+    "nav.jump2":"통신·금융",
+    "nav.jump3":"급여 권리",
+
+    "hero.eyebrow":"한국 · 생활가이드",
+    "hero.title":"집 구하고, 폰 열고, 월급 받는 일까지",
+    "hero.lede":"한국에 막 도착했을 때 실제로 막히는 부분만 모았습니다. 주소 신고, 통신과 계좌, 급여 권리. 세 묶음이면 첫 몇 달이 조금 수월해집니다.",
+    "hero.chip1":"가입 없음",
+    "hero.chip2":"오프라인에서도 열림",
+    "hero.chip3":"서버로 보내는 값 없음",
+
+    "b1.kicker":"01 · 방과 주소",
+    "b1.title":"방·숙소 체크",
+    "b1.sub":"계약서에 서명하기 전에 확인할 것들. 첫 번째는 그 주소로 신고가 되는지입니다.",
+
+    "house.arc.title":"이 집, 내 주소로 신고되나요?",
+    "house.arc.p":"외국인등록을 한 사람은 이사한 날부터 15일 안에 새 주소를 신고해야 합니다. 신고가 안 되는 집을 계약하면 기한을 넘기기 쉽습니다. 걸리는 건 경고가 아니라 100만 원 이하 벌금입니다.",
+    "house.arc.kline":"이사한 날부터 15일. 넘기면 벌금입니다.",
+    "house.arc.f1":"외국인등록: 90일 넘게 머물면 입국일부터 90일 안에",
+    "house.arc.f2":"체류지 변경신고: 전입한 날부터 15일 안 (출입국관리법 제36조)",
+    "house.arc.f3":"신고처: 새 주소지 주민센터나 시·군·구청, 또는 관할 출입국·외국인청",
+    "house.arc.f4":"주소 증빙: 임대차계약서, 숙소제공확인서, 기숙사 입주확인서, 고시원 납입 영수증",
+    "house.arc.checkTitle":"계약 전에 이 셋만 물어보세요",
+    "house.arc.c1":"계약서에 도로명주소가 그대로 들어가나요? 건물 이름만 적힌 계약서는 증빙으로 약합니다.",
+    "house.arc.c2":"임대인이 숙소제공확인서를 써 줄 수 있나요? 구두 약속 대신 문자로 남겨 두세요.",
+    "house.arc.c3":"건축물대장의 용도가 주거용인가요? 숙박업으로 신고된 시설이나 단기 예약 플랫폼은 확인서 발급을 거절할 수 있습니다.",
+    "house.arc.tip":"고시원은 숙박료 납입 영수증도 주소 증빙으로 인정됩니다. 다만 영수증에 이름과 주소가 제대로 찍히는지 결제 전에 확인하세요. 특정 주소가 되는지 궁금하면 1345에 물어보면 됩니다.",
+
+    "house.fee.title":"관리비와 보증금, 숫자보다 조건",
+    "house.fee.p":"월세만 보고 계약하면 관리비에서 새는 돈이 큽니다. 무엇이 포함인지, 정액인지 실사용인지 계약서에 적혀 있어야 합니다.",
+    "house.fee.l1":"관리비: 수도·전기·가스·인터넷·청소 중 포함 항목과 초과 요금 기준",
+    "house.fee.l2":"보증금: 돌려받는 시점과 공제 조건(청소비, 원상복구). 특약에 적지 않으면 나중에 말이 달라집니다",
+    "house.fee.l3":"납부: 계약서 없이 현금부터 보내라는 요구는 거절하세요. 계좌이체로 남기면 나중에 증거가 됩니다",
+
+    "house.scam.title":"전월세 사기, 이 순서로 막으세요",
+    "house.scam.kline":"확정일자와 주소 신고는 계약 당일에 끝내세요.",
+    "house.scam.i1":"등기부등본과 건축물대장을 뗍니다. 계약 전에는 무료입니다.",
+    "house.scam.i2":"등기부등본의 소유자와 계약서 임대인 이름이 같은지 봅니다. 근저당이 잡혀 있는지도 함께 보세요.",
+    "house.scam.i3":"보증금이 크면 반환보증 가입이 되는 집인지 확인합니다. 가입이 안 되는 집은 그만큼 위험이 큽니다.",
+    "house.scam.i4":"계약 직후 주소를 신고하고 확정일자를 받습니다. 늦으면 보증금을 돌려받을 때 순위에서 밀립니다.",
+    "house.scam.i5":"사진만 보고 송금하지 않습니다. 방 안까지 직접 보고, 임대인 얼굴이나 신분증을 확인하세요.",
+    "house.scam.i6":"계약서 임대인 이름과 입금 계좌 명의가 다르면 그 자리에서 멈추세요.",
+
+    "partner.title":"인천 원룸·부동산 제휴 문의",
+    "partner.badge":"준비 중",
+    "partner.p":"제휴가 정해지면 이 자리가 열립니다. 지금은 아무 정보도 받지 않습니다.",
+    "partner.note":"운영이 시작되면 이 블록에 안내가 표시됩니다.",
+
+    "b2.kicker":"02 · 통신, 금융, 긴급번호",
+    "b2.title":"통신·금융·긴급번호",
+    "b2.sub":"연락이 되고 돈이 오가야 생활이 돌아갑니다. 폰과 계좌는 여는 순서가 따로 있습니다.",
+
+    "sim.title":"폰 개통, 여권일 때와 등록증일 때",
+    "sim.p":"무엇을 할 수 있는지는 들고 있는 신분증에 달려 있습니다. 등록증이 나오기 전에도 번호는 만들 수 있습니다.",
+    "sim.passport.h":"여권만 있을 때",
+    "sim.passport.l1":"선불 요금제만. 매장 방문 개통.",
+    "sim.passport.l2":"개통일부터 90일 사용. 그 뒤 자동 해지.",
+    "sim.passport.l3":"은행이나 앱 본인인증에는 쓸 수 없습니다.",
+    "sim.passport.l4":"90일 안에 등록증으로 명의를 바꾸면 번호는 그대로 갑니다.",
+    "sim.arc.h":"외국인등록증이 있을 때",
+    "sim.arc.l1":"선불과 후불 모두 가능합니다.",
+    "sim.arc.l2":"본인 명의 한국 계좌와 은행 간편인증서가 있으면 비대면으로 개통합니다.",
+    "sim.arc.l3":"둘 다 없으면 매장에 가야 합니다. 예약이 필요한 곳이 많습니다.",
+    "sim.arc.l4":"체류 만료가 60일 안쪽이면 후불은 거절될 수 있습니다.",
+    "sim.c1":"최근 180일 동안 통신사 합계 1회선만 새로 열 수 있습니다. 선불과 후불이 함께 계산됩니다.",
+    "sim.c2":"다른 사람 명의 회선을 넘겨받아 쓰면 전기통신사업법 위반입니다. 명의는 반드시 본인이어야 합니다.",
+    "sim.c3":"2026년 말 통신사 안내 기준입니다. 요금제와 지점에 따라 조건이 다를 수 있습니다.",
+
+    "bank.title":"계좌를 열고, 돈을 보내고",
+    "bank.p":"월급을 받고 송금을 하려면 본인 명의 계좌가 먼저입니다. 여권만으로는 문이 좁습니다.",
+    "bank.l1":"개설: 외국인등록증(영주증·거소신고증 포함)과 본인 명의 휴대폰. 여권만 있으면 비대면 개설이 안 되고 지점에 가야 합니다.",
+    "bank.l2":"이름: 신분증·통신사·은행의 영문 철자와 띄어쓰기가 같아야 합니다. 다르면 통신사나 은행에서 먼저 정정하세요.",
+    "bank.l3":"체류기간: 만료일이 지나면 계좌 개설과 카드 발급이 막힙니다. 연장하면 은행과 통신사에 새 기간을 등록하세요.",
+    "bank.l4":"해외송금: 받는 사람의 영문 이름, 계좌번호, 은행 코드(SWIFT)가 필요합니다. 수수료와 환율은 은행마다 다르니 보내기 전에 비교하세요.",
+    "bank.l5":"월급은 본인 계좌로 받습니다. 회사가 대신 만들어 주겠다거나 다른 사람 계좌로 받으라고 하면 거절하세요.",
+
+    "call.title":"급할 때 거는 번호",
+    "call.1345.name":"출입국·외국인 안내",
+    "call.1345.desc":"외국인등록, 주소 신고, 체류기간",
+    "call.1350.name":"고용노동부 상담",
+    "call.1350.desc":"임금 체불, 근로계약, 주휴수당·퇴직금",
+    "call.119.name":"소방·구급",
+    "call.119.desc":"화재, 응급환자, 24시간",
+    "call.note":"세 번호 모두 무료입니다. 1345와 1350은 외국어로 상담해 줍니다.",
+    "call.hint":"번호를 누르면 바로 전화가 걸립니다.",
+
+    "b3.kicker":"03 · 급여 권리",
+    "b3.title":"급여 권리 요약",
+    "b3.sub":"최저임금, 주휴수당, 퇴직금. 이 셋만 알아도 급여명세서가 대부분 맞아떨어집니다.",
+
+    "rights.min.title":"최저임금",
+    "rights.min.p":"2026년 시간급 10,320원입니다. 하루 8시간, 주 5일이면 월 209시간으로 잡아 2,156,880원이 최저선입니다. 2027년은 10,700원으로 고시됐습니다.",
+    "rights.min.n":"수습으로 깎을 수 있는 건 1년 이상 계약의 첫 3개월까지, 그것도 90%까지입니다. 그 아래로 주면 최저임금법 위반입니다.",
+
+    "rights.hol.title":"주휴수당",
+    "rights.hol.p":"4주 평균으로 주 15시간 이상 일하고, 약속한 근무일을 모두 나오면 유급휴일 하루가 붙습니다. 주 40시간이면 8시간분입니다.",
+    "rights.hol.n":"시급만 정한 계약서라도 주휴수당은 따로 계산해 줘야 합니다. 월급에 넣어 두고 안 주는 곳이 많습니다.",
+
+    "rights.sev.title":"퇴직금",
+    "rights.sev.p":"1년 이상 계속 일하고 4주 평균 주 15시간 이상이면 퇴직금이 생깁니다. 1년에 30일분 평균임금입니다.",
+    "rights.sev.kline":"퇴직일부터 14일 안에 받아야 합니다.",
+
+    "rights.ct.title":"근로계약서와 월급날",
+    "rights.ct.p":"임금은 매월 한 번 이상, 정한 날짜에 지급됩니다. 계약서에 임금·근로시간·휴일이 적혀 있어야 하고, 사본 한 부는 내가 챙겨야 합니다.",
+    "rights.ct.n":"3.3% 프리랜서 계약을 권해도, 출퇴근 시간과 일을 회사가 정했다면 근로자로 볼 수 있습니다. 계약 이름보다 실제로 일한 방식이 중요합니다.",
+
+    "cta.title":"실수령액이 궁금하다면",
+    "cta.p":"시급이나 월급을 넣으면 4대보험과 세금을 빼고, 환율까지 계산해 줍니다. 이 페이지와 같은 방식입니다. 서버 없이 브라우저 안에서만 돌아갑니다.",
+    "cta.btn":"급여·환율 계산기 열기",
+
+    "foot.navLabel":"다른 페이지",
+    "foot.disclaimerTitle":"참고용 안내입니다.",
+    "foot.disclaimer":"법률·노무·행정 자문이 아닙니다. 계약 조건과 개인 상황에 따라 결과가 달라지니, 결정 전에 1345나 1350, 또는 관할 기관에 확인하세요.",
+    "foot.privacy":"이 페이지는 서버로 아무것도 보내지 않습니다. 고른 언어만 이 브라우저에 저장됩니다.",
+    "foot.sourcesTitle":"확인한 자료 (2026-12-07)",
+    "foot.s1":"출입국관리법 제36조, 시행규칙 별지 제34호 서식",
+    "foot.s2":"근로기준법 제55조(주휴일), 제43조(임금 지급)",
+    "foot.s3":"근로자퇴직급여 보장법 제4조·제8조·제9조",
+    "foot.s4":"고용노동부 최저임금 고시(2026년 10,320원, 2027년 10,700원)",
+    "foot.s5":"통신사 외국인 개통 안내, 시중은행 외국인 계좌 안내 (2026년 말)"
+  },
+
+  vi: {
+    "page.title":"K-Paycheck · Những tháng đầu ở Hàn Quốc",
+    "brand.sub":"Hướng dẫn sinh hoạt",
+    "nav.calc":"Máy tính",
+    "nav.living":"Hướng dẫn sinh hoạt",
+    "nav.jump1":"Nhà ở · Địa chỉ",
+    "nav.jump2":"Điện thoại · Ngân hàng",
+    "nav.jump3":"Quyền về lương",
+
+    "hero.eyebrow":"Hàn Quốc · hướng dẫn sinh hoạt",
+    "hero.title":"Tìm phòng, mở số điện thoại, nhận lương đúng",
+    "hero.lede":"Chỉ những chỗ thực sự làm bạn vướng trong những tuần đầu. Đăng ký địa chỉ, điện thoại và ngân hàng, quyền về lương. Ba phần, không cần đăng ký.",
+    "hero.chip1":"Không cần đăng ký",
+    "hero.chip2":"Mở được khi ngoại tuyến",
+    "hero.chip3":"Không gửi gì lên máy chủ",
+
+    "b1.kicker":"01 · Nhà ở và địa chỉ",
+    "b1.title":"Nhà ở và địa chỉ",
+    "b1.sub":"Những điều cần kiểm tra trước khi ký. Câu hỏi đầu tiên là địa chỉ đó có đăng ký được không.",
+
+    "house.arc.title":"Địa chỉ này có đăng ký được không?",
+    "house.arc.p":"Người đã đăng ký người nước ngoài phải khai địa chỉ mới trong 15 ngày kể từ ngày chuyển vào. Ký hợp đồng ở nơi không khai được thì rất dễ trễ hạn. Mức xử lý là tiền phạt tới 1.000.000 won, không phải chỉ nhắc nhở.",
+    "house.arc.kline":"15 ngày kể từ ngày chuyển vào. Trễ là bị phạt.",
+    "house.arc.f1":"Đăng ký người nước ngoài: trong 90 ngày kể từ ngày nhập cảnh, nếu ở trên 90 ngày",
+    "house.arc.f2":"Khai thay đổi nơi cư trú: trong 15 ngày kể từ ngày chuyển vào (Luật Xuất nhập cảnh, Điều 36)",
+    "house.arc.f3":"Nơi khai: trung tâm hành chính phường hoặc quận nơi có địa chỉ mới, hoặc phòng xuất nhập cảnh",
+    "house.arc.f4":"Giấy chứng minh địa chỉ: hợp đồng thuê nhà, giấy xác nhận chỗ ở, giấy xác nhận ký túc xá, biên lai goshiwon",
+    "house.arc.checkTitle":"Ba câu hỏi trước khi ký",
+    "house.arc.c1":"Hợp đồng có ghi đầy đủ địa chỉ đường phố không? Hợp đồng chỉ ghi tên tòa nhà là bằng chứng yếu.",
+    "house.arc.c2":"Chủ nhà có ký giấy xác nhận chỗ ở không? Hãy xin tin nhắn, đừng nhận lời hứa.",
+    "house.arc.c3":"Giấy phép xây dựng có ghi mục đích để ở không? Cơ sở đăng ký kinh doanh lưu trú và nền tảng đặt phòng ngắn ngày có thể từ chối xác nhận.",
+    "house.arc.tip":"Biên lai thanh toán goshiwon cũng được tính là giấy tờ địa chỉ. Trước khi trả tiền, kiểm tra biên lai in đúng tên và địa chỉ. Với một địa chỉ cụ thể, hãy gọi 1345.",
+
+    "house.fee.title":"Phí quản lý và tiền cọc: điều kiện quan trọng hơn con số",
+    "house.fee.p":"Chỉ nhìn tiền thuê thì phí quản lý có thể rút mất nhiều. Hợp đồng phải ghi rõ khoản nào đã gồm, và phí cố định hay theo thực dùng.",
+    "house.fee.l1":"Phí quản lý: nước, điện, gas, internet, dọn dẹp khoản nào đã gồm, vượt mức thì tính sao",
+    "house.fee.l2":"Tiền cọc: khi nào trả lại, được trừ khoản gì (dọn dẹp, khôi phục hiện trạng). Không ghi vào hợp đồng thì sau này dễ đổi lời",
+    "house.fee.l3":"Thanh toán: từ chối yêu cầu chuyển tiền mặt trước khi có hợp đồng. Chuyển khoản để lại bằng chứng",
+
+    "house.scam.title":"Lừa đảo thuê nhà: chặn theo thứ tự này",
+    "house.scam.kline":"Xác nhận ngày và khai địa chỉ ngay trong ngày ký.",
+    "house.scam.i1":"Xin trích lục sổ đăng ký bất động sản và sổ quản lý công trình. Trước khi ký đều miễn phí.",
+    "house.scam.i2":"Đối chiếu chủ sở hữu trong sổ với người cho thuê trên hợp đồng. Xem cả khoản thế chấp đang có.",
+    "house.scam.i3":"Tiền cọc lớn thì kiểm tra căn nhà có mua được bảo lãnh hoàn cọc không. Nhà không mua được bảo lãnh có nghĩa rủi ro cao hơn.",
+    "house.scam.i4":"Khai địa chỉ và xin xác nhận ngày ngay sau khi ký. Trễ là bạn tụt thứ tự khi đòi lại tiền cọc.",
+    "house.scam.i5":"Đừng chuyển tiền chỉ sau khi xem ảnh. Phải xem phòng, gặp chủ nhà hoặc xem giấy tờ.",
+    "house.scam.i6":"Nếu tên chủ tài khoản khác tên người cho thuê trong hợp đồng, dừng lại ngay.",
+
+    "partner.title":"Phòng ở Incheon · chỗ đối tác bất động sản",
+    "partner.badge":"Đang chuẩn bị",
+    "partner.p":"Chỗ này mở khi có đối tác. Hiện chưa nhận thông tin gì.",
+    "partner.note":"Khi bắt đầu, thông tin sẽ hiện ở khối này.",
+
+    "b2.kicker":"02 · Điện thoại, ngân hàng, khẩn cấp",
+    "b2.title":"Điện thoại, ngân hàng, số khẩn cấp",
+    "b2.sub":"Phải liên lạc được và nhận được tiền. Mở số và mở tài khoản đều có thứ tự.",
+
+    "sim.title":"Mở số: chỉ có hộ chiếu hay đã có thẻ ARC",
+    "sim.p":"Làm được gì tùy bạn đang có giấy tờ nào. Chưa có thẻ vẫn mở được số.",
+    "sim.passport.h":"Chỉ có hộ chiếu",
+    "sim.passport.l1":"Chỉ gói trả trước, phải đến cửa hàng.",
+    "sim.passport.l2":"Dùng 90 ngày từ ngày mở, sau đó bị cắt.",
+    "sim.passport.l3":"Không dùng được để xác minh danh tính ở ngân hàng hay ứng dụng.",
+    "sim.passport.l4":"Trong 90 ngày, đổi tên chủ số sang ARC thì giữ nguyên số.",
+    "sim.arc.h":"Đã có thẻ ARC",
+    "sim.arc.l1":"Cả trả trước và trả sau.",
+    "sim.arc.l2":"Có tài khoản Hàn Quốc đứng tên bạn và chứng thư ngân hàng thì mở trực tuyến được.",
+    "sim.arc.l3":"Không có thì đến cửa hàng. Nhiều nơi phải đặt lịch.",
+    "sim.arc.l4":"Trả sau có thể bị từ chối nếu thời hạn cư trú còn dưới 60 ngày.",
+    "sim.c1":"Trong 180 ngày chỉ mở được 1 số mới, tính chung mọi nhà mạng. Trả trước và trả sau cộng lại.",
+    "sim.c2":"Dùng số đứng tên người khác là vi phạm Luật Kinh doanh viễn thông. Tên phải là của bạn.",
+    "sim.c3":"Theo hướng dẫn của nhà mạng cuối năm 2026. Gói và cửa hàng có thể khác.",
+
+    "bank.title":"Mở tài khoản và gửi tiền về nhà",
+    "bank.p":"Để nhận lương và gửi tiền, bạn cần tài khoản đứng tên mình. Chỉ hộ chiếu thì rất khó.",
+    "bank.l1":"Mở tài khoản: ARC (hoặc thẻ thường trú, giấy đăng ký cư trú) và điện thoại đứng tên bạn. Chỉ có hộ chiếu thì không mở trực tuyến được, phải đến chi nhánh.",
+    "bank.l2":"Tên: cách viết và khoảng cách phải khớp giữa giấy tờ, nhà mạng và ngân hàng. Sai thì sửa ở nhà mạng hoặc ngân hàng trước.",
+    "bank.l3":"Thời hạn cư trú: hết hạn thì không mở tài khoản hay làm thẻ được. Gia hạn xong phải đăng ký lại với ngân hàng và nhà mạng.",
+    "bank.l4":"Chuyển tiền: cần tên tiếng Anh người nhận, số tài khoản và mã SWIFT. Phí và tỷ giá mỗi ngân hàng khác nhau, nên so trước khi gửi.",
+    "bank.l5":"Lương phải vào tài khoản của bạn. Công ty đề nghị mở hộ hay trả vào tài khoản người khác thì từ chối.",
+
+    "call.title":"Số cần gọi khi gấp",
+    "call.1345.name":"Tổng đài xuất nhập cảnh",
+    "call.1345.desc":"Đăng ký người nước ngoài, khai địa chỉ, thời hạn cư trú",
+    "call.1350.name":"Tổng đài Bộ Lao động",
+    "call.1350.desc":"Nợ lương, hợp đồng lao động, phụ cấp ngày nghỉ, trợ cấp thôi việc",
+    "call.119.name":"Cứu hỏa và cấp cứu",
+    "call.119.desc":"Hỏa hoạn, cấp cứu, 24 giờ",
+    "call.note":"Cả ba đều miễn phí. 1345 và 1350 tư vấn bằng ngoại ngữ.",
+    "call.hint":"Chạm vào số để gọi.",
+
+    "b3.kicker":"03 · Quyền về lương",
+    "b3.title":"Quyền về lương, bản ngắn",
+    "b3.sub":"Lương tối thiểu, phụ cấp ngày nghỉ tuần, trợ cấp thôi việc. Ba điều này giải thích phần lớn bảng lương.",
+
+    "rights.min.title":"Lương tối thiểu",
+    "rights.min.p":"Năm 2026 là 10.320 won một giờ. Ngày 8 giờ, tuần 5 ngày tính 209 giờ một tháng, mức sàn là 2.156.880 won. Năm 2027 đã công bố 10.700 won.",
+    "rights.min.n":"Chỉ hợp đồng từ 1 năm trở lên mới được giảm cho 3 tháng đầu, và chỉ còn 90%. Thấp hơn là vi phạm Luật Lương tối thiểu.",
+
+    "rights.hol.title":"Phụ cấp ngày nghỉ tuần",
+    "rights.hol.p":"Làm từ 15 giờ một tuần tính trung bình 4 tuần và đi đủ ngày đã thỏa thuận thì có một ngày nghỉ hưởng lương mỗi tuần. Tuần 40 giờ thì tính 8 giờ.",
+    "rights.hol.n":"Hợp đồng chỉ ghi lương giờ thì vẫn phải tính phụ cấp này riêng. Nhiều nơi gộp vào lương tháng rồi không trả.",
+
+    "rights.sev.title":"Trợ cấp thôi việc",
+    "rights.sev.p":"Làm liên tục từ 1 năm và từ 15 giờ một tuần tính trung bình 4 tuần thì có trợ cấp: 30 ngày lương bình quân mỗi năm.",
+    "rights.sev.kline":"Phải được trả trong 14 ngày kể từ ngày nghỉ.",
+
+    "rights.ct.title":"Hợp đồng và ngày trả lương",
+    "rights.ct.p":"Lương trả ít nhất mỗi tháng một lần, đúng ngày đã định. Hợp đồng phải ghi lương, giờ làm, ngày nghỉ, và bạn giữ một bản.",
+    "rights.ct.n":"Hợp đồng 3,3% không quyết định tất cả. Nếu công ty đặt giờ và chỉ đạo công việc, bạn có thể được coi là người lao động. Cách làm thực tế quan trọng hơn tên hợp đồng.",
+
+    "cta.title":"Muốn biết thực nhận bao nhiêu?",
+    "cta.p":"Nhập lương giờ hoặc lương tháng, máy sẽ trừ 4 bảo hiểm và thuế rồi đổi sang tiền của bạn. Cùng cách với trang này: không máy chủ, chạy trong trình duyệt.",
+    "cta.btn":"Mở máy tính lương và tỷ giá",
+
+    "foot.navLabel":"Trang khác",
+    "foot.disclaimerTitle":"Chỉ để tham khảo.",
+    "foot.disclaimer":"Đây không phải tư vấn pháp lý, lao động hay hành chính. Điều kiện hợp đồng và hoàn cảnh mỗi người khác nhau, nên trước khi quyết định hãy gọi 1345 hoặc 1350, hoặc hỏi cơ quan phụ trách.",
+    "foot.privacy":"Trang này không gửi gì lên máy chủ. Chỉ ngôn ngữ bạn chọn được lưu trong trình duyệt này.",
+    "foot.sourcesTitle":"Nguồn đã kiểm tra (2026-12-07)",
+    "foot.s1":"Luật Xuất nhập cảnh Điều 36, mẫu số 34 của quy chế thi hành",
+    "foot.s2":"Luật Tiêu chuẩn lao động Điều 55 và Điều 43",
+    "foot.s3":"Luật Bảo đảm trợ cấp hưu trí cho người lao động Điều 4, 8 và 9",
+    "foot.s4":"Thông báo lương tối thiểu 2026 và 2027 của Bộ Lao động",
+    "foot.s5":"Hướng dẫn mở số của nhà mạng, hướng dẫn mở tài khoản cho người nước ngoài của ngân hàng (cuối 2026)"
+  },
+
+  zh: {
+    "page.title":"K-Paycheck · 韩国生活第一课",
+    "brand.sub":"生活指南",
+    "nav.calc":"计算器",
+    "nav.living":"生活指南",
+    "nav.jump1":"住房 · 地址",
+    "nav.jump2":"通信 · 银行",
+    "nav.jump3":"工资权益",
+
+    "hero.eyebrow":"韩国 · 生活指南",
+    "hero.title":"租房、开手机、拿到应得的工资",
+    "hero.lede":"只写真正会卡住你的那几件事：地址申报、手机和银行、工资权益。三块内容，不用注册。",
+    "hero.chip1":"无需注册",
+    "hero.chip2":"离线也能打开",
+    "hero.chip3":"不上传任何数据",
+
+    "b1.kicker":"01 · 住房与地址",
+    "b1.title":"住房与地址",
+    "b1.sub":"签字之前先确认这几项。第一个问题是：这个地址到底能不能申报。",
+
+    "house.arc.title":"这个地址能申报吗？",
+    "house.arc.p":"办过外国人登记的人，搬进新住处后 15 天内要申报新地址。签了不能申报的房子，期限很容易过。等着的不是提醒，而是 100 万韩元以下罚金。",
+    "house.arc.kline":"搬入之日起 15 天。过了就是罚金。",
+    "house.arc.f1":"外国人登记：停留超过 90 天，需在入境之日起 90 天内办理",
+    "house.arc.f2":"住址变更申报：搬入之日起 15 天内（《出入境管理法》第 36 条）",
+    "house.arc.f3":"办理地点：新地址所属居民中心、区厅，或管辖出入境·外国人厅",
+    "house.arc.f4":"地址证明：租赁合同、住宿提供确认书、宿舍入住证明、考试院缴费收据",
+    "house.arc.checkTitle":"签约前先问这三句",
+    "house.arc.c1":"合同上写的是完整道路名地址吗？只写楼名的合同证明力很弱。",
+    "house.arc.c2":"房东能出具住宿提供确认书吗？别只听口头承诺，留个短信。",
+    "house.arc.c3":"建筑台账上的用途是居住吗？登记为住宿业的场所和短租平台，可能拒绝出具确认书。",
+    "house.arc.tip":"考试院的缴费收据也算地址证明。付款前确认收据上名字和地址印得清楚。具体某个地址能不能申报，打 1345 问。",
+
+    "house.fee.title":"管理费和押金，条件比数字重要",
+    "house.fee.p":"只看月租，管理费可能悄悄多出不少。哪些包含在内、是定额还是按实际用量，都要写进合同。",
+    "house.fee.l1":"管理费：水、电、燃气、网络、清洁哪些包含，超出怎么算",
+    "house.fee.l2":"押金：什么时候退、能扣什么（清洁费、恢复原状）。不写进合同，后面说法就会变",
+    "house.fee.l3":"付款：没有合同就要求先付现金的，拒绝。银行转账会留下记录",
+
+    "house.scam.title":"租房诈骗，按这个顺序挡",
+    "house.scam.kline":"确定日期和地址申报，签约当天就办完。",
+    "house.scam.i1":"调取不动产登记簿和建筑台账。签约前都是免费的。",
+    "house.scam.i2":"核对登记簿上的所有人和合同上的出租人是否一致，顺便看有没有抵押。",
+    "house.scam.i3":"押金较大时，确认这套房能否投保押金返还保证。投不了保的房子，风险就有那么大。",
+    "house.scam.i4":"签约后马上申报地址、办确定日期。晚了，退押金时排队就靠后。",
+    "house.scam.i5":"只看照片就汇款不行。要进房间看，要见到房东本人或证件。",
+    "house.scam.i6":"收款账户名和合同出租人不一致，当场停下。",
+
+    "partner.title":"仁川单间 · 房地产合作位",
+    "partner.badge":"准备中",
+    "partner.p":"这个位置在确定合作方后开放。现在不接收任何信息。",
+    "partner.note":"开始运营后，这一块会显示说明。",
+
+    "b2.kicker":"02 · 通信、银行、紧急电话",
+    "b2.title":"通信、银行、紧急电话",
+    "b2.sub":"能联系上、钱能进出，日子才转得动。开手机和开账户都有先后。",
+
+    "sim.title":"开手机：只有护照，还是有登陆证",
+    "sim.p":"能做哪些，看你手里是哪张证件。登陆证还没下来，也能先开号。",
+    "sim.passport.h":"只有护照",
+    "sim.passport.l1":"只能办预付费，必须到店办理。",
+    "sim.passport.l2":"开通起可用 90 天，之后自动销号。",
+    "sim.passport.l3":"不能用于银行和应用的实名认证。",
+    "sim.passport.l4":"90 天内把机主改成登陆证，号码不变。",
+    "sim.arc.h":"有外国人登陆证",
+    "sim.arc.l1":"预付费和后付费都可以。",
+    "sim.arc.l2":"有本人名义的韩国账户和银行认证证书，可以线上开通。",
+    "sim.arc.l3":"没有就得到店，多数需要预约。",
+    "sim.arc.l4":"停留期剩余不足 60 天，后付费可能被拒。",
+    "sim.c1":"180 天内所有运营商合计只能新开 1 个号，预付费和后付费一起算。",
+    "sim.c2":"用别人名义的号违反《电信事业法》。机主必须是本人。",
+    "sim.c3":"以 2026 年底运营商说明为准。套餐和门店可能不同。",
+
+    "bank.title":"开银行账户，往家里汇款",
+    "bank.p":"要收工资、要汇款，先得有自己的账户。只有护照，门很窄。",
+    "bank.l1":"开户：外国人登陆证（含永住证、居所申报证）和本人名义手机。只有护照不能线上开户，得去网点。",
+    "bank.l2":"姓名：证件、通信公司、银行的英文拼写和空格要一致。不一致先去改。",
+    "bank.l3":"停留期：到期后开户和办卡都会被停。延期后要到银行和通信公司更新期限。",
+    "bank.l4":"汇款：需要收款人英文名、账号和 SWIFT 代码。手续费和汇率各家不同，汇前先比。",
+    "bank.l5":"工资要进自己的账户。公司说代开账户，或用别人的账户收工资，都拒绝。",
+
+    "call.title":"着急时打的号码",
+    "call.1345.name":"出入境·外国人咨询",
+    "call.1345.desc":"外国人登记、地址申报、停留期限",
+    "call.1350.name":"雇佣劳动部咨询",
+    "call.1350.desc":"拖欠工资、劳动合同、周休津贴、退职金",
+    "call.119.name":"消防与急救",
+    "call.119.desc":"火灾、急救，24 小时",
+    "call.note":"三个都免费。1345 和 1350 提供外语咨询。",
+    "call.hint":"点号码直接拨出。",
+
+    "b3.kicker":"03 · 工资权益",
+    "b3.title":"工资权益速查",
+    "b3.sub":"最低工资、周休津贴、退职金。这三项弄明白，工资单基本就清楚了。",
+
+    "rights.min.title":"最低工资",
+    "rights.min.p":"2026 年为每小时 10,320 韩元。一天 8 小时、一周 5 天按 209 小时算，下限是 2,156,880 韩元。2027 年已公布为 10,700 韩元。",
+    "rights.min.n":"只有 1 年以上的合同，试用期 3 个月内才能降，而且只能降到 90%。再低就违反《最低工资法》。",
+
+    "rights.hol.title":"周休津贴",
+    "rights.hol.p":"按 4 周平均每周工作 15 小时以上，并出满约定的工作日，每周就有一个带薪休息日。一周 40 小时就是 8 小时的工资。",
+    "rights.hol.n":"合同只写了时薪，周休津贴也要另外算。不少地方把它算进月薪里，实际没给。",
+
+    "rights.sev.title":"退职金",
+    "rights.sev.p":"连续工作 1 年以上，且按 4 周平均每周 15 小时以上，就有退职金：每年 30 天平均工资。",
+    "rights.sev.kline":"离职之日起 14 天内应付清。",
+
+    "rights.ct.title":"劳动合同和发薪日",
+    "rights.ct.p":"工资每月至少支付一次，按约定日期。合同要写明工资、工时、休息日，你要留一份。",
+    "rights.ct.n":"签 3.3% 的自由职业合同也说明不了什么。上下班时间和工作由公司安排，就可能被认定为劳动者。实际怎么干，比合同名称重要。",
+
+    "cta.title":"想知道到手多少？",
+    "cta.p":"输入时薪或月薪，会扣掉四大保险和税金，再换算成你的货币。和这一页一样：没有服务器，只在浏览器里运行。",
+    "cta.btn":"打开工资·汇率计算器",
+
+    "foot.navLabel":"其他页面",
+    "foot.disclaimerTitle":"仅供参考。",
+    "foot.disclaimer":"这不是法律、劳动或行政咨询。条件和个人情况不同，结果也会不同。做决定前请打 1345 或 1350，或向主管机关确认。",
+    "foot.privacy":"这一页不向服务器发送任何内容。只把选择的语言存在这个浏览器里。",
+    "foot.sourcesTitle":"核对过的资料（2026-12-07）",
+    "foot.s1":"《出入境管理法》第 36 条，施行规则附表第 34 号格式",
+    "foot.s2":"《劳动基准法》第 55 条、第 43 条",
+    "foot.s3":"《劳动者退职金保障法》第 4 条、第 8 条、第 9 条",
+    "foot.s4":"雇佣劳动部 2026 年、2027 年最低工资公告",
+    "foot.s5":"通信公司外国人开通说明、商业银行外国人开户说明（2026 年底）"
+  }
+};
+
+var state = {lang:'en'};
+var LS = 'k-paycheck:living:v1';
+
+/* 제휴 자리: 계약이 끝나면 enabled 를 true 로 바꾸고 url 을 채우면 이 자리가 링크로 바뀝니다. */
+var PARTNER = {enabled:false, url:''};
+
+function t(k){
+  var d = I18N[state.lang] || I18N.en;
+  var s = d[k];
+  if(s === undefined) s = I18N.en[k];
+  if(s === undefined) return k;
+  return s;
+}
+
+function apply(){
+  document.documentElement.lang = state.lang;
+  document.title = t('page.title');
+  var n = document.querySelectorAll('[data-i18n]');
+  for(var i = 0; i < n.length; i++){
+    n[i].textContent = t(n[i].getAttribute('data-i18n'));
+  }
+  var b = document.querySelectorAll('[data-lang]');
+  for(var j = 0; j < b.length; j++){
+    b[j].setAttribute('aria-pressed', b[j].getAttribute('data-lang') === state.lang ? 'true' : 'false');
+  }
+  try{ localStorage.setItem(LS, JSON.stringify({lang:state.lang})); }catch(e){}
+  syncToCalculator();
+}
+
+/* keep the language in step with the calculator page (separate file, same browser) */
+function syncToCalculator(){
+  try{
+    var raw = localStorage.getItem('k-paycheck:v1');
+    var p = raw ? JSON.parse(raw) : null;
+    if(!p || typeof p !== 'object' || Array.isArray(p)) p = {};
+    p.lang = state.lang;
+    if(!p.head) p.head = state.lang === 'vi' ? 'VND' : (state.lang === 'zh' ? 'CNY' : 'USD');
+    localStorage.setItem('k-paycheck:v1', JSON.stringify(p));
+  }catch(e){}
+}
+
+function load(){
+  try{
+    var own = localStorage.getItem(LS);
+    if(own){
+      var o = JSON.parse(own);
+      if(o && ['en','ko','vi','zh'].indexOf(o.lang) >= 0){ state.lang = o.lang; return; }
+    }
+    var raw = localStorage.getItem('k-paycheck:v1');
+    if(!raw) return;
+    var p = JSON.parse(raw);
+    if(p && ['en','ko','vi','zh'].indexOf(p.lang) >= 0) state.lang = p.lang;
+  }catch(e){}
+}
+
+/* ============================================================= partner slot */
+function renderPartner(){
+  if(!PARTNER.enabled || !PARTNER.url) return;
+  var ttl = document.querySelector('#partnerSlot .ttl');
+  if(!ttl) return;
+  var a = document.createElement('a');
+  a.className = 'partner-link';
+  a.href = PARTNER.url;
+  a.rel = 'noopener';
+  a.setAttribute('data-i18n', 'partner.title');
+  a.textContent = t('partner.title');
+  ttl.replaceChild(a, ttl.firstElementChild);
+  var badge = ttl.querySelector('.badge-soon');
+  if(badge) badge.hidden = true;
+}
+
+/* ============================================================= events */
+document.addEventListener('click', function(e){
+  var btn = e.target.closest ? e.target.closest('[data-lang]') : null;
+  if(!btn) return;
+  var l = btn.getAttribute('data-lang');
+  if(l === state.lang) return;
+  state.lang = l;
+  apply();
+});
+
+/* ============================================================= scroll motions */
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* 1) scrollspy: keep the current block marked in the section nav */
+  var links = Array.prototype.slice.call(document.querySelectorAll('#jumpNav a'));
+  var secs = ['home','phone','pay'].map(function(id){ return document.getElementById(id); }).filter(Boolean);
+  function mark(id){
+    for(var i = 0; i < links.length; i++){
+      links[i].classList.toggle('is-active', links[i].getAttribute('href') === '#' + id);
+    }
+  }
+  if('IntersectionObserver' in window && links.length && secs.length){
+    var spy = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting) mark(en.target.id);
+      });
+    }, {rootMargin:'-42% 0px -52% 0px', threshold:0});
+    secs.forEach(function(s){ spy.observe(s); });
+    mark('home');
+  }
+
+  /* 2) marker highlight: the key sentence gets its highlighter stroke as you reach it */
+  var marks = Array.prototype.slice.call(document.querySelectorAll('.hl'));
+  if(!marks.length) return;
+  if(reduce || !('IntersectionObserver' in window)){
+    marks.forEach(function(m){ m.classList.add('on'); });
+    return;
+  }
+  var hi = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){
+        en.target.classList.add('on');
+        hi.unobserve(en.target);
+      }
+    });
+  }, {threshold:0.55});
+  marks.forEach(function(m){ hi.observe(m); });
+})();
+
+/* ============================================================= boot */
+load();
+apply();
+renderPartner();
+window.__living = state;
+})();
+</script>
+</body>
+</html>
