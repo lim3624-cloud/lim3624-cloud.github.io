@@ -1,0 +1,1700 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>블러세이프 · 개인정보 1초 모자이크 &amp; GPS 삭제기 (BlurSafe)</title>
+<meta name="description" content="사진 속 이름·계좌·얼굴을 모자이크·블러·검은 막으로 가리고, EXIF GPS·촬영 기기 정보까지 지워 원본 해상도로 저장하는 무료 웹 도구. 로그인·서버 전송 없이 브라우저 안에서만 처리합니다. 한국어·English.">
+<meta name="theme-color" content="#141322">
+<meta name="robots" content="index,follow">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="블러세이프 · 모자이크 &amp; GPS 삭제기">
+<meta property="og:description" content="사진 한 장에 남은 이름·계좌·촬영 위치. 칠해서 가리고, EXIF까지 지워 원본 화질로 저장하세요. 서버 전송 없음.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23141322'/%3E%3Ccircle cx='12' cy='12' r='3.1' fill='%23A99CFF'/%3E%3Ccircle cx='20' cy='13' r='2.3' fill='%23A99CFF' opacity='.62'/%3E%3Ccircle cx='14' cy='20' r='2.6' fill='%23A99CFF' opacity='.82'/%3E%3Ccircle cx='21' cy='20.5' r='3.4' fill='%23A99CFF' opacity='.4'/%3E%3C/svg%3E">
+<style>
+/* ================= 기본 ================= */
+:root{
+  --ink:#14131C; --ink2:#34313F; --muted:#6B6879; --muted2:#9A97A8;
+  --line:#E6E4EE; --line2:#D5D2E0; --bg:#F5F4F9; --card:#FFFFFF;
+  --violet:#6C5CE7; --violet-d:#5A48D6; --violet-soft:#F1EEFF; --violet-line:#DAD3FF;
+  --dark:#141322; --dark2:#1E1C2E; --stage:#0C0B14;
+  --ok:#0E7C66; --ok-soft:#E9F6F2; --danger:#B42318; --danger-soft:#FEF3F2;
+  --r:16px; --r-lg:20px;
+  --shadow:0 1px 2px rgba(20,19,34,.04), 0 10px 26px rgba(20,19,34,.055);
+  --font:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,"Segoe UI",Roboto,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;font-family:var(--font);background:var(--bg);color:var(--ink);
+  font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word;
+}
+h1,h2,h3,h4{margin:0;line-height:1.3;letter-spacing:-.01em}
+p{margin:0}
+button{font-family:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit;font-size:14px;color:var(--ink)}
+:focus-visible{outline:2.5px solid rgba(108,92,231,.55);outline-offset:2px;border-radius:8px}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+svg{display:block}
+.ico{width:16px;height:16px;flex:0 0 auto}
+.ico-lg{width:20px;height:20px;flex:0 0 auto}
+.spacer{flex:1 1 auto}
+img,canvas{max-width:100%}
+
+/* ================= 상단 바 ================= */
+.topbar{position:sticky;top:0;z-index:60;background:var(--dark);color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.07)}
+.topbar-in{max-width:1320px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:12px;min-height:58px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;text-decoration:none;color:inherit}
+.brand-mark{width:34px;height:34px;flex:0 0 auto;border-radius:10px;display:grid;place-items:center;
+  background:linear-gradient(150deg,#8F7BFF,#5A48D6);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.brand-txt{display:flex;flex-direction:column;line-height:1.12;min-width:0}
+.brand-txt strong{font-size:16.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+.brand-txt span{font-size:9px;letter-spacing:.17em;color:#A7A2BE;white-space:nowrap;text-transform:uppercase}
+.top-acts{margin-left:auto;display:flex;align-items:center;gap:10px}
+.top-flag{display:none;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#B9B4CE;
+  border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);padding:6px 10px;border-radius:8px;white-space:nowrap}
+@media(min-width:860px){.top-flag{display:inline-flex}}
+.seg-lang{display:inline-flex;background:rgba(255,255,255,.1);border-radius:9px;padding:3px;gap:2px}
+.seg-lang button{border:0;background:transparent;color:#C9C5DA;font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:7px;transition:background .15s,color .15s;white-space:nowrap}
+.seg-lang button.is-on{background:#fff;color:var(--dark)}
+
+/* ================= 레이아웃 ================= */
+.wrap{max-width:1320px;margin:0 auto;padding:0 18px 44px}
+.hero{padding:34px 2px 18px;max-width:860px}
+.hero-badge{display:inline-flex;align-items:center;gap:7px;background:var(--violet-soft);color:var(--violet-d);
+  border:1px solid var(--violet-line);font-size:12px;font-weight:800;padding:5px 11px;border-radius:999px;margin-bottom:14px}
+.hero h1{font-size:clamp(24px,4.4vw,38px);font-weight:800;letter-spacing:-.025em;line-height:1.24}
+.hero h1 em{font-style:normal;color:var(--violet-d)}
+.hero .lead{margin-top:13px;font-size:15.5px;line-height:1.68;color:var(--ink2);max-width:640px}
+.hero-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.hero-chips span{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--ink2);
+  background:#fff;border:1px solid var(--line);padding:5px 11px;border-radius:999px}
+.hero-chips span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--violet)}
+
+.scroll-cue{display:inline-flex;align-items:center;gap:8px;margin-top:22px;text-decoration:none;
+  font-size:13px;font-weight:800;color:var(--ink2);border:1px solid var(--line2);background:#fff;
+  padding:10px 15px;border-radius:999px;box-shadow:0 1px 2px rgba(20,19,34,.04)}
+.scroll-cue:hover{border-color:var(--violet-line);color:var(--violet-d)}
+.scroll-cue .chev{animation:bob 1.7s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+@media(prefers-reduced-motion:reduce){.scroll-cue .chev{animation:none}}
+
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:18px;align-items:start;margin-top:8px}
+@media(max-width:1040px){.layout{grid-template-columns:minmax(0,1fr)}}
+.col-main{min-width:0;display:flex;flex-direction:column;gap:16px}
+.col-side{min-width:0;display:flex;flex-direction:column;gap:16px}
+@media(min-width:1041px){.col-side{position:static}}
+.col-side::-webkit-scrollbar{width:7px}
+.col-side::-webkit-scrollbar-thumb{background:#D5D2E0;border-radius:99px}
+#work{scroll-margin-top:74px}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:16px;min-width:0}
+.card-head{display:flex;align-items:center;gap:9px;margin-bottom:12px}
+.card-num{width:23px;height:23px;flex:0 0 auto;border-radius:7px;display:grid;place-items:center;
+  background:var(--violet-soft);color:var(--violet-d);font-size:11.5px;font-weight:800;font-variant-numeric:tabular-nums}
+.card-head h2{font-size:14.5px;font-weight:800;letter-spacing:-.01em}
+.card-head .sub{margin-left:auto;font-size:11.5px;color:var(--muted);white-space:nowrap}
+
+/* ================= 작업 영역 ================= */
+.work{padding:14px}
+.work-head{display:flex;align-items:center;gap:10px;padding:2px 2px 11px;flex-wrap:wrap}
+.work-head h2{font-size:14.5px;font-weight:800}
+.work-head .status{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.stage{position:relative;border-radius:14px;background:radial-gradient(120% 120% at 50% 0%,#221F36 0%,#0A0912 74%);
+  border:1px solid rgba(255,255,255,.07);min-height:300px;display:grid;place-items:center;padding:10px;overflow:hidden;touch-action:none}
+#cv{display:block;max-width:100%;max-height:min(60vh,620px);width:auto;height:auto;border-radius:8px;
+  box-shadow:0 12px 32px rgba(0,0,0,.5);background:#0A0912;touch-action:none;cursor:crosshair}
+@media(max-width:640px){#cv{max-height:min(52vh,460px)}}
+.empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:26px 12px;max-width:430px}
+.empty .eicon{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:rgba(140,120,255,.15);color:#B9ACFF;margin-bottom:2px}
+.empty h3{font-size:16px;color:#fff;font-weight:800}
+.empty p{font-size:12.5px;line-height:1.62;color:#9A95B3}
+.empty-btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.empty .hint{font-size:11px;color:#7D7896;margin-top:2px}
+.dropveil{position:absolute;inset:6px;border:2px dashed #8F7BFF;border-radius:11px;background:rgba(10,9,18,.86);
+  display:grid;place-items:center;color:#CFC7FF;font-size:13.5px;font-weight:800;pointer-events:none;z-index:3}
+
+.tools{padding:12px 2px 2px;display:flex;flex-direction:column;gap:10px}
+.tool-row{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+.seg{display:inline-flex;background:#EFEDF7;border-radius:11px;padding:3px;gap:2px;min-width:0}
+.seg button{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;background:transparent;
+  border-radius:8px;padding:7px 11px;font-size:13px;font-weight:700;color:#5C5870;white-space:nowrap;transition:background .15s,color .15s}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--violet-d);box-shadow:0 1px 2px rgba(20,19,34,.10)}
+.seg button:disabled{opacity:.45;cursor:default}
+.seg-tools button{padding:8px 12px}
+.seg-mode button{padding:7px 10px;font-size:12.5px}
+.size{display:flex;align-items:center;gap:9px;flex:1 1 230px;min-width:170px;font-size:12.5px;font-weight:700;color:var(--ink2)}
+.size input[type=range]{flex:1 1 auto;min-width:80px;accent-color:var(--violet);height:22px}
+.size input[type=range]:disabled{opacity:.5}
+.size output{min-width:34px;text-align:right;font-variant-numeric:tabular-nums;color:var(--muted);font-weight:700;font-size:12px}
+.tool-actions{display:flex;gap:7px;margin-left:auto}
+.tool-hint{font-size:11.5px;color:var(--muted);padding:0 2px;min-height:17px}
+.tools.is-off .tool-row{opacity:.6}
+
+/* ================= 버튼 ================= */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid transparent;border-radius:10px;
+  font-size:13.5px;font-weight:700;padding:9px 13px;white-space:nowrap;transition:background .15s,border-color .15s,color .15s,transform .06s;text-decoration:none}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:disabled:active{transform:none}
+.btn-primary{background:var(--violet);color:#fff;border-color:var(--violet);box-shadow:0 6px 16px rgba(108,92,231,.24)}
+.btn-primary:hover:not(:disabled){background:var(--violet-d);border-color:var(--violet-d)}
+.btn-line{background:#fff;border-color:var(--line2);color:var(--ink2)}
+.btn-line:hover:not(:disabled){border-color:var(--line2);background:#FAF9FD}
+.btn-ghost{background:transparent;border-color:transparent;color:var(--muted);padding:8px 10px}
+.btn-ghost:hover:not(:disabled){color:var(--violet-d);background:var(--violet-soft)}
+.btn-sm{font-size:12.5px;padding:7px 11px;border-radius:9px}
+.btn-block{width:100%}
+.btn-soft{background:var(--violet-soft);border-color:var(--violet-line);color:var(--violet-d)}
+.btn-soft:hover:not(:disabled){background:#E7E2FF}
+
+/* ================= 사진 카드 ================= */
+.dropzone{border:1.5px dashed var(--line2);border-radius:12px;background:#FBFAFE;padding:14px;text-align:center;
+  transition:border-color .15s,background .15s}
+.dropzone.is-over{border-color:var(--violet);background:var(--violet-soft)}
+.dropzone p{font-size:12.5px;color:var(--muted)}
+.dropzone .dz-btns{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.file-row{display:flex;align-items:center;gap:10px;min-width:0}
+.file-thumb{width:42px;height:42px;border-radius:9px;flex:0 0 auto;background:var(--violet-soft);color:var(--violet-d);
+  display:grid;place-items:center;overflow:hidden}
+.file-thumb canvas{width:100%;height:100%;object-fit:cover}
+.file-meta{min-width:0;flex:1 1 auto}
+.file-name{display:block;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.file-size{display:block;font-size:11.5px;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.badge-clean{display:flex;gap:10px;align-items:flex-start;margin-top:12px;padding:11px 12px;border-radius:11px;
+  background:var(--ok-soft);border:1px solid #C7E7DD}
+.badge-clean .bi{color:var(--ok);flex:0 0 auto;margin-top:1px}
+.badge-clean strong{display:block;font-size:12.5px;font-weight:800;color:#0B5B4B;line-height:1.35}
+.badge-clean span{display:block;font-size:11px;color:#32796A;line-height:1.5;margin-top:2px}
+.scan{margin-top:12px;border-top:1px solid var(--line);padding-top:11px}
+.scan-title{font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--muted);text-transform:uppercase;margin-bottom:7px}
+.scan-row{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;padding:4px 0;min-width:0}
+.scan-row .k{color:var(--muted);flex:0 0 auto;min-width:74px;font-size:12px}
+.scan-row .v{color:var(--ink2);font-weight:600;word-break:break-all;min-width:0}
+.scan-row.is-gps .v{color:var(--danger);font-weight:700}
+.scan-empty{font-size:12.5px;color:var(--muted);line-height:1.55}
+.scan-none{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--ink2);font-weight:600}
+
+/* ================= 워터마크 · 저장 ================= */
+.field{margin-bottom:12px}
+.field:last-child{margin-bottom:0}
+.flabel{display:block;font-size:12px;font-weight:700;color:var(--ink2);margin-bottom:6px}
+.text-input{width:100%;border:1px solid var(--line2);border-radius:10px;padding:9px 11px;font-size:13.5px;background:#fff}
+.text-input:focus{border-color:var(--violet);outline:none;box-shadow:0 0 0 3px rgba(108,92,231,.13)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.chip{border:1px solid var(--line2);background:#fff;color:var(--ink2);border-radius:999px;padding:6px 11px;font-size:12px;font-weight:700}
+.chip.is-on{border-color:var(--violet);background:var(--violet-soft);color:var(--violet-d)}
+.switch-row{display:flex;align-items:center;gap:10px;padding:2px 0 10px}
+.switch-row .st{font-size:13px;font-weight:700;color:var(--ink2)}
+.switch{position:relative;display:inline-flex;width:44px;height:26px;flex:0 0 auto;margin-left:auto}
+.switch input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:2}
+.switch .track{position:absolute;inset:0;border-radius:999px;background:#DDDAE8;transition:background .18s}
+.switch .knob{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;
+  box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .18s}
+.switch input:checked + .track{background:var(--violet)}
+.switch input:checked ~ .knob{transform:translateX(18px)}
+.switch input:focus-visible + .track{outline:2.5px solid rgba(108,92,231,.55);outline-offset:2px}
+.wm-body{transition:opacity .18s}
+.wm-body.is-off{opacity:.45;pointer-events:none}
+.range-row{display:flex;align-items:center;gap:9px}
+.range-row input[type=range]{flex:1 1 auto;accent-color:var(--violet);min-width:60px;height:22px}
+.range-row output{font-size:12px;font-weight:700;color:var(--muted);min-width:38px;text-align:right;font-variant-numeric:tabular-nums}
+.hintline{font-size:11.5px;color:var(--muted);line-height:1.5;margin-top:8px}
+.format-row{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}
+.format-row button{border:1px solid var(--line2);background:#fff;border-radius:10px;padding:9px 6px;font-size:13px;font-weight:800;color:#5C5870}
+.format-row button[aria-pressed="true"]{border-color:var(--violet);background:var(--violet-soft);color:var(--violet-d)}
+.res-line{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--muted);margin-bottom:10px}
+.res-line b{color:var(--ink2);font-weight:700;font-variant-numeric:tabular-nums}
+.saved-note{display:none;align-items:center;gap:7px;margin-top:9px;font-size:11.5px;font-weight:700;color:var(--ok)}
+.saved-note.is-on{display:flex}
+
+/* ================= 안내 · FAQ ================= */
+.notes{margin-top:30px;max-width:880px}
+.notes h2{font-size:18px;font-weight:800;margin-bottom:12px}
+.faq{display:flex;flex-direction:column;gap:8px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:0;overflow:hidden}
+.faq summary{list-style:none;cursor:pointer;padding:13px 15px;font-size:13.5px;font-weight:700;color:var(--ink2);
+  display:flex;align-items:center;gap:9px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";margin-left:auto;font-size:17px;color:var(--muted);font-weight:600;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq .a{padding:0 15px 14px;font-size:13px;line-height:1.68;color:var(--ink2)}
+.faq .a p + p{margin-top:8px}
+
+/* ================= 하단 ================= */
+.adwrap{margin:26px 0 0;display:flex;justify-content:center}
+.adslot{width:100%;max-width:320px;height:50px;border:1px dashed var(--line2);border-radius:8px;background:#FBFAFE;
+  display:flex;align-items:center;justify-content:center;gap:8px;position:relative;overflow:hidden}
+.adslot .adtag{position:absolute;top:2px;left:5px;font-size:8px;font-weight:800;letter-spacing:.08em;color:#B3AFC2}
+.adslot .adtxt{font-size:10.5px;font-weight:700;letter-spacing:.05em;color:#B3AFC2}
+@media(min-width:768px){.adslot{max-width:728px}}
+
+.footer{margin-top:28px;border-top:1px solid var(--line);padding:18px 2px 0;display:flex;flex-wrap:wrap;gap:8px 16px;
+  align-items:center;font-size:11.5px;color:var(--muted)}
+.footer .fbrand{font-weight:800;color:var(--ink2);display:inline-flex;align-items:center;gap:6px}
+.footer .fsep{margin-left:auto}
+
+#toTop{position:fixed;right:16px;bottom:16px;z-index:70;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line2);background:#fff;color:var(--ink2);display:grid;place-items:center;
+  box-shadow:0 8px 22px rgba(20,19,34,.16);opacity:0;pointer-events:none;transform:translateY(8px);transition:.2s}
+#toTop.is-on{opacity:1;pointer-events:auto;transform:none}
+#toTop:hover{color:var(--violet-d);border-color:var(--violet-line)}
+
+#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,14px);z-index:90;max-width:calc(100vw - 32px);
+  background:var(--dark);color:#fff;font-size:12.5px;font-weight:700;padding:10px 16px;border-radius:999px;
+  box-shadow:0 10px 26px rgba(0,0,0,.28);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;text-align:center}
+#toast.is-on{opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:420px){
+  .wrap{padding:0 12px 36px}
+  .hero{padding-top:26px}
+  .card{padding:14px}
+  .work{padding:11px}
+  .seg-tools{width:100%}
+  .seg-tools button{flex:1 1 0;padding:8px 4px;font-size:12px;gap:4px}
+  .seg-tools .ico{width:14px;height:14px}
+  .tool-actions{margin-left:0;width:100%}
+  .tool-actions .btn{flex:1 1 0}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="9" cy="9" r="3" fill="#fff"/><circle cx="16" cy="10" r="2.2" fill="#fff" opacity=".62"/><circle cx="10.5" cy="16" r="2.4" fill="#fff" opacity=".82"/><circle cx="16.5" cy="16.5" r="3" fill="#fff" opacity=".4"/></svg>
+      </span>
+      <span class="brand-txt">
+        <strong data-i18n="brand.name">블러세이프</strong>
+        <span data-i18n="brand.sub">PRIVACY TOOL</span>
+      </span>
+    </a>
+    <div class="top-acts">
+      <span class="top-flag">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2.4"/><path d="M8 10V7.6a4 4 0 0 1 8 0V10"/></svg>
+        <span data-i18n="top.privacy">서버 전송 없음</span>
+      </span>
+      <div class="seg-lang" role="group" aria-label="Language">
+        <button type="button" id="btnKo" class="is-on" aria-pressed="true">한국어</button>
+        <button type="button" id="btnEn" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+  <section class="hero">
+    <span class="hero-badge">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3.5l7.2 3v5.4c0 4.4-3 8-7.2 9.1-4.2-1.1-7.2-4.7-7.2-9.1V6.5l7.2-3z"/><path d="M8.7 12.2l2.3 2.3 4.3-4.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span data-i18n="hero.badge">브라우저 안에서만 처리</span>
+    </span>
+    <h1 data-i18n-html="hero.h1">가릴 곳은 칠하고,<br><em>위치 정보는 지우고.</em></h1>
+    <p class="lead" data-i18n="hero.lead">신분증, 계약서, 현장 사진에는 이름과 계좌, 촬영 위치가 함께 남습니다. 사진을 올려 문지르고 저장하면 EXIF의 GPS 좌표와 촬영 기기 정보까지 사라집니다. 사진은 서버로 가지 않습니다.</p>
+    <div class="hero-chips">
+      <span data-i18n="hero.chip1">로그인 없음</span>
+      <span data-i18n="hero.chip2">서버 전송 0건</span>
+      <span data-i18n="hero.chip3">원본 해상도 그대로</span>
+    </div>
+    <a class="scroll-cue" href="#work">
+      <span data-i18n="hero.cue">사진 가리러 가기</span>
+      <svg class="ico chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 5v13M6 12.5l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </section>
+
+  <div class="layout">
+    <div class="col-main">
+      <section class="card work" id="work">
+        <div class="work-head">
+          <h2 data-i18n="work.title">사진 가리기</h2>
+          <span class="status" id="stageStatus" data-i18n="work.none">사진 없음</span>
+        </div>
+
+        <div class="stage" id="stage">
+          <div class="empty" id="emptyState">
+            <span class="eicon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2.6"/><circle cx="9" cy="10" r="1.7"/><path d="M3.6 17l4.6-4.4 3.4 3.2 3-3 5.8 5.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <h3 data-i18n="stage.empty.title">사진을 올려 주세요</h3>
+            <p data-i18n="stage.empty.desc">JPG·PNG 사진을 끌어다 놓거나 아래 버튼을 누르세요. 사진은 기기 밖으로 나가지 않습니다.</p>
+            <div class="empty-btns">
+              <button type="button" class="btn btn-primary" data-act="pick">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15" stroke-linecap="round"/></svg>
+                <span data-i18n="stage.pick">사진 선택</span>
+              </button>
+              <button type="button" class="btn btn-line" data-act="sample">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M8 9h8M8 12.5h8M8 16h5" stroke-linecap="round"/></svg>
+                <span data-i18n="stage.sample">샘플로 해보기</span>
+              </button>
+            </div>
+            <span class="hint" data-i18n="stage.empty.hint">사진을 길게 눌러 붙여넣기(Ctrl+V)해도 됩니다.</span>
+          </div>
+          <canvas id="cv" hidden data-i18n-aria="stage.canvas" aria-label="가리기 편집 화면"></canvas>
+          <div class="dropveil" id="dropVeil" hidden data-i18n="stage.drop">여기에 사진을 놓아 주세요</div>
+        </div>
+
+        <div class="tools is-off" id="tools">
+          <div class="tool-row">
+            <div class="seg seg-tools" role="group" data-i18n-aria="tool.group" aria-label="가리기 도구">
+              <button type="button" data-tool="mosaic" aria-pressed="true">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="4" y="4" width="6.4" height="6.4" rx="1"/><rect x="13.6" y="4" width="6.4" height="6.4" rx="1"/><rect x="4" y="13.6" width="6.4" height="6.4" rx="1"/><rect x="13.6" y="13.6" width="6.4" height="6.4" rx="1" fill="currentColor" stroke="none"/></svg>
+                <span data-i18n="tool.mosaic">모자이크</span>
+              </button>
+              <button type="button" data-tool="blur" aria-pressed="false">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="7.5" opacity=".35"/><circle cx="12" cy="12" r="4.6" opacity=".6"/><circle cx="12" cy="12" r="1.9" fill="currentColor" stroke="none"/></svg>
+                <span data-i18n="tool.blur">블러</span>
+              </button>
+              <button type="button" data-tool="black" aria-pressed="false">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><rect x="7.5" y="9" width="9" height="6" rx="1" fill="currentColor" stroke="none"/></svg>
+                <span data-i18n="tool.black">검은 막</span>
+              </button>
+            </div>
+            <div class="seg seg-mode" role="group" data-i18n-aria="mode.group" aria-label="그리는 방식">
+              <button type="button" data-mode="brush" aria-pressed="true">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20l4.2-1.2L19 7.8a2 2 0 0 0-2.8-2.8L5.2 15.8 4 20z" stroke-linejoin="round"/></svg>
+                <span data-i18n="mode.brush">브러시</span>
+              </button>
+              <button type="button" data-mode="rect" aria-pressed="false">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4.5" y="6" width="15" height="12" rx="1.6" stroke-dasharray="3 2.4"/></svg>
+                <span data-i18n="mode.rect">사각형</span>
+              </button>
+            </div>
+          </div>
+          <div class="tool-row">
+            <label class="size" for="sizeRange">
+              <span data-i18n="tool.size">굵기</span>
+              <input type="range" id="sizeRange" min="6" max="140" step="2" value="44">
+              <output id="sizeOut" for="sizeRange">44</output>
+            </label>
+            <div class="tool-actions">
+              <button type="button" class="btn btn-line btn-sm" id="undoBtn" disabled>
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 7L4.5 11.5 9 16" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.5 11.5H14a5 5 0 0 1 0 10h-2" stroke-linecap="round"/></svg>
+                <span data-i18n="tool.undo">실행취소</span>
+              </button>
+              <button type="button" class="btn btn-line btn-sm" id="resetBtn" disabled>
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12a7 7 0 1 1-2.1-5" stroke-linecap="round"/><path d="M19.5 4.5V9H15" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span data-i18n="tool.reset">전체 초기화</span>
+              </button>
+            </div>
+          </div>
+          <p class="tool-hint" id="toolHint" data-i18n="tool.hint.brush">사진 위를 문지르면 그 부분이 가려집니다.</p>
+        </div>
+      </section>
+    </div>
+
+    <div class="col-side">
+      <section class="card" id="photoCard">
+        <div class="card-head">
+          <span class="card-num">01</span>
+          <h2 data-i18n="photo.title">사진</h2>
+          <span class="sub" id="photoDims"></span>
+        </div>
+
+        <div class="dropzone" id="dropzone">
+          <p data-i18n="photo.drop">여기로 사진을 끌어다 놓기</p>
+          <div class="dz-btns">
+            <button type="button" class="btn btn-soft btn-sm" data-act="pick">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.4"/><circle cx="9" cy="10" r="1.6"/><path d="M4 16.6l4.4-4 3.2 2.9 2.8-2.8L20 17" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span data-i18n="photo.pick">사진 선택</span>
+            </button>
+            <button type="button" class="btn btn-line btn-sm" data-act="sample"><span data-i18n="photo.sample">샘플</span></button>
+          </div>
+        </div>
+
+        <div class="file-row" id="fileRow" hidden style="margin-top:12px">
+          <span class="file-thumb" id="fileThumb" aria-hidden="true">
+            <svg class="ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="5" width="17" height="14" rx="2.4"/><circle cx="9" cy="10" r="1.6"/><path d="M4 16.6l4.4-4 3.2 2.9 2.8-2.8L20 17" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="file-meta">
+            <span class="file-name" id="photoName">—</span>
+            <span class="file-size" id="photoSize">—</span>
+          </span>
+          <button type="button" class="btn btn-ghost btn-sm" id="changeBtn" data-i18n="photo.change">바꾸기</button>
+        </div>
+
+        <div class="badge-clean" id="badgeClean" hidden>
+          <svg class="ico-lg bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3.5l7.2 3v5.4c0 4.4-3 8-7.2 9.1-4.2-1.1-7.2-4.7-7.2-9.1V6.5l7.2-3z" stroke-linejoin="round"/><path d="M8.4 12.1l2.4 2.4 4.7-5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div>
+            <strong data-i18n="photo.badge">EXIF·GPS 메타데이터 100% 제거됨</strong>
+            <span data-i18n="photo.badge.sub">저장 파일에는 위치·촬영 기기 정보가 남지 않습니다.</span>
+          </div>
+        </div>
+
+        <div class="scan" id="scanBox">
+          <div class="scan-title" data-i18n="photo.scan">개인정보 검사</div>
+          <p class="scan-empty" id="scanEmpty" data-i18n="photo.scan.empty">사진을 올리면 남아 있는 위치·촬영 기기 정보를 표시합니다.</p>
+          <div id="scanBody" hidden></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <span class="card-num">02</span>
+          <h2 data-i18n="wm.title">제출용 워터마크</h2>
+        </div>
+        <div class="switch-row">
+          <span class="st" data-i18n="wm.toggle">워터마크 넣기</span>
+          <label class="switch">
+            <input type="checkbox" id="wmToggle" data-i18n-aria="wm.toggle" aria-label="워터마크 넣기">
+            <span class="track"></span><span class="knob"></span>
+          </label>
+        </div>
+        <div class="wm-body is-off" id="wmBody">
+          <div class="chips" id="wmPresets">
+            <button type="button" class="chip is-on" data-preset="0">제출용</button>
+            <button type="button" class="chip" data-preset="1">본인확인 외 사용금지</button>
+            <button type="button" class="chip" data-preset="2">도용방지</button>
+          </div>
+          <div class="field">
+            <label class="flabel" for="wmText" data-i18n="wm.text">문구</label>
+            <input class="text-input" id="wmText" type="text" maxlength="40" value="제출용" data-i18n-ph="wm.text.ph" placeholder="예: 제출용">
+          </div>
+          <div class="field">
+            <label class="flabel" for="wmOpacity" data-i18n="wm.opacity">투명도</label>
+            <div class="range-row">
+              <input type="range" id="wmOpacity" min="8" max="60" step="2" value="20">
+              <output id="wmOpacityOut" for="wmOpacity">20%</output>
+            </div>
+          </div>
+        </div>
+        <p class="hintline" data-i18n="wm.note">사진 위에 미리 보입니다. 저장 파일에 함께 들어갑니다.</p>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <span class="card-num">03</span>
+          <h2 data-i18n="out.title">저장</h2>
+        </div>
+        <div class="format-row" role="group" data-i18n-aria="out.format" aria-label="파일 형식">
+          <button type="button" data-fmt="png" aria-pressed="true">PNG</button>
+          <button type="button" data-fmt="jpeg" aria-pressed="false">JPEG</button>
+        </div>
+        <div class="res-line">
+          <span data-i18n="out.res">원본 해상도</span>
+          <b id="resVal">—</b>
+        </div>
+        <button type="button" class="btn btn-primary btn-block" id="saveBtn" disabled>
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v11m0 0l-4.2-4.2M12 15l4.2-4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.5 16v2.5A1.5 1.5 0 0 0 6 20h12a1.5 1.5 0 0 0 1.5-1.5V16" stroke-linecap="round"/></svg>
+          <span id="saveLabel" data-i18n="out.savePng">PNG로 저장</span>
+        </button>
+        <div class="saved-note" id="savedNote">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span data-i18n="out.saved">저장 완료 · EXIF 0건</span>
+        </div>
+        <p class="hintline" data-i18n="out.note">저장할 때 캔버스에 다시 그리기 때문에 원본 EXIF·GPS가 파일에 남지 않습니다.</p>
+      </section>
+    </div>
+  </div>
+
+  <section class="notes">
+    <h2 data-i18n="faq.title">저장 전에 알아 두면 좋은 것</h2>
+    <div class="faq">
+      <details open>
+        <summary data-i18n="faq.q1">모자이크, 블러, 검은 막 중 뭘 써야 하나요?</summary>
+        <div class="a"><p data-i18n="faq.a1">계좌번호나 주민등록번호처럼 한 글자도 보이면 안 되는 곳은 검은 막이 가장 안전합니다. 모자이크는 픽셀을 뭉개서 원본을 되살리기 어렵게 만들고, 블러는 배경이 비칠 수 있습니다.</p></div>
+      </details>
+      <details>
+        <summary data-i18n="faq.q2">정말 서버로 안 보내나요?</summary>
+        <div class="a"><p data-i18n="faq.a2">이 페이지는 이미지를 전송하는 코드가 없습니다. 비행기 모드에서도 사진을 열고 저장할 수 있습니다. 저장한 파일은 기기의 다운로드 폴더에 들어갑니다.</p></div>
+      </details>
+      <details>
+        <summary data-i18n="faq.q3">워터마크는 왜 넣나요?</summary>
+        <div class="a"><p data-i18n="faq.a3">제출한 사진이 다른 곳에 다시 쓰이거나 도용되는 걸 막는 표시입니다. 문구와 투명도는 직접 바꿀 수 있고, 필요 없으면 끄면 됩니다.</p></div>
+      </details>
+      <details>
+        <summary data-i18n="faq.q4">화질은 어떻게 되나요?</summary>
+        <div class="a"><p data-i18n="faq.a4">PNG는 원본 해상도 그대로 무손실로 저장합니다. JPEG은 92% 품질이고, 가린 부분 외에는 다시 그린 값이라 원본과 아주 조금 다를 수 있습니다.</p></div>
+      </details>
+      <details>
+        <summary data-i18n="faq.q5">여러 장을 한 번에 할 수 있나요?</summary>
+        <div class="a"><p data-i18n="faq.a5">지금은 한 장씩 처리합니다. 저장한 뒤 '바꾸기'를 눌러 다음 사진을 이어서 가리면 됩니다.</p></div>
+      </details>
+    </div>
+  </section>
+
+  <div class="adwrap">
+    <!-- AdSense 승인 후 이 상자 안에 광고 단위 스크립트를 넣습니다. 기본 320×50, 768px 이상 728×90 반응형. -->
+    <div class="adslot" id="adSlot" data-ad-client="" data-ad-slot="" aria-hidden="true">
+      <span class="adtag">AD</span>
+      <span class="adtxt" data-i18n="ad.label">광고 영역</span>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <span class="fbrand">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="3" fill="#6C5CE7"/><circle cx="16" cy="10" r="2.2" fill="#6C5CE7" opacity=".62"/><circle cx="10.5" cy="16" r="2.4" fill="#6C5CE7" opacity=".82"/><circle cx="16.5" cy="16.5" r="3" fill="#6C5CE7" opacity=".4"/></svg>
+      BlurSafe
+    </span>
+    <span data-i18n="foot.tag">브라우저에서만 동작하는 개인정보 가리기 도구</span>
+    <span class="fsep" data-i18n="foot.privacy">사진은 이 브라우저 밖으로 나가지 않습니다.</span>
+  </footer>
+</main>
+
+<button type="button" id="toTop" aria-label="맨 위로" data-i18n-aria="toTop">
+  <svg class="ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 19V6M6 12l6-6 6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<input type="file" id="fileInput" accept="image/*" class="sr-only" tabindex="-1">
+
+<script>
+(function(){
+'use strict';
+
+/* ================= 문구 ================= */
+var I18N = {
+  ko: {
+    'brand.name':'블러세이프','brand.sub':'PRIVACY TOOL','top.privacy':'서버 전송 없음',
+    'hero.badge':'브라우저 안에서만 처리',
+    'hero.h1':'가릴 곳은 칠하고,<br><em>위치 정보는 지우고.</em>',
+    'hero.lead':'신분증, 계약서, 현장 사진에는 이름과 계좌, 촬영 위치가 함께 남습니다. 사진을 올려 문지르고 저장하면 EXIF의 GPS 좌표와 촬영 기기 정보까지 사라집니다. 사진은 서버로 가지 않습니다.',
+    'hero.chip1':'로그인 없음','hero.chip2':'서버 전송 0건','hero.chip3':'원본 해상도 그대로','hero.cue':'사진 가리러 가기',
+    'work.title':'사진 가리기','work.none':'사진 없음','work.ready':'편집 준비됨','work.saved':'저장 완료',
+    'stage.empty.title':'사진을 올려 주세요',
+    'stage.empty.desc':'JPG·PNG 사진을 끌어다 놓거나 아래 버튼을 누르세요. 사진은 기기 밖으로 나가지 않습니다.',
+    'stage.pick':'사진 선택','stage.sample':'샘플로 해보기','stage.empty.hint':'사진을 길게 눌러 붙여넣기(Ctrl+V)해도 됩니다.',
+    'stage.drop':'여기에 사진을 놓아 주세요','stage.canvas':'가리기 편집 화면',
+    'tool.group':'가리기 도구','mode.group':'그리는 방식',
+    'tool.mosaic':'모자이크','tool.blur':'블러','tool.black':'검은 막','mode.brush':'브러시','mode.rect':'사각형',
+    'tool.size':'굵기','tool.undo':'실행취소','tool.reset':'전체 초기화',
+    'tool.hint.brush':'사진 위를 문지르면 그 부분이 가려집니다.',
+    'tool.hint.rect':'가릴 곳의 양 끝을 드래그하세요.',
+    'photo.title':'사진','photo.drop':'여기로 사진을 끌어다 놓기','photo.pick':'사진 선택','photo.sample':'샘플','photo.change':'바꾸기',
+    'photo.badge':'EXIF·GPS 메타데이터 100% 제거됨',
+    'photo.badge.sub':'저장 파일에는 위치·촬영 기기 정보가 남지 않습니다.',
+    'photo.scan':'개인정보 검사','photo.scan.empty':'사진을 올리면 남아 있는 위치·촬영 기기 정보를 표시합니다.',
+    'photo.scan.gps':'위치 좌표(GPS)','photo.scan.device':'촬영 기기','photo.scan.time':'촬영 시각',
+    'photo.scan.none':'EXIF 메타데이터가 없습니다.','photo.scan.none.sub':'그래도 저장할 때 한 번 더 그려지므로 원본 정보가 붙지 않습니다.',
+    'photo.scan.heic':'HEIC 파일은 메타데이터 검사를 건너뜁니다. 저장 파일에는 남지 않습니다.',
+    'photo.scan.pngCount':'PNG 텍스트 정보 {n}건','photo.scan.found':'원본 파일에서 발견된 정보입니다. 저장하면 모두 지워집니다.',
+    'photo.size':'용량','photo.sampleFile':'샘플 · 실제 정보 없음',
+    'wm.title':'제출용 워터마크','wm.toggle':'워터마크 넣기','wm.text':'문구','wm.text.ph':'예: 제출용',
+    'wm.opacity':'투명도','wm.note':'사진 위에 미리 보입니다. 저장 파일에 함께 들어갑니다.',
+    'wm.p1':'제출용','wm.p2':'본인확인 외 사용금지','wm.p3':'도용방지',
+    'out.title':'저장','out.format':'파일 형식','out.res':'원본 해상도','out.savePng':'PNG로 저장','out.saveJpeg':'JPEG로 저장',
+    'out.saved':'저장 완료 · EXIF 0건','out.note':'저장할 때 캔버스에 다시 그리기 때문에 원본 EXIF·GPS가 파일에 남지 않습니다.',
+    'faq.title':'저장 전에 알아 두면 좋은 것',
+    'faq.q1':'모자이크, 블러, 검은 막 중 뭘 써야 하나요?',
+    'faq.a1':'계좌번호나 주민등록번호처럼 한 글자도 보이면 안 되는 곳은 검은 막이 가장 안전합니다. 모자이크는 픽셀을 뭉개서 원본을 되살리기 어렵게 만들고, 블러는 배경이 비칠 수 있습니다.',
+    'faq.q2':'정말 서버로 안 보내나요?',
+    'faq.a2':'이 페이지는 이미지를 전송하는 코드가 없습니다. 비행기 모드에서도 사진을 열고 저장할 수 있습니다. 저장한 파일은 기기의 다운로드 폴더에 들어갑니다.',
+    'faq.q3':'워터마크는 왜 넣나요?',
+    'faq.a3':'제출한 사진이 다른 곳에 다시 쓰이거나 도용되는 걸 막는 표시입니다. 문구와 투명도는 직접 바꿀 수 있고, 필요 없으면 끄면 됩니다.',
+    'faq.q4':'화질은 어떻게 되나요?',
+    'faq.a4':'PNG는 원본 해상도 그대로 무손실로 저장합니다. JPEG은 92% 품질이고, 가린 부분 외에는 다시 그린 값이라 원본과 아주 조금 다를 수 있습니다.',
+    'faq.q5':'여러 장을 한 번에 할 수 있나요?',
+    'faq.a5':"지금은 한 장씩 처리합니다. 저장한 뒤 '바꾸기'를 눌러 다음 사진을 이어서 가리면 됩니다.",
+    'ad.label':'광고 영역','toTop':'맨 위로',
+    'foot.tag':'브라우저에서만 동작하는 개인정보 가리기 도구',
+    'foot.privacy':'사진은 이 브라우저 밖으로 나가지 않습니다.',
+    'toast.saved':'저장했습니다. 파일에 EXIF·GPS 정보가 없습니다.',
+    'toast.reset':'편집 내용을 지웠습니다.','toast.undo':'마지막 작업을 되돌렸습니다.',
+    'toast.noImage':'먼저 사진을 올려 주세요.','toast.err':'사진을 열지 못했습니다. JPG나 PNG로 다시 시도해 주세요.',
+    'toast.sample':'샘플 계약서를 불러왔습니다. 이름과 계좌를 칠해 보세요.',
+    'aria.lang':'언어'
+  },
+  en: {
+    'brand.name':'BlurSafe','brand.sub':'PRIVACY TOOL','top.privacy':'Nothing uploaded',
+    'hero.badge':'Runs only in your browser',
+    'hero.h1':'Blur what matters.<br><em>Strip the location.</em>',
+    'hero.lead':'Your ID, lease, or site photo carries a name, an account number, and the place it was shot. Cover what should not be seen and save — the GPS coordinates and camera details in EXIF go with it. Nothing is sent to a server.',
+    'hero.chip1':'No sign-up','hero.chip2':'Zero uploads','hero.chip3':'Full resolution',
+    'hero.cue':'Start blurring',
+    'work.title':'Redact a photo','work.none':'No photo','work.ready':'Ready to edit','work.saved':'Saved',
+    'stage.empty.title':'Add a photo',
+    'stage.empty.desc':'Drop a JPG or PNG here, or use the buttons below. The photo never leaves this device.',
+    'stage.pick':'Choose photo','stage.sample':'Try a sample','stage.empty.hint':'You can also paste a photo with Ctrl+V.',
+    'stage.drop':'Drop the photo here','stage.canvas':'Redaction canvas',
+    'tool.group':'Redaction tools','mode.group':'Drawing mode',
+    'tool.mosaic':'Mosaic','tool.blur':'Blur','tool.black':'Black bar','mode.brush':'Brush','mode.rect':'Rectangle',
+    'tool.size':'Brush size','tool.undo':'Undo','tool.reset':'Reset all',
+    'tool.hint.brush':'Drag over the photo to cover that area.',
+    'tool.hint.rect':'Drag from one corner of the area to the other.',
+    'photo.title':'Photo','photo.drop':'Drop a photo here','photo.pick':'Choose photo','photo.sample':'Sample','photo.change':'Change',
+    'photo.badge':'EXIF & GPS metadata 100% removed',
+    'photo.badge.sub':'No location or camera data is written to the saved file.',
+    'photo.scan':'Privacy check','photo.scan.empty':'Add a photo to see the location and camera data it carries.',
+    'photo.scan.gps':'GPS location','photo.scan.device':'Camera','photo.scan.time':'Taken at',
+    'photo.scan.none':'No EXIF metadata found.','photo.scan.none.sub':'The file is still redrawn on save, so nothing is attached.',
+    'photo.scan.heic':'HEIC files skip the metadata scan. Nothing is written to the saved file.',
+    'photo.scan.pngCount':'{n} PNG text record(s)','photo.scan.found':'Found in the original file. All of it is removed on save.',
+    'photo.size':'Size','photo.sampleFile':'Sample · no real data',
+    'wm.title':'Submission watermark','wm.toggle':'Add watermark','wm.text':'Text','wm.text.ph':'e.g. For submission',
+    'wm.opacity':'Opacity','wm.note':'Shown on the photo and included in the saved file.',
+    'wm.p1':'For submission','wm.p2':'ID verification only','wm.p3':'Do not reuse',
+    'out.title':'Save','out.format':'File format','out.res':'Original size','out.savePng':'Save as PNG','out.saveJpeg':'Save as JPEG',
+    'out.saved':'Saved · 0 EXIF fields','out.note':'The image is redrawn on save, so its original EXIF and GPS never reach the file.',
+    'faq.title':'Good to know before you save',
+    'faq.q1':'Mosaic, blur, or a black bar?',
+    'faq.a1':'For account or ID numbers where not a single digit may show, a black bar is safest. Mosaic crushes pixels so the original cannot be rebuilt; blur may still let shapes through.',
+    'faq.q2':'Is it really not uploaded?',
+    'faq.a2':'The page contains no code that sends an image anywhere. You can open and save photos in airplane mode. Saved files land in your device downloads folder.',
+    'faq.q3':'Why add a watermark?',
+    'faq.a3':'It marks a submitted photo so it is harder to reuse or steal. You can change the wording, adjust opacity, or switch it off.',
+    'faq.q4':'Does quality drop?',
+    'faq.a4':'PNG keeps the original resolution losslessly. JPEG saves at 92% quality and is redrawn, so pixels outside the covered area can differ very slightly from the original.',
+    'faq.q5':'Can I do several photos at once?',
+    'faq.a5':"One at a time for now. After saving, press 'Change' to load the next photo.",
+    'ad.label':'Ad space','toTop':'Back to top',
+    'foot.tag':'A privacy tool that runs entirely in your browser',
+    'foot.privacy':'Your photo never leaves this browser.',
+    'toast.saved':'Saved. The file carries no EXIF or GPS data.',
+    'toast.reset':'All edits cleared.','toast.undo':'Undid the last edit.',
+    'toast.noImage':'Add a photo first.','toast.err':'Could not open that photo. Try a JPG or PNG.',
+    'toast.sample':'Sample lease loaded. Try covering the name and account number.',
+    'aria.lang':'Language'
+  }
+};
+var PRESET_KEYS = ['wm.p1','wm.p2','wm.p3'];
+
+/* ================= 요소 ================= */
+function $(id){ return document.getElementById(id); }
+var stage = $('stage'), canvas = $('cv'), emptyState = $('emptyState'), dropVeil = $('dropVeil');
+var ctx = canvas.getContext('2d', { willReadFrequently: false });
+var committed = document.createElement('canvas');
+var cctx = committed.getContext('2d');
+var tools = $('tools'), sizeRange = $('sizeRange'), sizeOut = $('sizeOut');
+var undoBtn = $('undoBtn'), resetBtn = $('resetBtn'), toolHint = $('toolHint');
+var fileInput = $('fileInput'), dropzone = $('dropzone');
+var fileRow = $('fileRow'), photoName = $('photoName'), photoSize = $('photoSize');
+var photoDims = $('photoDims'), stageStatus = $('stageStatus');
+var badgeClean = $('badgeClean'), scanEmpty = $('scanEmpty'), scanBody = $('scanBody');
+var wmToggle = $('wmToggle'), wmBody = $('wmBody'), wmText = $('wmText'), wmOpacity = $('wmOpacity');
+var wmOpacityOut = $('wmOpacityOut'), wmPresets = $('wmPresets');
+var saveBtn = $('saveBtn'), saveLabel = $('saveLabel'), resVal = $('resVal'), savedNote = $('savedNote');
+var toastEl = $('toast'), toTop = $('toTop');
+
+/* ================= 상태 ================= */
+var S = {
+  lang: 'ko',
+  img: null, name: '', bytes: 0, sample: false,
+  natW: 0, natH: 0, editW: 0, editH: 0,
+  ops: [], tool: 'mosaic', mode: 'brush', sizeCss: 44,
+  wmOn: false, fmt: 'png', scan: null,
+  drawing: false, cur: null, lastPt: null, raf: 0, saved: false
+};
+
+function tr(key){
+  var d = I18N[S.lang] || I18N.ko;
+  return (d[key] != null) ? d[key] : (I18N.ko[key] != null ? I18N.ko[key] : key);
+}
+function fmtBytes(n){
+  if(!n) return '';
+  if(n < 1024) return n + ' B';
+  if(n < 1024*1024) return (n/1024).toFixed(0) + ' KB';
+  return (n/1024/1024).toFixed(1) + ' MB';
+}
+function clamp(v,a,b){ return v < a ? a : (v > b ? b : v); }
+
+/* ================= 언어 ================= */
+function applyLang(lang){
+  var prev = S.lang;
+  var presetIdx = -1;
+  PRESET_KEYS.forEach(function(k,i){ if(I18N[prev][k] === wmText.value) presetIdx = i; });
+
+  S.lang = lang;
+  document.documentElement.lang = lang;
+  document.title = (lang === 'ko')
+    ? '블러세이프 · 개인정보 1초 모자이크 & GPS 삭제기 (BlurSafe)'
+    : 'BlurSafe · Mosaic & GPS remover for photos';
+
+  var nodes = document.querySelectorAll('[data-i18n]');
+  for(var i=0;i<nodes.length;i++){
+    var el = nodes[i];
+    el.textContent = tr(el.getAttribute('data-i18n'));
+  }
+  var htmlNodes = document.querySelectorAll('[data-i18n-html]');
+  for(var j=0;j<htmlNodes.length;j++){
+    htmlNodes[j].innerHTML = tr(htmlNodes[j].getAttribute('data-i18n-html'));
+  }
+  var phNodes = document.querySelectorAll('[data-i18n-ph]');
+  for(var k=0;k<phNodes.length;k++){
+    phNodes[k].setAttribute('placeholder', tr(phNodes[k].getAttribute('data-i18n-ph')));
+  }
+  var ariaNodes = document.querySelectorAll('[data-i18n-aria]');
+  for(var m=0;m<ariaNodes.length;m++){
+    ariaNodes[m].setAttribute('aria-label', tr(ariaNodes[m].getAttribute('data-i18n-aria')));
+  }
+  $('btnKo').classList.toggle('is-on', lang === 'ko');
+  $('btnEn').classList.toggle('is-on', lang === 'en');
+  $('btnKo').setAttribute('aria-pressed', lang === 'ko' ? 'true' : 'false');
+  $('btnEn').setAttribute('aria-pressed', lang === 'en' ? 'true' : 'false');
+
+  PRESET_KEYS.forEach(function(k,i){
+    var b = wmPresets.querySelector('[data-preset="' + i + '"]');
+    if(b) b.textContent = tr(k);
+  });
+  if(presetIdx >= 0) wmText.value = tr(PRESET_KEYS[presetIdx]);
+  syncPresetChips();
+  sizeOut.value = sizeRange.value;
+  wmOpacityOut.value = wmOpacity.value + '%';
+  saveLabel.textContent = tr(S.fmt === 'png' ? 'out.savePng' : 'out.saveJpeg');
+  toolHint.textContent = tr(S.mode === 'brush' ? 'tool.hint.brush' : 'tool.hint.rect');
+  renderMeta();
+  renderScan();
+  toastEl.classList.remove('is-on');
+  try{ localStorage.setItem('blursafe:lang', lang); }catch(e){}
+}
+
+/* ================= 캔버스 준비 ================= */
+function setImage(source, w, h){
+  S.img = source; S.natW = w; S.natH = h;
+  var maxEdit = 1700;
+  var k = Math.min(1, maxEdit / Math.max(w, h));
+  S.editW = Math.max(1, Math.round(w * k));
+  S.editH = Math.max(1, Math.round(h * k));
+
+  canvas.width = S.editW; canvas.height = S.editH;
+  committed.width = S.editW; committed.height = S.editH;
+
+  S.ops = []; S.saved = false;
+  resetCommitted();
+  canvas.hidden = false;
+  emptyState.hidden = true;
+  badgeClean.hidden = false;
+  tools.classList.remove('is-off');
+  setToolsEnabled(true);
+  saveBtn.disabled = false;
+  updateUndo();
+  renderMeta();
+  renderScan();
+  drawThumb();
+  redraw();
+}
+
+function setToolsEnabled(on){
+  var btns = document.querySelectorAll('[data-tool],[data-mode]');
+  for(var i=0;i<btns.length;i++) btns[i].disabled = !on;
+  sizeRange.disabled = !on;
+}
+function resetCommitted(){
+  cctx.clearRect(0,0,S.editW,S.editH);
+  cctx.imageSmoothingEnabled = true;
+  cctx.imageSmoothingQuality = 'high';
+  cctx.drawImage(S.img, 0, 0, S.editW, S.editH);
+}
+function rebuild(){
+  resetCommitted();
+  for(var i=0;i<S.ops.length;i++){
+    if(S.ops[i]) applyOp(cctx, S.ops[i], 1);
+  }
+}
+function redraw(){
+  if(!S.img) return;
+  ctx.clearRect(0,0,S.editW,S.editH);
+  ctx.drawImage(committed, 0, 0);
+  drawWatermark(ctx);
+}
+
+/* ================= 효과 ================= */
+function brushMask(w, h, op, ox, oy, s){
+  var m = document.createElement('canvas');
+  m.width = Math.max(1, w); m.height = Math.max(1, h);
+  var c = m.getContext('2d');
+  var size = op.size * s;
+  c.fillStyle = '#fff'; c.strokeStyle = '#fff';
+  c.lineWidth = size; c.lineCap = 'round'; c.lineJoin = 'round';
+  var pts = op.pts;
+  if(pts.length === 1){
+    c.beginPath();
+    c.arc(pts[0].x * s - ox, pts[0].y * s - oy, size/2, 0, Math.PI*2);
+    c.fill();
+  }else{
+    c.beginPath();
+    c.moveTo(pts[0].x * s - ox, pts[0].y * s - oy);
+    for(var i=1;i<pts.length;i++) c.lineTo(pts[i].x * s - ox, pts[i].y * s - oy);
+    c.stroke();
+  }
+  return m;
+}
+function mosaicBlock(target, size){
+  // 굵기에 비례하되, 큰 사진에서도 블록이 뭉개져 보이지 않게 상한을 둡니다.
+  var cap = Math.min(target.canvas.width, target.canvas.height) * 0.045;
+  return Math.max(5, Math.min(size * 0.42, cap));
+}
+function pixelate(ctx2, x, y, w, h, block){
+  var W = ctx2.canvas.width, H = ctx2.canvas.height;
+  x = Math.max(0, Math.floor(x)); y = Math.max(0, Math.floor(y));
+  w = Math.min(W - x, Math.ceil(w)); h = Math.min(H - y, Math.ceil(h));
+  if(w < 1 || h < 1) return;
+  var tw = Math.max(1, Math.round(w / block)), th = Math.max(1, Math.round(h / block));
+  var small = document.createElement('canvas');
+  small.width = tw; small.height = th;
+  var sc = small.getContext('2d');
+  sc.imageSmoothingEnabled = true;
+  sc.drawImage(ctx2.canvas, x, y, w, h, 0, 0, tw, th);
+  ctx2.save();
+  ctx2.beginPath(); ctx2.rect(x, y, w, h); ctx2.clip();
+  ctx2.imageSmoothingEnabled = false;
+  ctx2.drawImage(small, 0, 0, tw, th, x, y, w, h);
+  ctx2.restore();
+  ctx2.imageSmoothingEnabled = true;
+}
+function blurArea(ctx2, x, y, w, h, r){
+  var W = ctx2.canvas.width, H = ctx2.canvas.height;
+  var pad = Math.ceil(r * 2) + 2;
+  var sx = Math.max(0, Math.floor(x - pad)), sy = Math.max(0, Math.floor(y - pad));
+  var ex = Math.min(W, Math.ceil(x + w + pad)), ey = Math.min(H, Math.ceil(y + h + pad));
+  var tw = ex - sx, th = ey - sy;
+  if(tw < 1 || th < 1) return;
+  var tmp = document.createElement('canvas');
+  tmp.width = tw; tmp.height = th;
+  var tc = tmp.getContext('2d');
+  tc.drawImage(ctx2.canvas, sx, sy, tw, th, 0, 0, tw, th);
+  ctx2.save();
+  ctx2.beginPath(); ctx2.rect(x, y, w, h); ctx2.clip();
+  ctx2.filter = 'blur(' + r.toFixed(2) + 'px)';
+  ctx2.drawImage(tmp, sx, sy);
+  ctx2.restore();
+  ctx2.filter = 'none';
+}
+function applyOp(target, op, scale){
+  var W = target.canvas.width, H = target.canvas.height;
+  var s = scale || 1;
+  var size = op.size * s;
+
+  if(op.mode === 'rect'){
+    var rx = Math.min(op.x0, op.x1) * s, ry = Math.min(op.y0, op.y1) * s;
+    var rw = Math.abs(op.x1 - op.x0) * s, rh = Math.abs(op.y1 - op.y0) * s;
+    if(rw < 1 || rh < 1) return;
+    if(op.tool === 'black'){
+      target.fillStyle = '#000';
+      target.fillRect(rx, ry, rw, rh);
+    }else if(op.tool === 'mosaic'){
+      pixelate(target, rx, ry, rw, rh, mosaicBlock(target, size));
+    }else{
+      blurArea(target, rx, ry, rw, rh, Math.max(2, size * 0.42));
+    }
+    return;
+  }
+
+  var pts = op.pts;
+  if(!pts || !pts.length) return;
+  var minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+  for(var i=0;i<pts.length;i++){
+    if(pts[i].x < minX) minX = pts[i].x;
+    if(pts[i].x > maxX) maxX = pts[i].x;
+    if(pts[i].y < minY) minY = pts[i].y;
+    if(pts[i].y > maxY) maxY = pts[i].y;
+  }
+  var half = op.size / 2 + 2;
+  var bx = Math.max(0, Math.floor((minX - half) * s));
+  var by = Math.max(0, Math.floor((minY - half) * s));
+  var bxx = Math.min(W, Math.ceil((maxX + half) * s));
+  var byy = Math.min(H, Math.ceil((maxY + half) * s));
+  var bw = bxx - bx, bh = byy - by;
+  if(bw < 1 || bh < 1) return;
+
+  var layer = document.createElement('canvas');
+  layer.width = bw; layer.height = bh;
+  var lc = layer.getContext('2d');
+
+  if(op.tool === 'black'){
+    lc.fillStyle = '#000';
+    lc.fillRect(0, 0, bw, bh);
+  }else if(op.tool === 'mosaic'){
+    var block = mosaicBlock(target, size);
+    var tw = Math.max(1, Math.round(bw / block)), th = Math.max(1, Math.round(bh / block));
+    var small = document.createElement('canvas');
+    small.width = tw; small.height = th;
+    var sc = small.getContext('2d');
+    sc.imageSmoothingEnabled = true;
+    sc.drawImage(target.canvas, bx, by, bw, bh, 0, 0, tw, th);
+    lc.imageSmoothingEnabled = false;
+    lc.drawImage(small, 0, 0, tw, th, 0, 0, bw, bh);
+    lc.imageSmoothingEnabled = true;
+  }else{
+    var r = Math.max(2, size * 0.42);
+    var pad = Math.ceil(r * 2) + 2;
+    var sx = Math.max(0, bx - pad), sy = Math.max(0, by - pad);
+    var ex = Math.min(W, bx + bw + pad), ey = Math.min(H, by + bh + pad);
+    var tmp = document.createElement('canvas');
+    tmp.width = ex - sx; tmp.height = ey - sy;
+    var tc = tmp.getContext('2d');
+    tc.drawImage(target.canvas, sx, sy, ex - sx, ey - sy, 0, 0, ex - sx, ey - sy);
+    lc.filter = 'blur(' + r.toFixed(2) + 'px)';
+    lc.drawImage(tmp, sx - bx, sy - by);
+    lc.filter = 'none';
+  }
+
+  var mask = brushMask(bw, bh, op, bx, by, s);
+  lc.globalCompositeOperation = 'destination-in';
+  lc.drawImage(mask, 0, 0);
+  target.drawImage(layer, bx, by);
+}
+
+/* ================= 워터마크 ================= */
+function drawWatermark(target){
+  if(!S.wmOn) return;
+  var txt = (wmText.value || '').trim();
+  if(!txt) return;
+  var W = target.canvas.width, H = target.canvas.height;
+  var fs = Math.max(11, Math.min(W, H) * 0.021);
+  var alpha = parseInt(wmOpacity.value, 10) / 100;
+  target.save();
+  target.globalAlpha = alpha;
+  target.translate(W/2, H/2);
+  target.rotate(-Math.PI/6);
+  target.font = '700 ' + fs.toFixed(1) + 'px ' + getComputedStyle(document.body).fontFamily;
+  target.textAlign = 'center';
+  target.textBaseline = 'middle';
+  var tw = target.measureText(txt).width;
+  var gapX = tw + fs * 4.2;
+  var gapY = fs * 5.6;
+  var R = Math.hypot(W, H) / 2 + gapY;
+  target.lineWidth = Math.max(1, fs * 0.05);
+  target.strokeStyle = 'rgba(0,0,0,.34)';
+  target.fillStyle = 'rgba(255,255,255,1)';
+  for(var y = -R; y <= R; y += gapY){
+    for(var x = -R; x <= R; x += gapX){
+      target.strokeText(txt, x, y);
+      target.fillText(txt, x, y);
+    }
+  }
+  target.restore();
+}
+
+/* ================= 포인터 ================= */
+function ptFromEvent(e){
+  var r = canvas.getBoundingClientRect();
+  var x = (e.clientX - r.left) * (canvas.width / r.width);
+  var y = (e.clientY - r.top) * (canvas.height / r.height);
+  return { x: clamp(x, 0, canvas.width), y: clamp(y, 0, canvas.height) };
+}
+function editPerCss(){
+  var r = canvas.getBoundingClientRect();
+  return canvas.width / Math.max(1, r.width);
+}
+function brushSizeEdit(){ return S.sizeCss * editPerCss(); }
+
+function liveRender(){
+  S.raf = 0;
+  if(!S.drawing || !S.cur) return;
+  ctx.clearRect(0, 0, S.editW, S.editH);
+  ctx.drawImage(committed, 0, 0);
+  applyOp(ctx, S.cur, 1);
+  drawWatermark(ctx);
+}
+function scheduleLive(){
+  if(S.raf) return;
+  S.raf = requestAnimationFrame(liveRender);
+}
+function onDown(e){
+  if(!S.img) return;
+  if(e.button != null && e.button !== 0 && e.pointerType === 'mouse') return;
+  e.preventDefault();
+  try{ canvas.setPointerCapture(e.pointerId); }catch(err){}
+  var p = ptFromEvent(e);
+  S.drawing = true;
+  S.lastPt = p;
+  if(S.mode === 'brush'){
+    S.cur = { tool: S.tool, mode: 'brush', size: brushSizeEdit(), pts: [p] };
+  }else{
+    S.cur = { tool: S.tool, mode: 'rect', size: brushSizeEdit(), x0: p.x, y0: p.y, x1: p.x, y1: p.y };
+  }
+  liveRender();
+}
+function onMove(e){
+  if(!S.drawing || !S.cur) return;
+  e.preventDefault();
+  var p = ptFromEvent(e);
+  if(S.mode === 'brush'){
+    var last = S.lastPt;
+    var d = Math.hypot(p.x - last.x, p.y - last.y);
+    if(d < 1.2) return;
+    S.cur.pts.push(p);
+    S.lastPt = p;
+  }else{
+    S.cur.x1 = p.x; S.cur.y1 = p.y;
+  }
+  scheduleLive();
+}
+function onUp(e){
+  if(!S.drawing) return;
+  S.drawing = false;
+  try{ canvas.releasePointerCapture(e.pointerId); }catch(err){}
+  var op = S.cur;
+  S.cur = null;
+  if(!op) return;
+  var keep = false;
+  if(op.mode === 'brush'){
+    keep = op.pts.length > 0;
+    if(op.pts.length === 1 && op.size < 4) keep = false;
+  }else{
+    keep = Math.abs(op.x1 - op.x0) * Math.abs(op.y1 - op.y0) > 9;
+  }
+  if(!keep){ redraw(); return; }
+  S.ops.push(op);
+  applyOp(cctx, op, 1);
+  S.saved = false;
+  savedNote.classList.remove('is-on');
+  updateUndo();
+  redraw();
+}
+
+function updateUndo(){
+  undoBtn.disabled = S.ops.length === 0;
+  resetBtn.disabled = S.ops.length === 0 && !S.wmOn;
+  if(S.img) stageStatus.textContent = dimText();
+}
+
+/* ================= 사진 넣기 ================= */
+function setMeta(file){
+  S.name = file.name || 'photo';
+  S.bytes = file.size || 0;
+  S.sample = false;
+  fileRow.hidden = false;
+  dropzone.hidden = true;
+  photoName.textContent = S.name;
+  photoSize.textContent = fmtBytes(S.bytes);
+}
+function dimText(){
+  return S.natW.toLocaleString() + ' × ' + S.natH.toLocaleString() + ' px';
+}
+function renderMeta(){
+  if(!S.img){
+    photoDims.textContent = '';
+    stageStatus.textContent = tr('work.none');
+    resVal.textContent = '—';
+    return;
+  }
+  var dim = dimText();
+  photoDims.textContent = dim;
+  stageStatus.textContent = dim;
+  resVal.textContent = dim;
+  if(S.sample){
+    photoName.textContent = S.name;
+    photoSize.textContent = tr('photo.sampleFile');
+  }
+}
+function drawThumb(){
+  var host = $('fileThumb');
+  host.innerHTML = '';
+  if(!S.img) return;
+  var c = document.createElement('canvas');
+  c.width = 84; c.height = 84;
+  var g = c.getContext('2d');
+  var s = Math.max(84 / S.natW, 84 / S.natH);
+  var w = S.natW * s, h = S.natH * s;
+  g.imageSmoothingQuality = 'high';
+  g.drawImage(S.img, (84 - w)/2, (84 - h)/2, w, h);
+  host.appendChild(c);
+}
+
+async function loadFile(file){
+  if(!file){ return; }
+  if(!/^image\//.test(file.type || '') && !/\.(jpe?g|png|webp|bmp|gif|heic|heif)$/i.test(file.name || '')){
+    toast(tr('toast.err'));
+    return;
+  }
+  try{
+    var scan = await readMeta(file);
+    var bmp = null;
+    try{
+      bmp = await createImageBitmap(file, { imageOrientation: 'from-image' });
+    }catch(e){
+      bmp = await createImageBitmap(file);
+    }
+    S.scan = scan;
+    setMeta(file);
+    setImage(bmp, bmp.width, bmp.height);
+    savedNote.classList.remove('is-on');
+  }catch(err){
+    console.warn('image load failed', err);
+    toast(tr('toast.err'));
+  }
+}
+
+/* ================= EXIF · 메타데이터 ================= */
+function readMeta(file){
+  return new Promise(function(resolve){
+    var reader = new FileReader();
+    reader.onload = function(){
+      var buf;
+      try{ buf = new Uint8Array(reader.result); }catch(e){ resolve({ found:false }); return; }
+      var out = { found:false, gps:null, make:'', model:'', date:'', pngHelp:0, heic:false, kind:'' };
+      var name = (file.name || '').toLowerCase();
+      try{
+        if(buf.length > 3 && buf[0] === 0xFF && buf[1] === 0xD8){
+          out.kind = 'jpeg';
+          parseJpegBuf(buf, out);
+        }else if(buf.length > 8 && buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4E && buf[3] === 0x47){
+          out.kind = 'png';
+          parsePngBuf(buf, out);
+        }else if(/\.(heic|heif)$/.test(name) || (buf.length > 12 && buf[4] === 0x66 && buf[5] === 0x74 && buf[6] === 0x79 && buf[7] === 0x70)){
+          out.kind = 'heic'; out.heic = true;
+        }else{
+          out.kind = 'other';
+        }
+      }catch(e){ /* 형식이 깨진 파일은 검사 없이 넘어갑니다. */ }
+      out.found = !!(out.gps || out.make || out.model || out.date || out.pngHelp);
+      resolve(out);
+    };
+    reader.onerror = function(){ resolve({ found:false }); };
+    reader.readAsArrayBuffer(file.slice(0, 1024 * 512));
+  });
+}
+
+function parseJpegBuf(buf, out){
+  var i = 2;
+  while(i < buf.length - 4){
+    if(buf[i] !== 0xFF){ i++; continue; }
+    var marker = buf[i+1];
+    if(marker === 0xD8 || marker === 0x01 || (marker >= 0xD0 && marker <= 0xD7)){ i += 2; continue; }
+    if(marker === 0xDA) break;
+    var len = (buf[i+2] << 8) | buf[i+3];
+    if(len < 2) break;
+    if(marker === 0xE1 && i + 10 <= buf.length &&
+       buf[i+4] === 0x45 && buf[i+5] === 0x78 && buf[i+6] === 0x69 && buf[i+7] === 0x66){
+      readTiff(buf, i + 10, out);
+    }
+    i += 2 + len;
+  }
+}
+function parsePngBuf(buf, out){
+  var i = 8;
+  while(i + 8 <= buf.length){
+    var len = ((buf[i] << 24) | (buf[i+1] << 16) | (buf[i+2] << 8) | buf[i+3]) >>> 0;
+    var type = String.fromCharCode(buf[i+4], buf[i+5], buf[i+6], buf[i+7]);
+    var start = i + 8;
+    if(start + len > buf.length) break;
+    if(type === 'eXIf'){ readTiff(buf, start, out); }
+    else if(type === 'tEXt' || type === 'iTXt' || type === 'zTXt'){
+      out.pngHelp++;
+    }
+    if(type === 'IEND') break;
+    i = start + len + 4;
+  }
+}
+function readTiff(buf, start, out){
+  var bo = String.fromCharCode(buf[start], buf[start+1]);
+  var little = bo === 'II';
+  if(!little && bo !== 'MM') return;
+  function u16(p){ return little ? (buf[p] | (buf[p+1] << 8)) : ((buf[p] << 8) | buf[p+1]); }
+  function u32(p){
+    return little
+      ? (buf[p] | (buf[p+1] << 8) | (buf[p+2] << 16) | (buf[p+3] << 24)) >>> 0
+      : ((buf[p] << 24) | (buf[p+1] << 16) | (buf[p+2] << 8) | buf[p+3]) >>> 0;
+  }
+  var ifd0 = start + u32(start + 4);
+  var tags = readIfd(ifd0);
+  if(tags['271']) out.make = String(tags['271']).trim();
+  if(tags['272']) out.model = String(tags['272']).trim();
+  if(tags['306']) out.date = formatExifDate(String(tags['306']));
+  var exifPtr = tags['34665'];
+  var gpsPtr = tags['34853'];
+  if(exifPtr){
+    var ex = readIfd(start + exifPtr);
+    if(ex['36867']) out.date = formatExifDate(String(ex['36867']));
+    else if(ex['36868'] && !out.date) out.date = formatExifDate(String(ex['36868']));
+  }
+  if(gpsPtr){
+    var g = readIfd(start + gpsPtr);
+    var latRef = g['1'] ? String(g['1']) : 'N';
+    var lonRef = g['3'] ? String(g['3']) : 'E';
+    var lat = g['2'] ? dms(g['2']) : null;
+    var lon = g['4'] ? dms(g['4']) : null;
+    if(lat != null && lon != null){
+      out.gps = {
+        text: Math.abs(lat).toFixed(5) + '° ' + (latRef === 'S' ? 'S' : 'N') + ', ' +
+              Math.abs(lon).toFixed(5) + '° ' + (lonRef === 'W' ? 'W' : 'E')
+      };
+    }else if(g['2'] || g['4']){
+      out.gps = { text: '—' };
+    }
+  }
+
+  function readIfd(off){
+    var res = {};
+    if(off + 2 > buf.length) return res;
+    var n = u16(off);
+    if(n > 300) return res;
+    for(var idx=0; idx<n; idx++){
+      var p = off + 2 + idx * 12;
+      if(p + 12 > buf.length) break;
+      var tag = u16(p), type = u16(p+2), count = u32(p+4);
+      var value = null;
+      var unit = (type === 3 ? 2 : type === 4 ? 4 : type === 5 ? 8 : type === 7 ? 1 : type === 9 ? 4 : type === 10 ? 8 : 1);
+      var size = count * unit;
+      var vp = (size <= 4) ? p + 8 : start + u32(p + 8);
+      if(vp + Math.min(size, 64) > buf.length && size > 4) continue;
+      if(type === 2){
+        var s = '';
+        for(var c=0;c<count;c++){
+          var ch = buf[vp + c];
+          if(!ch) break;
+          s += String.fromCharCode(ch);
+        }
+        value = s;
+      }else if(type === 3){
+        value = u16(vp);
+      }else if(type === 4){
+        value = u32(vp);
+      }else if(type === 5){
+        var arr = [];
+        for(var r=0;r<count;r++){
+          arr.push(u32(vp + r*8) / Math.max(1, u32(vp + r*8 + 4)));
+        }
+        value = arr;
+      }
+      if(value !== null) res[tag] = value;
+    }
+    return res;
+  }
+  function dms(v){
+    if(typeof v === 'number') return v;
+    if(!v || !v.length) return null;
+    return v[0] + v[1]/60 + v[2]/3600;
+  }
+}
+function formatExifDate(s){
+  var m = /^(\d{4}):(\d{2}):(\d{2})[ T](\d{2}):(\d{2})/.exec(s || '');
+  return m ? (m[1] + '-' + m[2] + '-' + m[3] + ' ' + m[4] + ':' + m[5]) : s;
+}
+
+function renderScan(){
+  if(!S.img){
+    scanEmpty.hidden = false;
+    scanBody.hidden = true;
+    scanBody.innerHTML = '';
+    return;
+  }
+  scanEmpty.hidden = true;
+  scanBody.hidden = false;
+  var s = S.scan || {};
+  var rows = [];
+  if(s.gps){
+    rows.push(row(tr('photo.scan.gps'), s.gps.text, 'is-gps'));
+  }
+  var dev = [s.make, s.model].filter(Boolean).join(' ').trim();
+  if(dev) rows.push(row(tr('photo.scan.device'), dev));
+  if(s.date) rows.push(row(tr('photo.scan.time'), s.date));
+  if(s.pngHelp) rows.push(row(tr('photo.scan'), tr('photo.scan.pngCount').replace('{n}', s.pngHelp)));
+
+  var html = rows.join('');
+  if(s.heic && !rows.length){
+    html = '<p class="scan-empty">' + esc(tr('photo.scan.heic')) + '</p>';
+  }else if(!rows.length){
+    html = '<div class="scan-none">' +
+      '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#0E7C66" stroke-width="2.2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+      '<span>' + esc(tr('photo.scan.none')) + '</span></div>' +
+      '<p class="scan-empty" style="margin-top:4px">' + esc(tr('photo.scan.none.sub')) + '</p>';
+  }else{
+    html += '<p class="scan-empty" style="margin-top:6px">' + esc(tr('photo.scan.found')) + '</p>';
+  }
+  scanBody.innerHTML = html;
+
+  function row(k, v, cls){
+    return '<div class="scan-row ' + (cls || '') + '"><span class="k">' + esc(k) + '</span><span class="v">' + esc(v) + '</span></div>';
+  }
+}
+function esc(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+    return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c];
+  });
+}
+
+/* ================= 샘플 ================= */
+function makeSample(){
+  var w = 1200, h = 900;
+  var c = document.createElement('canvas');
+  c.width = w; c.height = h;
+  var g = c.getContext('2d');
+  var ff = getComputedStyle(document.body).fontFamily;
+  g.fillStyle = '#ECE9E1'; g.fillRect(0, 0, w, h);
+  g.fillStyle = '#FFFFFF'; g.fillRect(40, 40, w - 80, h - 80);
+  g.strokeStyle = '#D8D3C6'; g.lineWidth = 2; g.strokeRect(40, 40, w - 80, h - 80);
+
+  g.fillStyle = '#1B2430';
+  g.font = '700 56px ' + ff;
+  g.fillText(S.lang === 'ko' ? '주택 임대차 계약서' : 'Residential Lease', 88, 132);
+  g.fillStyle = '#8A857A';
+  g.font = '400 25px ' + ff;
+  g.fillText(S.lang === 'ko' ? '샘플 문서 · 실제 개인정보가 들어 있지 않습니다' : 'Sample document · no real personal data', 88, 176);
+
+  g.strokeStyle = '#E2DED3'; g.lineWidth = 1.5;
+  g.beginPath(); g.moveTo(88, 206); g.lineTo(w - 88, 206); g.stroke();
+
+  var rows = S.lang === 'ko' ? [
+    ['임차인 성명', '홍길동'],
+    ['주민등록번호', '900101-1••••••'],
+    ['주소', '서울특별시 ○○구 ○○로 12'],
+    ['연락처', '010-••••-••••'],
+    ['계좌번호', '○○은행 123-456-789012'],
+    ['계약 기간', '2026.12.20 ~ 2028.12.19']
+  ] : [
+    ['Tenant name', 'Hong Gildong'],
+    ['Resident no.', '900101-1••••••'],
+    ['Address', '12 ○○-ro, ○○-gu, Seoul, 101-502'],
+    ['Phone', '010-••••-••••'],
+    ['Account', '○○ Bank 123-456-789012'],
+    ['Term', '2026.12.20 – 2028.12.19']
+  ];
+  // 증명사진 자리(일러스트) — 모자이크 시연용
+  g.fillStyle = '#DCE6F0'; g.fillRect(944, 246, 168, 198);
+  g.strokeStyle = '#C6CDD8'; g.lineWidth = 2; g.strokeRect(944, 246, 168, 198);
+  g.fillStyle = '#E9C6A2';
+  g.beginPath(); g.arc(1028, 322, 42, 0, Math.PI * 2); g.fill();
+  g.fillStyle = '#3B2F2B';
+  g.beginPath(); g.arc(1028, 306, 44, Math.PI * 1.05, Math.PI * 1.95); g.fill();
+  g.fillStyle = '#5B6B8C';
+  g.beginPath();
+  g.moveTo(964, 444); g.quadraticCurveTo(1028, 352, 1092, 444);
+  g.closePath(); g.fill();
+  g.fillStyle = '#7E8697';
+  g.font = '400 20px ' + ff;
+  g.fillText(S.lang === 'ko' ? '임차인 사진' : 'Tenant photo', 944, 232);
+
+  var y = 278;
+  for(var i=0;i<rows.length;i++){
+    g.fillStyle = '#6E6A60';
+    g.font = '400 31px ' + ff;
+    g.fillText(rows[i][0], 88, y);
+    g.fillStyle = '#1B2430';
+    g.font = '700 32px ' + ff;
+    g.fillText(rows[i][1], 330, y);
+    g.strokeStyle = '#EFECE3'; g.lineWidth = 1.5;
+    g.beginPath(); g.moveTo(88, y + 24); g.lineTo(w - 88, y + 24); g.stroke();
+    y += 78;
+  }
+
+  g.fillStyle = '#F4F2EA'; g.fillRect(88, y + 6, w - 176, 92);
+  g.fillStyle = '#8A857A';
+  g.font = '400 24px ' + ff;
+  g.fillText(S.lang === 'ko' ? '이 사진에는 촬영 위치(GPS)와 촬영 기기 정보가 함께 저장되어 있습니다.' : 'This sample photo also carries GPS and camera data.', 112, y + 44);
+  g.fillText(S.lang === 'ko' ? '이름·계좌를 가린 뒤 저장해 보세요.' : 'Cover the name and account, then save.', 112, y + 80);
+
+  g.fillStyle = '#B9B3A5';
+  g.font = '400 20px ' + ff;
+  g.fillText('BlurSafe sample', 88, h - 34);
+  return c;
+}
+
+/* 샘플 JPEG에 실제로 들어가는 EXIF(촬영 기기·촬영 시각·GPS)를 만듭니다.
+   리틀엔디언 TIFF 구조: IFD0 → Exif IFD → GPS IFD → 값 영역 (총 293바이트). */
+function exifSegment(){
+  var tiff = new Uint8Array(293);
+  var dv = new DataView(tiff.buffer);
+  tiff[0] = 0x49; tiff[1] = 0x49;
+  dv.setUint16(2, 42, true);
+  dv.setUint32(4, 8, true);
+
+  function entry(off, tag, type, count, val){
+    dv.setUint16(off, tag, true);
+    dv.setUint16(off + 2, type, true);
+    dv.setUint32(off + 4, count, true);
+    if(typeof val === 'number'){ dv.setUint32(off + 8, val, true); }
+    else { for(var i=0;i<val.length && i<4;i++) tiff[off + 8 + i] = val[i]; }
+  }
+  function str(off, s){ for(var i=0;i<s.length;i++) tiff[off + i] = s.charCodeAt(i); }
+  function rat(off, n, d){ dv.setUint32(off, n, true); dv.setUint32(off + 4, d, true); }
+
+  // IFD0 (오프셋 8)
+  dv.setUint16(8, 5, true);
+  entry(10, 0x010F, 2, 9, 194);      // Make "BlurSafe\0"
+  entry(22, 0x0110, 2, 14, 203);     // Model "Sample Camera\0"
+  entry(34, 0x0132, 2, 20, 217);     // DateTime
+  entry(46, 0x8769, 4, 1, 74);       // Exif IFD
+  entry(58, 0x8825, 4, 1, 116);      // GPS IFD
+  dv.setUint32(70, 0, true);
+
+  // Exif IFD (오프셋 74)
+  dv.setUint16(74, 3, true);
+  entry(76, 0x9003, 2, 20, 217);     // DateTimeOriginal
+  entry(88, 0xA002, 4, 1, 1200);
+  entry(100, 0xA003, 4, 1, 900);
+  dv.setUint32(112, 0, true);
+
+  // GPS IFD (오프셋 116): 37.55512N 126.92345E
+  dv.setUint16(116, 6, true);
+  entry(118, 1, 2, 2, [0x4E, 0]);    // N
+  entry(130, 2, 5, 3, 237);
+  entry(142, 3, 2, 2, [0x45, 0]);    // E
+  entry(154, 4, 5, 3, 261);
+  entry(166, 5, 1, 1, [0]);
+  entry(178, 6, 5, 1, 285);
+  dv.setUint32(190, 0, true);
+
+  // 값 영역
+  str(194, 'BlurSafe');
+  str(203, 'Sample Camera');
+  str(217, '2026:12:07 09:12:00');
+  rat(237, 37, 1); rat(245, 33, 1); rat(253, 1843, 100);
+  rat(261, 126, 1); rat(269, 55, 1); rat(277, 2442, 100);
+  rat(285, 5200, 100);
+
+  var seg = new Uint8Array(10 + tiff.length);
+  seg[0] = 0xFF; seg[1] = 0xE1;
+  var len = 2 + 6 + tiff.length;
+  seg[2] = len >> 8; seg[3] = len & 255;
+  seg[4] = 0x45; seg[5] = 0x78; seg[6] = 0x69; seg[7] = 0x66; seg[8] = 0; seg[9] = 0;
+  seg.set(tiff, 10);
+  return seg;
+}
+function loadSample(){
+  var c = makeSample();
+  c.toBlob(function(blob){
+    if(!blob){ toast(tr('toast.err')); return; }
+    blob.arrayBuffer().then(function(ab){
+      var src = new Uint8Array(ab);
+      var seg = exifSegment();
+      var out = new Uint8Array(src.length + seg.length);
+      out.set(src.subarray(0, 2), 0);
+      out.set(seg, 2);
+      out.set(src.subarray(2), 2 + seg.length);
+      var name = (S.lang === 'ko') ? '샘플-계약서.jpg' : 'sample-lease.jpg';
+      var f;
+      try{ f = new File([out], name, { type: 'image/jpeg' }); }
+      catch(e){ f = new Blob([out], { type: 'image/jpeg' }); f.name = name; }
+      return loadFile(f).then(function(){
+        if(!S.img) return;
+        S.sample = true;
+        photoSize.textContent = tr('photo.sampleFile');
+        renderMeta();
+        toast(tr('toast.sample'));
+      });
+    });
+  }, 'image/jpeg', 0.92);
+}
+
+/* ================= 저장 ================= */
+function exportImage(){
+  if(!S.img) { toast(tr('toast.noImage')); return; }
+  var cvx = document.createElement('canvas');
+  cvx.width = S.natW; cvx.height = S.natH;
+  var g = cvx.getContext('2d');
+  if(S.fmt === 'jpeg'){ g.fillStyle = '#fff'; g.fillRect(0, 0, cvx.width, cvx.height); }
+  g.imageSmoothingEnabled = true;
+  g.imageSmoothingQuality = 'high';
+  g.drawImage(S.img, 0, 0, cvx.width, cvx.height);
+  var s = cvx.width / S.editW;
+  for(var i=0;i<S.ops.length;i++) applyOp(g, S.ops[i], s);
+  drawWatermark(g);
+
+  var isPng = S.fmt === 'png';
+  var type = isPng ? 'image/png' : 'image/jpeg';
+  var base = (S.name || 'photo').replace(/\.[^.]+$/, '').replace(/[\\/:*?"<>|]+/g, '-').slice(0, 60) || 'photo';
+  saveBtn.disabled = true;
+  cvx.toBlob(function(blob){
+    saveBtn.disabled = false;
+    if(!blob){ toast(tr('toast.err')); return; }
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = base + '-blursafe.' + (isPng ? 'png' : 'jpg');
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+    savedNote.classList.add('is-on');
+    stageStatus.textContent = tr('work.saved');
+    toast(tr('toast.saved'));
+  }, type, 0.92);
+}
+
+/* ================= 잡다 ================= */
+var toastTimer = 0;
+function toast(msg, quiet){
+  if(!msg || quiet) return;
+  toastEl.textContent = msg;
+  toastEl.classList.add('is-on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ toastEl.classList.remove('is-on'); }, 3000);
+}
+function syncPresetChips(){
+  var chips = wmPresets.querySelectorAll('.chip');
+  for(var i=0;i<chips.length;i++){
+    chips[i].classList.toggle('is-on', chips[i].textContent.trim() === wmText.value.trim());
+  }
+}
+function onScroll(){
+  if(window.scrollY > 520) toTop.classList.add('is-on');
+  else toTop.classList.remove('is-on');
+}
+function pickFile(){ fileInput.value = ''; fileInput.click(); }
+
+/* ================= 이벤트 ================= */
+canvas.addEventListener('pointerdown', onDown);
+canvas.addEventListener('pointermove', onMove);
+canvas.addEventListener('pointerup', onUp);
+canvas.addEventListener('pointercancel', onUp);
+canvas.addEventListener('pointerleave', function(e){ if(S.drawing) onUp(e); });
+canvas.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+
+sizeRange.addEventListener('input', function(){
+  S.sizeCss = parseInt(sizeRange.value, 10);
+  sizeOut.value = String(S.sizeCss);
+});
+sizeRange.addEventListener('change', updateUndo);
+
+document.querySelectorAll('[data-tool]').forEach(function(b){
+  b.addEventListener('click', function(){
+    S.tool = b.getAttribute('data-tool');
+    document.querySelectorAll('[data-tool]').forEach(function(x){
+      x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+    });
+  });
+});
+document.querySelectorAll('[data-mode]').forEach(function(b){
+  b.addEventListener('click', function(){
+    S.mode = b.getAttribute('data-mode');
+    document.querySelectorAll('[data-mode]').forEach(function(x){
+      x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+    });
+    toolHint.textContent = tr(S.mode === 'brush' ? 'tool.hint.brush' : 'tool.hint.rect');
+  });
+});
+
+undoBtn.addEventListener('click', function(){
+  if(!S.ops.length) return;
+  S.ops.pop();
+  rebuild();
+  S.saved = false;
+  savedNote.classList.remove('is-on');
+  updateUndo();
+  redraw();
+  toast(tr('toast.undo'));
+});
+resetBtn.addEventListener('click', function(){
+  S.ops = [];
+  rebuild();
+  S.wmOn = false;
+  wmToggle.checked = false;
+  wmBody.classList.add('is-off');
+  S.saved = false;
+  savedNote.classList.remove('is-on');
+  updateUndo();
+  redraw();
+  toast(tr('toast.reset'));
+});
+
+document.querySelectorAll('[data-fmt]').forEach(function(b){
+  b.addEventListener('click', function(){
+    S.fmt = b.getAttribute('data-fmt');
+    document.querySelectorAll('[data-fmt]').forEach(function(x){
+      x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+    });
+    saveLabel.textContent = tr(S.fmt === 'png' ? 'out.savePng' : 'out.saveJpeg');
+  });
+});
+
+document.querySelectorAll('[data-act="pick"]').forEach(function(b){ b.addEventListener('click', pickFile); });
+document.querySelectorAll('[data-act="sample"]').forEach(function(b){ b.addEventListener('click', loadSample); });
+$('changeBtn').addEventListener('click', pickFile);
+fileInput.addEventListener('change', function(e){
+  var f = e.target.files && e.target.files[0];
+  if(f) loadFile(f);
+});
+
+dropzone.addEventListener('click', function(e){
+  if(e.target.closest('button')) return;
+  pickFile();
+});
+
+['dragenter','dragover'].forEach(function(ev){
+  [stage, dropzone].forEach(function(el){
+    el.addEventListener(ev, function(e){
+      e.preventDefault();
+      if(ev === 'dragover') dropVeil.hidden = false;
+    });
+  });
+});
+['dragleave','drop'].forEach(function(ev){
+  [stage, dropzone].forEach(function(el){
+    el.addEventListener(ev, function(e){
+      e.preventDefault();
+      dropVeil.hidden = true;
+      if(ev === 'drop'){
+        var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if(f) loadFile(f);
+      }
+    });
+  });
+});
+document.addEventListener('dragover', function(e){ e.preventDefault(); });
+document.addEventListener('drop', function(e){ e.preventDefault(); });
+
+document.addEventListener('paste', function(e){
+  var items = e.clipboardData && e.clipboardData.items;
+  if(!items) return;
+  for(var i=0;i<items.length;i++){
+    if(items[i].type && items[i].type.indexOf('image/') === 0){
+      var f = items[i].getAsFile();
+      if(f){ loadFile(f); break; }
+    }
+  }
+});
+
+wmToggle.addEventListener('change', function(){
+  S.wmOn = wmToggle.checked;
+  wmBody.classList.toggle('is-off', !S.wmOn);
+  updateUndo();
+  redraw();
+});
+wmText.addEventListener('input', function(){ syncPresetChips(); redraw(); });
+wmOpacity.addEventListener('input', function(){
+  wmOpacityOut.value = wmOpacity.value + '%';
+  redraw();
+});
+wmPresets.addEventListener('click', function(e){
+  var b = e.target.closest('.chip');
+  if(!b) return;
+  wmText.value = b.textContent.trim();
+  syncPresetChips();
+  redraw();
+});
+
+saveBtn.addEventListener('click', exportImage);
+
+$('btnKo').addEventListener('click', function(){ applyLang('ko'); });
+$('btnEn').addEventListener('click', function(){ applyLang('en'); });
+
+toTop.addEventListener('click', function(){ window.scrollTo({ top: 0, behavior: 'smooth' }); });
+window.addEventListener('scroll', onScroll, { passive: true });
+
+document.addEventListener('keydown', function(e){
+  var mod = e.metaKey || e.ctrlKey;
+  if(mod && (e.key === 'z' || e.key === 'Z')){
+    if(S.ops.length){ e.preventDefault(); undoBtn.click(); }
+  }
+});
+
+window.addEventListener('resize', function(){
+  if(!S.img) return;
+  redraw();
+});
+
+/* ================= 시작 ================= */
+(function init(){
+  var saved = null;
+  try{ saved = localStorage.getItem('blursafe:lang'); }catch(e){}
+  applyLang(saved === 'en' ? 'en' : 'ko');
+  S.sizeCss = parseInt(sizeRange.value, 10);
+  sizeOut.value = String(S.sizeCss);
+  wmOpacityOut.value = wmOpacity.value + '%';
+  updateUndo();
+  setToolsEnabled(false);
+  renderMeta();
+  onScroll();
+})();
+
+/* 테스트에서 내부 상태를 확인할 수 있도록 최소한만 노출합니다. */
+window.__blursafe = {
+  state: S,
+  applyLang: applyLang,
+  loadSample: loadSample,
+  getOps: function(){ return S.ops.slice(); },
+  getCanvas: function(){ return canvas; },
+  getEditSize: function(){ return { w: S.editW, h: S.editH }; }
+};
+})();
+</script>
+</body>
+</html>
