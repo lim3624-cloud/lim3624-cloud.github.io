@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a111f">
 <meta name="mobile-web-app-capable" content="yes">
-<title>행정 서류 자가접수 진단 · PDF 01~11권</title>
-<meta name="description" content="사건 유형·처분 단계·사정을 몇 번 탭하면 자가접수 PDF 01~11권 중 내 상황에 맞는 권과 대행 필요 여부를 10초에 진단합니다. 임채호 행정사 사무소.">
+<title>행정 서류 자가접수 진단 · PDF 01~12권</title>
+<meta name="description" content="사건 유형·처분 단계·사정을 몇 번 탭하면 자가접수 PDF 01~12권 중 내 상황에 맞는 권과 대행 필요 여부를 10초에 진단합니다. 임채호 행정사 사무소.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffd400'/%3E%3Ctext x='32' y='43' font-family='sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='%23101418'%3E%EC%A7%84%EB%8B%A8%3C/text%3E%3C/svg%3E">
 <style>
 :root{
@@ -318,7 +318,7 @@ body[data-screen="4"] .footer{display:none}
       <span class="mark" aria-hidden="true">10초</span>
       <div class="brandtxt">
         <h1>행정 서류 자가접수 진단</h1>
-        <p>자가접수 세트 11권 · 내 상황에 맞는 권 찾기</p>
+        <p>자가접수 세트 12권 · 내 상황에 맞는 권 찾기</p>
       </div>
       <span class="badge-free">무료</span>
     </div>
@@ -345,12 +345,12 @@ body[data-screen="4"] .footer{display:none}
     <div class="hero">
       <p class="kicker">행정 서류 · 10초 자가진단</p>
       <p class="hero-t">몇 번만 탭하면<br><b>내 사안에 맞는 PDF 권</b>과<br>대행 필요 여부가 나옵니다.</p>
-      <p class="hero-s">과태료부터 인허가·내용증명·민원·간판까지, 자가접수 세트 11권(각 24쪽) 중 정확한 권수와 핵심 체크리스트를 바로 보여드립니다.</p>
+      <p class="hero-s">과태료부터 인허가·내용증명·민원·간판·용도변경까지, 자가접수 세트 12권(각 24쪽) 중 정확한 권수와 핵심 체크리스트를 바로 보여드립니다.</p>
     </div>
 
     <div class="startbtns">
       <button class="btn primary" type="button" data-act="start">진단 시작하기</button>
-      <button class="btn ghost" type="button" data-act="catalog">11권 전체 카탈로그 보기</button>
+      <button class="btn ghost" type="button" data-act="catalog">12권 전체 카탈로그 보기</button>
     </div>
 
     <h3 class="h3">이렇게 진단합니다</h3>
@@ -360,7 +360,7 @@ body[data-screen="4"] .footer{display:none}
       <li><span><b>사정</b> — 단순한 사실관계 / 기한 촉박 / 복잡한 소명·분쟁</span></li>
     </ol>
 
-    <h3 class="h3">자가접수 세트 11권</h3>
+    <h3 class="h3">자가접수 세트 12권</h3>
     <div class="volgrid" id="volGrid"></div>
 
     <div class="offer">
@@ -413,7 +413,7 @@ body[data-screen="4"] .footer{display:none}
       <button class="btn primary wide" type="button" data-act="copy">진단 결과 요약 복사</button>
       <button class="btn" type="button" data-act="edit">답변 수정</button>
       <button class="btn" type="button" data-act="again">다시 진단</button>
-      <button class="btn ghost wide" type="button" data-act="catalog">11권 카탈로그 보기</button>
+      <button class="btn ghost wide" type="button" data-act="catalog">12권 카탈로그 보기</button>
     </div>
   </section>
 
@@ -421,7 +421,7 @@ body[data-screen="4"] .footer{display:none}
   <section class="screen" data-screen="5" hidden>
     <div class="screenhead no-print">
       <p class="kicker">자가접수 세트</p>
-      <h2 class="h2">PDF 01~11권 전체</h2>
+      <h2 class="h2">PDF 01~12권 전체</h2>
       <p class="sub">권을 누르면 대상·기한·체크리스트가 열립니다. 각 권 24쪽(본문 21쪽) 전자책입니다.</p>
     </div>
     <div class="catlist" id="catList"></div>
@@ -479,7 +479,7 @@ body[data-screen="4"] .footer{display:none}
   };
 
   /* =========================================================
-     자가접수 세트 10권
+     자가접수 세트 12권
      ========================================================= */
   var VOLS = [
     {
@@ -671,6 +671,25 @@ body[data-screen="4"] .footer{display:none}
         '4층·5m·옥상·지주 4m 이상이면 안전점검 대상 확인'
       ],
       why: '같은 간판이라도 면적·높이·층수 하나로 서류와 기간이 달라집니다. 판별표에서 신청서 라인별 해설, 시정명령·이행강제금 대응까지 담았습니다.'
+    },
+    {
+      no: '12', g: 'permit', icon: '🏗️',
+      title: '건축물 용도변경·가설건축물 신고',
+      short: '용도변경·가설건축물',
+      sub: '건축법·시행령',
+      file: '12_건축물_용도변경_가설건축물_신고_자가접수_세트.pdf',
+      store: 'https://www.postype.com/@chaeho-admin/post/23810807',
+      littly: 'https://litt.ly/lim3624/sale/2DXBDoi',
+      target: '사무실·상가의 용도를 바꾸거나 가설건축물을 세우려는 개인·사업자',
+      deadline: '용도변경 신고 5일(협의 시 20일) · 축조신고 3일 · 표시변경 7일 · 존치기간 연장은 만료 14일·7일 전',
+      checks: [
+        '건축물대장의 사용승인일·현재 용도 확인',
+        '바꿀 용도를 별표 1 호·목까지 특정',
+        '시설군 번호 비교(작아지면 허가·커지면 신고·같으면 대장)',
+        '바꾸려는 부분 바닥면적 100·500제곱미터 확인',
+        '가설건축물이면 구조·존치기간·간선공급설비·분양 목적 확인'
+      ],
+      why: '같은 공간이라도 방향이 반대면 허가와 신고가 뒤바뀝니다. 시설군 판정표에서 서식·대장 정리, 가설건축물 존치기간 연장까지 담았습니다.'
     }
   ];
 
@@ -679,7 +698,7 @@ body[data-screen="4"] .footer{display:none}
 
   var GROUPS = [
     { key: 'sanction', label: '제재 · 처분', vols: ['01', '05', '02'] },
-    { key: 'permit', label: '인허가 · 창업', vols: ['04', '06', '08', '09', '11'] },
+    { key: 'permit', label: '인허가 · 창업', vols: ['04', '06', '08', '09', '11', '12'] },
     { key: 'document', label: '자료 · 분쟁 통지', vols: ['03', '07', '10'] }
   ];
 
@@ -694,7 +713,8 @@ body[data-screen="4"] .footer{display:none}
     '03': '기관 보유 자료를 받아야 해요',
     '07': '보증금·미수금을 통지로 남겨요',
     '10': '기관에 진정·탄원할 일이 있어요',
-    '11': '간판을 달거나 교체·연장해요'
+    '11': '간판을 달거나 교체·연장해요',
+    '12': '사무실·상가 용도를 바꿔요'
   };
 
   var STAGES = [
@@ -773,6 +793,7 @@ body[data-screen="4"] .footer{display:none}
     /* 3) 함께 볼 권 */
     if (s === 'post' && (v.no === '01' || v.no === '05')) also.push('02');
     if (s === 'post' && v.no === '11') also.push('02');
+    if (s === 'post' && v.no === '12') also.push('02');
     if (level === 'pro' && v.g === 'sanction') also.push('02');
     if (level === 'pro' && v.g === 'permit') also.push('01');
 
@@ -869,7 +890,7 @@ body[data-screen="4"] .footer{display:none}
     $('#meterText').textContent = answered + ' / 3 문항';
     $('#meterHint').textContent =
       st.screen === 4 ? '진단 완료' :
-      st.screen === 5 ? '11권 카탈로그' :
+      st.screen === 5 ? '12권 카탈로그' :
       answered === 0 ? '유형부터 골라 주세요' :
       answered === 1 ? '처분 단계를 골라 주세요' :
       answered === 2 ? '사정을 골라 주세요' : '결과를 확인하세요';
@@ -1011,6 +1032,7 @@ body[data-screen="4"] .footer{display:none}
           '<a class="btn primary" href="' + CONTACT.telHref + '">☎ 전화 상담</a>' +
           '<a class="btn ghost" href="' + esc(CONTACT.smsHref) + '">문자 보내기</a>' +
           (buy ? '<a class="btn small" href="' + esc(buy) + '" target="_blank" rel="noopener">' + (v.store ? '포스타입에서 구매' : '크몽 서비스 보기') + '</a>' : '<a class="btn small" href="' + CONTACT.telHref + '">구매 문의</a>') +
+          (v.littly ? '<a class="btn small" href="' + esc(v.littly) + '" target="_blank" rel="noopener">리틀리에서 구매</a>' : '') +
           '<a class="btn small" href="' + esc(CONTACT.map) + '" target="_blank" rel="noopener">위치 보기</a>' +
           (storeBtns ? storeBtns : '') +
         '</div>' +
@@ -1039,6 +1061,7 @@ body[data-screen="4"] .footer{display:none}
             '<button class="btn small primary" type="button" data-act="pick" data-vol="' + v.no + '">이 권으로 진단</button>' +
             (buy ? '<a class="btn small" href="' + esc(buy) + '" target="_blank" rel="noopener">' + (v.store ? '포스타입에서 구매' : '크몽 서비스') + '</a>'
                  : '<a class="btn small" href="' + CONTACT.telHref + '">구매 문의</a>') +
+            (v.littly ? '<a class="btn small" href="' + esc(v.littly) + '" target="_blank" rel="noopener">리틀리에서 구매</a>' : '') +
           '</div>' +
         '</div>' : '') +
       '</article>';
