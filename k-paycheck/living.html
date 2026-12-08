@@ -153,6 +153,14 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 .call .nm{display:block;font-size:13px;font-weight:700;margin-top:7px}
 .call .ds{display:block;font-size:12px;color:var(--muted);margin-top:3px;line-height:1.45}
 
+/* english edition pdf */
+.card.guide-card{
+  margin-top:16px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;
+}
+.guide-txt{flex:1 1 320px;min-width:0}
+.card.guide-card h3{margin-bottom:6px}
+.guide-note{font-size:12px;color:var(--muted);margin-top:7px;line-height:1.5}
+
 /* partner slot */
 .card.partner{
   border:1.5px dashed var(--accent-line);background:#f7faf8;box-shadow:none;
@@ -214,7 +222,7 @@ footer{margin-top:34px;padding-top:20px;border-top:1px solid var(--line)}
 @media print{
   @page{size:A4;margin:14mm}
   html,body{background:#fff!important}
-  .topbar,.footnav,.jumpnav,.note a{display:none!important}
+  .topbar,.footnav,.jumpnav,.note a,.guide-card{display:none!important}
   html{scroll-behavior:auto}
   .wrap{max-width:none;padding:0}
   .hero{padding:0 0 8px}
@@ -497,6 +505,16 @@ footer{margin-top:34px;padding-top:20px;border-top:1px solid var(--line)}
     </div>
   </section>
 
+  <!-- =================== English edition PDF =================== -->
+  <section class="card guide-card no-print" id="visaGuide" aria-labelledby="visaGuideTitle">
+    <div class="guide-txt">
+      <h3 id="visaGuideTitle" data-i18n="guide.title">Need the full guide?</h3>
+      <p class="body" data-i18n="guide.p">Get the 27-page PDF (E-7, F-2, F-4, D-2, E-9, F-6) — $9</p>
+      <p class="guide-note" data-i18n="guide.note">English edition · documents, form, fees and visit booking · paid on Gumroad</p>
+    </div>
+    <a class="btn" href="https://koreavisaguide.gumroad.com/l/korea-visa-self-filing-guide" target="_blank" rel="noopener" data-i18n="guide.btn">Get the PDF on Gumroad</a>
+  </section>
+
   <footer>
     <nav class="footnav no-print" aria-label="Pages">
       <span class="fn-label" data-i18n="foot.navLabel">Other pages</span>
@@ -640,6 +658,11 @@ var I18N = {
     "cta.p":"Enter an hourly or monthly wage and it deducts the four insurances and tax, then converts to your currency. Same approach as this page: no server, it runs in your browser.",
     "cta.btn":"Open the pay and FX calculator",
 
+    "guide.title":"Need the full guide?",
+    "guide.p":"Get the 27-page PDF (E-7, F-2, F-4, D-2, E-9, F-6) — $9",
+    "guide.note":"English edition · documents, form, fees and visit booking · paid on Gumroad",
+    "guide.btn":"Get the PDF on Gumroad",
+
     "foot.navLabel":"Other pages",
     "foot.disclaimerTitle":"For reference only.",
     "foot.disclaimer":"This is not legal, labour or administrative advice. Conditions and personal situations change the outcome, so check with 1345 or 1350, or the office in charge, before you decide.",
@@ -766,6 +789,11 @@ var I18N = {
     "cta.title":"실수령액이 궁금하다면",
     "cta.p":"시급이나 월급을 넣으면 4대보험과 세금을 빼고, 환율까지 계산해 줍니다. 이 페이지와 같은 방식입니다. 서버 없이 브라우저 안에서만 돌아갑니다.",
     "cta.btn":"급여·환율 계산기 열기",
+
+    "guide.title":"영문 27쪽 PDF 안내서 — $9",
+    "guide.p":"E-7·F-2·F-4·D-2·E-9·F-6 6종의 서류, 통합신청서, 수수료, 방문예약을 정리한 영문판입니다.",
+    "guide.note":"해외 결제 · 일반 정보 제공용 · Gumroad에서 판매",
+    "guide.btn":"Gumroad에서 PDF 구매",
 
     "foot.navLabel":"다른 페이지",
     "foot.disclaimerTitle":"참고용 안내입니다.",
@@ -894,6 +922,11 @@ var I18N = {
     "cta.p":"Nhập lương giờ hoặc lương tháng, máy sẽ trừ 4 bảo hiểm và thuế rồi đổi sang tiền của bạn. Cùng cách với trang này: không máy chủ, chạy trong trình duyệt.",
     "cta.btn":"Mở máy tính lương và tỷ giá",
 
+    "guide.title":"Cần bản đầy đủ?",
+    "guide.p":"PDF 27 trang (E-7, F-2, F-4, D-2, E-9, F-6) — $9",
+    "guide.note":"Bản tiếng Anh · giấy tờ, tờ khai, lệ phí, đặt lịch · thanh toán trên Gumroad",
+    "guide.btn":"Mua PDF trên Gumroad",
+
     "foot.navLabel":"Trang khác",
     "foot.disclaimerTitle":"Chỉ để tham khảo.",
     "foot.disclaimer":"Đây không phải tư vấn pháp lý, lao động hay hành chính. Điều kiện hợp đồng và hoàn cảnh mỗi người khác nhau, nên trước khi quyết định hãy gọi 1345 hoặc 1350, hoặc hỏi cơ quan phụ trách.",
@@ -1020,6 +1053,11 @@ var I18N = {
     "cta.title":"想知道到手多少？",
     "cta.p":"输入时薪或月薪，会扣掉四大保险和税金，再换算成你的货币。和这一页一样：没有服务器，只在浏览器里运行。",
     "cta.btn":"打开工资·汇率计算器",
+
+    "guide.title":"需要完整指南？",
+    "guide.p":"27页 PDF（E-7、F-2、F-4、D-2、E-9、F-6）— $9",
+    "guide.note":"英文版 · 材料、申请书、手续费、预约 · 在 Gumroad 付款",
+    "guide.btn":"在 Gumroad 购买 PDF",
 
     "foot.navLabel":"其他页面",
     "foot.disclaimerTitle":"仅供参考。",

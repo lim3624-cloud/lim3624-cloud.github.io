@@ -212,6 +212,14 @@
   .btn-primary:hover{background:var(--brand-dark); border-color:var(--brand-dark); color:#fff}
   .offer .btn{flex:0 0 auto}
   .offer--done{background:linear-gradient(135deg,#eefaf5,#eaf3ff 60%,#f6f2ff); border-color:#bfe6d6}
+  /* English edition PDF strip */
+  .pdf-strip{margin-top:18px; display:flex; gap:16px; align-items:center; flex-wrap:wrap; background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:16px 18px}
+  .pdf-strip-txt{flex:1 1 320px; min-width:0}
+  .pdf-strip-kicker{display:inline-block; font-size:11px; font-weight:850; letter-spacing:.04em; color:var(--brand-dark); background:var(--brand-soft); border:1px solid #cfdffd; padding:3px 9px; border-radius:999px}
+  .pdf-strip h3{font-size:15px; font-weight:830; margin:8px 0 4px; color:#12284f}
+  .pdf-strip p{font-size:13px; color:#41506a; line-height:1.6}
+  .pdf-strip-meta{display:block; font-size:11.8px; color:var(--muted); margin-top:6px}
+  .pdf-strip .btn{flex:0 0 auto}
   .linkish{border:0; background:transparent; color:var(--brand); border-bottom:1px solid rgba(26,95,208,.28); padding:0; font-size:12.5px; font-weight:750}
   .footer-offer{margin-top:6px}
   .footer-chan{display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-top:6px}
@@ -248,7 +256,7 @@
   .modal-legal p + p{margin-top:6px}
 
   @media print{
-    .site-head,.visa-picker,.visa-actions,.langs,.offer-slot,.modal,.footer-offer,.footer-chan{display:none}
+    .site-head,.visa-picker,.visa-actions,.langs,.offer-slot,.pdf-strip,.modal,.footer-offer,.footer-chan{display:none}
     body{background:#fff}
     .card,.acc{box-shadow:none; break-inside:avoid}
     .panel[hidden]{display:block}
@@ -292,6 +300,16 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01M12 11v5"/></svg>
       <p id="disclaimer"></p>
     </div>
+  </section>
+
+  <section class="pdf-strip" aria-labelledby="pdfStripTitle">
+    <div class="pdf-strip-txt">
+      <span class="pdf-strip-kicker" id="pdfStripKicker"></span>
+      <h3 id="pdfStripTitle"></h3>
+      <p id="pdfStripBody"></p>
+      <span class="pdf-strip-meta" id="pdfStripMeta"></span>
+    </div>
+    <a class="btn btn-primary" id="pdfStripCta" href="https://koreavisaguide.gumroad.com/l/korea-visa-self-filing-guide" target="_blank" rel="noopener"></a>
   </section>
 
   <section class="panel" id="panel-visas" role="tabpanel">
@@ -502,6 +520,11 @@ var UI = {
     sourcesIntro: "이 가이드의 내용을 확인한 공식 자료입니다. 제도와 서류는 바뀔 수 있으므로 신청 전에 원문을 다시 확인하세요.",
     sourcesVerified: "확인일 2026-12-04",
     footerText: "일반 정보 제공용 자료입니다. 공식 안내와 다를 경우 공식 안내가 우선합니다.",
+    pdfKicker: "영문판 PDF",
+    pdfTitle: "영문 27쪽 PDF 안내서 — $9",
+    pdfBody: "E-7·F-2·F-4·D-2·E-9·F-6 6종의 서류, 통합신청서, 수수료, 방문예약을 정리한 영문판입니다.",
+    pdfMeta: "해외 결제 · 일반 정보 제공용 · Gumroad에서 판매",
+    pdfCta: "Gumroad에서 PDF 구매",
     srcNote1: "법령·수수료는 국가법령정보센터의 출입국관리법 시행규칙(시행 2026. 10. 23.) 제72조·제76조 및 별표 5의2를 기준으로 정리했습니다.",
     srcNote2: "관서장은 심사 과정에서 첨부서류를 더하거나 뺄 수 있습니다(별표 5의2 유의사항). 세부 서류는 관할 관서·1345 안내를 따르세요.",
     srcNote3: "이 문서는 특정인의 사건에 대한 법률·행정 자문이 아니며, 비자 발급·허가를 보장하지 않습니다.",
@@ -574,6 +597,11 @@ var UI = {
     sourcesIntro: "Official materials used to check this guide. Rules and documents change, so re-check the original before you apply.",
     sourcesVerified: "Checked 2026-12-04",
     footerText: "General information only. If it differs from official guidance, the official guidance applies.",
+    pdfKicker: "English edition PDF",
+    pdfTitle: "Need the full guide?",
+    pdfBody: "Get the 27-page PDF (E-7, F-2, F-4, D-2, E-9, F-6) — $9",
+    pdfMeta: "Documents, form, fees and visit booking · paid on Gumroad",
+    pdfCta: "Get the PDF on Gumroad",
     srcNote1: "Statutes and fees are based on Articles 72 and 76 and Annex 5-2 of the Enforcement Rule of the Immigration Act (in force 23 Oct 2026), Korea Law Information Center.",
     srcNote2: "The head of an office may add or remove attached documents during review (Annex 5-2 notes). Follow your office or 1345 for details.",
     srcNote3: "This document is not legal or administrative advice on any individual case, and does not guarantee any visa or permission.",
@@ -646,6 +674,11 @@ var UI = {
     sourcesIntro: "Các tài liệu chính thức đã dùng để kiểm tra nội dung này. Quy định và giấy tờ có thể thay đổi, hãy xem lại bản gốc trước khi nộp.",
     sourcesVerified: "Kiểm tra ngày 2026-12-04",
     footerText: "Tài liệu thông tin chung. Nếu khác với hướng dẫn chính thức, hướng dẫn chính thức được áp dụng.",
+    pdfKicker: "PDF bản tiếng Anh",
+    pdfTitle: "Cần bản đầy đủ?",
+    pdfBody: "PDF 27 trang (E-7, F-2, F-4, D-2, E-9, F-6) — $9",
+    pdfMeta: "Giấy tờ, tờ khai, lệ phí, đặt lịch · thanh toán trên Gumroad",
+    pdfCta: "Mua PDF trên Gumroad",
     srcNote1: "Quy định và lệ phí dựa trên Điều 72, Điều 76 và Phụ lục 5-2 Quy định thi hành Luật Xuất nhập cảnh (hiệu lực 23/10/2026), Trung tâm thông tin pháp luật Hàn Quốc.",
     srcNote2: "Người đứng đầu cơ quan có thể yêu cầu thêm hoặc bớt giấy tờ khi xét duyệt (ghi chú Phụ lục 5-2). Hãy theo hướng dẫn của cơ quan hoặc 1345.",
     srcNote3: "Tài liệu này không phải tư vấn pháp lý hay hành chính cho trường hợp cụ thể và không bảo đảm việc cấp visa hay giấy phép.",
@@ -718,6 +751,11 @@ var UI = {
     sourcesIntro: "用于核对本指南内容的官方资料。制度与材料可能变动，申请前请重新查看原文。",
     sourcesVerified: "核对日 2026-12-04",
     footerText: "一般信息资料。如与官方指南不同，以官方指南为准。",
+    pdfKicker: "英文版 PDF",
+    pdfTitle: "需要完整指南？",
+    pdfBody: "27页 PDF（E-7、F-2、F-4、D-2、E-9、F-6）— $9",
+    pdfMeta: "材料、申请书、手续费、预约 · 在 Gumroad 付款",
+    pdfCta: "在 Gumroad 购买 PDF",
     srcNote1: "法规与手续费依据韩国法制处国家法令信息中心《出入境管理法施行规则》（2026年10月23日施行）第72条、第76条及附表5之2。",
     srcNote2: "机关负责人在审查过程中可增减附加材料（附表5之2注意事项）。具体材料请遵循管辖机关或1345的指引。",
     srcNote3: "本文档不构成针对特定个案的法律或行政意见，也不保证签证或许可的签发。",
@@ -1663,6 +1701,11 @@ function renderChrome() {
   document.getElementById("sourcesIntro").textContent = t("sourcesIntro");
   document.getElementById("verified").textContent = t("sourcesVerified");
   document.getElementById("footerText").textContent = t("footerText");
+  document.getElementById("pdfStripKicker").textContent = t("pdfKicker");
+  document.getElementById("pdfStripTitle").textContent = t("pdfTitle");
+  document.getElementById("pdfStripBody").textContent = t("pdfBody");
+  document.getElementById("pdfStripMeta").textContent = t("pdfMeta");
+  document.getElementById("pdfStripCta").textContent = t("pdfCta");
 
   var tabs = document.getElementById("tabs");
   var html = "";
