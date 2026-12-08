@@ -1,0 +1,1599 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>매뉴얼클립 · 설명서 한 장으로 15초 사용법 영상 (ManualClip)</title>
+<meta name="description" content="제품 설명서 이미지에 1·2·3단계만 찍으면 줌인·화살표·자막이 들어간 15초 사용법 영상을 브라우저에서 바로 만들어 내려받는 무료 웹 도구. 회원가입·설치·서버 전송 없이 동작합니다. 한국어·English.">
+<meta name="theme-color" content="#0E1020">
+<meta name="robots" content="index,follow">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="매뉴얼클립 · 설명서 → 15초 사용법 영상">
+<meta property="og:description" content="설명서 사진에 1·2·3단계만 찍으세요. 줌인·화살표·자막이 붙은 15초 영상이 바로 나옵니다. 설치 없음, 업로드 없음.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%233D5AFE'/%3E%3Cpath d='M13 9.5v13l9-6.5-9-6.5z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+/* ================= 기본 ================= */
+:root{
+  --ink:#14161F; --ink2:#3B4053; --muted:#6E7386; --muted2:#9AA0B2;
+  --line:#E5E7EF; --line2:#D3D7E3; --bg:#F4F5FA; --card:#FFFFFF;
+  --pri:#3D5AFE; --pri-d:#2A44E0; --pri-soft:#EEF1FF; --pri-line:#D3DAFF;
+  --accent:#FF5A36; --accent-soft:#FFF0EC;
+  --dark:#0E1020; --dark2:#171A2E; --stage:#0B0D16;
+  --ok:#0B7A63; --ok-soft:#E7F5F1; --danger:#B42318; --danger-soft:#FEF3F2;
+  --r:16px; --r-lg:20px;
+  --shadow:0 1px 2px rgba(16,18,30,.04), 0 10px 26px rgba(16,18,30,.06);
+  --font:-apple-system,BlinkMacSystemFont,"Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,"Segoe UI",Roboto,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;font-family:var(--font);background:var(--bg);color:var(--ink);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3,h4{margin:0;line-height:1.28;letter-spacing:-.01em}
+p{margin:0}
+button{font-family:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit;font-size:14px;color:var(--ink)}
+:focus-visible{outline:2.5px solid rgba(61,90,254,.5);outline-offset:2px;border-radius:8px}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+svg{display:block}
+.ico{width:16px;height:16px;flex:0 0 auto}
+.spacer{flex:1 1 auto}
+
+/* ================= 상단 바 ================= */
+.topbar{position:sticky;top:0;z-index:60;background:var(--dark);color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.08)}
+.topbar-in{max-width:1340px;margin:0 auto;padding:9px 18px;display:flex;align-items:center;gap:12px;min-height:58px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;text-decoration:none;color:inherit}
+.brand-mark{width:34px;height:34px;flex:0 0 auto;border-radius:10px;display:grid;place-items:center;
+  background:linear-gradient(150deg,#5C74FF,#2A44E0);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+.brand-txt{display:flex;flex-direction:column;line-height:1.12;min-width:0}
+.brand-txt strong{font-size:16.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+.brand-txt span{font-size:9px;letter-spacing:.15em;color:#9FA6C4;white-space:nowrap;text-transform:uppercase}
+.top-flag{display:none;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#B7BDD6;
+  border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.05);padding:6px 11px;border-radius:8px;white-space:nowrap}
+@media(min-width:900px){.top-flag{display:inline-flex}}
+.top-acts{margin-left:auto;display:flex;align-items:center;gap:10px}
+.seg-lang{display:inline-flex;background:rgba(255,255,255,.1);border-radius:9px;padding:3px;gap:2px}
+.seg-lang button{border:0;background:transparent;color:#C7CCE1;font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:7px;transition:background .15s,color .15s;white-space:nowrap}
+.seg-lang button.is-on{background:#fff;color:var(--dark)}
+
+/* ================= 레이아웃 ================= */
+.wrap{max-width:1340px;margin:0 auto;padding:0 18px 40px}
+.hero{padding:30px 2px 16px;max-width:880px}
+.hero-badge{display:inline-flex;align-items:center;gap:7px;background:var(--pri-soft);color:var(--pri-d);
+  border:1px solid var(--pri-line);font-size:12px;font-weight:800;padding:5px 11px;border-radius:999px;margin-bottom:13px}
+.hero h1{font-size:clamp(24px,4.2vw,37px);font-weight:800;letter-spacing:-.025em;line-height:1.22}
+.hero h1 em{font-style:normal;color:var(--pri-d)}
+.hero .lead{margin-top:12px;font-size:15.5px;line-height:1.65;color:var(--ink2);max-width:660px}
+.hero-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:15px}
+.hero-chips span{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--ink2);
+  background:#fff;border:1px solid var(--line);padding:5px 11px;border-radius:999px}
+.hero-chips span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--pri)}
+
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 392px;gap:18px;align-items:start;margin-top:6px}
+@media(max-width:1060px){.layout{grid-template-columns:minmax(0,1fr)}}
+.col-main,.col-side{min-width:0;display:flex;flex-direction:column;gap:16px}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:16px;min-width:0}
+.card-head{display:flex;align-items:center;gap:9px;margin-bottom:12px}
+.card-num{width:22px;height:22px;flex:0 0 auto;border-radius:7px;display:grid;place-items:center;
+  background:var(--pri-soft);color:var(--pri-d);font-size:11.5px;font-weight:800;font-variant-numeric:tabular-nums}
+.card-head h2{font-size:14.5px;font-weight:800}
+.card-head .sub{margin-left:auto;font-size:11.5px;color:var(--muted);white-space:nowrap}
+
+/* ================= 작업 영역 ================= */
+.work{padding:12px}
+.work-head{display:flex;align-items:center;gap:9px;padding:2px 2px 10px;flex-wrap:wrap}
+.work-head h2{font-size:14.5px;font-weight:800}
+.work-head .status{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.work-head .sub{margin-left:auto;display:flex;align-items:center;gap:8px}
+.sel-ratio{border:1px solid var(--line2);background:#fff;border-radius:9px;padding:6px 8px;font-size:12px;font-weight:700;color:var(--ink2)}
+.stage{position:relative;border-radius:14px;background:radial-gradient(120% 130% at 50% 0%,#1B2038 0%,#080910 76%);
+  border:1px solid rgba(255,255,255,.07);display:grid;place-items:center;padding:10px;overflow:hidden;touch-action:manipulation}
+#cv{display:block;width:auto;height:auto;max-width:100%;max-height:min(64vh,620px);border-radius:10px;
+  box-shadow:0 14px 40px rgba(0,0,0,.5);background:#0B0D16;touch-action:none;cursor:crosshair}
+.stage.is-empty #cv{display:none}
+.stage.is-empty{padding:0;min-height:340px}
+@media(max-width:640px){#cv{max-height:min(56vh,460px)}}
+.empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:30px 16px;max-width:460px}
+.empty .eicon{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:rgba(93,116,255,.16);color:#A9B8FF;margin-bottom:2px}
+.empty h3{font-size:16.5px;color:#fff;font-weight:800}
+.empty p{font-size:12.5px;line-height:1.6;color:#9AA1BE}
+.empty-btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:9px}
+.empty .hint{font-size:11px;color:#7C84A4;margin-top:3px}
+.dropveil{position:absolute;inset:6px;border:2px dashed #7C8EFF;border-radius:11px;background:rgba(8,9,16,.88);
+  display:grid;place-items:center;color:#CFD6FF;font-size:13.5px;font-weight:800;pointer-events:none;z-index:3}
+
+.timeline{display:flex;align-items:center;gap:10px;padding:11px 4px 4px}
+.play-btn{width:38px;height:38px;flex:0 0 auto;border-radius:50%;border:0;background:var(--pri);color:#fff;display:grid;place-items:center;
+  box-shadow:0 2px 8px rgba(61,90,254,.28);transition:background .15s,transform .1s}
+.play-btn:hover{background:var(--pri-d)}
+.play-btn:active{transform:scale(.95)}
+.play-btn svg{width:16px;height:16px}
+.time{font-size:12px;font-weight:800;color:var(--ink2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.time.now{min-width:38px}
+.time.total{color:var(--muted);min-width:38px;text-align:right}
+#scrub{flex:1 1 auto;-webkit-appearance:none;appearance:none;height:5px;border-radius:99px;background:var(--line2);outline-offset:4px}
+#scrub::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;border-radius:50%;background:var(--pri);border:2.5px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.2);cursor:pointer}
+#scrub::-moz-range-thumb{width:15px;height:15px;border:2.5px solid #fff;border-radius:50%;background:var(--pri);cursor:pointer}
+#scrub:disabled{opacity:.45;cursor:not-allowed}
+.ticks{display:flex;gap:4px;padding:0 4px 6px;flex-wrap:wrap}
+.tick{font-size:10.5px;font-weight:700;color:var(--muted);background:#F3F4F9;border:1px solid var(--line);
+  padding:2px 7px;border-radius:999px;max-width:34%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tick.is-now{background:var(--pri-soft);border-color:var(--pri-line);color:var(--pri-d)}
+
+/* ================= 버튼 · 입력 ================= */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:10px;border:1px solid var(--line2);
+  background:#fff;color:var(--ink);font-size:13px;font-weight:800;padding:9px 13px;transition:background .15s,border-color .15s,transform .08s;white-space:nowrap}
+.btn:hover{background:#FAFAFE;border-color:var(--line2)}
+.btn:active{transform:translateY(1px)}
+.btn-pri{background:var(--pri);border-color:var(--pri);color:#fff;box-shadow:0 2px 10px rgba(61,90,254,.22)}
+.btn-pri:hover{background:var(--pri-d);border-color:var(--pri-d)}
+.btn-dark{background:var(--dark);border-color:var(--dark);color:#fff}
+.btn-dark:hover{background:var(--dark2);border-color:var(--dark2)}
+.btn-ghost{background:transparent;border-color:transparent;color:var(--muted)}
+.btn-ghost:hover{background:#F3F4F9;color:var(--ink)}
+.btn-sm{font-size:12px;padding:6px 10px;border-radius:8px}
+.btn-block{width:100%}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn-lg{font-size:14px;padding:13px 16px;border-radius:12px}
+.btn .ico{width:15px;height:15px}
+
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.field > label{font-size:11.5px;font-weight:800;color:var(--muted)}
+.input,select.input{border:1px solid var(--line2);background:#fff;border-radius:9px;padding:8px 10px;font-size:13px;width:100%}
+.input::placeholder{color:#B4B8C8}
+textarea.input{resize:vertical;min-height:44px;line-height:1.45}
+.seg{display:inline-flex;background:#F1F2F8;border-radius:9px;padding:3px;gap:2px;width:100%}
+.seg button{flex:1 1 0;border:0;background:transparent;color:var(--ink2);font-size:12px;font-weight:800;padding:7px 4px;border-radius:7px;white-space:nowrap}
+.seg button.is-on{background:#fff;color:var(--pri-d);box-shadow:0 1px 3px rgba(16,18,30,.1)}
+.switch-row{display:flex;align-items:center;gap:10px;padding:3px 0}
+.switch{position:relative;width:42px;height:24px;flex:0 0 auto;border-radius:99px;border:0;background:var(--line2);transition:background .18s}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .18s;box-shadow:0 1px 3px rgba(0,0,0,.22)}
+.switch.is-on{background:var(--pri)}
+.switch.is-on::after{transform:translateX(18px)}
+.switch-row .lab{font-size:13px;font-weight:800;color:var(--ink)}
+.switch-row .hint{font-size:11.5px;color:var(--muted);line-height:1.4}
+
+/* ================= 사이드 패널 ================= */
+.hint-line{display:flex;gap:8px;background:var(--pri-soft);border:1px solid var(--pri-line);border-radius:10px;
+  padding:9px 11px;font-size:12px;line-height:1.5;color:#3A4380;margin-bottom:11px}
+.hint-line .ico{width:14px;height:14px;margin-top:1px;color:var(--pri-d)}
+.file-row{display:flex;align-items:center;gap:10px;padding:9px;border:1px solid var(--line);border-radius:11px;background:#FBFCFF}
+.file-thumb{width:44px;height:44px;flex:0 0 auto;border-radius:8px;border:1px solid var(--line);background:#fff center/cover no-repeat}
+.file-meta{min-width:0;flex:1 1 auto}
+.file-meta strong{display:block;font-size:12.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.file-meta span{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.file-acts{display:flex;gap:6px;margin-top:9px}
+.file-acts .btn{flex:1 1 0}
+
+.steps{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.step-item{border:1px solid var(--line);border-radius:11px;background:#fff;padding:8px 9px;display:flex;gap:8px;align-items:flex-start;transition:border-color .15s,box-shadow .15s}
+.step-item.is-sel{border-color:var(--pri);box-shadow:0 0 0 3px rgba(61,90,254,.1)}
+.step-no{width:23px;height:23px;flex:0 0 auto;border-radius:50%;background:var(--accent);color:#fff;font-size:11.5px;font-weight:800;display:grid;place-items:center;margin-top:2px}
+.step-body{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:5px}
+.step-body .input{padding:6px 8px;font-size:12.5px}
+.step-tools{display:flex;gap:2px;flex:0 0 auto}
+.icon-btn{width:26px;height:26px;border-radius:7px;border:1px solid transparent;background:transparent;color:var(--muted);display:grid;place-items:center}
+.icon-btn:hover{background:#F2F3F9;color:var(--ink)}
+.icon-btn.danger:hover{background:var(--danger-soft);color:var(--danger)}
+.icon-btn:disabled{opacity:.3;cursor:not-allowed}
+.icon-btn svg{width:14px;height:14px}
+.steps-empty{border:1px dashed var(--line2);border-radius:11px;padding:16px 12px;text-align:center;font-size:12px;color:var(--muted);line-height:1.55;background:#FCFCFF}
+.add-row{display:flex;gap:7px;margin-top:10px}
+.add-row .btn{flex:1 1 0}
+
+.export-box{border:1px solid var(--pri-line);background:linear-gradient(180deg,#F7F8FF,#FFFFFF);border-radius:12px;padding:12px}
+.export-box .note{font-size:11.5px;color:var(--muted);line-height:1.5;margin-top:8px}
+.rec-bar{height:6px;border-radius:99px;background:#E7E9F5;overflow:hidden;margin-top:10px}
+.rec-bar > i{display:block;height:100%;width:0%;background:var(--accent);transition:width .1s linear}
+.rec-txt{font-size:11.5px;font-weight:800;color:var(--accent);margin-top:6px;display:flex;gap:6px;align-items:center}
+.rec-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:blink 1s steps(2,end) infinite}
+@keyframes blink{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){.rec-dot{animation:none}}
+
+/* ================= 안내 · 광고 · 푸터 ================= */
+.section{margin-top:26px}
+.section h2{font-size:18px;font-weight:800;margin-bottom:12px;letter-spacing:-.02em}
+.how{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:860px){.how{grid-template-columns:repeat(2,1fr)}}
+.how-item{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px}
+.how-item .n{width:24px;height:24px;border-radius:8px;background:var(--pri-soft);color:var(--pri-d);font-size:11.5px;font-weight:800;display:grid;place-items:center;margin-bottom:8px}
+.how-item h3{font-size:13.5px;font-weight:800;margin-bottom:5px}
+.how-item p{font-size:12px;line-height:1.55;color:var(--muted)}
+
+.adslot{position:relative;margin:22px auto 0;width:100%;max-width:320px;height:50px;border:1px dashed var(--line2);
+  border-radius:8px;background:#FBFAFE;display:grid;place-items:center;overflow:hidden}
+.adslot .adtag{position:absolute;top:2px;left:5px;font-size:8px;font-weight:800;letter-spacing:.08em;color:#B3AFC2}
+.adslot .adtxt{font-size:10.5px;font-weight:700;letter-spacing:.05em;color:#B3AFC2}
+@media(min-width:768px){.adslot{max-width:728px;height:90px}}
+
+.faq{display:flex;flex-direction:column;gap:8px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.faq summary{font-size:13.5px;font-weight:800;cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"Q";width:20px;height:20px;flex:0 0 auto;border-radius:6px;background:var(--pri-soft);color:var(--pri-d);
+  font-size:11px;font-weight:800;display:grid;place-items:center}
+.faq details[open] summary{margin-bottom:8px}
+.faq p{font-size:12.5px;line-height:1.62;color:var(--ink2);padding-left:28px}
+
+footer.foot{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 16px;
+  align-items:center;font-size:11.5px;color:var(--muted)}
+footer.foot .brand-mini{font-weight:800;color:var(--ink2)}
+
+/* ================= 모달 · 토스트 ================= */
+.modal-veil{position:fixed;inset:0;z-index:90;background:rgba(10,12,24,.55);display:grid;place-items:center;padding:18px;backdrop-filter:blur(2px)}
+.modal{background:#fff;border-radius:18px;max-width:520px;width:100%;padding:20px;box-shadow:0 24px 60px rgba(10,12,24,.35);max-height:88vh;overflow:auto}
+.modal h3{font-size:16.5px;font-weight:800;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.modal p{font-size:13px;line-height:1.6;color:var(--ink2)}
+.modal ol{margin:10px 0 0;padding-left:20px;font-size:13px;line-height:1.68;color:var(--ink2)}
+.modal .modal-acts{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+.modal .kbd{display:inline-block;border:1px solid var(--line2);border-bottom-width:2px;border-radius:5px;padding:0 5px;font-size:11px;font-weight:800;background:#FAFAFE}
+.modal .tipbox{margin-top:12px;background:var(--pri-soft);border:1px solid var(--pri-line);border-radius:10px;padding:10px 12px;font-size:12px;line-height:1.55;color:#3A4380}
+
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(14px);z-index:100;background:var(--dark);color:#fff;
+  font-size:12.5px;font-weight:700;padding:11px 16px;border-radius:999px;box-shadow:0 10px 30px rgba(10,12,24,.3);
+  opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:90vw;text-align:center}
+.toast.is-on{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.err{background:var(--danger)}
+</style>
+</head>
+<body id="top">
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#top" aria-label="매뉴얼클립">
+      <span class="brand-mark">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="4" y="3" width="13" height="17" rx="2.4" fill="#fff" opacity=".92"/>
+          <path d="M7 8h7M7 11.5h5" stroke="#3D5AFE" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="16.4" cy="16.6" r="4.6" fill="#2A44E0" stroke="#fff" stroke-width="1.4"/>
+          <path d="M15 14.6v4l3.2-2-3.2-2z" fill="#fff"/>
+        </svg>
+      </span>
+      <span class="brand-txt"><strong data-i18n="brand.name">매뉴얼클립</strong><span data-i18n="brand.tag">Fello · 생활도구허브</span></span>
+    </a>
+    <span class="top-flag">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 3v6c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V6l7-3z" stroke="#8FA0FF" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="#8FA0FF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span data-i18n="top.flag">사진은 브라우저 밖으로 나가지 않습니다</span>
+    </span>
+    <div class="top-acts">
+      <div class="seg-lang" role="group" aria-label="Language">
+        <button type="button" data-lang="ko" class="is-on">한국어</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="hero-badge" data-i18n="hero.badge">Fello 6탄 · 무료 웹 도구</span>
+    <h1 data-i18n-html="hero.h1">설명서 한 장이면, <em>15초 사용법 영상</em>이 됩니다</h1>
+    <p class="lead" data-i18n="hero.lead">제품 설명서 사진 위에 1·2·3단계만 찍어 주세요. 줌인·화살표·자막이 붙은 15초 영상을 브라우저에서 바로 만들어 내려받습니다. 회원가입도, 설치도, 업로드도 없습니다.</p>
+    <div class="hero-chips">
+      <span data-i18n="hero.chip1">서버 전송 0</span>
+      <span data-i18n="hero.chip2">워터마크 끄기</span>
+      <span data-i18n="hero.chip3">세로 · 정방 · 가로</span>
+      <span data-i18n="hero.chip4">한국어 / English</span>
+    </div>
+  </section>
+
+  <section class="layout">
+    <div class="col-main">
+      <div class="card work">
+        <div class="work-head">
+          <h2 data-i18n="work.title">미리보기</h2>
+          <span class="status" id="statusText"></span>
+          <span class="sub">
+            <select class="sel-ratio" id="ratioTop" aria-label="화면 비율">
+              <option value="16:9">16:9</option>
+              <option value="1:1">1:1</option>
+              <option value="9:16">9:16</option>
+            </select>
+            <button class="btn btn-sm" id="framePngBtn" type="button" data-i18n="work.framePng">현재 장면 PNG</button>
+          </span>
+        </div>
+        <div class="stage is-empty" id="stage">
+          <canvas id="cv" width="1280" height="720" aria-label="설명서 영상 미리보기"></canvas>
+          <div class="empty" id="emptyState">
+            <span class="eicon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.4" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 15l4.6-4.2 3.6 3.2 3-2.6 5.3 4.4" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="8.6" cy="9" r="1.5" fill="currentColor"/></svg>
+            </span>
+            <h3 data-i18n="empty.title">설명서 이미지를 올려 주세요</h3>
+            <p data-i18n="empty.desc">제품 설명서 사진(PNG·JPG)을 놓으면 바로 시작합니다. 파일이 없어도 샘플로 15초 영상을 끝까지 만들어 볼 수 있어요.</p>
+            <div class="empty-btns">
+              <button class="btn btn-pri" id="pickBtn" type="button" data-i18n="empty.pick">이미지 선택</button>
+              <button class="btn" id="sampleBtn" type="button" data-i18n="empty.sample">샘플로 바로 해보기</button>
+            </div>
+            <p class="hint" data-i18n="empty.hint">PDF는 이미지로 저장하는 30초 방법을 알려 드립니다.</p>
+          </div>
+          <div class="dropveil" id="dropVeil" hidden data-i18n="drop.veil">여기에 놓으면 바로 열립니다</div>
+          <input type="file" id="fileInput" accept="image/png,image/jpeg,image/webp,image/*,application/pdf" hidden>
+        </div>
+
+        <div class="timeline">
+          <button class="play-btn" id="playBtn" type="button" aria-label="재생" title="재생 (Space)">
+            <svg id="playIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6L19 12 8 5.2z"/></svg>
+          </button>
+          <span class="time now" id="timeNow">0:00.0</span>
+          <input type="range" id="scrub" min="0" max="1500" value="0" step="1" aria-label="재생 위치" disabled>
+          <span class="time total" id="timeTotal">0:15.0</span>
+        </div>
+        <div class="ticks" id="ticks"></div>
+      </div>
+
+      <div class="card" id="guideCard">
+        <div class="card-head"><span class="card-num">?</span><h2 data-i18n="how.title">이렇게 만듭니다</h2></div>
+        <div class="how">
+          <div class="how-item"><span class="n">1</span><h3 data-i18n="how.1.t">설명서 올리기</h3><p data-i18n="how.1.d">설명서 사진을 끌어다 놓거나 선택합니다. 샘플로 먼저 해 봐도 됩니다.</p></div>
+          <div class="how-item"><span class="n">2</span><h3 data-i18n="how.2.t">1·2·3단계 찍기</h3><p data-i18n="how.2.d">영상에 보여 줄 부분을 순서대로 누르고, 한 줄 설명을 적습니다.</p></div>
+          <div class="how-item"><span class="n">3</span><h3 data-i18n="how.3.t">15초 미리보기</h3><p data-i18n="how.3.d">재생을 누르면 자동 줌인·화살표·자막이 붙은 장면이 흘러갑니다.</p></div>
+          <div class="how-item"><span class="n">4</span><h3 data-i18n="how.4.t">영상으로 저장</h3><p data-i18n="how.4.d">MP4 또는 WebM으로 내려받아 상품 페이지에 바로 올립니다.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="col-side">
+      <div class="card">
+        <div class="card-head"><span class="card-num">1</span><h2 data-i18n="p1.title">설명서</h2><span class="sub" id="imgSize"></span></div>
+        <div class="file-row" id="fileRow" hidden>
+          <span class="file-thumb" id="fileThumb"></span>
+          <span class="file-meta"><strong id="fileName">-</strong><span id="fileInfo">-</span></span>
+        </div>
+        <div class="file-acts">
+          <button class="btn" id="replaceBtn" type="button" data-i18n="p1.replace">이미지 바꾸기</button>
+          <button class="btn" id="sampleBtn2" type="button" data-i18n="p1.sample">샘플 설명서</button>
+        </div>
+        <p class="note-lite" style="font-size:11.5px;color:var(--muted);line-height:1.5;margin-top:9px" data-i18n="p1.note">긴 변 1,000px 이상이면 확대했을 때 글자가 또렷합니다. PDF는 ‘이미지로 저장’ 안내를 따라 주세요.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><span class="card-num">2</span><h2 data-i18n="p2.title">단계</h2><span class="sub" id="stepCount">0/8</span></div>
+        <div class="hint-line">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M12 8v.01M11 11.5h1v4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <span data-i18n="p2.hint">왼쪽 화면에서 설명할 부분을 차례로 눌러 주세요. 핀은 끌어서 옮길 수 있습니다.</span>
+        </div>
+        <div class="steps" id="stepList"></div>
+        <div class="steps-empty" id="stepsEmpty" data-i18n="p2.empty">아직 단계가 없습니다. 화면을 누르면 1단계가 생깁니다.</div>
+        <div class="add-row">
+          <button class="btn btn-sm" id="addCenterBtn" type="button" data-i18n="p2.center">화면 가운데에 추가</button>
+          <button class="btn btn-sm" id="clearStepsBtn" type="button" data-i18n="p2.clear">단계 비우기</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><span class="card-num">3</span><h2 data-i18n="p3.title">영상 설정</h2></div>
+        <div class="field" style="margin-bottom:11px">
+          <label for="prodName" data-i18n="p3.prod">제품 이름</label>
+          <input class="input" id="prodName" type="text" maxlength="28" placeholder="예: 무선 핸디 청소기 HC-200">
+        </div>
+        <div class="field" style="margin-bottom:11px">
+          <label data-i18n="p3.len">영상 길이</label>
+          <div class="seg" id="durSeg">
+            <button type="button" data-dur="10">10초</button>
+            <button type="button" data-dur="15" class="is-on">15초</button>
+            <button type="button" data-dur="20">20초</button>
+            <button type="button" data-dur="30">30초</button>
+          </div>
+        </div>
+        <div class="field" style="margin-bottom:11px">
+          <label data-i18n="p3.ratio">화면 비율</label>
+          <div class="seg" id="ratioSeg">
+            <button type="button" data-ratio="16:9" class="is-on">16:9</button>
+            <button type="button" data-ratio="1:1">1:1</button>
+            <button type="button" data-ratio="9:16">9:16</button>
+          </div>
+        </div>
+        <div class="switch-row">
+          <button class="switch is-on" id="wmSwitch" type="button" role="switch" aria-checked="true" aria-label="워터마크"></button>
+          <span>
+            <span class="lab" data-i18n="p3.wm">워터마크 넣기</span>
+            <span class="hint" style="display:block" data-i18n="p3.wm.hint">끄면 깨끗한 영상으로 저장됩니다.</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><span class="card-num">4</span><h2 data-i18n="p4.title">저장</h2></div>
+        <div class="export-box">
+          <button class="btn btn-pri btn-lg btn-block" id="exportBtn" type="button" disabled>
+            <svg class="ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 18.5h14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+            <span id="exportLabel">15초 영상 저장</span>
+          </button>
+          <div class="rec-bar" id="recBar" hidden><i id="recFill"></i></div>
+          <div class="rec-txt" id="recTxt" hidden><span class="rec-dot"></span><span id="recTxtIn">녹화 중…</span></div>
+          <p class="note" id="exportNote" data-i18n="p4.note">브라우저가 직접 인코딩합니다. 영상은 서버로 전송되지 않으며, 저장하는 동안에는 이 탭을 닫지 마세요.</p>
+        </div>
+      </div>
+    </aside>
+  </section>
+
+  <section class="section">
+    <h2 data-i18n="faq.title">자주 묻는 질문</h2>
+    <div class="faq">
+      <details><summary data-i18n="faq.1.q">PDF 설명서는 어떻게 올리나요?</summary><p data-i18n="faq.1.a">PDF는 브라우저가 직접 그려 주지 못해 이미지로 바꿔 올립니다. PDF를 연 뒤 화면을 캡처하거나, PC에서는 ‘인쇄 → 이미지로 저장’ 기능을 쓰면 30초면 끝납니다. 자세한 방법은 PDF를 올릴 때 안내해 드립니다.</p></details>
+      <details><summary data-i18n="faq.2.q">글자가 흐리게 나옵니다.</summary><p data-i18n="faq.2.a">확대 장면은 원본 해상도를 그대로 키워 보여 줍니다. 설명서 사진의 긴 변이 1,000px은 넘어야 글자가 또렷하고, 2,000px 이상이면 인쇄물처럼 깨끗합니다. 휴대폰으로 찍을 때는 그림자 없이 바로 위에서 찍어 주세요.</p></details>
+      <details><summary data-i18n="faq.3.q">영상이 만들어지지 않습니다.</summary><p data-i18n="faq.3.a">최신 Chrome·Edge·Safari에서 동작합니다. 저장 중에는 탭을 닫거나 다른 탭으로 오래 두면 녹화가 끊길 수 있으니, 15초 동안만 이 화면을 보고 계세요.</p></details>
+      <details><summary data-i18n="faq.4.q">올린 사진은 어디로 가나요?</summary><p data-i18n="faq.4.a">어디로도 가지 않습니다. 사진은 메모리에만 올라가고, 영상 인코딩도 브라우저 안에서 끝납니다. 새로고침하면 사진과 단계는 모두 사라집니다.</p></details>
+    </div>
+  </section>
+
+  <!-- AdSense 승인 후 이 상자 안에 광고 단위 스크립트를 넣습니다. 기본 320×50, 768px 이상 728×90 반응형. -->
+  <div class="adslot" id="adSlot" data-ad-client="" data-ad-slot="" aria-hidden="true">
+    <span class="adtag">AD</span>
+    <span class="adtxt" data-i18n="ad.label">광고 영역</span>
+  </div>
+
+  <footer class="foot">
+    <span class="brand-mini">ManualClip · 매뉴얼클립</span>
+    <span data-i18n="foot.line">설명서 이미지는 브라우저 안에서만 처리됩니다.</span>
+    <span class="spacer"></span>
+    <span data-i18n="foot.ver">v1.0 · 2026</span>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ============================================================
+   0. 언어 문자열
+   ============================================================ */
+var STR = {
+  ko:{
+    'brand.name':'매뉴얼클립','brand.tag':'Fello · 생활도구허브',
+    'top.flag':'사진은 브라우저 밖으로 나가지 않습니다',
+    'hero.badge':'Fello 6탄 · 무료 웹 도구',
+    'hero.h1':'설명서 한 장이면, <em>15초 사용법 영상</em>이 됩니다',
+    'hero.lead':'제품 설명서 사진 위에 1·2·3단계만 찍어 주세요. 줌인·화살표·자막이 붙은 15초 영상을 브라우저에서 바로 만들어 내려받습니다. 회원가입도, 설치도, 업로드도 없습니다.',
+    'hero.chip1':'서버 전송 0','hero.chip2':'워터마크 끄기','hero.chip3':'세로 · 정방 · 가로','hero.chip4':'한국어 / English',
+    'work.title':'미리보기','work.framePng':'현재 장면 PNG',
+    'empty.title':'설명서 이미지를 올려 주세요',
+    'empty.desc':'제품 설명서 사진(PNG·JPG)을 놓으면 바로 시작합니다. 파일이 없어도 샘플로 15초 영상을 끝까지 만들어 볼 수 있어요.',
+    'empty.pick':'이미지 선택','empty.sample':'샘플로 바로 해보기',
+    'empty.hint':'PDF는 이미지로 저장하는 30초 방법을 알려 드립니다.',
+    'drop.veil':'여기에 놓으면 바로 열립니다',
+    'how.title':'이렇게 만듭니다',
+    'how.1.t':'설명서 올리기','how.1.d':'설명서 사진을 끌어다 놓거나 선택합니다. 샘플로 먼저 해 봐도 됩니다.',
+    'how.2.t':'1·2·3단계 찍기','how.2.d':'영상에 보여 줄 부분을 순서대로 누르고, 한 줄 설명을 적습니다.',
+    'how.3.t':'15초 미리보기','how.3.d':'재생을 누르면 자동 줌인·화살표·자막이 붙은 장면이 흘러갑니다.',
+    'how.4.t':'영상으로 저장','how.4.d':'MP4 또는 WebM으로 내려받아 상품 페이지에 바로 올립니다.',
+    'p1.title':'설명서','p1.replace':'이미지 바꾸기','p1.sample':'샘플 설명서',
+    'p1.note':'긴 변 1,000px 이상이면 확대했을 때 글자가 또렷합니다. PDF는 ‘이미지로 저장’ 안내를 따라 주세요.',
+    'p2.title':'단계','p2.hint':'왼쪽 화면에서 설명할 부분을 차례로 눌러 주세요. 핀은 끌어서 옮길 수 있습니다.',
+    'p2.empty':'아직 단계가 없습니다. 화면을 누르면 1단계가 생깁니다.',
+    'p2.center':'화면 가운데에 추가','p2.clear':'단계 비우기',
+    'p3.title':'영상 설정','p3.prod':'제품 이름','p3.len':'영상 길이','p3.ratio':'화면 비율',
+    'p3.wm':'워터마크 넣기','p3.wm.hint':'끄면 깨끗한 영상으로 저장됩니다.',
+    'p4.title':'저장','p4.note':'브라우저가 직접 인코딩합니다. 영상은 서버로 전송되지 않으며, 저장하는 동안에는 이 탭을 닫지 마세요.',
+    'faq.title':'자주 묻는 질문',
+    'faq.1.q':'PDF 설명서는 어떻게 올리나요?','faq.1.a':'PDF는 브라우저가 직접 그려 주지 못해 이미지로 바꿔 올립니다. PDF를 연 뒤 화면을 캡처하거나, PC에서는 ‘인쇄 → 이미지로 저장’ 기능을 쓰면 30초면 끝납니다. 자세한 방법은 PDF를 올릴 때 안내해 드립니다.',
+    'faq.2.q':'글자가 흐리게 나옵니다.','faq.2.a':'확대 장면은 원본 해상도를 그대로 키워 보여 줍니다. 설명서 사진의 긴 변이 1,000px은 넘어야 글자가 또렷하고, 2,000px 이상이면 인쇄물처럼 깨끗합니다. 휴대폰으로 찍을 때는 그림자 없이 바로 위에서 찍어 주세요.',
+    'faq.3.q':'영상이 만들어지지 않습니다.','faq.3.a':'최신 Chrome·Edge·Safari에서 동작합니다. 저장 중에는 탭을 닫거나 다른 탭으로 오래 두면 녹화가 끊길 수 있으니, 15초 동안만 이 화면을 보고 계세요.',
+    'faq.4.q':'올린 사진은 어디로 가나요?','faq.4.a':'어디로도 가지 않습니다. 사진은 메모리에만 올라가고, 영상 인코딩도 브라우저 안에서 끝납니다. 새로고침하면 사진과 단계는 모두 사라집니다.',
+    'ad.label':'광고 영역','foot.line':'설명서 이미지는 브라우저 안에서만 처리됩니다.','foot.ver':'v1.0 · 2026',
+
+    'status.empty':'설명서를 올리면 시작됩니다',
+    'status.ready':'화면을 눌러 단계를 찍으세요',
+    'status.steps':'{n}단계 · {d}초',
+    'status.over':'단계가 많아 영상이 {d}초가 됩니다',
+    'step.placeholder':'예: 전원 버튼을 3초 누르세요',
+    'step.default':'여기를 확인하세요',
+    'step.moveUp':'위로','step.moveDown':'아래로','step.del':'이 단계 삭제','step.goto':'이 장면 보기',
+    'step.no':'단계 {n}',
+    'prod.ph':'예: 무선 핸디 청소기 HC-200',
+    'export.btn':'{d}초 영상 저장',
+    'export.working':'영상 만드는 중… {s}초 남음',
+    'export.done':'영상이 저장되었습니다',
+    'export.fail':'녹화를 시작하지 못했습니다. Chrome이나 Edge에서 다시 시도해 주세요.',
+    'export.needImg':'먼저 설명서 이미지를 올려 주세요.',
+    'export.needStep':'단계를 하나 이상 찍어 주세요.',
+    'export.busy':'영상을 저장하는 중입니다. 끝난 뒤에 다시 눌러 주세요.',
+    'export.mime':'이 브라우저는 {m} 형식으로 저장합니다.',
+    'png.done':'현재 장면을 PNG로 저장했습니다.',
+    'file.big':'이미지가 커서 4,000px로 줄여 불러왔습니다.',
+    'file.bad':'이미지 파일이 아닙니다. PNG·JPG로 올려 주세요.',
+    'file.pdf.title':'PDF는 이미지로 바꿔 주세요',
+    'file.pdf.body':'브라우저가 PDF 페이지를 직접 그리지 못해, 30초면 되는 방법을 준비했습니다. 아래 중 편한 것을 쓰세요.',
+    'file.pdf.li1':'PC(Windows): PDF를 열고 <span class="kbd">Win</span>+<span class="kbd">Shift</span>+<span class="kbd">S</span>로 페이지를 캡처한 뒤 저장합니다.',
+    'file.pdf.li2':'PC(Mac): 미리보기에서 파일 → 내보내기 → 형식 ‘PNG’로 저장합니다.',
+    'file.pdf.li3':'휴대폰: PDF를 띄우고 화면을 캡처합니다. 잘린 부분은 위아래로 나눠 찍어도 됩니다.',
+    'file.pdf.li4':'여러 페이지를 쓰려면 페이지마다 위 방법으로 저장한 뒤, 이 도구에는 한 장씩 올려 영상을 만드세요.',
+    'file.pdf.tip':'캡처할 때 설명서 전체가 화면에 들어오게 맞추면 확대 장면이 깨끗합니다.',
+    'modal.ok':'알겠습니다','modal.close':'닫기',
+    'steps.clear.confirm':'찍어 둔 단계를 모두 지울까요?',
+    'sample.done':'샘플 설명서를 불러왔습니다. 재생을 눌러 보세요.',
+    'sample.steps':'샘플 단계 3개를 함께 넣었습니다.',
+    'limit':'단계는 8개까지 찍을 수 있습니다.',
+    'wm.text':'ManualClip 무료 체험',
+    'video.product':'제품 사용법',
+    'video.sub':'{n}단계 · {d}초',
+    'video.outro':'설명서 그대로, {d}초 안내',
+    'rec.keep':'저장 중입니다. 이 탭을 닫지 마세요.',
+    'save.thumb':'썸네일용 PNG'
+  },
+  en:{
+    'brand.name':'ManualClip','brand.tag':'Fello · Life Tools Hub',
+    'top.flag':'Your photos never leave the browser',
+    'hero.badge':'Fello #6 · Free web tool',
+    'hero.h1':'One manual page becomes a <em>15-second how-to video</em>',
+    'hero.lead':'Drop a photo of your product manual, tap the spots to explain in order, and download a 15-second clip with automatic zoom, arrows and captions. No sign-up, no upload, no install.',
+    'hero.chip1':'0 uploads','hero.chip2':'Watermark off','hero.chip3':'Wide · Square · Vertical','hero.chip4':'한국어 / English',
+    'work.title':'Preview','work.framePng':'Save frame PNG',
+    'empty.title':'Add your manual image',
+    'empty.desc':'Drop a product manual photo (PNG or JPG) to start. No file at hand? Try the built-in sample and make a full 15-second clip first.',
+    'empty.pick':'Choose image','empty.sample':'Try the sample',
+    'empty.hint':'For PDF, we show a 30-second way to turn it into an image.',
+    'drop.veil':'Drop it here to open',
+    'how.title':'How it works',
+    'how.1.t':'Load the manual','how.1.d':'Drag in a manual photo, or start with the sample.',
+    'how.2.t':'Mark steps 1·2·3','how.2.d':'Tap the spots to show, in order, and write one short line for each.',
+    'how.3.t':'Preview 15 seconds','how.3.d':'Press play to see the zoom, arrows and captions flow.',
+    'how.4.t':'Save the video','how.4.d':'Download as MP4 or WebM and post it on your product page.',
+    'p1.title':'Manual','p1.replace':'Replace image','p1.sample':'Sample manual',
+    'p1.note':'Longest side above 1,000px keeps text sharp when zoomed. For PDF, follow the image-export guide.',
+    'p2.title':'Steps','p2.hint':'Tap the spots on the preview in order. Drag a pin to move it.',
+    'p2.empty':'No steps yet. Tap the preview to create step 1.',
+    'p2.center':'Add at center','p2.clear':'Clear steps',
+    'p3.title':'Video settings','p3.prod':'Product name','p3.len':'Length','p3.ratio':'Frame ratio',
+    'p3.wm':'Add watermark','p3.wm.hint':'Turn it off for a clean export.',
+    'p4.title':'Save','p4.note':'Your browser does the encoding. The video is never uploaded, and you should keep this tab open while it saves.',
+    'faq.title':'Questions',
+    'faq.1.q':'How do I use a PDF manual?','faq.1.a':'Browsers cannot draw a PDF page into this editor, so convert it to an image first: open the PDF, take a screenshot, or on desktop use Print → save as image. The app shows the steps when you drop a PDF.',
+    'faq.2.q':'The text looks blurry.','faq.2.a':'Zoomed scenes scale your original pixels. Keep the longest side above 1,000px, and above 2,000px for print-like sharpness. Shoot straight from above, without shadows.',
+    'faq.3.q':'The video will not render.','faq.3.a':'Use a current Chrome, Edge or Safari. Keep this tab in front for the 15 seconds of recording; a background tab can pause it.',
+    'faq.4.q':'Where do my photos go?','faq.4.a':'Nowhere. The image stays in memory and the encoding happens in your browser. Reloading clears both the image and the steps.',
+    'ad.label':'Ad space','foot.line':'Manual images are processed only in your browser.','foot.ver':'v1.0 · 2026',
+
+    'status.empty':'Add a manual to start',
+    'status.ready':'Tap the preview to mark steps',
+    'status.steps':'{n} steps · {d}s',
+    'status.over':'Many steps: the video becomes {d}s',
+    'step.placeholder':'e.g. Hold the power button for 3 seconds',
+    'step.default':'Look here',
+    'step.moveUp':'Move up','step.moveDown':'Move down','step.del':'Delete step','step.goto':'Show this scene',
+    'step.no':'Step {n}',
+    'prod.ph':'e.g. Cordless hand vacuum HC-200',
+    'export.btn':'Save {d}-second video',
+    'export.working':'Rendering… {s}s left',
+    'export.done':'Video saved',
+    'export.fail':'Recording could not start. Please try again in Chrome or Edge.',
+    'export.needImg':'Add a manual image first.',
+    'export.needStep':'Mark at least one step.',
+    'export.busy':'A video is already saving. Try again when it finishes.',
+    'export.mime':'This browser saves as {m}.',
+    'png.done':'Frame saved as PNG.',
+    'file.big':'Large image: loaded at 4,000px.',
+    'file.bad':'That is not an image. Please use PNG or JPG.',
+    'file.pdf.title':'Turn the PDF into an image',
+    'file.pdf.body':'Browsers cannot draw a PDF page into this editor, so here is the 30-second workaround.',
+    'file.pdf.li1':'Windows: open the PDF and press <span class="kbd">Win</span>+<span class="kbd">Shift</span>+<span class="kbd">S</span> to capture the page.',
+    'file.pdf.li2':'Mac: in Preview, File → Export → Format PNG.',
+    'file.pdf.li3':'Phone: open the PDF and take a screenshot; split tall pages if needed.',
+    'file.pdf.li4':'For several pages, export each page and make one video per page.',
+    'file.pdf.tip':'Fit the whole manual on screen before capturing so zoomed scenes stay sharp.',
+    'modal.ok':'Got it','modal.close':'Close',
+    'steps.clear.confirm':'Delete all the steps you marked?',
+    'sample.done':'Sample manual loaded. Press play.',
+    'sample.steps':'Three sample steps are included.',
+    'limit':'Up to 8 steps.',
+    'wm.text':'ManualClip free trial',
+    'video.product':'How to use',
+    'video.sub':'{n} steps · {d}s',
+    'video.outro':'Straight from the manual, in {d} seconds',
+    'rec.keep':'Recording. Keep this tab open.',
+    'save.thumb':'Thumbnail PNG'
+  }
+};
+var LANG='ko';
+function t(k,v){ var s=(STR[LANG]&&STR[LANG][k]!=null)?STR[LANG][k]:(STR.ko[k]!=null?STR.ko[k]:k); if(v){ for(var p in v){ s=s.split('{'+p+'}').join(v[p]); } } return s; }
+
+/* ============================================================
+   1. 상태 · 상수
+   ============================================================ */
+var FONT='-apple-system,BlinkMacSystemFont,"Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif';
+var MAX_STEPS=8, INTRO=1.0, OUTRO=2.6;
+var RATIOS={'16:9':[1280,720],'1:1':[1080,1080],'9:16':[1080,1920]};
+
+var state={
+  img:null, imgName:'', imgW:0, imgH:0, thumb:'',
+  steps:[], sel:-1,
+  ratio:'16:9', duration:15, wm:true, prod:'',
+  playing:false, tNow:0, recording:false, hidePins:false,
+  cam:{cx:0,cy:0,z:1}
+};
+
+var $=function(s,r){ return (r||document).querySelector(s); };
+var $$=function(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+var cv=$('#cv'), ctx=cv.getContext('2d');
+var stage=$('#stage'), emptyState=$('#emptyState'), scrub=$('#scrub');
+var fileInput=$('#fileInput');
+
+function toast(msg,isErr){
+  var el=$('#toast'); el.textContent=msg; el.className='toast is-on'+(isErr?' err':'');
+  clearTimeout(toast._t); toast._t=setTimeout(function(){ el.className='toast'+(isErr?' err':''); },2600);
+}
+function roundRect(c,x,y,w,h,r){
+  r=Math.min(r,Math.abs(w)/2,Math.abs(h)/2);
+  c.beginPath();
+  c.moveTo(x+r,y); c.lineTo(x+w-r,y); c.quadraticCurveTo(x+w,y,x+w,y+r);
+  c.lineTo(x+w,y+h-r); c.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+  c.lineTo(x+r,y+h); c.quadraticCurveTo(x,y+h,x,y+h-r);
+  c.lineTo(x,y+r); c.quadraticCurveTo(x,y,x+r,y); c.closePath();
+}
+function easeInOut(x){ return x<0.5 ? 4*x*x*x : 1-Math.pow(-2*x+2,3)/2; }
+function easeOut(x){ return 1-Math.pow(1-x,3); }
+function clamp(v,a,b){ return v<a?a:(v>b?b:v); }
+function fmtT(s){ var m=Math.floor(s/60); return m+':'+(s%60<10?'0':'')+(s%60).toFixed(1); }
+
+/* ============================================================
+   2. 프레임 크기 · 카메라
+   ============================================================ */
+function frameSize(){ return RATIOS[state.ratio] || RATIOS['16:9']; }
+function layout(){
+  var f=frameSize(), W=f[0], H=f[1];
+  var pad=0.055;
+  var s=Math.min(W*(1-pad*2)/state.imgW, H*(1-pad*2)/state.imgH);
+  return {W:W,H:H,scale:s,pw:state.imgW,ph:state.imgH,s:Math.min(W,H)/720};
+}
+function stepZoom(L){
+  var z1=L.W/(0.42*L.pw*L.scale), z2=L.H/(0.24*L.ph*L.scale);
+  return clamp(Math.min(z1,z2),1.7,6.5);
+}
+function timeline(){
+  var n=Math.max(1,state.steps.length), per=Math.max(1.25,(state.duration-INTRO-OUTRO)/n);
+  var scenes=[], t0=INTRO;
+  for(var i=0;i<n;i++){ scenes.push({t0:t0,t1:t0+per}); t0+=per; }
+  return {intro:INTRO, scenes:scenes, outroStart:t0, dur:t0+OUTRO, per:per};
+}
+function clampCam(cx,cy,z,L){
+  var vw=L.W/(L.scale*z), vh=L.H/(L.scale*z);
+  var x = (vw>=L.pw) ? L.pw/2 : clamp(cx, vw/2, L.pw-vw/2);
+  var y = (vh>=L.ph) ? L.ph/2 : clamp(cy, vh/2, L.ph-vh/2);
+  return {cx:x,cy:y,z:z};
+}
+function cameraKeys(){
+  var L=layout(), tl=timeline(), keys=[], pcx=L.pw/2, pcy=L.ph/2, zs=stepZoom(L);
+  keys.push({t:0,cx:pcx,cy:pcy,z:1});
+  keys.push({t:tl.intro*0.92,cx:pcx,cy:pcy,z:1.04});
+  var prev={cx:pcx,cy:pcy,z:1.04};
+  for(var i=0;i<tl.scenes.length;i++){
+    var sc=tl.scenes[i], st=state.steps[i]||{x:L.pw/2,y:L.ph/2};
+    var dst=clampCam(st.x,st.y,zs,L);
+    var arrive=sc.t0+Math.min(1.7,(sc.t1-sc.t0)*0.46);
+    keys.push({t:sc.t0,cx:prev.cx,cy:prev.cy,z:prev.z});
+    keys.push({t:arrive,cx:dst.cx,cy:dst.cy,z:dst.z});
+    var drift=clampCam(dst.cx+6,dst.cy+8,dst.z*1.05,L);
+    keys.push({t:sc.t1,cx:drift.cx,cy:drift.cy,z:drift.z});
+    prev=drift;
+  }
+  keys.push({t:Math.max(tl.outroStart,tl.dur-1.5),cx:pcx,cy:pcy,z:1.0});
+  keys.push({t:tl.dur,cx:pcx,cy:pcy,z:1.0});
+  return keys;
+}
+function camAt(tm){
+  var k=cameraKeys(), i=1;
+  while(i<k.length-1 && tm>k[i].t) i++;
+  var a=k[i-1], b=k[i];
+  if(!a) return {cx:b.cx,cy:b.cy,z:b.z};
+  var span=b.t-a.t, u=span>0?clamp((tm-a.t)/span,0,1):1, e=easeInOut(u);
+  var z=Math.exp(Math.log(a.z)+(Math.log(b.z)-Math.log(a.z))*e);
+  return {cx:a.cx+(b.cx-a.cx)*e, cy:a.cy+(b.cy-a.cy)*e, z:z};
+}
+
+/* ============================================================
+   3. 샘플 설명서 (가상 제품 HC-200)
+   ============================================================ */
+function makeSampleManual(){
+  var DW=1240, DH=1754, K=1.6;
+  var c=document.createElement('canvas'); c.width=Math.round(DW*K); c.height=Math.round(DH*K);
+  var x=c.getContext('2d'); x.scale(K,K); x.textBaseline='alphabetic';
+  var ink='#1B2029', gray='#6B7280', line='#DFE3EA';
+
+  x.fillStyle='#FFFFFF'; x.fillRect(0,0,DW,DH);
+  x.fillStyle='#F2F4F8'; x.fillRect(0,0,DW,116);
+  x.fillStyle=ink; x.font='800 26px '+FONT; x.fillText('HC-200', 90, 70);
+  x.font='600 19px '+FONT; x.fillStyle='#4B5563'; x.textAlign='right';
+  x.fillText('사용설명서  |  사용 전 반드시 읽어 주세요', DW-90, 70); x.textAlign='left';
+  x.strokeStyle='#D6DBE3'; x.lineWidth=2; x.beginPath(); x.moveTo(0,116); x.lineTo(DW,116); x.stroke();
+
+  x.fillStyle='#0F172A'; x.font='800 62px '+FONT; x.fillText('무선 핸디 청소기', 90, 224);
+  x.font='500 23px '+FONT; x.fillStyle=gray; x.fillText('HC-200   ·   충전식   ·   무선   ·   먼지통 0.4L', 92, 272);
+
+  /* 그림 패널 */
+  roundRect(x,90,312,1060,486,26); x.fillStyle='#F7F9FC'; x.fill();
+  x.strokeStyle='#E4E9F0'; x.lineWidth=2; x.stroke();
+  x.fillStyle='#8A93A3'; x.font='700 20px '+FONT; x.fillText('1. 각 부분의 이름', 122, 356);
+
+  /* 본체 */
+  var g=x.createLinearGradient(0,470,0,700);
+  g.addColorStop(0,'#EEF1F6'); g.addColorStop(1,'#C9D2DF');
+  x.save();
+  x.shadowColor='rgba(24,32,48,.16)'; x.shadowBlur=22; x.shadowOffsetY=10;
+  roundRect(x,432,494,336,182,62); x.fillStyle=g; x.fill();
+  x.restore();
+  x.strokeStyle='#AFB9C8'; x.lineWidth=2.5; roundRect(x,432,494,336,182,62); x.stroke();
+
+  /* 손잡이 */
+  x.strokeStyle='#D5DCE6'; x.lineWidth=30; x.lineCap='round';
+  x.beginPath(); x.moveTo(474,506); x.lineTo(474,436); x.quadraticCurveTo(474,412,498,412);
+  x.lineTo(628,412); x.quadraticCurveTo(652,412,652,436); x.lineTo(652,506); x.stroke();
+  x.strokeStyle='#C3CCD9'; x.lineWidth=2.5; x.lineCap='round';
+  x.beginPath(); x.moveTo(489,506); x.lineTo(489,442); x.quadraticCurveTo(489,427,504,427);
+  x.lineTo(622,427); x.quadraticCurveTo(637,427,637,442); x.lineTo(637,506); x.stroke();
+
+  /* 노즐 */
+  x.beginPath(); x.moveTo(252,586); x.lineTo(340,552); x.lineTo(340,700); x.lineTo(252,666); x.closePath();
+  x.fillStyle='#D9E0EA'; x.fill(); x.strokeStyle='#B6C0CE'; x.lineWidth=2.5; x.stroke();
+  x.beginPath(); x.moveTo(252,586); x.lineTo(252,666); x.strokeStyle='#8E9AAC'; x.lineWidth=6; x.stroke();
+  /* 목 */
+  x.beginPath(); x.moveTo(338,566); x.lineTo(440,552); x.lineTo(440,690); x.lineTo(338,676); x.closePath();
+  x.fillStyle='#CBD4E1'; x.fill(); x.strokeStyle='#B0BAC9'; x.lineWidth=2.5; x.stroke();
+
+  /* 먼지통 */
+  x.save(); roundRect(x,614,520,138,142,22);
+  x.fillStyle='rgba(104,150,224,.22)'; x.fill(); x.strokeStyle='#9FB3D4'; x.lineWidth=2.5; x.stroke(); x.clip();
+  x.fillStyle='rgba(120,132,150,.35)';
+  for(var i=0;i<26;i++){
+    var px=620+((i*37)%128), py=600+((i*53)%54);
+    x.beginPath(); x.arc(px,py,2.6+((i*7)%3),0,6.283); x.fill();
+  }
+  x.restore();
+
+  /* 전원 버튼 */
+  x.beginPath(); x.arc(512,542,26,0,6.283); x.fillStyle='#3D5AFE'; x.fill();
+  x.strokeStyle='#B9C6FF'; x.lineWidth=2; x.stroke();
+  x.beginPath(); x.arc(512,542,10,0,6.283); x.fillStyle='#DFE5FF'; x.fill();
+
+  /* 먼지통 분리 버튼 */
+  roundRect(x,764,536,34,54,12); x.fillStyle='#98A3B4'; x.fill();
+  x.strokeStyle='#7C8797'; x.lineWidth=2; x.stroke();
+
+  /* 충전 단자 */
+  roundRect(x,596,672,84,18,8); x.fillStyle='#3A414F'; x.fill();
+  x.fillStyle='#8B94A3'; x.font='700 15px '+FONT; x.fillText('DC 5V', 604, 712);
+
+  /* 번호 핀 */
+  function pin(nx,ny,label){
+    x.beginPath(); x.arc(nx,ny,19,0,6.283); x.fillStyle='#FFFFFF'; x.fill();
+    x.beginPath(); x.arc(nx,ny,16,0,6.283); x.fillStyle='#1B2029'; x.fill();
+    x.fillStyle='#FFFFFF'; x.font='800 19px '+FONT; x.textAlign='center'; x.textBaseline='middle';
+    x.fillText(label, nx, ny+1);
+    x.textAlign='left'; x.textBaseline='alphabetic';
+  }
+  pin(512,470,'1'); pin(812,512,'2'); pin(742,676,'3');
+
+  /* 범례 */
+  x.fillStyle='#20242C'; x.font='700 20px '+FONT;
+  x.fillText('① 전원 버튼', 700, 748); x.fillText('② 먼지통 분리 버튼', 880, 748);
+  x.font='600 18px '+FONT; x.fillStyle='#5B6472';
+  x.fillText('3초 길게 누르면 켜집니다', 700, 776);
+  x.fillText('누른 뒤 위로 들어 올립니다', 880, 776);
+
+  /* 2. 사용 전 확인 */
+  x.fillStyle='#0F172A'; x.font='800 30px '+FONT; x.fillText('2. 사용 전 확인', 90, 880);
+  x.fillStyle='#3B4250'; x.font='500 21px '+FONT;
+  var lines=['· 처음 쓰기 전에는 2시간 이상 충전해 주세요.',
+             '· 먼지통과 필터가 제대로 끼워졌는지 확인해 주세요.',
+             '· 물기 있는 바닥에는 쓰지 마세요. 흡입구가 막힐 수 있습니다.'];
+  for(var j=0;j<lines.length;j++) x.fillText(lines[j], 92, 926+j*38);
+
+  /* 3. 주의 */
+  roundRect(x,90,1046,1060,152,18); x.fillStyle='#FFF8E6'; x.fill();
+  x.strokeStyle='#EFC96E'; x.lineWidth=2; x.stroke();
+  x.fillStyle='#8A5A00'; x.font='800 22px '+FONT; x.fillText('주의', 120, 1090);
+  x.fillStyle='#6B4A08'; x.font='500 20px '+FONT;
+  x.fillText('· 충전 중에는 제품을 젖은 손으로 만지지 마세요.', 196, 1090);
+  x.fillText('· 필터는 한 달에 한 번 물로 씻은 뒤 완전히 말려서 끼우세요.', 120, 1130);
+  x.fillText('· 장시간 사용하면 본체가 따뜻해질 수 있습니다. 10분 쉬어 가며 쓰세요.', 120, 1166);
+
+  /* 4. 제품 사양 */
+  x.fillStyle='#0F172A'; x.font='800 30px '+FONT; x.fillText('3. 제품 사양', 90, 1270);
+  var rows=[['모델명','HC-200'],['정격 입력','DC 5V / 2.0A'],['배터리','리튬이온 2,500mAh'],['사용 시간','최대 25분'],['무게','480g']];
+  for(var r=0;r<rows.length;r++){
+    var y0=1300+r*52;
+    if(r%2===0){ x.fillStyle='#F7F9FC'; x.fillRect(90,y0,1060,52); }
+    x.fillStyle='#4B5563'; x.font='600 20px '+FONT; x.fillText(rows[r][0], 118, y0+34);
+    x.fillStyle='#20242C'; x.font='500 20px '+FONT; x.fillText(rows[r][1], 420, y0+34);
+  }
+  x.strokeStyle=line; x.lineWidth=1.5;
+  for(var k2=0;k2<=rows.length;k2++){ x.beginPath(); x.moveTo(90,1300+k2*52); x.lineTo(1150,1300+k2*52); x.stroke(); }
+  x.beginPath(); x.moveTo(90,1300); x.lineTo(90,1300+rows.length*52); x.moveTo(1150,1300); x.lineTo(1150,1300+rows.length*52); x.stroke();
+
+  /* 각주 · 페이지 */
+  x.fillStyle='#9AA1AC'; x.font='500 17px '+FONT;
+  x.fillText('본 설명서의 그림은 실제 제품과 다를 수 있습니다.', 90, 1640);
+  x.strokeStyle='#E3E7ED'; x.lineWidth=1.5; x.beginPath(); x.moveTo(90,1666); x.lineTo(1150,1666); x.stroke();
+  x.textAlign='center'; x.fillText('HC-200 사용설명서    ·    12', DW/2, 1706); x.textAlign='left';
+
+  return c;
+}
+var SAMPLE_K=1.6;
+var SAMPLE_STEPS=[
+  {x:512,y:542,ko:'전원 버튼을 3초간 길게 누르면 켜집니다.',en:'Hold the power button for 3 seconds.'},
+  {x:781,y:563,ko:'먼지통 분리 버튼을 누르고 위로 빼 주세요.',en:'Press the release button and lift the bin out.'},
+  {x:638,y:681,ko:'충전 단자에 케이블을 꽂으면 2시간에 완충됩니다.',en:'Plug the cable in; a full charge takes 2 hours.'}
+].map(function(o){ return {x:o.x*SAMPLE_K,y:o.y*SAMPLE_K,ko:o.ko,en:o.en}; });
+
+/* ============================================================
+   4. 이미지 로드
+   ============================================================ */
+function setImage(src,name,w,h,thumb){
+  state.imgName=name||''; state.imgW=w; state.imgH=h; state.thumb=thumb||src;
+  var im=new Image();
+  im.onload=function(){
+    state.img=im; state.imgW=im.naturalWidth||w; state.imgH=im.naturalHeight||h;
+    stage.classList.remove('is-empty');
+    emptyState.hidden=true;
+    $('#fileRow').hidden=false;
+    $('#fileThumb').style.backgroundImage='url("'+state.thumb+'")';
+    $('#fileName').textContent=state.imgName||'manual';
+    $('#fileInfo').textContent=state.imgW.toLocaleString()+' × '+state.imgH.toLocaleString()+' px';
+    $('#imgSize').textContent=state.imgW+'×'+state.imgH;
+    $('#exportBtn').disabled=false;
+    state.steps.forEach(function(sp){ sp.x=clamp(sp.x,0,state.imgW); sp.y=clamp(sp.y,0,state.imgH); });
+    syncCanvasSize(); state.sel=-1; renderList(); renderAt(state.tNow); updateStatus();
+  };
+  im.onerror=function(){ toast(t('file.bad'),true); };
+  im.src=src;
+}
+function loadFile(file){
+  if(!file) return;
+  var nm=file.name||'';
+  if(/\.pdf$/i.test(nm) || file.type==='application/pdf'){ showPdfModal(); return; }
+  if(!/^image\//.test(file.type) && !/\.(png|jpe?g|webp|bmp|gif)$/i.test(nm)){ toast(t('file.bad'),true); return; }
+  var fr=new FileReader();
+  fr.onload=function(){
+    var im=new Image();
+    im.onload=function(){
+      var w=im.naturalWidth, h=im.naturalHeight, maxSide=4000, src=fr.result;
+      if(Math.max(w,h)>maxSide){
+        var k=maxSide/Math.max(w,h), c=document.createElement('canvas');
+        c.width=Math.round(w*k); c.height=Math.round(h*k);
+        c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+        src=c.toDataURL('image/png'); w=c.width; h=c.height;
+        toast(t('file.big'));
+      }
+      var th=document.createElement('canvas');
+      th.width=120; th.height=Math.max(1,Math.round(120*h/w));
+      th.getContext('2d').drawImage(im,0,0,th.width,th.height);
+      setImage(src,nm,w,h,th.toDataURL('image/jpeg',0.7));
+    };
+    im.onerror=function(){ toast(t('file.bad'),true); };
+    im.src=fr.result;
+  };
+  fr.readAsDataURL(file);
+}
+function loadSample(){
+  var c=makeSampleManual();
+  var src=c.toDataURL('image/jpeg',0.9);
+  state.prod='무선 핸디 청소기 HC-200';
+  $('#prodName').value=state.prod;
+  state.steps=SAMPLE_STEPS.map(function(s,i){ return {x:s.x,y:s.y,text:{ko:s.ko,en:s.en}}; });
+  state.sel=-1;
+  setImage(src,'sample-manual-hc200.jpg',c.width,c.height,src);
+  renderList(); syncCanvasSize(); renderAt(0);
+  toast(t('sample.done'));
+}
+
+/* ============================================================
+   5. 단계 관리
+   ============================================================ */
+function stepText(st){
+  if(!st) return '';
+  var v=st.text && st.text[LANG];
+  if(!v && st.text) v=st.text.ko||st.text.en;
+  return v||'';
+}
+function addStep(ix,iy){
+  if(!state.img) return;
+  if(state.steps.length>=MAX_STEPS){ toast(t('limit'),true); return; }
+  state.steps.push({x:clamp(ix,0,state.imgW),y:clamp(iy,0,state.imgH),text:{}});
+  state.sel=state.steps.length-1;
+  renderList(); renderAt(state.playing?state.tNow:0); updateStatus();
+}
+function renderList(){
+  var list=$('#stepList'); list.innerHTML='';
+  $('#stepsEmpty').hidden=state.steps.length>0;
+  $('#stepCount').textContent=state.steps.length+'/'+MAX_STEPS;
+  $('#clearStepsBtn').disabled=state.steps.length===0;
+  state.steps.forEach(function(st,i){
+    var it=document.createElement('div');
+    it.className='step-item'+(i===state.sel?' is-sel':'');
+    it.dataset.i=i;
+
+    var no=document.createElement('span'); no.className='step-no'; no.textContent=String(i+1);
+
+    var body=document.createElement('div'); body.className='step-body';
+    var inp=document.createElement('input'); inp.className='input'; inp.type='text'; inp.maxLength=52;
+    inp.value=stepText(st); inp.placeholder=t('step.placeholder');
+    inp.setAttribute('aria-label',t('step.no',{n:i+1}));
+    inp.addEventListener('input',function(){ st.text=st.text||{}; st.text[LANG]=inp.value; renderAt(state.tNow); });
+    inp.addEventListener('focus',function(){ state.sel=i; $$('.step-item').forEach(function(e){ e.classList.toggle('is-sel',e.dataset.i==String(i)); }); });
+    body.appendChild(inp);
+
+    var tools=document.createElement('div'); tools.className='step-tools';
+    function mk(ic,label,cls,fn,dis){
+      var b=document.createElement('button'); b.type='button'; b.className='icon-btn '+(cls||'');
+      b.title=label; b.setAttribute('aria-label',label); b.innerHTML=ic; b.disabled=!!dis;
+      b.addEventListener('click',function(ev){ ev.stopPropagation(); fn(); });
+      return b;
+    }
+    var up='<svg viewBox="0 0 24 24" fill="none"><path d="M12 19V6m0 0l-5 5m5-5l5 5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    var dn='<svg viewBox="0 0 24 24" fill="none"><path d="M12 5v13m0 0l5-5m-5 5l-5-5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    var del='<svg viewBox="0 0 24 24" fill="none"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    var go='<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="7.5" stroke="currentColor" stroke-width="1.8"/><path d="M10.4 9.4v5.2l4.2-2.6-4.2-2.6z" fill="currentColor"/></svg>';
+    tools.appendChild(mk(go,t('step.goto'),'',function(){ scrubTo(i); }));
+    tools.appendChild(mk(up,t('step.moveUp'),'',function(){ moveStep(i,-1); },i===0));
+    tools.appendChild(mk(dn,t('step.moveDown'),'',function(){ moveStep(i,1); },i===state.steps.length-1));
+    tools.appendChild(mk(del,t('step.del'),'danger',function(){ delStep(i); }));
+
+    it.appendChild(no); it.appendChild(body); it.appendChild(tools);
+    it.addEventListener('click',function(){ state.sel=i; renderList(); renderAt(state.tNow); });
+    list.appendChild(it);
+  });
+  renderTicks();
+}
+function moveStep(i,dir){
+  var j=i+dir; if(j<0||j>=state.steps.length) return;
+  var a=state.steps[i]; state.steps[i]=state.steps[j]; state.steps[j]=a;
+  state.sel=j; renderList(); renderAt(state.tNow);
+}
+function delStep(i){
+  state.steps.splice(i,1);
+  if(state.sel>=state.steps.length) state.sel=state.steps.length-1;
+  renderList(); renderAt(state.tNow); updateStatus();
+}
+function scrubTo(i){
+  var tl=timeline(); if(!tl.scenes[i]) return;
+  state.sel=i; renderList();
+  pause();
+  var mid=(tl.scenes[i].t0+tl.scenes[i].t1)/2;
+  setTime(mid);
+}
+function renderTicks(){
+  var box=$('#ticks'); box.innerHTML='';
+  var tl=timeline();
+  state.steps.forEach(function(st,i){
+    var b=document.createElement('button');
+    b.type='button'; b.className='tick'+(state.sel===i?' is-now':'');
+    b.textContent=(i+1)+'. '+(stepText(st)||t('step.default'));
+    b.title=stepText(st)||'';
+    b.addEventListener('click',function(){ scrubTo(i); });
+    box.appendChild(b);
+  });
+}
+
+/* ============================================================
+   6. 렌더러
+   ============================================================ */
+function syncCanvasSize(){
+  var f=frameSize(); cv.width=f[0]; cv.height=f[1];
+  renderAt(state.tNow);
+}
+function drawEmptyCanvas(){
+  var W=cv.width,H=cv.height,c=ctx;
+  var g=c.createRadialGradient(W/2,H*0.2,0,W/2,H*0.2,Math.max(W,H)*0.9);
+  g.addColorStop(0,'#1B2038'); g.addColorStop(1,'#080910');
+  c.fillStyle=g; c.fillRect(0,0,W,H);
+}
+function drawWatermark(L){
+  var c=ctx, s=L.s;
+  c.save();
+  c.globalAlpha=0.095;
+  c.font='800 '+(19*s)+'px '+FONT;
+  c.translate(L.W/2,L.H/2); c.rotate(-Math.PI/2.6);
+  var txt=t('wm.text'), tw=c.measureText(txt).width, step=tw+130*s;
+  for(var y=-L.H; y<L.H; y+=170*s){
+    var row=Math.round(y/(170*s));
+    for(var x=-L.W; x<L.W; x+=step){
+      var px=x+(row%2?step/2:0);
+      c.lineWidth=3*s; c.strokeStyle='rgba(255,255,255,.55)'; c.strokeText(txt,px,y);
+      c.fillStyle='rgba(16,18,30,.92)'; c.fillText(txt,px,y);
+    }
+  }
+  c.restore();
+  c.save();
+  c.font='800 '+(15*s)+'px '+FONT;
+  var label='ManualClip', w2=c.measureText(label).width+22*s, h2=26*s;
+  roundRect(c,L.W-w2-18*s,16*s,w2,h2,h2/2);
+  c.fillStyle='rgba(12,14,24,.72)'; c.fill();
+  c.strokeStyle='rgba(255,255,255,.5)'; c.lineWidth=1; c.stroke();
+  c.fillStyle='#FFFFFF'; c.textBaseline='middle';
+  c.fillText(label,L.W-w2-18*s+11*s,16*s+h2/2+1);
+  c.textBaseline='alphabetic';
+  c.restore();
+}
+function wrapLines(c,text,maxW,maxLines){
+  var words=String(text).replace(/\s+/g,' ').trim().split(' ').filter(Boolean);
+  var lines=[], cur='', truncated=false;
+  for(var i=0;i<words.length;i++){
+    var w=words[i], test=cur?cur+' '+w:w;
+    if(c.measureText(test).width<=maxW){ cur=test; continue; }
+    if(cur){ lines.push(cur); cur=''; if(lines.length>=maxLines){ truncated=true; break; } }
+    if(c.measureText(w).width<=maxW){ cur=w; continue; }
+    var piece='';
+    for(var k=0;k<w.length;k++){
+      if(piece && c.measureText(piece+w[k]).width>maxW){
+        lines.push(piece); piece=w[k];
+        if(lines.length>=maxLines){ truncated=true; break; }
+      } else piece+=w[k];
+    }
+    if(truncated) break;
+    cur=piece;
+  }
+  if(!truncated && cur) lines.push(cur);
+  if(lines.length>maxLines){ lines.length=maxLines; truncated=true; }
+  if(truncated && lines.length){
+    var last=lines[lines.length-1];
+    while(last.length>1 && c.measureText(last+'…').width>maxW) last=last.slice(0,-1);
+    lines[lines.length-1]=last+'…';
+  }
+  return lines;
+}
+function drawArrow(L,sx,sy,prog,s){
+  var c=ctx;
+  var dx=118*s, dy=132*s;
+  var x0=sx+dx, y0=sy+dy, cx1=sx+dx*0.55, cy1=sy+dy*1.1;
+  var pts=[], N=26;
+  for(var i=0;i<=N;i++){
+    var u=i/N, iu=1-u;
+    pts.push([iu*iu*x0+2*iu*u*cx1+u*u*sx, iu*iu*y0+2*iu*u*cy1+u*u*sy]);
+  }
+  var total=0, segs=[];
+  for(var j=1;j<pts.length;j++){ var d=Math.hypot(pts[j][0]-pts[j-1][0],pts[j][1]-pts[j-1][1]); segs.push(d); total+=d; }
+  var want=total*clamp(prog,0,1), acc=0, poly=[pts[0]];
+  for(var k=1;k<pts.length;k++){ acc+=segs[k-1]; if(acc>=want) break; poly.push(pts[k]); }
+  if(poly.length<2) return;
+  function stroke(w,col,alpha){
+    c.save(); c.globalAlpha=alpha; c.strokeStyle=col; c.lineWidth=w; c.lineJoin='round'; c.lineCap='round';
+    c.beginPath(); c.moveTo(poly[0][0],poly[0][1]);
+    for(var q=1;q<poly.length;q++) c.lineTo(poly[q][0],poly[q][1]);
+    c.stroke(); c.restore();
+  }
+  stroke(9*s,'rgba(255,255,255,.92)',1);
+  stroke(5*s,'#FF5A36',1);
+  if(prog>0.62){
+    var a=pts[poly.length-1], b=pts[Math.max(0,poly.length-3)];
+    var ang=Math.atan2(a[1]-b[1],a[0]-b[0]);
+    var ah=15*s;
+    c.save(); c.translate(a[0],a[1]); c.rotate(ang);
+    function head(sc,col){
+      c.beginPath(); c.moveTo(0,0); c.lineTo(-ah*sc,ah*0.62*sc); c.lineTo(-ah*sc,-ah*0.62*sc); c.closePath();
+      c.fillStyle=col; c.fill();
+    }
+    head(1.55,'rgba(255,255,255,.95)'); head(1,'#FF5A36');
+    c.restore();
+  }
+}
+function drawPulse(L,sx,sy,localT,s){
+  var c=ctx;
+  for(var i=0;i<2;i++){
+    var ph=((localT*0.75)+i*0.5)%1;
+    var r=(20+ph*52)*s, a=(1-ph)*0.55;
+    c.save(); c.globalAlpha=a;
+    c.strokeStyle='#FF5A36'; c.lineWidth=3*s;
+    c.beginPath(); c.arc(sx,sy,r,0,6.283); c.stroke();
+    c.restore();
+  }
+  c.save();
+  c.shadowColor='rgba(0,0,0,.35)'; c.shadowBlur=10*s;
+  c.beginPath(); c.arc(sx,sy,10*s,0,6.283); c.fillStyle='#FF5A36'; c.fill();
+  c.lineWidth=3*s; c.strokeStyle='#FFFFFF'; c.stroke();
+  c.restore();
+}
+function drawSubtitle(L,text,idx,total,alpha,rise,s){
+  if(alpha<=0.01) return;
+  var c=ctx;
+  var boxW=Math.min(L.W*0.86,L.W-56*s), padX=18*s, padY=14*s;
+  var chipW=54*s, gapX=14*s;
+  var sizes=[34,31,28,25], fs=sizes[0], lines=[], maxW=boxW-padX*2-chipW-gapX;
+  for(var i=0;i<sizes.length;i++){
+    fs=sizes[i]*s; c.font='700 '+fs+'px '+FONT;
+    lines=wrapLines(c,text,maxW,2);
+    var widest=0; lines.forEach(function(ln){ widest=Math.max(widest,c.measureText(ln).width); });
+    if(widest<=maxW) break;
+  }
+  var lineH=fs*1.38, boxH=Math.max(chipW+padY*0.6, lines.length*lineH+padY*1.1);
+  var x=(L.W-boxW)/2, y=L.H-32*s-boxH+ (1-easeOut(clamp(rise,0,1)))*16*s;
+  c.save();
+  c.globalAlpha=alpha;
+  c.shadowColor='rgba(0,0,0,.45)'; c.shadowBlur=26*s; c.shadowOffsetY=8*s;
+  roundRect(c,x,y,boxW,boxH,14*s);
+  c.fillStyle='#0B0D16'; c.fill();
+  c.shadowColor='transparent';
+  c.strokeStyle='rgba(255,255,255,.13)'; c.lineWidth=1; c.stroke();
+  // 번호 칩
+  var chY=y+(boxH-chipW)/2;
+  roundRect(c,x+padX,chY,chipW,chipW,12*s); c.fillStyle='#FF5A36'; c.fill();
+  c.fillStyle='#fff'; c.textAlign='center'; c.textBaseline='middle';
+  c.font='800 '+(26*s)+'px '+FONT; c.fillText(String(idx+1),x+padX+chipW/2,chY+chipW/2+1*s);
+  c.font='800 '+(9.5*s)+'px '+FONT;
+  c.fillStyle='rgba(255,255,255,.72)'; c.fillText(String(idx+1)+'/'+total,x+padX+chipW/2,chY+chipW-9*s);
+  // 텍스트
+  c.textAlign='left';
+  var tx=x+padX+chipW+gapX, ty=y+(boxH-lines.length*lineH)/2+lineH*0.78;
+  c.fillStyle='#FFFFFF'; c.font='700 '+fs+'px '+FONT;
+  for(var j=0;j<lines.length;j++) c.fillText(lines[j],tx,ty+j*lineH);
+  c.textBaseline='alphabetic';
+  c.restore();
+}
+function drawOverlays(L,tl,tm){
+  var c=ctx, s=L.s;
+  // 상단 진행 바
+  var p=clamp(tm/tl.dur,0,1);
+  c.save();
+  c.fillStyle='rgba(255,255,255,.16)'; c.fillRect(0,0,L.W,4*s);
+  c.fillStyle='#FF5A36'; c.fillRect(0,0,L.W*p,4*s);
+  c.restore();
+
+  // 인트로
+  if(tm<tl.intro+0.15){
+    var pin=clamp(tm/0.28,0,1), pout=clamp((tm-(tl.intro-0.28))/0.32,0,1);
+    var a=Math.min(pin,1-pout);
+    if(a>0.01){
+      c.save(); c.globalAlpha=a*0.93; c.fillStyle='#080910';
+      c.fillRect(0,0,L.W,L.H); c.restore();
+      c.save(); c.globalAlpha=a; c.textAlign='center';
+      var ty=L.H/2-8*s;
+      c.fillStyle='#A9B8FF'; c.font='800 '+(17*s)+'px '+FONT;
+      c.fillText('MANUALCLIP',L.W/2,ty-70*s);
+      c.fillStyle='#FFFFFF'; c.font='800 '+(Math.min(52*s,L.W/12))+'px '+FONT;
+      var nm=state.prod||t('video.product');
+      if(c.measureText(nm).width>L.W*0.86){ c.font='800 '+(Math.min(40*s,L.W/18))+'px '+FONT; }
+      c.fillText(nm,L.W/2,ty);
+      c.fillStyle='#FF8A6B'; c.font='800 '+(Math.min(30*s,L.W/20))+'px '+FONT;
+      c.fillText(t('video.sub',{n:state.steps.length||1,d:Math.round(tl.dur)}),L.W/2,ty+52*s);
+      c.restore();
+    }
+  }
+  // 아웃트로
+  var oStart=tl.outroStart+0.25;
+  if(tm>oStart){
+    var a2=clamp((tm-oStart)/0.5,0,1);
+    c.save(); c.globalAlpha=a2;
+    c.fillStyle='rgba(8,9,16,.975)'; c.fillRect(0,0,L.W,L.H);
+    var cw=Math.min(L.W*0.8,760*s), chh=276*s, cx0=(L.W-cw)/2, cy0=(L.H-chh)/2;
+    c.shadowColor='rgba(0,0,0,.55)'; c.shadowBlur=40*s; c.shadowOffsetY=14*s;
+    roundRect(c,cx0,cy0,cw,chh,26*s); c.fillStyle='rgba(23,26,44,.97)'; c.fill();
+    c.shadowColor='transparent';
+    c.strokeStyle='rgba(255,255,255,.13)'; c.lineWidth=1.5; c.stroke();
+    roundRect(c,L.W/2-27*s,cy0+46*s,54*s,54*s,15*s); c.fillStyle='#3D5AFE'; c.fill();
+    c.fillStyle='#fff'; c.beginPath();
+    c.moveTo(L.W/2-7*s,cy0+46*s+17*s); c.lineTo(L.W/2-7*s,cy0+46*s+37*s);
+    c.lineTo(L.W/2+10*s,cy0+46*s+27*s); c.closePath(); c.fill();
+    c.textAlign='center';
+    var prodTxt=state.prod||t('video.product'), fs3=Math.min(31*s,L.W/16);
+    c.font='800 '+fs3+'px '+FONT;
+    while(c.measureText(prodTxt).width>cw-70*s && fs3>16*s){ fs3*=0.94; c.font='800 '+fs3+'px '+FONT; }
+    c.fillStyle='#FFFFFF'; c.fillText(prodTxt,L.W/2,cy0+150*s);
+    c.fillStyle='#A9B8FF'; c.font='700 '+(18*s)+'px '+FONT;
+    c.fillText(t('video.outro',{d:Math.round(tl.dur)}),L.W/2,cy0+192*s);
+    c.fillStyle='rgba(255,255,255,.4)'; c.font='800 '+(12*s)+'px '+FONT;
+    c.fillText('MANUALCLIP',L.W/2,cy0+234*s);
+    c.restore();
+  }
+}
+function drawPins(L){
+  var c=ctx, s=L.s, cam=state.cam;
+  var sc=L.scale*cam.z, left=L.W/2-cam.cx*sc, top=L.H/2-cam.cy*sc;
+  state.steps.forEach(function(st,i){
+    var px=left+st.x*sc, py=top+st.y*sc;
+    var sel=i===state.sel;
+    c.save();
+    if(sel){ c.globalAlpha=0.28; c.fillStyle='#FF5A36'; c.beginPath(); c.arc(px,py,28*s,0,6.283); c.fill(); c.globalAlpha=1; }
+    c.beginPath(); c.arc(px,py,17*s,0,6.283);
+    c.fillStyle='#FF5A36'; c.fill();
+    c.lineWidth=3*s; c.strokeStyle='#fff'; c.stroke();
+    c.fillStyle='#fff'; c.font='800 '+(16*s)+'px '+FONT; c.textAlign='center'; c.textBaseline='middle';
+    c.fillText(String(i+1),px,py+1*s);
+    c.restore();
+  });
+  c.textAlign='left'; c.textBaseline='alphabetic';
+}
+function renderAt(tm){
+  state.tNow=clamp(tm,0,timeline().dur);
+  if(!state.img){ drawEmptyCanvas(); updateTimelineUI(); return; }
+  var L=layout(), c=ctx, tl=timeline();
+  c.setTransform(1,0,0,1,0,0); c.clearRect(0,0,L.W,L.H);
+  var g=c.createRadialGradient(L.W/2,L.H*0.15,0,L.W/2,L.H*0.15,Math.max(L.W,L.H)*0.95);
+  g.addColorStop(0,'#1C2238'); g.addColorStop(1,'#080910');
+  c.fillStyle=g; c.fillRect(0,0,L.W,L.H);
+
+  var cam=camAt(state.tNow); state.cam=cam;
+  var sc=L.scale*cam.z, w=L.pw*sc, h=L.ph*sc;
+  var left=L.W/2-cam.cx*sc, top=L.H/2-cam.cy*sc;
+  var rad=14*(L.W/1280);
+
+  c.save();
+  c.shadowColor='rgba(0,0,0,.55)'; c.shadowBlur=34*L.s; c.shadowOffsetY=12*L.s;
+  c.fillStyle='#fff'; roundRect(c,left,top,w,h,rad); c.fill();
+  c.restore();
+  c.save(); roundRect(c,left,top,w,h,rad); c.clip();
+  c.imageSmoothingEnabled=true; c.imageSmoothingQuality='high';
+  c.drawImage(state.img,left,top,w,h);
+  c.restore();
+
+  // 현재 단계 · 국소 시간
+  var cur=-1, localT=0, inScene=false, tt=state.tNow;
+  for(var i=0;i<tl.scenes.length;i++){
+    if(tt>=tl.scenes[i].t0 && tt<tl.scenes[i].t1){ cur=i; localT=tt-tl.scenes[i].t0; inScene=true; break; }
+  }
+  var st=state.steps[cur];
+
+  if(tt<tl.outroStart+0.1 && tt>tl.intro-0.15 && st){
+    var stx=left+st.x*sc, sty=top+st.y*sc;
+    // 집중 딤
+    var r0=0, r1=Math.max(L.W,L.H)*0.78;
+    var dg=c.createRadialGradient(stx,sty,r0,stx,sty,r1);
+    dg.addColorStop(0,'rgba(4,6,12,0)'); dg.addColorStop(0.52,'rgba(4,6,12,0)');
+    dg.addColorStop(1,'rgba(4,6,12,.3)');
+    c.fillStyle=dg; c.fillRect(0,0,L.W,L.H);
+    var ap=clamp((localT-0.18)/0.5,0,1);
+    drawPulse(L,stx,sty,localT,L.s);
+    drawArrow(L,stx,sty,ap,L.s);
+  }
+
+  if(state.wm) drawWatermark(L);
+  drawOverlays(L,tl,state.tNow);
+  if(st && inScene){
+    var sa=clamp((localT-0.16)/0.32,0,1), out=clamp((tl.scenes[cur].t1-tt)/0.24,0,1);
+    drawSubtitle(L,stepText(st)||t('step.default'),cur,state.steps.length,Math.min(sa,out),sa,L.s);
+  }
+
+  if(!state.playing && !state.hidePins && state.steps.length) drawPins(L);
+  updateTimelineUI();
+}
+function updateTimelineUI(){
+  var tl=timeline();
+  scrub.max=Math.round(tl.dur*100);
+  scrub.value=Math.round(state.tNow*100);
+  $('#timeNow').textContent=fmtT(state.tNow);
+  $('#timeTotal').textContent=fmtT(tl.dur);
+  var idx=-1;
+  for(var i=0;i<tl.scenes.length;i++) if(state.tNow>=tl.scenes[i].t0&&state.tNow<tl.scenes[i].t1) idx=i;
+  $$('#ticks .tick').forEach(function(b,i){ b.classList.toggle('is-now',i===idx); });
+}
+function updateStatus(){
+  var el=$('#statusText');
+  if(!state.img){ el.textContent=t('status.empty'); scrub.disabled=true; $('#exportBtn').disabled=true; return; }
+  scrub.disabled=false; $('#exportBtn').disabled=false;
+  var n=state.steps.length;
+  if(!n){ el.textContent=t('status.ready'); return; }
+  var dur=timeline().dur;
+  el.textContent=Math.abs(dur-state.duration)<0.05 ? t('status.steps',{n:n,d:state.duration}) : t('status.over',{d:dur.toFixed(1)});
+  $('#exportLabel').textContent=t('export.btn',{d:Math.round(timeline().dur)});
+}
+
+/* ============================================================
+   7. 재생
+   ============================================================ */
+var rafId=null, startTs=0, startT=0;
+function startPlayback(){
+  if(!state.img) return;
+  if(state.steps.length===0){ toast(t('export.needStep'),true); return; }
+  var tl=timeline();
+  if(state.tNow>=tl.dur-0.02) state.tNow=0;
+  state.playing=true;
+  startTs=performance.now(); startT=state.tNow;
+  $('#playIcon').innerHTML='<path d="M7.5 5.5h3.2v13H7.5zM13.3 5.5h3.2v13h-3.2z"/>';
+  $('#playBtn').setAttribute('aria-label','일시정지');
+  loop();
+}
+function play(){
+  if(!state.img||state.recording) return;
+  startPlayback();
+}
+function loop(){
+  if(!state.playing) return;
+  var tl=timeline();
+  var t=startT+(performance.now()-startTs)/1000;
+  if(t>=tl.dur){ renderAt(tl.dur); requestFrame(); stopPlay(true); return; }
+  renderAt(t);
+  requestFrame();
+  rafId=requestAnimationFrame(loop);
+}
+function stopPlay(ended){
+  state.playing=false;
+  if(rafId) cancelAnimationFrame(rafId); rafId=null;
+  $('#playIcon').innerHTML='<path d="M8 5.2v13.6L19 12 8 5.2z"/>';
+  $('#playBtn').setAttribute('aria-label','재생');
+  if(ended && state.recording) finishRecording();
+  else renderAt(state.tNow);
+}
+function pause(){ if(state.recording) return; if(state.playing) stopPlay(false); }
+function setTime(v){ pause(); renderAt(v); }
+
+/* ============================================================
+   8. 저장
+   ============================================================ */
+function pickMime(){
+  var list=['video/mp4;codecs=avc1.42E01E','video/mp4','video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'];
+  if(!window.MediaRecorder) return '';
+  for(var i=0;i<list.length;i++){ try{ if(MediaRecorder.isTypeSupported(list[i])) return list[i]; }catch(e){} }
+  return '';
+}
+var rec=null, recChunks=[], recMime='', recTrack=null, recDebug={};
+function requestFrame(){
+  if(state.recording && recTrack && recTrack.requestFrame){
+    try{ recTrack.requestFrame(); recDebug.frames=(recDebug.frames||0)+1; recDebug.last=Math.round(performance.now())-recDebug.call; }catch(e){}
+  }
+}
+function exportVideo(){
+  if(state.recording){ toast(t('export.busy'),true); return; }
+  if(!state.img){ toast(t('export.needImg'),true); return; }
+  if(!state.steps.length){ toast(t('export.needStep'),true); return; }
+  if(!window.MediaRecorder || !cv.captureStream){ toast(t('export.fail'),true); return; }
+  var mime=pickMime(); if(!mime){ toast(t('export.fail'),true); return; }
+  recMime=mime;
+  var stream, vTrack=null;
+  try{ stream=cv.captureStream(0); vTrack=stream.getVideoTracks()[0]; }catch(e){ toast(t('export.fail'),true); return; }
+
+  state.recording=true; state.tNow=0; renderAt(0); recTrack=vTrack;
+  $('#recBar').hidden=false; $('#recTxt').hidden=false;
+  $('#recFill').style.width='0%'; $('#exportBtn').disabled=true;
+  $('#exportLabel').textContent=t('export.working',{s:Math.round(timeline().dur)});
+  $('#exportNote').textContent=t('rec.keep');
+
+  var opts={videoBitsPerSecond:7000000};
+  try{ rec=new MediaRecorder(stream, Object.assign({mimeType:mime},opts)); }
+  catch(e){ state.recording=false; toast(t('export.fail'),true); resetExportUI(); return; }
+  recChunks=[];
+  rec.ondataavailable=function(e){ if(e.data&&e.data.size) recChunks.push(e.data); };
+  rec.onstop=function(){
+    var blob=new Blob(recChunks,{type:mime.split(';')[0]});
+    var ext=/mp4/.test(mime)?'mp4':'webm';
+    var d=new Date(), pad=function(n){ return (n<10?'0':'')+n; };
+    var name='manualclip-'+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'-'+pad(d.getHours())+pad(d.getMinutes())+'.'+ext;
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement('a'); a.href=url; a.download=name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); },4000);
+    toast(t('export.done')+' · '+Math.round(blob.size/1024)+'KB');
+    state.recording=false; rec=null; recTrack=null; resetExportUI();
+    renderAt(0);
+  };
+  recDebug={call:Math.round(performance.now())};
+  rec.onstart=function(){ recDebug.start=Math.round(performance.now())-recDebug.call; recDebug.frames=0; startPlayback(); };
+  rec.start(120);
+  recTimer=setInterval(function(){
+    var tl=timeline();
+    $('#recFill').style.width=Math.round(clamp(state.tNow/tl.dur,0,1)*100)+'%';
+    $('#exportLabel').textContent=t('export.working',{s:Math.max(0,Math.ceil(tl.dur-state.tNow))});
+  },120);
+}
+var recTimer=null;
+function finishRecording(){
+  clearInterval(recTimer);
+  $('#recFill').style.width='100%';
+  if(rec && rec.state!=='inactive'){ rec.stop(); }
+}
+function resetExportUI(){
+  clearInterval(recTimer);
+  $('#recBar').hidden=true; $('#recTxt').hidden=true; $('#recFill').style.width='0%';
+  $('#exportBtn').disabled=!state.img;
+  $('#exportNote').textContent=t('p4.note');
+  updateStatus();
+}
+function saveFramePng(){
+  if(!state.img){ toast(t('export.needImg'),true); return; }
+  cv.toBlob(function(b){
+    var url=URL.createObjectURL(b), a=document.createElement('a');
+    a.href=url; a.download='manualclip-frame.png';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); },4000);
+    toast(t('png.done'));
+  },'image/png');
+}
+
+/* ============================================================
+   9. 모달
+   ============================================================ */
+function closeModal(){ var m=$('#modalVeil'); if(m) m.remove(); }
+function showPdfModal(){
+  closeModal();
+  var v=document.createElement('div'); v.className='modal-veil'; v.id='modalVeil';
+  v.innerHTML='<div class="modal" role="dialog" aria-modal="true" aria-label="'+t('file.pdf.title')+'">'+
+    '<h3><span class="card-num">PDF</span>'+t('file.pdf.title')+'</h3>'+
+    '<p>'+t('file.pdf.body')+'</p>'+
+    '<ol><li>'+t('file.pdf.li1')+'</li><li>'+t('file.pdf.li2')+'</li><li>'+t('file.pdf.li3')+'</li><li>'+t('file.pdf.li4')+'</li></ol>'+
+    '<div class="tipbox">'+t('file.pdf.tip')+'</div>'+
+    '<div class="modal-acts"><button class="btn btn-pri" type="button" data-close>'+t('modal.ok')+'</button></div></div>';
+  document.body.appendChild(v);
+  v.addEventListener('click',function(e){ if(e.target===v||e.target.hasAttribute('data-close')) closeModal(); });
+  var b=v.querySelector('[data-close]'); if(b) b.focus();
+}
+
+/* ============================================================
+   10. 좌표 변환 · 포인터
+   ============================================================ */
+function stagePoint(ev){
+  var r=cv.getBoundingClientRect();
+  var x=(ev.clientX-r.left)*(cv.width/r.width);
+  var y=(ev.clientY-r.top)*(cv.height/r.height);
+  return {x:x,y:y};
+}
+function toImage(x,y){
+  var L=layout(), cam=state.cam;
+  var sc=L.scale*cam.z, left=L.W/2-cam.cx*sc, top=L.H/2-cam.cy*sc;
+  return {x:(x-left)/sc,y:(y-top)/sc};
+}
+function toScreen(ix,iy){
+  var L=layout(), cam=state.cam;
+  var sc=L.scale*cam.z, left=L.W/2-cam.cx*sc, top=L.H/2-cam.cy*sc;
+  return {x:left+ix*sc,y:top+iy*sc};
+}
+var drag=null;
+cv.addEventListener('pointerdown',function(ev){
+  if(!state.img||state.recording) return;
+  pause();
+  var p=stagePoint(ev), L=layout(), s=L.s;
+  var hit=-1, best=1e9;
+  state.steps.forEach(function(st,i){
+    var sc=toScreen(st.x,st.y), d=Math.hypot(sc.x-p.x,sc.y-p.y);
+    if(d<26*s && d<best){ best=d; hit=i; }
+  });
+  if(hit>=0){
+    state.sel=hit; renderList(); renderAt(state.tNow);
+    var im=toImage(p.x,p.y);
+    drag={i:hit,dx:state.steps[hit].x-im.x,dy:state.steps[hit].y-im.y,moved:false,x0:p.x,y0:p.y,started:false};
+    cv.setPointerCapture(ev.pointerId);
+    return;
+  }
+  var ip=toImage(p.x,p.y);
+  if(ip.x<0||ip.y<0||ip.x>state.imgW||ip.y>state.imgH) return;
+  addStep(ip.x,ip.y);
+});
+cv.addEventListener('pointermove',function(ev){
+  if(!drag) return;
+  var p=stagePoint(ev);
+  if(!drag.started && Math.hypot(p.x-drag.x0,p.y-drag.y0)<4) return;
+  drag.started=true; drag.moved=true;
+  var im=toImage(p.x,p.y);
+  var st=state.steps[drag.i]; if(!st) return;
+  st.x=clamp(im.x+drag.dx,0,state.imgW); st.y=clamp(im.y+drag.dy,0,state.imgH);
+  cv.style.cursor='grabbing';
+  renderAt(state.tNow);
+});
+function endDrag(ev){
+  if(!drag) return;
+  var was=drag; drag=null; cv.style.cursor='crosshair';
+  if(was.started) renderAt(state.tNow);
+}
+cv.addEventListener('pointerup',endDrag);
+cv.addEventListener('pointercancel',endDrag);
+
+/* 드래그 앤 드롭 */
+var dragDepth=0;
+['dragenter','dragover'].forEach(function(evn){
+  stage.addEventListener(evn,function(e){
+    e.preventDefault(); e.stopPropagation();
+    if(evn==='dragenter') dragDepth++;
+    $('#dropVeil').hidden=false;
+  });
+});
+stage.addEventListener('dragleave',function(e){
+  e.preventDefault(); dragDepth=Math.max(0,dragDepth-1);
+  if(dragDepth===0) $('#dropVeil').hidden=true;
+});
+stage.addEventListener('drop',function(e){
+  e.preventDefault(); e.stopPropagation(); dragDepth=0; $('#dropVeil').hidden=true;
+  var f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];
+  if(f) loadFile(f);
+});
+document.addEventListener('dragover',function(e){ e.preventDefault(); });
+document.addEventListener('drop',function(e){ e.preventDefault(); });
+
+/* ============================================================
+   11. 이벤트 연결
+   ============================================================ */
+function applyI18n(){
+  $$('[data-i18n]').forEach(function(el){ el.textContent=t(el.getAttribute('data-i18n')); });
+  $$('[data-i18n-html]').forEach(function(el){ el.innerHTML=t(el.getAttribute('data-i18n-html')); });
+  document.documentElement.lang=LANG;
+  document.title=LANG==='ko'?'매뉴얼클립 · 설명서 한 장으로 15초 사용법 영상 (ManualClip)':'ManualClip · Turn a manual into a 15-second how-to video';
+  $('#prodName').placeholder=t('prod.ph');
+  $$('.seg-lang button').forEach(function(b){ b.classList.toggle('is-on',b.dataset.lang===LANG); });
+}
+function setLang(l){
+  LANG=l; applyI18n(); renderList(); updateStatus();
+  $('#exportLabel').textContent=t('export.btn',{d:Math.round(timeline().dur)});
+  $('#exportNote').textContent=t('p4.note');
+  renderAt(state.tNow);
+}
+$('#pickBtn').addEventListener('click',function(){ fileInput.click(); });
+$('#replaceBtn').addEventListener('click',function(){ fileInput.click(); });
+fileInput.addEventListener('change',function(e){
+  var f=e.target.files&&e.target.files[0];
+  if(f) loadFile(f);
+  fileInput.value='';
+});
+$('#sampleBtn').addEventListener('click',loadSample);
+$('#sampleBtn2').addEventListener('click',loadSample);
+$('#playBtn').addEventListener('click',function(){ if(state.recording) return; if(state.playing) pause(); else play(); });
+scrub.addEventListener('input',function(){ if(state.recording){ scrub.value=Math.round(state.tNow*100); return; } pause(); renderAt(parseInt(scrub.value,10)/100); });
+$('#exportBtn').addEventListener('click',exportVideo);
+$('#framePngBtn').addEventListener('click',saveFramePng);
+$('#addCenterBtn').addEventListener('click',function(){
+  if(!state.img){ toast(t('export.needImg'),true); return; }
+  addStep(state.imgW/2,state.imgH/2);
+});
+$('#clearStepsBtn').addEventListener('click',function(){
+  if(!state.steps.length) return;
+  if(window.confirm(t('steps.clear.confirm'))){ state.steps=[]; state.sel=-1; renderList(); renderAt(0); updateStatus(); }
+});
+$('#wmSwitch').addEventListener('click',function(){
+  state.wm=!state.wm;
+  this.classList.toggle('is-on',state.wm);
+  this.setAttribute('aria-checked',String(state.wm));
+  renderAt(state.tNow);
+});
+$$('#durSeg button').forEach(function(b){
+  b.addEventListener('click',function(){
+    $$('#durSeg button').forEach(function(x){ x.classList.remove('is-on'); });
+    b.classList.add('is-on');
+    state.duration=parseInt(b.dataset.dur,10);
+    renderAt(state.tNow); updateStatus();
+  });
+});
+function setRatio(r){
+  state.ratio=r;
+  $$('#ratioSeg button').forEach(function(x){ x.classList.toggle('is-on',x.dataset.ratio===r); });
+  $('#ratioTop').value=r;
+  syncCanvasSize(); updateStatus();
+}
+$$('#ratioSeg button').forEach(function(b){ b.addEventListener('click',function(){ setRatio(b.dataset.ratio); }); });
+$('#ratioTop').addEventListener('change',function(){ setRatio(this.value); });
+$('#prodName').addEventListener('input',function(){ state.prod=this.value; if(!state.playing) renderAt(state.tNow); });
+$$('.seg-lang button').forEach(function(b){ b.addEventListener('click',function(){ setLang(b.dataset.lang); }); });
+
+document.addEventListener('keydown',function(e){
+  var tag=(e.target.tagName||'').toLowerCase();
+  if(tag==='input'||tag==='textarea'||tag==='select') return;
+  if(e.code==='Space'){ e.preventDefault(); if(state.playing) pause(); else play(); }
+  else if(e.key==='ArrowLeft'){ e.preventDefault(); setTime(Math.max(0,state.tNow-0.1)); }
+  else if(e.key==='ArrowRight'){ e.preventDefault(); setTime(Math.min(timeline().dur,state.tNow+0.1)); }
+  else if(e.key==='Escape'){ closeModal(); }
+});
+window.addEventListener('resize',function(){ renderAt(state.tNow); });
+
+/* ============================================================
+   12. 시작
+   ============================================================ */
+applyI18n();
+renderList();
+updateStatus();
+renderAt(0);
+
+/* 테스트 · 자동화용 훅 */
+window.ManualClip={
+  loadSample:loadSample,
+  loadFile:loadFile,
+  renderAt:renderAt,
+  play:play, pause:pause,
+  setRatio:setRatio,
+  setLang:setLang,
+  setDuration:function(d){ state.duration=d; renderAt(state.tNow); updateStatus(); },
+  getState:function(){
+    return {steps:state.steps.map(function(s){ return {x:s.x,y:s.y,text:Object.assign({},s.text)}; }),
+      ratio:state.ratio, duration:state.duration, wm:state.wm, lang:LANG,
+      imgW:state.imgW, imgH:state.imgH, hasImage:!!state.img,
+      tNow:state.tNow, dur:timeline().dur, playing:state.playing, recording:state.recording,
+      canvas:[cv.width,cv.height]};
+  },
+  addStepAt:function(x,y){ addStep(x,y); },
+  hidePins:function(v){ state.hidePins=!!v; renderAt(state.tNow); },
+  timing:function(){ return recDebug; },
+  sampleImage:function(){ return makeSampleManual().toDataURL('image/png'); },
+  exportVideo:exportVideo,
+  saveFramePng:saveFramePng,
+  mime:pickMime
+};
+})();
+</script>
+</body>
+</html>
