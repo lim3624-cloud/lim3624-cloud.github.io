@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- https://lim3624-cloud.github.io/ — 정적 페이지 38개 -->
+<!-- https://lim3624-cloud.github.io/ — 정적 페이지 39개 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://lim3624-cloud.github.io/</loc>
@@ -71,6 +71,12 @@
     <loc>https://lim3624-cloud.github.io/docpack/</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://lim3624-cloud.github.io/incheon-ildang/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
