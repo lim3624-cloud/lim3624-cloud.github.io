@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#1565c0">
-<meta name="description" content="인천 건설현장 일용직 구인·구직 정보판 — 인천건설일당 (무료직업정보제공사업 신고번호 J1501020260014, 한서솔루션)">
-<title>인천건설일당 — 인천 건설현장 일용직 구인·구직 정보판 (신고번호 J1501020260014)</title>
+<meta name="description" content="인천·서울·경기(수도권) 건설현장 일용직 구인·구직 정보판 — 인천건설일당 (무료직업정보제공사업 신고번호 J1501020260014, 한서솔루션)">
+<title>인천건설일당 — 인천·서울·경기(수도권) 건설현장 일용직 구인·구직 정보판 (신고번호 J1501020260014)</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
@@ -71,6 +71,10 @@
     border:2px solid var(--line); border-radius:12px; background:#fff; font-family:inherit;
   }
   .filter-label{font-size:14px; font-weight:700; color:var(--text-sub); margin:12px 2px 6px;}
+  .scope-note{font-size:14px; color:var(--text-sub); margin:10px 2px 0; line-height:1.5;}
+  .scope-note b{color:var(--blue-dark);}
+  #region-sub-wrap{margin-top:2px;}
+  .chips.zones button{font-weight:800; padding:9px 15px;}
   .chips{display:flex; flex-wrap:wrap; gap:7px;}
   .chips button{
     border:1.6px solid var(--line); background:#fff; color:var(--text);
@@ -179,7 +183,7 @@
 
 <header>
   <h1>🏗️ 인천건설일당</h1>
-  <div class="subtitle">인천 건설현장 일용직 구인·구직 정보판</div>
+  <div class="subtitle">인천·서울·경기(수도권) 건설현장 일용직 구인·구직 정보판</div>
   <span class="badge">구인·구직 정보 게시 전용 · 채용 중개·수수료 없음</span>
 </header>
 
@@ -199,6 +203,7 @@
   <!-- ══════════ 탭 1: 구인 정보 보기 ══════════ -->
   <section class="tab active" id="sec-jobs">
     <input class="searchbox" id="q" type="search" placeholder="🔍 현장명·지역·공종 검색" oninput="render()">
+    <p class="scope-note">인천에서 시작해 <b>서울·경기(수도권) 전역</b>의 건설현장 일용직 공고까지 게시합니다. 권역을 고르면 세부 지역이 나옵니다.</p>
 
     <div class="legal wage">
       <b>💰 2026년 최저임금 안내</b>
@@ -208,15 +213,19 @@
       </ul>
     </div>
 
-    <div class="filter-label">지역별</div>
-    <div class="chips" id="region-chips"></div>
+    <div class="filter-label">지역별 — 권역</div>
+    <div class="chips zones" id="zone-chips"></div>
+    <div id="region-sub-wrap">
+      <div class="filter-label" id="region-sub-label">세부 지역</div>
+      <div class="chips" id="region-chips"></div>
+    </div>
 
     <div class="filter-label">공종별</div>
     <div class="chips" id="type-chips"></div>
 
     <h2 class="sec" id="result-count">공고 목록</h2>
     <div id="cards"></div>
-    <div class="empty" id="empty">조건에 맞는 공고가 없습니다.<br>다른 지역·공종을 선택해 보세요.</div>
+    <div class="empty" id="empty">조건에 맞는 공고가 없습니다.<br>다른 권역·세부 지역·공종을 선택해 보세요.</div>
 
     <div class="pwa-banner">
       📱 <b>홈 화면에 앱처럼 추가하기</b><br>
@@ -260,18 +269,9 @@
         <option>기타</option>
       </select>
 
-      <label>희망 지역 (동 단위까지)</label>
-      <select>
-        <option>인천 전체</option>
-        <option>서해구/석남·청라</option>
-        <option>계양구</option>
-        <option>부평구</option>
-        <option>남동구</option>
-        <option>연수구/송도</option>
-        <option>미추홀구</option>
-        <option>중구·동구</option>
-        <option>검단구</option>
-      </select>
+      <label>희망 지역 (수도권 · 동 단위까지)</label>
+      <select id="w-region"></select>
+      <div class="small">· 인천·서울·경기(수도권) 안에서 희망하는 지역을 고르세요. 상세 주소(동·호수)는 게시하지 않습니다.</div>
 
       <label>가능 기간·특이사항</label>
       <textarea rows="3" placeholder="예: 평일 오전 7시부터 가능, 안전모 보유 등"></textarea>
@@ -314,10 +314,14 @@
       <div class="small">· 게시 전 사업자등록증 사본 확인 절차가 별도로 진행됩니다.</div>
 
       <label>사업장 주소<span class="req">*</span></label>
-      <input type="text" id="p-addr" placeholder="예: 인천 부평구 OO로 12, 3층" required>
+      <input type="text" id="p-addr" placeholder="예: 인천 부평구 OO로 12, 3층 / 경기 수원시 OO로 5" required>
 
       <label>근무지 (현장 주소)<span class="req">*</span></label>
-      <input type="text" id="p-site" placeholder="예: 인천 부평구 OO동 123-4 OO상가 신축현장" required>
+      <input type="text" id="p-site" placeholder="예: 서울 강남구 OO동 123-4 OO상가 신축현장" required>
+
+      <label>근무지 권역 (지역 필터에 표시)<span class="req">*</span></label>
+      <select id="p-region"></select>
+      <div class="small">· 인천·서울·경기(수도권) 현장만 게시합니다. 수도권 밖 현장은 게시할 수 없습니다.</div>
 
       <label>모집 직종<span class="req">*</span></label>
       <select id="p-type">
@@ -451,46 +455,74 @@
 const MIN_WAGE_HOURLY = 10320;
 
 /* ── 예시 데이터 (정식 오픈 시 실제 공고로 교체) ── */
-const REGIONS = ["전체","서해구/석남·청라","계양구","부평구","남동구","연수구/송도","미추홀구","중구·동구","검단구"];
+/* 권역 → 세부 지역 (직업정보 제공지역: 수도권 = 인천·서울·경기) */
+const ZONES = ["전체","인천","서울","경기 남부","경기 서부·북부"];
+const SUBREGIONS = {
+  "인천": ["전체","서해구/석남·청라","계양구","부평구","남동구","연수구/송도","미추홀구","중구·동구","검단구"],
+  "서울": ["전체","강남·서초","송파·강동","영등포·양천","마포·서대문","노원·도봉","강서·김포공항"],
+  "경기 남부": ["전체","수원","화성·오산","평택","용인","성남·분당","안양·군포·의왕","광주·하남"],
+  "경기 서부·북부": ["전체","부천","시흥·안산","김포","고양","파주","의정부·양주","남양주·구리"]
+};
 const TYPES = ["전체","보통인부·잡부","철근·형틀","조적·미장·방수","전기·설비","도장·타일","기타"];
-let selRegion = "전체", selType = "전체";
+let selZone = "전체", selRegion = "전체", selType = "전체";
 
 const DEMO = [
   {title:"부평 OO상가 신축 현장", employer:"(예시)OO건설 주식회사", ceo:"김OO",
    addr:"인천 부평구 OO로 12, 3층", site:"인천 부평구 OO동 123-4 현장",
-   region:"부평구", type:"보통인부·잡부", head:"3명", emp:"일용",
+   zone:"인천", region:"부평구", type:"보통인부·잡부", head:"3명", emp:"일용",
    pay:"일 150,000원", payhow:"당일 지급(계좌이체)", hours:8,
    time:"08:00~18:00 (점심 1시간)", contact:"010-1234-5678 (현장 반장 김OO)",
    arrears:"체불사업주 명단 해당 없음 (2026-12-09 확인)",
    period:"2026-12-10 ~ 12-12 · 전화 접수", note:"안전화 착용자 우대"},
   {title:"계양 백석동 아파트 형틀 공사", employer:"(예시)OO폼웍스", ceo:"이OO",
    addr:"인천 계양구 OO로 45", site:"인천 계양구 백석동 OO아파트 신축현장",
-   region:"계양구", type:"철근·형틀", head:"4명", emp:"일용",
+   zone:"인천", region:"계양구", type:"철근·형틀", head:"4명", emp:"일용",
    pay:"일 200,000원", payhow:"당일 지급(현금)", hours:9,
    time:"07:30~18:00 (점심 1시간)", contact:"010-2345-6789 (팀장 이OO)",
    arrears:"체불사업주 명단 해당 없음 (2026-12-09 확인)",
    period:"2026-12-10 ~ 12-20 · 전화 접수", note:"형틀 경력자 우대, 2주 이상 가능자"},
   {title:"청라 국제도시 미장 공사", employer:"(예시)OO미장건업", ceo:"박OO",
    addr:"인천 서해구 OO로 8", site:"인천 서해구 청라동 OO상가 현장",
-   region:"서해구/석남·청라", type:"조적·미장·방수", head:"2명", emp:"일용",
+   zone:"인천", region:"서해구/석남·청라", type:"조적·미장·방수", head:"2명", emp:"일용",
    pay:"일 180,000원", payhow:"주 단위 지급", hours:8.5,
    time:"08:00~18:30 (점심 1시간)", contact:"010-3456-7890 (박OO)",
    arrears:"체불사업주 명단 해당 없음 (2026-12-09 확인)",
    period:"2026-12-11 ~ 12-19 · 전화 접수", note:"미장 경력 1년 이상"},
   {title:"송도 D-4 상가 전기 공사", employer:"(예시)OO전기", ceo:"정OO",
    addr:"인천 연수구 OO로 100", site:"인천 연수구 송도동 D-4블록 상가",
-   region:"연수구/송도", type:"전기·설비", head:"2명", emp:"일용",
+   zone:"인천", region:"연수구/송도", type:"전기·설비", head:"2명", emp:"일용",
    pay:"일 185,000원", payhow:"당일 지급(계좌이체)", hours:8,
    time:"08:30~18:00 (점심 1시간)", contact:"010-4567-8901 (정OO)",
    arrears:"체불사업주 명단 해당 없음 (2026-12-09 확인)",
    period:"2026-12-10 ~ 12-15 · 전화 접수", note:"전기기능사 우대, 세금계산서 가능"},
   {title:"검단 신도시 타일·도장 공사", employer:"(예시)OO도장", ceo:"최OO",
    addr:"인천 검단구 OO로 21", site:"인천 검단구 OO동 공동주택 현장",
-   region:"검단구", type:"도장·타일", head:"5명", emp:"일용",
+   zone:"인천", region:"검단구", type:"도장·타일", head:"5명", emp:"일용",
    pay:"일 170,000원", payhow:"당일 지급(현금)", hours:8,
    time:"08:00~18:00 (점심 1시간)", contact:"010-5678-9012 (최OO)",
    arrears:"체불사업주 명단 해당 없음 (2026-12-09 확인)",
    period:"2026-12-10 ~ 12-13 · 전화 접수", note:"초보 가능, 잡부 병행"},
+  {title:"강남 역삼동 오피스 리모델링", employer:"(예시)OO건설 주식회사", ceo:"한OO",
+   addr:"서울 강남구 OO로 88, 5층", site:"서울 강남구 역삼동 OO빌딩 리모델링 현장",
+   zone:"서울", region:"강남·서초", type:"보통인부·잡부", head:"4명", emp:"일용",
+   pay:"일 160,000원", payhow:"당일 지급(계좌이체)", hours:8,
+   time:"08:00~17:00 (점심 1시간)", contact:"010-6789-0123 (현장 소장 한OO)",
+   arrears:"체불사업주 명단 해당 없음 (2026-12-09 확인)",
+   period:"2026-12-10 ~ 12-16 · 전화 접수", note:"실내 작업, 안전화·안전모 지참"},
+  {title:"수원 영통 아파트 마감 공사", employer:"(예시)OO종합건설", ceo:"오OO",
+   addr:"경기 수원시 영통구 OO로 33", site:"경기 수원시 영통구 OO아파트 101동",
+   zone:"경기 남부", region:"수원", type:"도장·타일", head:"3명", emp:"일용",
+   pay:"일 175,000원", payhow:"주 단위 지급", hours:8,
+   time:"07:30~17:30 (점심 1시간)", contact:"010-7890-1234 (팀장 오OO)",
+   arrears:"체불사업주 명단 해당 없음 (2026-12-09 확인)",
+   period:"2026-12-11 ~ 12-22 · 전화 접수", note:"도장 경력자 우대, 2주 이상 가능자"},
+  {title:"부천 상동 상가 철거·정리", employer:"(예시)OO환경건설", ceo:"서OO",
+   addr:"경기 부천시 원미구 OO로 7", site:"경기 부천시 상동 OO상가 철거현장",
+   zone:"경기 서부·북부", region:"부천", type:"보통인부·잡부", head:"5명", emp:"일용",
+   pay:"일 155,000원", payhow:"당일 지급(현금)", hours:8,
+   time:"08:00~17:00 (점심 1시간)", contact:"010-8901-2345 (반장 서OO)",
+   arrears:"체불사업주 명단 해당 없음 (2026-12-09 확인)",
+   period:"2026-12-10 ~ 12-12 · 전화 접수", note:"철거·정리 작업, 초보 가능"},
 ];
 
 /* ── 칩 렌더링 ── */
@@ -500,12 +532,36 @@ function chipHTML(list, sel, kind){
   ).join("");
 }
 function pick(kind, v){
-  if(kind==='r') selRegion = v; else selType = v;
+  if(kind==='z'){ selZone = v; selRegion = '전체'; }
+  else if(kind==='r'){ selRegion = v; }
+  else { selType = v; }
   drawChips(); render();
 }
 function drawChips(){
-  document.getElementById('region-chips').innerHTML = chipHTML(REGIONS, selRegion, 'r');
+  document.getElementById('zone-chips').innerHTML = chipHTML(ZONES, selZone, 'z');
+  const wrap = document.getElementById('region-sub-wrap');
+  const subs = selZone === '전체' ? null : SUBREGIONS[selZone];
+  if(!subs){
+    wrap.style.display = 'none';
+  }else{
+    wrap.style.display = 'block';
+    document.getElementById('region-sub-label').textContent = selZone + ' 세부 지역';
+    document.getElementById('region-chips').innerHTML = chipHTML(subs, selRegion, 'r');
+  }
   document.getElementById('type-chips').innerHTML = chipHTML(TYPES, selType, 't');
+}
+
+/* ── 폼 지역 선택지 (수도권 권역별) ── */
+function regionOptionsHTML(withWhole){
+  const head = withWhole ? `<option value="수도권 전체">수도권 전체 (지역 협의)</option>` : '';
+  return head + Object.keys(SUBREGIONS).map(z =>
+    `<optgroup label="${z}">` + SUBREGIONS[z].filter(r => r !== '전체')
+      .map(r => `<option value="${z}|${r}">${z} · ${r}</option>`).join('') + `</optgroup>`
+  ).join('');
+}
+function fillRegionSelects(){
+  document.getElementById('w-region').innerHTML = regionOptionsHTML(true);
+  document.getElementById('p-region').innerHTML = regionOptionsHTML(false);
 }
 
 /* ── 카드 렌더링 ── */
@@ -514,9 +570,10 @@ function won(n){ return n.toLocaleString('ko-KR'); }
 function render(){
   const q = document.getElementById('q').value.trim();
   const list = DEMO.filter(d =>
-    (selRegion==='전체' || d.region===selRegion) &&
+    (selZone==='전체' || d.zone===selZone) &&
+    (selZone==='전체' || selRegion==='전체' || d.region===selRegion) &&
     (selType==='전체' || d.type===selType) &&
-    (!q || (d.title+d.region+d.type+d.note+d.employer).includes(q))
+    (!q || (d.title+d.zone+d.region+d.type+d.note+d.employer).includes(q))
   );
   document.getElementById('result-count').textContent =
     `공고 목록 (${list.length}건) — 예시 데이터`;
@@ -530,6 +587,7 @@ function render(){
       <div class="pay">💰 ${d.pay} <span style="font-size:14px;font-weight:700;color:var(--text-sub);">· ${d.payhow}</span></div>
       <dl>
         <dt>구인자</dt><dd>${d.employer} (대표 ${d.ceo})</dd>
+        <dt>지역</dt><dd>${d.zone} · ${d.region}</dd>
         <dt>사업장</dt><dd>${d.addr}</dd>
         <dt>근무지</dt><dd>${d.site}</dd>
         <dt>모집직종</dt><dd>${d.type}</dd>
@@ -628,7 +686,7 @@ function submitPost(){
   return false;
 }
 
-drawChips(); render(); updateWageHint();
+drawChips(); fillRegionSelects(); render(); updateWageHint();
 </script>
 </body>
 </html>

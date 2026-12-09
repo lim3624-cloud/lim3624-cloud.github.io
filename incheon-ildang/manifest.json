@@ -1,7 +1,7 @@
 {
   "name": "인천건설일당",
   "short_name": "인천일당",
-  "description": "인천 건설현장 일용직 구인·구직 정보판",
+  "description": "인천·서울·경기(수도권) 건설현장 일용직 구인·구직 정보판",
   "lang": "ko",
   "start_url": "./index.html",
   "scope": "./",
