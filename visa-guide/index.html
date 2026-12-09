@@ -675,11 +675,11 @@ var UI = {
     sourcesIntro: "Các tài liệu chính thức đã dùng để kiểm tra nội dung này. Quy định và giấy tờ có thể thay đổi, hãy xem lại bản gốc trước khi nộp.",
     sourcesVerified: "Kiểm tra ngày 2026-12-04",
     footerText: "Tài liệu thông tin chung. Nếu khác với hướng dẫn chính thức, hướng dẫn chính thức được áp dụng.",
-    pdfKicker: "PDF bản tiếng Anh",
-    pdfTitle: "Cần bản đầy đủ?",
-    pdfBody: "PDF 27 trang (E-7, F-2, F-4, D-2, E-9, F-6) — $9",
-    pdfMeta: "Giấy tờ, tờ khai, lệ phí, đặt lịch · thanh toán trên Gumroad",
-    pdfCta: "Mua PDF trên Gumroad",
+    pdfKicker: "Ấn bản tiếng Việt · PDF",
+    pdfTitle: "Cẩm nang đầy đủ — 27 trang, $5",
+    pdfBody: "Giấy tờ, Mẫu số 34 từng ô, lệ phí và đặt lịch HiKorea cho E-9, F-6, D-2, E-7, F-2, F-4 — bản tiếng Việt.",
+    pdfMeta: "Thanh toán trên Gumroad · tài liệu thông tin chung, không phải ý kiến pháp lý",
+    pdfCta: "Mua PDF tiếng Việt ($5)",
     srcNote1: "Quy định và lệ phí dựa trên Điều 72, Điều 76 và Phụ lục 5-2 Quy định thi hành Luật Xuất nhập cảnh (hiệu lực 23/10/2026), Trung tâm thông tin pháp luật Hàn Quốc.",
     srcNote2: "Người đứng đầu cơ quan có thể yêu cầu thêm hoặc bớt giấy tờ khi xét duyệt (ghi chú Phụ lục 5-2). Hãy theo hướng dẫn của cơ quan hoặc 1345.",
     srcNote3: "Tài liệu này không phải tư vấn pháp lý hay hành chính cho trường hợp cụ thể và không bảo đảm việc cấp visa hay giấy phép.",
@@ -1707,7 +1707,11 @@ function renderChrome() {
   document.getElementById("pdfStripBody").textContent = t("pdfBody");
   document.getElementById("pdfStripMeta").textContent = t("pdfMeta");
   document.getElementById("pdfStripCta").textContent = t("pdfCta");
-  /* 영문판 $9 PDF 안내는 한국어 화면에서는 숨긴다(한국어는 포스타입 배너 사용) */
+  /* 언어별 판매 링크: 베트남어 화면은 베트남어판($5), 그 밖에는 영문판($9) */
+  document.getElementById("pdfStripCta").setAttribute("href", state.lang === "vi"
+    ? "https://koreavisaguide.gumroad.com/l/korea-visa-self-filing-guide-vi"
+    : "https://koreavisaguide.gumroad.com/l/korea-visa-self-filing-guide");
+  /* 유료 PDF 안내는 한국어 화면에서는 숨긴다(한국어는 포스타입 배너 사용) */
   document.getElementById("pdfStrip").hidden = state.lang === "ko";
 
   var tabs = document.getElementById("tabs");
