@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- https://lim3624-cloud.github.io/ — 정적 페이지 37개 -->
+<!-- https://lim3624-cloud.github.io/ — 정적 페이지 38개 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://lim3624-cloud.github.io/</loc>
@@ -64,6 +64,12 @@
   <url>
     <loc>https://lim3624-cloud.github.io/cropkit/</loc>
     <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://lim3624-cloud.github.io/docpack/</loc>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
