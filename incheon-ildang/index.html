@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#1565c0">
-<meta name="description" content="인천 건설현장 일용직 구인·구직 정보판 — 인천건설일당 (직업정보제공사업 신고 준비 중)">
-<title>인천건설일당 — 인천 건설현장 일용직 구인·구직 정보판</title>
+<meta name="description" content="인천 건설현장 일용직 구인·구직 정보판 — 인천건설일당 (무료직업정보제공사업 신고번호 J1501020260014, 한서솔루션)">
+<title>인천건설일당 — 인천 건설현장 일용직 구인·구직 정보판 (신고번호 J1501020260014)</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
@@ -35,6 +35,19 @@
     background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.45);
     border-radius:999px; padding:3px 10px;
   }
+  /* 신고번호 띠 — 정보이용자가 알아보기 쉽게 상단 고정 표시 (시행령 제28조 제7호) */
+  .regbar{
+    background:#fff; border-bottom:3px solid var(--blue);
+    padding:9px max(16px, calc(50% - 320px));
+    font-size:13.5px; line-height:1.45;
+  }
+  .regbar .reg-title{font-weight:800; color:var(--blue-dark); font-size:14px;}
+  .regbar .reg-no{
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-weight:800;
+    background:var(--blue-light); color:var(--blue-dark);
+    border-radius:6px; padding:1px 6px; letter-spacing:.4px;
+  }
+  .regbar .reg-sub{color:var(--text-sub); font-size:12.5px; display:block; margin-top:2px;}
   /* ── 탭 ── */
   nav.tabs{
     display:flex; background:#fff; border-bottom:2px solid var(--line);
@@ -75,9 +88,16 @@
     flex-shrink:0; font-size:11px; font-weight:800; color:#fff;
     background:var(--orange); border-radius:6px; padding:3px 7px;
   }
-  .card .meta{margin-top:8px; font-size:15.5px; color:var(--text);}
+  .card .meta{margin-top:6px; font-size:15.5px; color:var(--text);}
   .card .meta b{color:var(--blue-dark);}
-  .card .pay{font-size:19px; font-weight:800; color:var(--blue-dark); margin-top:6px;}
+  .card .pay{font-size:19px; font-weight:800; color:var(--blue-dark); margin-top:8px;}
+  .card dl{margin:8px 0 0; font-size:15px; display:grid; grid-template-columns:auto 1fr; gap:3px 8px;}
+  .card dt{color:var(--text-sub); font-weight:700; white-space:nowrap;}
+  .card dd{margin:0;}
+  .card .arrears{
+    margin-top:8px; font-size:14px; font-weight:700; color:var(--ok);
+    background:#e8f5e9; border-radius:8px; padding:6px 9px;
+  }
   .card .btn-row{display:flex; gap:8px; margin-top:10px;}
   .card .btn-row button{
     flex:1; padding:12px 8px; font-size:16px; font-weight:700; border-radius:10px;
@@ -90,11 +110,13 @@
   .form{background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px; margin-top:10px;}
   .form label{display:block; font-weight:700; font-size:15.5px; margin:12px 0 5px;}
   .form label:first-child{margin-top:0;}
+  .form label .req{color:var(--danger); font-size:13px; margin-left:3px;}
   .form input,.form select,.form textarea{
     width:100%; padding:12px; font-size:16.5px; border:2px solid var(--line);
     border-radius:10px; font-family:inherit; background:#fbfcfd;
   }
   .form .small{font-size:13px; color:var(--text-sub); margin-top:4px;}
+  .form .small.warn{color:var(--danger); font-weight:700;}
   .submit{
     width:100%; margin-top:16px; padding:15px; font-size:18px; font-weight:800;
     background:var(--blue); color:#fff; border:0; border-radius:12px; cursor:pointer; font-family:inherit;
@@ -109,6 +131,8 @@
   .legal li{margin-bottom:3px;}
   .legal.rrn{background:#fdecea; border-color:#e57373;}
   .legal.rrn b{color:var(--danger);}
+  .legal.wage{background:#e8f5e9; border-color:#81c784;}
+  .legal.wage b{color:#1b5e20;}
   /* ── PWA 배너 ── */
   .pwa-banner{
     margin:18px 0 8px; background:#e3f2fd; border:1.5px dashed var(--blue);
@@ -120,6 +144,11 @@
     background:#263238; color:#cfd8dc; padding:18px max(16px, calc(50% - 320px)) 26px; font-size:13px; line-height:1.7;
   }
   footer .biz{font-weight:700; color:#fff; font-size:14px;}
+  footer .reg-line{
+    display:inline-block; margin-top:6px; background:#0d47a1; color:#fff;
+    border-radius:6px; padding:3px 8px; font-weight:800; font-size:13px;
+  }
+  footer .reg-line span{font-family:ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing:.4px;}
   footer a{color:#90caf9;}
   footer .links{margin-top:8px;}
   footer .links button{
@@ -138,6 +167,8 @@
   }
   .modal h3{margin:0 0 10px; font-size:19px; color:var(--blue-dark);}
   .modal h4{margin:16px 0 6px; font-size:16px;}
+  .modal ol{padding-left:20px; margin:6px 0;}
+  .modal li{margin-bottom:5px;}
   .modal .close{
     width:100%; margin-top:18px; padding:13px; font-size:16.5px; font-weight:700;
     background:var(--blue); color:#fff; border:0; border-radius:10px; cursor:pointer; font-family:inherit;
@@ -149,8 +180,14 @@
 <header>
   <h1>🏗️ 인천건설일당</h1>
   <div class="subtitle">인천 건설현장 일용직 구인·구직 정보판</div>
-  <span class="badge">순수 구인·구직 정보 제공 전용 · 알선·수수료 없음</span>
+  <span class="badge">구인·구직 정보 게시 전용 · 채용 중개·수수료 없음</span>
 </header>
+
+<!-- 무료직업정보제공사업 신고번호 — 직업안정법 제23조 신고, 시행령 제28조 제7호에 따라 상단에 상시 표시 -->
+<div class="regbar" role="note" aria-label="직업정보제공사업 신고 정보">
+  <div class="reg-title">무료직업정보제공사업 신고번호 <span class="reg-no">J1501020260014</span></div>
+  <span class="reg-sub">신고관청: 중부지방고용노동청 인천북부지청 · 사업체: 한서솔루션 · 사업자등록번호 122-32-89965 · 제공지역: 수도권</span>
+</div>
 
 <nav class="tabs" role="tablist">
   <button id="tab-jobs" class="active" onclick="showTab('jobs')">구인 정보 보기</button>
@@ -162,6 +199,14 @@
   <!-- ══════════ 탭 1: 구인 정보 보기 ══════════ -->
   <section class="tab active" id="sec-jobs">
     <input class="searchbox" id="q" type="search" placeholder="🔍 현장명·지역·공종 검색" oninput="render()">
+
+    <div class="legal wage">
+      <b>💰 2026년 최저임금 안내</b>
+      <ul>
+        <li>시간급 <b>10,320원</b> · 1일 8시간 <b>82,560원</b> · 월 209시간 2,156,880원</li>
+        <li>최저임금에 미달하는 구인 정보는 게시하지 않습니다. (최저임금법 제10조 · 직업안정법 시행령 제28조 제2호)</li>
+      </ul>
+    </div>
 
     <div class="filter-label">지역별</div>
     <div class="chips" id="region-chips"></div>
@@ -186,8 +231,9 @@
     <div class="legal">
       <b>⚖️ 등록 전 꼭 확인해 주세요</b>
       <ul>
-        <li>이 앱은 구인·구직 <b>정보를 보여 주는 정보판</b>입니다. 등록 정보는 구인 정보와 함께 게시되는 용도이며, 알선·매칭 확약·일당 중개·수수료 수취는 일절 이루어지지 않습니다.</li>
-        <li>연락은 게시를 본 구인자와 <b>직접</b> 하시게 되며, 계약·임금 등은 당사자 간에 결정됩니다.</li>
+        <li>이 앱은 구인·구직 <b>정보를 게시하는 정보판</b>입니다. 등록 정보는 게시판에 그대로 올라가는 용도이며, 채용 중개·채용 확약·일당 중개·수수료 수취는 일절 이루어지지 않습니다.</li>
+        <li>연락은 게시된 정보를 본 구인자와 <b>직접</b> 하시게 되며, 계약·임금 등은 당사자 간에 결정됩니다.</li>
+        <li>게시되는 구직 정보에는 <b>연락 가능한 전화번호</b>가 표시됩니다(시행령 제28조 제4호). 상세 주소는 입력하지 마시고 희망 지역만 동 단위로 적어 주세요.</li>
       </ul>
     </div>
     <div class="legal rrn">
@@ -197,12 +243,12 @@
       </ul>
     </div>
 
-    <form class="form" onsubmit="return demoSubmit('구직 등록')">
-      <label>성함 (또는 희망 호칭)</label>
-      <input type="text" placeholder="예: 김OO" required>
-      <label>연락 가능한 전화번호</label>
-      <input type="tel" placeholder="예: 010-XXXX-XXXX" required>
-      <div class="small">· 예시 화면이므로 실제 등록·전송은 이루어지지 않습니다.</div>
+    <form class="form" onsubmit="return submitWorker()">
+      <label>성함 (또는 희망 호칭)<span class="req">*</span></label>
+      <input type="text" id="w-name" placeholder="예: 김OO" required>
+      <label>연락 가능한 전화번호 (게시됨)<span class="req">*</span></label>
+      <input type="tel" id="w-tel" placeholder="예: 010-XXXX-XXXX" required>
+      <div class="small">· 게시되는 연락처입니다. 사서함·이메일만으로는 등록할 수 없습니다(구인자 신원 확인, 시행령 제28조 제3호).</div>
 
       <label>가능 공종</label>
       <select>
@@ -214,7 +260,7 @@
         <option>기타</option>
       </select>
 
-      <label>희망 지역</label>
+      <label>희망 지역 (동 단위까지)</label>
       <select>
         <option>인천 전체</option>
         <option>서해구/석남·청라</option>
@@ -241,12 +287,14 @@
   <section class="tab" id="sec-post">
     <h2 class="sec">구인 공고 올리기</h2>
     <div class="legal">
-      <b>⚖️ 구인자(사업주) 확인 안내 — 시행령 제28조 이행</b>
+      <b>⚖️ 구인 공고 기재 기준 — 직업안정법 시행령 제34조·제28조</b>
       <ul>
-        <li>공고 게시 전 <b>사업자등록증(또는 사업자등록번호) 확인</b> 절차가 있습니다. 확인되지 않은 구인처의 공고는 게시되지 않습니다.</li>
-        <li><b>최저임금 미만 일당, 체불 이력이 확인되는 사업장</b>의 공고는 게시하지 않습니다.</li>
-        <li>성매매처벌법 위반 업소 등 <b>불법 업소의 게시는 금지</b>되며, 발견 시 즉시 삭제·신고합니다.</li>
-        <li>허위·과장 공고는 게시 후에도 삭제될 수 있습니다.</li>
+        <li><b>구인자(사업주)의 상호·대표자 성명·사업장 주소·전화번호</b>가 모두 있어야 게시됩니다. 사서함 등으로만 연락되는 공고는 신원이 확인되지 않아 게시하지 않습니다.</li>
+        <li><b>모집 직종·모집 인원·고용형태(일용)·임금과 지급방법·근무지</b>를 반드시 적어 주세요. 내용이 사실과 다르면 게시가 거부되거나 삭제됩니다.</li>
+        <li><b>최저임금 미만</b>의 임금을 적은 공고는 게시하지 않습니다(2026년 시간급 10,320원).</li>
+        <li>고용노동부가 공개 중인 <b>체불사업주</b>에 해당하는 경우 그 사실이 함께 게시되며, 확인되지 않은 공고는 게시되지 않습니다.</li>
+        <li>성매매처벌법 등 <b>불법 업소·불법 행위</b>의 게시는 금지되며, 발견 시 즉시 삭제·신고합니다.</li>
+        <li>허위·과장 공고, 물품 판매·수강생 모집 등 구인 목적이 아닌 공고는 게시할 수 없습니다(시행령 제34조).</li>
       </ul>
     </div>
     <div class="legal rrn">
@@ -256,18 +304,23 @@
       </ul>
     </div>
 
-    <form class="form" onsubmit="return demoSubmit('구인 공고 등록')">
-      <label>상호 / 현장명</label>
-      <input type="text" placeholder="예: OO건설 OO현장" required>
-      <label>사업자등록번호</label>
-      <input type="text" inputmode="numeric" placeholder="예: 123-45-67890" required>
+    <form class="form" id="post-form" onsubmit="return submitPost()">
+      <label>상호 / 현장명<span class="req">*</span></label>
+      <input type="text" id="p-name" placeholder="예: OO건설 OO현장" required>
+      <label>구인자 대표자 성명<span class="req">*</span></label>
+      <input type="text" id="p-ceo" placeholder="예: 홍길동" required>
+      <label>사업자등록번호<span class="req">*</span></label>
+      <input type="text" id="p-bizno" inputmode="numeric" placeholder="예: 123-45-67890" required>
       <div class="small">· 게시 전 사업자등록증 사본 확인 절차가 별도로 진행됩니다.</div>
 
-      <label>현장 위치 (구·동 단위)</label>
-      <input type="text" placeholder="예: 인천 부평구 OO동" required>
+      <label>사업장 주소<span class="req">*</span></label>
+      <input type="text" id="p-addr" placeholder="예: 인천 부평구 OO로 12, 3층" required>
 
-      <label>공종</label>
-      <select>
+      <label>근무지 (현장 주소)<span class="req">*</span></label>
+      <input type="text" id="p-site" placeholder="예: 인천 부평구 OO동 123-4 OO상가 신축현장" required>
+
+      <label>모집 직종<span class="req">*</span></label>
+      <select id="p-type">
         <option>보통인부·잡부</option>
         <option>철근·형틀</option>
         <option>조적·미장·방수</option>
@@ -276,32 +329,64 @@
         <option>기타</option>
       </select>
 
-      <label>일당 (원)</label>
-      <input type="text" inputmode="numeric" placeholder="예: 165000" required>
-      <div class="small">· 2026년 최저임금(시급 10,320원) 이상이어야 게시됩니다.</div>
+      <label>모집 인원<span class="req">*</span></label>
+      <input type="text" id="p-head" inputmode="numeric" placeholder="예: 3" required>
 
-      <label>근무시간</label>
-      <input type="text" placeholder="예: 08:00~18:00 (점심 1시간)">
+      <label>고용형태<span class="req">*</span></label>
+      <select id="p-emp">
+        <option>일용</option>
+        <option>단기(1주~1개월)</option>
+        <option>기간제</option>
+      </select>
 
-      <label>연락처</label>
-      <input type="tel" placeholder="예: 010-XXXX-XXXX / 대표자 성함" required>
+      <label>1일 근무시간 (점심 제외)<span class="req">*</span></label>
+      <input type="number" id="p-hours" step="0.5" min="1" max="12" value="8" required oninput="updateWageHint()">
+      <div class="small">· 근무 시간대(예: 08:00~18:00)는 아래 기타 안내에 적어 주세요.</div>
+
+      <label>일당 (원)<span class="req">*</span></label>
+      <input type="text" id="p-pay" inputmode="numeric" placeholder="예: 165000" required oninput="updateWageHint()">
+      <div class="small" id="wage-hint">· 2026년 최저시급 10,320원 기준, 8시간 일당은 82,560원 이상이어야 합니다.</div>
+
+      <label>임금 지급방법<span class="req">*</span></label>
+      <select id="p-payhow">
+        <option>당일 지급 (현금·계좌이체)</option>
+        <option>주 단위 지급</option>
+        <option>월 단위 지급</option>
+      </select>
+
+      <label>연락처 (전화번호 필수, 사서함 불가)<span class="req">*</span></label>
+      <input type="tel" id="p-tel" placeholder="예: 010-XXXX-XXXX / 담당자 성함" required>
+
+      <label>체불사업주 명단 해당 여부<span class="req">*</span></label>
+      <select id="p-arrears">
+        <option value="none">해당 없음 (확인 완료)</option>
+        <option value="yes">명단 공개 중 — 사실을 공고에 함께 게시</option>
+        <option value="unknown">확인 불가 — 게시 보류</option>
+      </select>
+      <div class="small">· 고용노동부 공개 명단(wonil.moel.go.kr) 확인 결과를 적어 주세요. 명단 공개 중이면 그 사실이 구직자에게 보이도록 함께 게시됩니다.</div>
+
+      <label>모집 기간·채용 방법</label>
+      <input type="text" id="p-period" placeholder="예: 2026-12-10 ~ 12-12, 전화 접수">
 
       <label>기타 안내</label>
-      <textarea rows="3" placeholder="예: 당일 지급, 위험물 작업 없음 등"></textarea>
+      <textarea rows="3" id="p-note" placeholder="예: 08:00~18:00 (점심 1시간), 당일 지급, 위험물 작업 없음 등"></textarea>
 
       <button class="submit" type="submit">공고 게시 요청 (예시)</button>
       <div class="small" style="margin-top:8px;">
-        · 예시 화면이므로 실제 게시·전송은 이루어지지 않습니다.
+        · 이 화면은 예시(데모)이며 입력 내용이 전송·저장되지 않습니다. 정식 게시 절차는 사업자 확인 후 진행됩니다.
       </div>
     </form>
   </section>
 </main>
 
 <footer>
-  <div class="biz">상호 : 한서솔루션 (개인사업자)</div>
+  <div class="biz">한서솔루션 (대표 임채호 · 개인사업자)</div>
+  <div class="reg-line">무료직업정보제공사업 신고번호 <span>J1501020260014</span></div>
+  <div>신고관청 : 중부지방고용노동청 인천북부지청 · 신고일 2026.12.02 · 확인증 교부 2026.12.04</div>
   <div>사업자등록번호 : 122-32-89965</div>
-  <div>직업정보제공사업 신고 준비 중 (중부지방고용노동청 접수 예정 · 신고번호 발급 후 기재)</div>
-  <div style="margin-top:6px;">본 서비스는 「직업안정법」에 따라 구인·구직 정보를 제공하는 직업정보제공사업의 웹 매체입니다. 채용 알선·중개·수수료 수취는 하지 않습니다.</div>
+  <div>직업정보 제공지역 : 수도권 · 제공수단 : 인터넷 홈페이지(본 사이트)</div>
+  <div style="margin-top:6px;">본 사이트는 「직업안정법」 제23조에 따라 신고한 무료직업정보제공사업의 정보 제공 매체입니다. 구인·구직 정보를 게시할 뿐 채용 중개·수수료 수취는 하지 않습니다.</div>
+  <div style="margin-top:4px;">구인·구직 광고에 표시된 주소·전화번호는 해당 구인자·구직자의 것이며, 사업자(한서솔루션)의 주소·전화번호는 광고에 기재하지 않습니다. (시행령 제28조 제4호)</div>
   <div class="links">
     <button onclick="openModal('modal-law')">직업안정법 준수 안내</button>
     <button onclick="openModal('modal-privacy')">개인정보 처리방침</button>
@@ -311,18 +396,30 @@
 <!-- ── 모달: 직업안정법 준수 안내 ── -->
 <div class="modal-back" id="modal-law" onclick="backClick(event,'modal-law')">
   <div class="modal">
-    <h3>⚖️ 직업안정법 준수 안내</h3>
-    <p>인천건설일당은 「직업안정법」 제23조·제25조 및 같은 법 시행령 제28조를 준수하여 운영됩니다.</p>
-    <h4>1. 구인자 신원·사업자 확인 후 게시</h4>
-    <p>모든 구인 공고는 게시 전에 구인자의 사업자등록증(또는 사업자등록번호)을 확인한 후 게시합니다. 확인이 완료되지 않은 공고는 올라가지 않습니다.</p>
-    <h4>2. 최저임금법 위반 공고 금지</h4>
-    <p>최저임금 미만의 임금을 적은 공고, 임금 지급 조건을 명시하지 않은 공고는 게시하지 않습니다. 게시 후 적발 시 즉시 삭제합니다.</p>
-    <h4>3. 체불사업주 명단 확인 안내</h4>
-    <p>고용노동부가 공개하는 「임금체불사업주 명단」에 등재된 사업장의 공고는 게시하지 않습니다. 지원하시기 전 <b>고용노동부 고용노동정보센터(wonil.moel.go.kr)</b>에서 해당 사업장을 확인하실 수 있습니다.</p>
-    <h4>4. 불법업소 게시 금지</h4>
-    <p>성매매처벌법 등 관련 법령에 위반되는 업소·업무의 구인 공고는 절대 게시하지 않으며, 발견 시 즉시 삭제하고 관할 기관에 신고합니다.</p>
-    <h4>5. 허위·과장 문구 금지</h4>
-    <p>허위 공고, 과장 문구, 그리고 직업안정법 시행령 제28조 제3호에 따라 채용알선·중개 업무로 오인되게 하는 표현(예: 취업상담, 취업추천, 취업지원 등)은 사용하지 않습니다. 본 매체는 정보 제공 전용입니다.</p>
+    <h3>⚖️ 직업정보제공사업자 준수사항</h3>
+    <p>인천건설일당은 「직업안정법」 제23조에 따라 <b>무료직업정보제공사업 신고(신고번호 J1501020260014, 중부지방고용노동청 인천북부지청)</b>를 마쳤으며, 같은 법 제25조와 같은 법 시행령 제28조의 준수사항을 지켜 운영합니다.</p>
+    <h4>1. 체불사업주 사실 게시</h4>
+    <p>구인자가 「근로기준법」 제43조의2에 따라 고용노동부가 공개 중인 체불사업주에 해당하면, 그 사실을 구직자가 알 수 있도록 공고에 함께 게시합니다.</p>
+    <h4>2. 최저임금 미달 정보 미제공</h4>
+    <p>「최저임금법」 제10조에 따라 고시된 최저임금에 미달하는 구인 정보는 게시하지 않습니다. <b>2026년 최저임금은 시간급 10,320원</b>(1일 8시간 82,560원)입니다.</p>
+    <h4>3. 구인자 신원 확인</h4>
+    <p>구인자의 상호(또는 성명)가 표시되지 않거나, 연락처가 사서함 등으로만 표시되어 신원이 확실하지 않은 구인 광고는 게시하지 않습니다.</p>
+    <h4>4. 광고에 실리는 연락처</h4>
+    <p>구인·구직 광고에는 해당 구인자·구직자의 주소 또는 전화번호를 기재하고, 직업정보제공사업자(한서솔루션)의 주소·전화번호는 광고에 기재하지 않습니다.</p>
+    <h4>5. 금지되는 표현</h4>
+    <p>직업안정법 시행령 제28조 제5호에서 정한 채용 중개 업무로 오인되게 하는 표현은 사이트 어디에도 사용하지 않습니다. 이 사이트는 정보 게시만 하며 채용을 중개하거나 주선하지 않습니다.</p>
+    <h4>6. 이력서 대행·추천서 발부는 하지 않습니다</h4>
+    <p>구직자를 대신해 이력서를 보내 주거나 구직자에게 추천서를 발부하는 일은 하지 않습니다. 지원은 구직자 본인이 구인자에게 직접 하십니다.</p>
+    <h4>7. 신고번호 표시</h4>
+    <p>정보이용자가 알아보기 쉽도록 사이트 상단과 하단에 신고번호 <b>J1501020260014</b>를 표시합니다.</p>
+    <h4>8. 불법 업소 광고 금지</h4>
+    <p>「성매매처벌법」 제4조에 따른 금지행위가 행하여지는 업소의 구인 광고는 게시하지 않습니다.</p>
+    <h4>그 밖에</h4>
+    <ul>
+      <li>거짓 구인 광고·거짓 구인 조건 제시는 금지됩니다(법 제34조, 시행령 제34조).</li>
+      <li>게시 내용이 바뀌면 변경일부터 10일 이내에 변경신고하고, 폐업 시 폐업일부터 7일 이내에 폐업신고합니다.</li>
+      <li>지방고용노동관서의 분기 1회 정보 제공 매체 점검(모니터링)에 협조합니다.</li>
+    </ul>
     <button class="close" onclick="closeModal('modal-law')">닫기</button>
   </div>
 </div>
@@ -332,41 +429,68 @@
   <div class="modal">
     <h3>🔒 개인정보 처리방침</h3>
     <h4>1. 수집하는 개인정보</h4>
-    <p>구직 등록: 성함(희망 호칭), 전화번호, 가능 공종, 희망 지역, 특이사항<br>구인 공고: 상호·현장명, 사업자등록번호, 현장 위치, 공종, 일당, 근무시간, 연락처</p>
+    <p>구직 등록: 성함(희망 호칭), 전화번호, 가능 공종, 희망 지역, 특이사항<br>구인 공고: 상호·대표자 성명, 사업자등록번호, 사업장 주소, 근무지, 모집 직종·인원, 고용형태, 임금·지급방법, 연락처</p>
     <h4>2. 주민등록번호 수집 절대 금지</h4>
     <p><b>주민등록번호는 어떠한 경우에도 수집하지 않으며, 입력 항목 자체를 두지 않습니다.</b> 공고·등록 내용에 주민등록번호가 포함되어 있으면 삭제 후 게시합니다. 주민등록번호를 요구하는 공고·문자·전화는 사기일 수 있으니 응하지 마세요.</p>
-    <h4>3. 이용 목적과 보유 기간</h4>
-    <p>수집한 정보는 구인·구직 정보 게시 목적으로만 이용하며, 게시 철회 또는 등록 만료 시 지체 없이 파기합니다. 그 외 목적(영업홍보, 제3자 제공 등)에는 사용하지 않습니다.</p>
-    <h4>4. 이용자의 권리</h4>
-    <p>게시 중인 자신의 정보에 대해 열람·정정·삭제를 요청할 수 있으며, 아래 연락처로 요청하면 신속히 처리합니다.</p>
-    <h4>5. 문의</h4>
-    <p>상호 : 한서솔루션 &nbsp;|&nbsp; 사업자등록번호 : 122-32-89965<br>문의 : 인천건설일당 운영자 (웹앱 하단 게시 연락처)</p>
+    <h4>3. 게시되는 정보의 범위</h4>
+    <p>구인·구직 광고에는 해당 구인자·구직자의 연락처가 게시됩니다(시행령 제28조 제4호). 구직자는 상세 주소를 입력하지 않도록 안내하며, 희망 지역만 동 단위로 게시합니다.</p>
+    <h4>4. 이용 목적과 보유 기간</h4>
+    <p>수집한 정보는 구인·구직 정보 게시 목적으로만 이용하며, 게시 철회 또는 모집 기간 종료 시 지체 없이 파기합니다. 그 외 목적(영업홍보, 제3자 제공 등)에는 사용하지 않습니다.</p>
+    <h4>5. 이용자의 권리</h4>
+    <p>게시 중인 자신의 정보에 대해 열람·정정·삭제를 요청할 수 있으며, 요청을 받으면 지체 없이 처리합니다.</p>
+    <h4>6. 현재 화면의 상태</h4>
+    <p>이 화면은 정식 게시 전 시범(예시) 화면으로, 입력한 내용이 서버로 전송되거나 저장되지 않습니다. 정식 운영을 시작하면 개인정보 보호책임자와 문의 창구를 이 방침에 밝힙니다.</p>
+    <h4>7. 사업자 정보</h4>
+    <p>상호 : 한서솔루션 &nbsp;|&nbsp; 대표 : 임채호 &nbsp;|&nbsp; 사업자등록번호 : 122-32-89965<br>무료직업정보제공사업 신고번호 : J1501020260014 (중부지방고용노동청 인천북부지청)</p>
     <button class="close" onclick="closeModal('modal-privacy')">닫기</button>
   </div>
 </div>
 
 <script>
+/* ── 2026년 최저임금 (최저임금법 제10조 고시) ── */
+const MIN_WAGE_HOURLY = 10320;
+
 /* ── 예시 데이터 (정식 오픈 시 실제 공고로 교체) ── */
 const REGIONS = ["전체","서해구/석남·청라","계양구","부평구","남동구","연수구/송도","미추홀구","중구·동구","검단구"];
 const TYPES = ["전체","보통인부·잡부","철근·형틀","조적·미장·방수","전기·설비","도장·타일","기타"];
 let selRegion = "전체", selType = "전체";
 
 const DEMO = [
-  {title:"부평 OO상가 신축 현장", region:"부평구", type:"보통인부·잡부",
-   pay:"일 150,000~165,000원", time:"08:00~18:00 (점심 1시간)",
-   contact:"예시 연락처 010-1234-5678", note:"당일 지급, 안전화 착용자 우대"},
-  {title:"계양 백석동 아파트 형틀 공사", region:"계양구", type:"철근·형틀",
-   pay:"일 200,000~220,000원", time:"07:30~18:00",
-   contact:"예시 연락처 010-2345-6789", note:"형틀 경력자 우대, 2주 이상 가능자"},
-  {title:"청라 국제도시 역세권 미장 공사", region:"서해구/석남·청라", type:"조적·미장·방수",
-   pay:"일 180,000~200,000원", time:"08:00~18:30",
-   contact:"예시 연락처 010-3456-7890", note:"미장 경력 1년 이상"},
-  {title:"송도 D-4 상가 전기 공사", region:"연수구/송도", type:"전기·설비",
-   pay:"일 185,000~210,000원", time:"08:30~18:00",
-   contact:"예시 연락처 010-4567-8901", note:"전기기능사 우대, 세금계산서 가능"},
-  {title:"검단 신도시 타일·도장 공사", region:"검단구", type:"도장·타일",
-   pay:"일 170,000~190,000원", time:"08:00~18:00",
-   contact:"예시 연락처 010-5678-9012", note:"초보 가능, 잡부 병행"},
+  {title:"부평 OO상가 신축 현장", employer:"(예시)OO건설 주식회사", ceo:"김OO",
+   addr:"인천 부평구 OO로 12, 3층", site:"인천 부평구 OO동 123-4 현장",
+   region:"부평구", type:"보통인부·잡부", head:"3명", emp:"일용",
+   pay:"일 150,000원", payhow:"당일 지급(계좌이체)", hours:8,
+   time:"08:00~18:00 (점심 1시간)", contact:"010-1234-5678 (현장 반장 김OO)",
+   arrears:"체불사업주 명단 해당 없음 (2026-12-09 확인)",
+   period:"2026-12-10 ~ 12-12 · 전화 접수", note:"안전화 착용자 우대"},
+  {title:"계양 백석동 아파트 형틀 공사", employer:"(예시)OO폼웍스", ceo:"이OO",
+   addr:"인천 계양구 OO로 45", site:"인천 계양구 백석동 OO아파트 신축현장",
+   region:"계양구", type:"철근·형틀", head:"4명", emp:"일용",
+   pay:"일 200,000원", payhow:"당일 지급(현금)", hours:9,
+   time:"07:30~18:00 (점심 1시간)", contact:"010-2345-6789 (팀장 이OO)",
+   arrears:"체불사업주 명단 해당 없음 (2026-12-09 확인)",
+   period:"2026-12-10 ~ 12-20 · 전화 접수", note:"형틀 경력자 우대, 2주 이상 가능자"},
+  {title:"청라 국제도시 미장 공사", employer:"(예시)OO미장건업", ceo:"박OO",
+   addr:"인천 서해구 OO로 8", site:"인천 서해구 청라동 OO상가 현장",
+   region:"서해구/석남·청라", type:"조적·미장·방수", head:"2명", emp:"일용",
+   pay:"일 180,000원", payhow:"주 단위 지급", hours:8.5,
+   time:"08:00~18:30 (점심 1시간)", contact:"010-3456-7890 (박OO)",
+   arrears:"체불사업주 명단 해당 없음 (2026-12-09 확인)",
+   period:"2026-12-11 ~ 12-19 · 전화 접수", note:"미장 경력 1년 이상"},
+  {title:"송도 D-4 상가 전기 공사", employer:"(예시)OO전기", ceo:"정OO",
+   addr:"인천 연수구 OO로 100", site:"인천 연수구 송도동 D-4블록 상가",
+   region:"연수구/송도", type:"전기·설비", head:"2명", emp:"일용",
+   pay:"일 185,000원", payhow:"당일 지급(계좌이체)", hours:8,
+   time:"08:30~18:00 (점심 1시간)", contact:"010-4567-8901 (정OO)",
+   arrears:"체불사업주 명단 해당 없음 (2026-12-09 확인)",
+   period:"2026-12-10 ~ 12-15 · 전화 접수", note:"전기기능사 우대, 세금계산서 가능"},
+  {title:"검단 신도시 타일·도장 공사", employer:"(예시)OO도장", ceo:"최OO",
+   addr:"인천 검단구 OO로 21", site:"인천 검단구 OO동 공동주택 현장",
+   region:"검단구", type:"도장·타일", head:"5명", emp:"일용",
+   pay:"일 170,000원", payhow:"당일 지급(현금)", hours:8,
+   time:"08:00~18:00 (점심 1시간)", contact:"010-5678-9012 (최OO)",
+   arrears:"체불사업주 명단 해당 없음 (2026-12-09 확인)",
+   period:"2026-12-10 ~ 12-13 · 전화 접수", note:"초보 가능, 잡부 병행"},
 ];
 
 /* ── 칩 렌더링 ── */
@@ -385,12 +509,14 @@ function drawChips(){
 }
 
 /* ── 카드 렌더링 ── */
+function won(n){ return n.toLocaleString('ko-KR'); }
+
 function render(){
   const q = document.getElementById('q').value.trim();
   const list = DEMO.filter(d =>
     (selRegion==='전체' || d.region===selRegion) &&
     (selType==='전체' || d.type===selType) &&
-    (!q || (d.title+d.region+d.type+d.note).includes(q))
+    (!q || (d.title+d.region+d.type+d.note+d.employer).includes(q))
   );
   document.getElementById('result-count').textContent =
     `공고 목록 (${list.length}건) — 예시 데이터`;
@@ -401,16 +527,26 @@ function render(){
         <h3>${d.title}</h3>
         <span class="badge-demo">[예시 데이터 — 정식 오픈 시 실제 공고로 교체]</span>
       </div>
-      <div class="meta">📍 ${d.region} &nbsp;·&nbsp; 🏗️ ${d.type}</div>
-      <div class="pay">💰 ${d.pay}</div>
-      <div class="meta">⏰ ${d.time}</div>
+      <div class="pay">💰 ${d.pay} <span style="font-size:14px;font-weight:700;color:var(--text-sub);">· ${d.payhow}</span></div>
+      <dl>
+        <dt>구인자</dt><dd>${d.employer} (대표 ${d.ceo})</dd>
+        <dt>사업장</dt><dd>${d.addr}</dd>
+        <dt>근무지</dt><dd>${d.site}</dd>
+        <dt>모집직종</dt><dd>${d.type}</dd>
+        <dt>모집인원</dt><dd>${d.head}</dd>
+        <dt>고용형태</dt><dd>${d.emp}</dd>
+        <dt>근무시간</dt><dd>${d.time}</dd>
+        <dt>연락처</dt><dd>${d.contact}</dd>
+        <dt>모집기간</dt><dd>${d.period}</dd>
+      </dl>
       <div class="meta">📝 ${d.note}</div>
+      <div class="arrears">✔ ${d.arrears}</div>
       <div class="btn-row">
         <button class="btn-call" onclick="alert('예시 화면입니다. 실제 연락처는 정식 오픈 시 공고에 표시됩니다.')">📞 전화 걸기</button>
         <button class="btn-ghost" onclick="alert('예시 화면입니다. 실제 지원 접수는 정식 오픈 후 제공됩니다.')">지원 문의</button>
       </div>
       <div class="small" style="margin-top:6px;color:var(--text-sub);font-size:13px;">
-        · 연락처·지원 버튼은 가상 예시입니다.
+        · 연락처·지원 버튼은 가상 예시입니다. 구인자·구직자 연락처만 게시하며 사업자 연락처는 광고에 넣지 않습니다.
       </div>
     </div>
   `).join('');
@@ -430,13 +566,69 @@ function openModal(id){ document.getElementById(id).classList.add('open'); }
 function closeModal(id){ document.getElementById(id).classList.remove('open'); }
 function backClick(e,id){ if(e.target.classList.contains('modal-back')) closeModal(id); }
 
-/* ── 폼 제출(예시) ── */
-function demoSubmit(name){
-  alert('예시 화면입니다. "'+name+'" 실제 접수는 정식 오픈 후 제공됩니다.');
+/* ── 최저임금 힌트 ── */
+function updateWageHint(){
+  const hours = parseFloat(document.getElementById('p-hours').value) || 8;
+  const min = Math.ceil(MIN_WAGE_HOURLY * hours);
+  document.getElementById('wage-hint').textContent =
+    `· 2026년 최저시급 10,320원 기준, ${hours}시간 일당은 ${min.toLocaleString('ko-KR')}원 이상이어야 합니다.`;
+}
+
+/* ── 구직 등록(예시) ── */
+function submitWorker(){
+  const tel = document.getElementById('w-tel').value.trim();
+  if(!tel || /@|사서함|이메일/.test(tel)){
+    alert('전화번호를 입력해 주세요. 사서함·이메일만으로는 등록할 수 없습니다.');
+    return false;
+  }
+  alert('예시 화면입니다. "구직 등록" 실제 접수는 정식 오픈 후 제공됩니다.');
   return false;
 }
 
-drawChips(); render();
+/* ── 구인 공고 등록(예시 + 기재기준·최저임금 검증) ── */
+function submitPost(){
+  const name = document.getElementById('p-name').value.trim();
+  const ceo = document.getElementById('p-ceo').value.trim();
+  const bizno = document.getElementById('p-bizno').value.replace(/[^0-9]/g,'');
+  const addr = document.getElementById('p-addr').value.trim();
+  const site = document.getElementById('p-site').value.trim();
+  const head = document.getElementById('p-head').value.trim();
+  const tel = document.getElementById('p-tel').value.trim();
+  const payRaw = document.getElementById('p-pay').value.replace(/[^0-9]/g,'');
+  const hours = parseFloat(document.getElementById('p-hours').value) || 8;
+  const arrears = document.getElementById('p-arrears').value;
+
+  if(!name || !ceo || !addr || !site || !head || !tel){
+    alert('구인자 상호·대표자 성명·사업장 주소·근무지·모집 인원·연락처는 반드시 적어 주세요.');
+    return false;
+  }
+  if(bizno.length !== 10){
+    alert('사업자등록번호 10자리를 정확히 입력해 주세요.');
+    return false;
+  }
+  if(/@|사서함/.test(tel)){
+    alert('연락처는 전화번호로 적어 주세요. 사서함·이메일만 있는 공고는 신원이 확인되지 않아 게시할 수 없습니다.');
+    return false;
+  }
+  const pay = parseInt(payRaw, 10);
+  const min = Math.ceil(MIN_WAGE_HOURLY * hours);
+  if(!pay){
+    alert('일당을 숫자로 입력해 주세요.');
+    return false;
+  }
+  if(pay < min){
+    alert(`2026년 최저시급 10,320원 기준 ${hours}시간 일당은 ${min.toLocaleString('ko-KR')}원 이상이어야 게시할 수 있습니다.`);
+    return false;
+  }
+  if(arrears === 'unknown'){
+    alert('체불사업주 명단 해당 여부를 확인한 뒤 등록해 주세요. (고용노동부 공개 명단 wonil.moel.go.kr)');
+    return false;
+  }
+  alert('예시 화면입니다. "구인 공고 등록" 실제 접수는 사업자등록증 확인 후 제공됩니다.');
+  return false;
+}
+
+drawChips(); render(); updateWageHint();
 </script>
 </body>
 </html>
