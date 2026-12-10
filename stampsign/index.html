@@ -377,7 +377,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
         <div class="panel" data-panel="stamp" role="tabpanel">
           <div class="field-row">
             <label class="lbl" for="stampName" data-i18n="stamp.name">이름</label>
-            <input type="text" class="field" id="stampName" maxlength="8" value="임한서" data-i18n-ph="stamp.namePh" placeholder="이름 (한글·영문)">
+            <input type="text" class="field" id="stampName" maxlength="8" value="홍길동" data-i18n-ph="stamp.namePh" placeholder="이름 (한글·영문)">
           </div>
           <div class="field-row">
             <span class="lbl" data-i18n="stamp.shape">형태</span>
@@ -3253,7 +3253,7 @@ var SSPDF = (function () {
   })();
 
   /* ═══════════════════════ 막도장 ═══════════════════════ */
-  var stampOpt = { shape: 'circle', layout: 'v', name: '임한서', border: 8, wear: 16, color: '#B23A2F' };
+  var stampOpt = { shape: 'circle', layout: 'v', name: '홍길동', border: 8, wear: 16, color: '#B23A2F' };
 
   function drawStampArt(c, S, o) {
     var ctx = c.getContext('2d');
