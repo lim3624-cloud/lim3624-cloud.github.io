@@ -466,11 +466,16 @@ body[data-screen="4"] .footer{display:none}
     map: 'https://map.kakao.com/?q=' + encodeURIComponent('인천광역시 계양구 아나지로 199')
   };
 
-  /* 크몽 — 2026-12-06 현재 해당 상품 주소가 공개 전(404)이라 비워 둡니다.
-     공개 주소가 나오면 sanction·document 에 넣으면 버튼이 크몽으로 바뀝니다. */
+  /* 크몽 — 2026-12-11 승인 완료된 전자책 상품 직링크 (권번호 → 상품 주소)
+     01~07권은 2026-12-11 승인, 08~14권은 승인 뒤 순차로 채웁니다. */
   var KMONG = {
-    sanction: '',   /* 과태료·영업정지 의견제출서 */
-    document: ''    /* 내용증명·사실확인서 */
+    '01': 'https://kmong.com/gig/892194',
+    '02': 'https://kmong.com/gig/892225',
+    '03': 'https://kmong.com/gig/892243',
+    '04': 'https://kmong.com/gig/893512',
+    '05': 'https://kmong.com/gig/893530',
+    '06': 'https://kmong.com/gig/893555',
+    '07': 'https://kmong.com/gig/893574'
   };
   /* 판매처 — 포스타입·리틀리 (2026-12-06 접속 확인) */
   var STORE = {
@@ -1002,8 +1007,7 @@ body[data-screen="4"] .footer{display:none}
   }
 
   function gigUrl(v) {
-    if (v.g === 'document') return KMONG.document || '';
-    return KMONG.sanction || '';
+    return KMONG[v.no] || '';
   }
   /* 권별 포스타입 상품 → 크몽 → 전화 문의 순으로 구매 링크를 고릅니다. */
   function buyUrl(v) {
@@ -1075,6 +1079,7 @@ body[data-screen="4"] .footer{display:none}
           '<a class="btn primary" href="' + CONTACT.telHref + '">☎ 전화 상담</a>' +
           '<a class="btn ghost" href="' + esc(CONTACT.smsHref) + '">문자 보내기</a>' +
           (buy ? '<a class="btn small" href="' + esc(buy) + '" target="_blank" rel="noopener">' + (v.store ? '포스타입에서 구매' : '크몽 서비스 보기') + '</a>' : '<a class="btn small" href="' + CONTACT.telHref + '">구매 문의</a>') +
+          (gigUrl(v) ? '<a class="btn small" href="' + esc(gigUrl(v)) + '" target="_blank" rel="noopener">크몽에서 구매</a>' : '') +
           (v.littly ? '<a class="btn small" href="' + esc(v.littly) + '" target="_blank" rel="noopener">리틀리에서 구매</a>' : '') +
           '<a class="btn small" href="' + esc(CONTACT.map) + '" target="_blank" rel="noopener">위치 보기</a>' +
           (storeBtns ? storeBtns : '') +
@@ -1104,6 +1109,7 @@ body[data-screen="4"] .footer{display:none}
             '<button class="btn small primary" type="button" data-act="pick" data-vol="' + v.no + '">이 권으로 진단</button>' +
             (buy ? '<a class="btn small" href="' + esc(buy) + '" target="_blank" rel="noopener">' + (v.store ? '포스타입에서 구매' : '크몽 서비스') + '</a>'
                  : '<a class="btn small" href="' + CONTACT.telHref + '">구매 문의</a>') +
+            (gigUrl(v) ? '<a class="btn small" href="' + esc(gigUrl(v)) + '" target="_blank" rel="noopener">크몽에서 구매</a>' : '') +
             (v.littly ? '<a class="btn small" href="' + esc(v.littly) + '" target="_blank" rel="noopener">리틀리에서 구매</a>' : '') +
           '</div>' +
         '</div>' : '') +
