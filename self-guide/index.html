@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a111f">
 <meta name="mobile-web-app-capable" content="yes">
-<title>행정 서류 자가접수 진단 · PDF 01~13권</title>
-<meta name="description" content="사건 유형·처분 단계·사정을 몇 번 탭하면 자가접수 PDF 01~13권 중 내 상황에 맞는 권과 대행 필요 여부를 10초에 진단합니다. 임채호 행정사 사무소.">
+<title>행정 서류 자가접수 진단 · PDF 01~14권</title>
+<meta name="description" content="사건 유형·처분 단계·사정을 몇 번 탭하면 자가접수 PDF 01~14권 중 내 상황에 맞는 권과 대행 필요 여부를 10초에 진단합니다. 임채호 행정사 사무소.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffd400'/%3E%3Ctext x='32' y='43' font-family='sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='%23101418'%3E%EC%A7%84%EB%8B%A8%3C/text%3E%3C/svg%3E">
 <style>
 :root{
@@ -318,7 +318,7 @@ body[data-screen="4"] .footer{display:none}
       <span class="mark" aria-hidden="true">10초</span>
       <div class="brandtxt">
         <h1>행정 서류 자가접수 진단</h1>
-        <p>자가접수 세트 13권 · 내 상황에 맞는 권 찾기</p>
+        <p>자가접수 세트 14권 · 내 상황에 맞는 권 찾기</p>
       </div>
       <span class="badge-free">무료</span>
     </div>
@@ -345,12 +345,12 @@ body[data-screen="4"] .footer{display:none}
     <div class="hero">
       <p class="kicker">행정 서류 · 10초 자가진단</p>
       <p class="hero-t">몇 번만 탭하면<br><b>내 사안에 맞는 PDF 권</b>과<br>대행 필요 여부가 나옵니다.</p>
-      <p class="hero-s">과태료부터 인허가·내용증명·민원·간판·용도변경·폐업·지위승계까지, 자가접수 세트 13권(각 24~25쪽) 중 정확한 권수와 핵심 체크리스트를 바로 보여드립니다.</p>
+      <p class="hero-s">과태료부터 인허가·내용증명·민원·간판·용도변경·폐업·지위승계·음주운전 이의신청까지, 자가접수 세트 14권(각 24~25쪽) 중 정확한 권수와 핵심 체크리스트를 바로 보여드립니다.</p>
     </div>
 
     <div class="startbtns">
       <button class="btn primary" type="button" data-act="start">진단 시작하기</button>
-      <button class="btn ghost" type="button" data-act="catalog">13권 전체 카탈로그 보기</button>
+      <button class="btn ghost" type="button" data-act="catalog">14권 전체 카탈로그 보기</button>
     </div>
 
     <h3 class="h3">이렇게 진단합니다</h3>
@@ -360,7 +360,7 @@ body[data-screen="4"] .footer{display:none}
       <li><span><b>사정</b> — 단순한 사실관계 / 기한 촉박 / 복잡한 소명·분쟁</span></li>
     </ol>
 
-    <h3 class="h3">자가접수 세트 13권</h3>
+    <h3 class="h3">자가접수 세트 14권</h3>
     <div class="volgrid" id="volGrid"></div>
 
     <div class="offer">
@@ -413,7 +413,7 @@ body[data-screen="4"] .footer{display:none}
       <button class="btn primary wide" type="button" data-act="copy">진단 결과 요약 복사</button>
       <button class="btn" type="button" data-act="edit">답변 수정</button>
       <button class="btn" type="button" data-act="again">다시 진단</button>
-      <button class="btn ghost wide" type="button" data-act="catalog">13권 카탈로그 보기</button>
+      <button class="btn ghost wide" type="button" data-act="catalog">14권 카탈로그 보기</button>
     </div>
   </section>
 
@@ -421,7 +421,7 @@ body[data-screen="4"] .footer{display:none}
   <section class="screen" data-screen="5" hidden>
     <div class="screenhead no-print">
       <p class="kicker">자가접수 세트</p>
-      <h2 class="h2">PDF 01~13권 전체</h2>
+      <h2 class="h2">PDF 01~14권 전체</h2>
       <p class="sub">권을 누르면 대상·기한·체크리스트가 열립니다. 각 권 24~25쪽(본문 21~23쪽) 전자책입니다.</p>
     </div>
     <div class="catlist" id="catList"></div>
@@ -479,7 +479,7 @@ body[data-screen="4"] .footer{display:none}
   };
 
   /* =========================================================
-     자가접수 세트 13권
+     자가접수 세트 14권
      ========================================================= */
   var VOLS = [
     {
@@ -710,6 +710,26 @@ body[data-screen="4"] .footer{display:none}
         '지위승계 대상 업종인지, 신규 신고인지 판단표로 가르기'
       ],
       why: '폐업은 서류를 버리는 일이 아니라 순서를 지키는 일입니다. 폐업일을 정하는 법부터 세무·인허가 신고, 지위승계 판단과 계약서 조항까지 한 권에 담았습니다.'
+    },
+    {
+      no: '14', g: 'sanction', icon: '🚫',
+      title: '음주운전 면허취소·정지 이의신청·행정심판',
+      short: '면허취소·이의신청',
+      sub: '도로교통법·행정심판법',
+      file: '14_음주운전_면허취소_정지_이의신청_행정심판_자가접수_세트.pdf',
+      pages: '25쪽(본문 23쪽)',
+      store: 'https://www.postype.com/@chaeho-admin/post/23838721',
+      littly: 'https://litt.ly/lim3624/sale/2DXBDoi',
+      target: '운전면허 취소·정지 처분을 받고 이의신청·행정심판을 준비하는 개인',
+      deadline: '이의신청은 처분을 받은 날부터 60일 · 행정심판은 안 날부터 90일, 있은 날부터 180일 이내(행정심판법 제27조)',
+      checks: [
+        '처분 통지서에서 처분 종류·혈중알코올농도·처분일·처분청 확인',
+        '감경을 막는 다섯 가지(0.1퍼센트 초과·인적 피해·측정 불응 등)에 해당하는지 확인',
+        '60일 기산일을 정하고 접수 창구(경찰서·시도경찰청·경찰민원24) 고르기',
+        '생계형 서류(소득·지출·가족관계) 체크리스트로 준비',
+        '별지 제87호서식 사유를 사실·근거·약속 세 문단으로 작성'
+      ],
+      why: '감경이 되는 경우와 되지 않는 경우를 먼저 가르고, 60일·90일 기한과 서식, 생계형 서류, 반성문·탄원서까지 순서대로 담았습니다.'
     }
   ];
 
@@ -717,7 +737,7 @@ body[data-screen="4"] .footer{display:none}
   for (var vi = 0; vi < VOLS.length; vi++) BY[VOLS[vi].no] = VOLS[vi];
 
   var GROUPS = [
-    { key: 'sanction', label: '제재 · 처분', vols: ['01', '05', '02'] },
+    { key: 'sanction', label: '제재 · 처분', vols: ['01', '05', '02', '14'] },
     { key: 'permit', label: '인허가 · 창업', vols: ['04', '06', '08', '09', '11', '12', '13'] },
     { key: 'document', label: '자료 · 분쟁 통지', vols: ['03', '07', '10'] }
   ];
@@ -735,7 +755,8 @@ body[data-screen="4"] .footer{display:none}
     '10': '기관에 진정·탄원할 일이 있어요',
     '11': '간판을 달거나 교체·연장해요',
     '12': '사무실·상가 용도를 바꿔요',
-    '13': '가게를 닫거나 사업을 넘겨요'
+    '13': '가게를 닫거나 사업을 넘겨요',
+    '14': '면허 취소·정지 처분을 받았어요'
   };
 
   var STAGES = [
@@ -912,7 +933,7 @@ body[data-screen="4"] .footer{display:none}
     $('#meterText').textContent = answered + ' / 3 문항';
     $('#meterHint').textContent =
       st.screen === 4 ? '진단 완료' :
-      st.screen === 5 ? '13권 카탈로그' :
+      st.screen === 5 ? '14권 카탈로그' :
       answered === 0 ? '유형부터 골라 주세요' :
       answered === 1 ? '처분 단계를 골라 주세요' :
       answered === 2 ? '사정을 골라 주세요' : '결과를 확인하세요';
