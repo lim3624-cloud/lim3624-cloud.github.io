@@ -2138,9 +2138,10 @@ var SSPDF = (function () {
       'save.title': '완성본 저장',
       'save.sub': '로컬 다운로드',
       'save.png': 'PNG (현재 페이지)',
+      'save.pngAll': 'PNG 1장 (모든 페이지)',
       'save.pdf': 'PDF 저장',
-      'save.all': '모든 페이지를 PDF로 저장',
-      'save.hint': 'PDF는 원본 용지 크기를 그대로 유지합니다. JPG·PNG 문서는 원본 비율대로 A4 기준 크기의 용지에 담깁니다.',
+      'save.all': '모든 페이지 저장 (PDF·PNG)',
+      'save.hint': 'PDF는 원본 용지 크기를 그대로 유지합니다. 2쪽 이상 문서에서 모든 페이지를 저장하면 PNG는 모든 페이지를 위에서 아래로 이어 붙인 1장이 됩니다.',
       'tabs': '도구 선택',
       'tab.stamp': '도장',
       'tab.sign': '서명',
@@ -2248,9 +2249,10 @@ var SSPDF = (function () {
       'save.title': 'Save',
       'save.sub': 'Download locally',
       'save.png': 'PNG (this page)',
+      'save.pngAll': 'PNG (all pages)',
       'save.pdf': 'Save PDF',
-      'save.all': 'Save every page as PDF',
-      'save.hint': 'PDF keeps the original page size. JPG and PNG documents keep their proportions on an A4-based page.',
+      'save.all': 'Save every page (PDF·PNG)',
+      'save.hint': 'PDF keeps the original page size. For documents of 2 or more pages, PNG stacks every page into one tall image, top to bottom.',
       'tabs': 'Choose a tool',
       'tab.stamp': 'Stamp',
       'tab.sign': 'Signature',
@@ -2373,6 +2375,7 @@ var SSPDF = (function () {
     refreshDocSub();
     refreshStageSub();
     refreshProps();
+    refreshSaveLabels();
     if (window.SS && SS.onLang) SS.onLang();
   }
 
@@ -2964,6 +2967,15 @@ var SSPDF = (function () {
   }
 
   /* ───────────────── 내보내기 ───────────────── */
+  function saveAllOn() { return $('#chkAll').checked && state.pages.length > 1; }
+
+  /* 저장 버튼 글자를 현재 상태에 맞춥니다. (2쪽 이상 · 모든 페이지 저장이면 PNG도 통합 1장) */
+  function refreshSaveLabels() {
+    var b = $('#btnPng');
+    if (!b) return;
+    b.textContent = t(saveAllOn() ? 'save.pngAll' : 'save.png');
+  }
+
   function updateExportState() {
     var has = state.pages.length > 0;
     $('#btnPng').disabled = !has;
@@ -2971,6 +2983,7 @@ var SSPDF = (function () {
     $('#chkAll').disabled = state.pages.length < 2;
     if (state.pages.length < 2) $('#chkAll').checked = false;
     else $('#chkAll').checked = true;
+    refreshSaveLabels();
   }
 
   function pageBaseAt(page, targetW) {
@@ -3053,12 +3066,54 @@ var SSPDF = (function () {
     var page = currentPage();
     if (!page) { toast(t('toast.nodoc')); return; }
     toast(t('toast.working'));
-    composePage(page, exportW(page)).then(function (cv) {
+    /* 1쪽 문서는 지금 보는 쪽 1장, 2쪽 이상은 모든 쪽을 세로로 이어 붙인 1장 */
+    var job = saveAllOn() ? stackAllPages(state.pages.slice()) : composePage(page, exportW(page));
+    job.then(function (cv) {
       return canvasToBlob(cv, 'image/png');
     }).then(function (blob) {
       download(blob, fileName('png'));
       toast(t('toast.saved'));
     }).catch(function () { toast(t('toast.fail')); });
+  }
+
+  /* 여러 쪽을 1장 PNG로: 쪽마다 같은 너비로 그리고 위에서 아래로 이어 붙입니다.
+     휴대폰 WebView의 캔버스 한도를 넘지 않도록 총 픽셀·높이에 상한을 둡니다. */
+  function stackAllPages(pages) {
+    var MAX_PX = 9000000;   /* 통합 캔버스 총 픽셀 상한(약 36MB) */
+    var MAX_H = 12000;      /* 통합 캔버스 높이 상한(px) */
+    var aspect = 0;
+    var baseW = 0;
+    pages.forEach(function (pg) {
+      aspect += pg.h / pg.w;
+      baseW = Math.max(baseW, exportW(pg));
+    });
+    if (!aspect) return Promise.reject(new Error('nopage'));
+    var w = Math.min(baseW, Math.floor(Math.sqrt(MAX_PX / aspect)), Math.floor(MAX_H / aspect));
+    w = Math.max(300, Math.min(2400, w || baseW));
+    var chain = Promise.resolve();
+    var list = [];
+    pages.forEach(function (pg) {
+      chain = chain.then(function () {
+        return composePage(pg, w).then(function (cv) { list.push(cv); });
+      });
+    });
+    return chain.then(function () {
+      var totalH = 0;
+      list.forEach(function (cv) { totalH += cv.height; });
+      var out = document.createElement('canvas');
+      out.width = w;
+      out.height = Math.max(1, totalH);
+      var ctx = out.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, out.width, out.height);
+      var y = 0;
+      list.forEach(function (cv) {
+        ctx.drawImage(cv, Math.round((out.width - cv.width) / 2), y);
+        y += cv.height;
+        cv.width = 0; cv.height = 0;   /* 중간 캔버스 메모리 해제 */
+      });
+      return out;
+    });
   }
 
   function savePDF() {
@@ -3107,6 +3162,7 @@ var SSPDF = (function () {
     refreshStageSub: refreshStageSub, fitStage: fitStage, loadSample: loadSample,
     handleFiles: handleFiles, selectPage: selectPage, removeItem: removeItem,
     selectItem: selectItem, savePNG: savePNG, savePDF: savePDF, updateExportState: updateExportState,
+    stackAllPages: stackAllPages, refreshSaveLabels: refreshSaveLabels, saveAllOn: saveAllOn,
     canvasToBlob: canvasToBlob, download: download, loadImageFile: loadImageFile,
     itemHeightFrac: itemHeightFrac, applyLang: applyLang, setLang: setLang, refreshDocSub: refreshDocSub,
     rebuildSample: rebuildSample,
@@ -3195,6 +3251,7 @@ var SSPDF = (function () {
 
     $('#btnPng').addEventListener('click', savePNG);
     $('#btnPdf').addEventListener('click', savePDF);
+    $('#chkAll').addEventListener('change', refreshSaveLabels);
 
     document.addEventListener('keydown', function (e) {
       if (!state.sel) return;
