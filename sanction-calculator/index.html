@@ -1,0 +1,1484 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12345c">
+<meta name="color-scheme" content="light">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>사장님 구제 진단 · 영업정지·과태료 감경 &amp; 과징금 1분 계산기</title>
+<meta name="description" content="영업정지로 잃는 돈과 과징금으로 내는 돈을 나란히 비교하고, 과태료 감경 사유와 의견제출·이의제기·행정심판 마감일까지 한 화면에서 계산합니다. 임채호 행정사 사무소.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2312345c'/%3E%3Cpath d='M16 40h32M20 40V28h8v12M30 40V22h8v18M40 40V32h6v8' stroke='%23f5a623' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='45' cy='21' r='5' fill='%23f5a623'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#eef2f8;
+  --card:#ffffff;
+  --ink:#101d31;
+  --muted:#5a6a82;
+  --soft:#8794a8;
+  --line:#dde4ef;
+  --line2:#eef2f8;
+  --navy:#12345c;
+  --navy2:#1c4d80;
+  --amber:#f0a01f;
+  --amber-s:#fff5e4;
+  --amber-l:#ffe2b3;
+  --red:#c0403a;
+  --red-s:#fdeeec;
+  --green:#14805a;
+  --green-s:#e7f6ef;
+  --blue:#2563eb;
+  --r:16px;
+  --shadow:0 1px 2px rgba(16,29,49,.05), 0 6px 18px rgba(16,29,49,.045);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-size:16px;line-height:1.5;
+  overflow-x:hidden;
+  padding-bottom:calc(96px + env(safe-area-inset-bottom));
+}
+[hidden]{display:none !important}
+button{font-family:inherit}
+a{color:inherit}
+h1,h2,h3,p,dl,dd,ul,ol{margin:0}
+ul,ol{padding:0;list-style:none}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* ── 상단 ── */
+.top{
+  position:relative;
+  background:linear-gradient(160deg,#12345c 0%,#17416f 52%,#103050 100%);
+  color:#fff;
+  padding:calc(14px + env(safe-area-inset-top)) 18px 22px;
+  padding-left:calc(18px + env(safe-area-inset-left));
+  padding-right:calc(18px + env(safe-area-inset-right));
+  overflow:hidden;
+}
+.top::after{
+  content:"";position:absolute;inset:auto -40px -120px -40px;height:220px;
+  background:radial-gradient(60% 100% at 50% 0%,rgba(240,160,31,.30),rgba(240,160,31,0) 70%);
+  pointer-events:none;
+}
+.top .inner{position:relative;max-width:980px;margin:0 auto}
+.brandrow{display:flex;align-items:center;gap:10px}
+.mark{
+  flex:0 0 auto;width:42px;height:42px;border-radius:12px;
+  background:var(--amber);color:#20160a;
+  display:grid;place-items:center;font-weight:900;font-size:13px;letter-spacing:-.03em;
+}
+.brandtxt{flex:1;min-width:0}
+.brandtxt b{display:block;font-size:14px;font-weight:800;letter-spacing:-.01em}
+.brandtxt span{display:block;font-size:11.5px;color:#bcd0e6;margin-top:1px}
+.free{flex:0 0 auto;font-size:10.5px;font-weight:900;letter-spacing:.04em;color:#20160a;background:rgba(240,160,31,.95);border-radius:999px;padding:5px 9px}
+.top h1{font-size:27px;line-height:1.25;letter-spacing:-.03em;font-weight:900;margin-top:16px;word-break:keep-all}
+.top h1 b{color:#ffc96b}
+.top .sub{margin-top:7px;font-size:14.5px;color:#d6e2f0;font-weight:700;letter-spacing:-.01em;word-break:keep-all}
+.top .lead{margin-top:10px;font-size:13px;color:#a9c0d8;line-height:1.55;word-break:keep-all;max-width:640px}
+.top .lawchip{
+  display:inline-flex;align-items:center;gap:6px;margin-top:12px;
+  font-size:11.5px;font-weight:800;color:#ffe0ac;
+  background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);
+  border-radius:999px;padding:5px 10px;
+}
+
+/* ── 본문 ── */
+main{max-width:980px;margin:0 auto;padding:14px 14px 8px;padding-left:calc(14px + env(safe-area-inset-left));padding-right:calc(14px + env(safe-area-inset-right))}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  box-shadow:var(--shadow);padding:16px;margin:0 0 12px;
+}
+.steplabel{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:900;letter-spacing:.12em;color:var(--navy2)}
+.steplabel i{
+  font-style:normal;width:20px;height:20px;border-radius:50%;
+  background:var(--navy);color:#fff;display:grid;place-items:center;font-size:11px;letter-spacing:0;
+}
+.h2{font-size:19px;font-weight:900;letter-spacing:-.02em;margin-top:7px;word-break:keep-all}
+.sub2{font-size:12.5px;color:var(--muted);margin-top:5px;word-break:keep-all}
+.h3{font-size:13px;font-weight:900;color:var(--navy);margin:18px 0 8px;letter-spacing:-.01em}
+
+/* 선택 카드 */
+.optgrid{display:grid;gap:8px;margin-top:12px}
+.opt{
+  display:flex;align-items:center;gap:11px;width:100%;text-align:left;
+  background:#fbfcfe;border:1.5px solid var(--line);border-radius:13px;
+  padding:12px 12px;min-height:64px;cursor:pointer;color:inherit;font:inherit;
+}
+.opt:active{transform:translateY(1px)}
+.opt .ico{flex:0 0 auto;width:38px;height:38px;border-radius:10px;background:#eef2f8;display:grid;place-items:center;font-size:19px;line-height:1}
+.opt .tx{flex:1;min-width:0}
+.opt .tx b{display:block;font-size:15px;font-weight:800;letter-spacing:-.01em;word-break:keep-all}
+.opt .tx span{display:block;font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.4;word-break:keep-all}
+.opt .tick{flex:0 0 auto;width:22px;height:22px;border-radius:50%;border:1.5px solid #cfd8e6;color:transparent;display:grid;place-items:center;font-size:12px;font-weight:900}
+.opt[aria-pressed="true"]{border-color:var(--navy);background:linear-gradient(0deg,rgba(18,52,92,.05),rgba(18,52,92,.05)),#fff;box-shadow:inset 0 0 0 1px var(--navy)}
+.opt[aria-pressed="true"] .ico{background:#e3ebf6}
+.opt[aria-pressed="true"] .tick{background:var(--navy);border-color:var(--navy);color:#fff}
+.opt:focus-visible{outline:3px solid rgba(37,99,235,.45);outline-offset:2px}
+.opt.tiny .tx b{font-size:14px}
+
+/* 입력 */
+.fields{display:grid;gap:14px;margin-top:14px}
+.field{display:grid;gap:6px;min-width:0}
+.field > label{font-size:12.5px;font-weight:800;color:#31445f;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.field .hint{font-size:11.5px;color:var(--soft);font-weight:600}
+.inputwrap{position:relative;display:flex;align-items:center}
+input[type=number],input[type=text],input[type=date],select{
+  width:100%;min-width:0;font:inherit;font-size:17px;font-weight:800;
+  color:var(--ink);background:#fbfcfe;border:1.5px solid var(--line);border-radius:11px;
+  padding:12px 12px;min-height:50px;font-variant-numeric:tabular-nums;
+}
+input:focus,select:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(18,52,92,.10);background:#fff}
+input::placeholder{color:#a9b5c6;font-weight:600}
+.unit{position:absolute;right:12px;font-size:12.5px;font-weight:800;color:var(--soft);pointer-events:none}
+.inputwrap input{padding-right:46px}
+input[type=date]{padding-right:12px;font-size:15px}
+input[type=number]{-moz-appearance:textfield;appearance:textfield}
+input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%235a6a82' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:38px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{
+  font-size:13px;font-weight:800;color:#3c4d66;background:#f4f7fb;border:1.5px solid var(--line);
+  border-radius:999px;padding:7px 13px;min-height:36px;cursor:pointer;
+}
+.chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.chip:active{transform:translateY(1px)}
+.minirow{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.linkbtn{background:none;border:0;padding:2px 0;font-size:12px;font-weight:800;color:var(--blue);cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.badgeauto{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:900;letter-spacing:.02em;color:#0d6b4b;background:var(--green-s);border-radius:999px;padding:3px 8px}
+.badgeauto[data-manual="true"]{color:#8a5a00;background:var(--amber-s)}
+.two{display:grid;gap:14px}
+.note{font-size:12px;color:var(--muted);line-height:1.55;margin-top:10px;word-break:keep-all}
+.note b{color:#31445f}
+
+/* 결과 */
+.result{border:1.5px solid #cfdcee;background:linear-gradient(180deg,#f7fafe,#fff 46%)}
+.reshead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.reshead h2{font-size:20px;font-weight:900;letter-spacing:-.02em}
+.reshead .tag{flex:0 0 auto;font-size:10.5px;font-weight:900;color:#0d6b4b;background:var(--green-s);border-radius:999px;padding:4px 8px;margin-top:2px}
+.resmeta{margin-top:5px;font-size:12px;color:var(--muted);font-weight:700;word-break:keep-all}
+.disclaim{
+  margin-top:10px;font-size:11.5px;font-weight:700;color:#8a5a00;background:var(--amber-s);
+  border:1px solid var(--amber-l);border-radius:10px;padding:9px 11px;line-height:1.5;word-break:keep-all;
+}
+.tiles{display:grid;gap:8px;margin-top:12px}
+.tile{border:1px solid var(--line);border-radius:13px;padding:12px;background:#fff;min-width:0}
+.tile .lb{font-size:11.5px;font-weight:900;color:var(--muted);letter-spacing:.01em}
+.tile .vl{font-size:24px;font-weight:900;letter-spacing:-.03em;margin-top:4px;line-height:1.2;word-break:keep-all}
+.tile.a .vl{color:var(--navy)}
+.tile.b .vl{color:#a5620a}
+.tile .sb{font-size:11.5px;color:var(--soft);margin-top:4px;line-height:1.45}
+.bars{margin-top:13px;display:grid;gap:9px}
+.barrow{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;gap:8px}
+.barrow .bl{font-size:11px;font-weight:900;color:var(--muted)}
+.bar{height:14px;background:#edf1f7;border-radius:999px;overflow:hidden}
+.bar > i{display:block;height:100%;border-radius:999px;transition:width .3s ease}
+.bar.a > i{background:linear-gradient(90deg,#194a77,#2b6ca8)}
+.bar.b > i{background:linear-gradient(90deg,#d99a2b,#f0b64d)}
+.verdict{
+  margin-top:13px;border-radius:12px;padding:12px 13px;border:1px solid var(--line);
+  background:#f7faff;border-left:4px solid var(--navy);
+}
+.verdict b{display:block;font-size:14.5px;font-weight:900;line-height:1.45;letter-spacing:-.01em;word-break:keep-all}
+.verdict span{display:block;font-size:12px;color:var(--muted);margin-top:4px;line-height:1.5;word-break:keep-all}
+.verdict.good{background:var(--green-s);border-color:#c5e6d8;border-left-color:var(--green)}
+.verdict.warn{background:var(--red-s);border-color:#f3d2ce;border-left-color:var(--red)}
+.verdict.muted{background:#f5f7fa;border-left-color:var(--soft)}
+table.brk{width:100%;max-width:720px;border-collapse:collapse;margin-top:12px;font-size:12.5px}
+table.brk{table-layout:fixed}
+table.brk th,table.brk td{padding:7px 0;border-bottom:1px solid var(--line2);text-align:left;vertical-align:top}
+table.brk th{color:var(--muted);font-weight:700;white-space:normal;word-break:keep-all;padding-right:10px;width:46%}
+table.brk td{word-break:keep-all}
+table.brk td{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+table.brk tr:last-child th,table.brk tr:last-child td{border-bottom:0}
+
+/* 감경 */
+.relief{display:grid;gap:2px;margin-top:10px}
+.chk{
+  display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:inherit;
+  background:none;border:0;border-bottom:1px solid var(--line2);padding:11px 0;cursor:pointer;
+}
+.chk:last-child{border-bottom:0}
+.chk .box{
+  flex:0 0 auto;width:22px;height:22px;border-radius:6px;border:1.5px solid #ccd6e4;background:#fff;
+  display:grid;place-items:center;color:transparent;font-size:13px;font-weight:900;margin-top:1px;
+}
+.chk[aria-pressed="true"] .box{background:var(--navy);border-color:var(--navy);color:#fff}
+.chk .tx{flex:1;min-width:0}
+.chk .tx b{display:block;font-size:14px;font-weight:800;letter-spacing:-.01em;word-break:keep-all}
+.chk .tx span{display:block;font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.45;word-break:keep-all}
+.chk .tx em{font-style:normal;color:var(--navy2);font-weight:900}
+.sumbox{margin-top:13px;border:1px solid var(--line);border-radius:12px;background:#fbfcfe;padding:12px}
+.sumbox h4{margin:0 0 8px;font-size:12px;font-weight:900;color:var(--navy);letter-spacing:.02em}
+.sumlist{display:grid;gap:6px}
+.sumlist li{display:flex;gap:8px;font-size:12.5px;line-height:1.5;color:#2b3d55;word-break:keep-all}
+.sumlist li::before{content:"";flex:0 0 auto;width:5px;height:5px;border-radius:50%;background:var(--amber);margin-top:8px}
+.sumlist li.pay::before{background:var(--green)}
+.sumlist li.none{color:var(--soft)}
+.sumlist li.none::before{background:#c8d2e0}
+
+/* D-day */
+.dl{display:grid;margin-top:8px}
+.dlrow{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line2)}
+.dlrow:last-child{border-bottom:0}
+.dlrow .tx{flex:1;min-width:0}
+.dlrow .tx b{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.01em;word-break:keep-all}
+.dlrow .tx span{display:block;font-size:11px;color:var(--soft);margin-top:1px;word-break:keep-all}
+.dlrow .dt{flex:0 0 auto;text-align:right}
+.dlrow .dt b{display:block;font-size:12.5px;font-weight:900;font-variant-numeric:tabular-nums}
+.dlrow .dt > span{display:block;font-size:10.5px;color:var(--soft);margin-top:3px}
+.dday{display:inline-block;font-size:11px;font-weight:900;border-radius:999px;padding:3px 8px;min-width:52px;text-align:center}
+.dday.red{background:var(--red-s);color:var(--red)}
+.dday.amber{background:var(--amber-s);color:#8a5a00}
+.dday.gray{background:#f1f4f9;color:#5a6a82}
+.dday.done{background:#eef0f3;color:#98a3b3}
+.dday.now{background:var(--navy);color:#fff}
+.dday.info{background:#eef3fb;color:#2b5fa8}
+.ignore{opacity:.55}
+
+/* 서류 */
+.prog{display:flex;align-items:center;gap:8px;margin-top:8px}
+.prog .track{flex:1;height:7px;background:#eef1f7;border-radius:999px;overflow:hidden}
+.prog .track > i{display:block;height:100%;background:linear-gradient(90deg,#194a77,#2b6ca8);border-radius:999px;transition:width .25s}
+.prog b{font-size:12px;font-weight:900;color:var(--navy);font-variant-numeric:tabular-nums}
+.docs{display:grid;margin-top:8px}
+.docgroup{margin:14px 0 2px;font-size:11px;font-weight:900;letter-spacing:.06em;color:var(--soft)}
+.docgroup:first-child{margin-top:4px}
+.doc{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line2);width:100%;text-align:left;background:none;border-left:0;border-right:0;border-top:0;font:inherit;color:inherit;cursor:pointer}
+.doc:last-child{border-bottom:0}
+.docs .doc{scroll-margin-bottom:96px;scroll-margin-top:12px}
+.doc .box{flex:0 0 auto;width:20px;height:20px;border-radius:5px;border:1.5px solid #ccd6e4;background:#fff;display:grid;place-items:center;color:transparent;font-size:12px;font-weight:900;margin-top:1px}
+.doc[aria-pressed="true"] .box{background:var(--green);border-color:var(--green);color:#fff}
+.doc .tx{font-size:13px;line-height:1.45;word-break:keep-all}
+.doc[aria-pressed="true"] .tx{color:var(--soft);text-decoration:line-through}
+
+/* CTA */
+.cta{border:1.5px solid #cfdcee;background:linear-gradient(180deg,#fffdf8,#fff 60%)}
+.cta .h2{color:var(--navy)}
+.btns{display:grid;gap:8px;margin-top:13px}
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  font-size:15px;font-weight:900;min-height:52px;padding:13px 14px;border-radius:12px;
+  border:1.5px solid var(--line);background:#fff;color:var(--ink);
+  text-decoration:none;text-align:center;cursor:pointer;letter-spacing:-.01em;
+}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn.amber{background:var(--amber);border-color:var(--amber);color:#20160a}
+.btn.ghost{background:#fbfcfe;color:#31445f}
+.btn small{font-size:11px;font-weight:800;opacity:.75;display:block;margin-top:1px}
+.btn .lb{display:block;text-align:left;min-width:0}
+.btn .lb b{display:block;font-size:14.5px;line-height:1.3}
+.btn .lb span{display:block;font-size:11.5px;font-weight:700;opacity:.8;margin-top:1px}
+.telrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);flex-wrap:wrap}
+.telrow .org{font-size:12px;color:var(--muted);line-height:1.5;word-break:keep-all}
+.telrow .org b{display:block;font-size:13px;color:var(--ink)}
+.tel{display:inline-flex;align-items:center;gap:6px;font-size:14.5px;font-weight:900;color:var(--navy);text-decoration:none;background:#eef3fb;border-radius:10px;padding:9px 12px;min-height:44px}
+
+/* 법령 */
+.lawlist{display:grid;gap:0;margin-top:8px}
+.lawrow{padding:9px 0;border-bottom:1px solid var(--line2);font-size:12px;line-height:1.5;color:#31445f;word-break:keep-all}
+.lawrow:last-child{border-bottom:0}
+.lawrow b{display:block;font-size:12.5px;color:var(--ink);font-weight:800}
+.lawrow span{color:var(--soft);font-size:11px;display:block;margin-top:1px}
+
+/* 하단 */
+footer{max-width:980px;margin:6px auto 0;padding:6px 18px 22px;font-size:11.5px;color:var(--muted);line-height:1.65;word-break:keep-all}
+footer .org{font-size:12.5px;font-weight:900;color:#31445f}
+footer p{margin:2px 0}
+footer .fine{color:var(--soft);font-size:11px}
+
+/* 하단 바 */
+.bottombar{
+  position:fixed;left:0;right:0;bottom:0;z-index:30;
+  background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-top:1px solid var(--line);
+  padding:9px 12px calc(9px + env(safe-area-inset-bottom));
+  padding-left:calc(12px + env(safe-area-inset-left));
+  padding-right:calc(12px + env(safe-area-inset-right));
+}
+.bottombar .inner{max-width:980px;margin:0 auto;display:grid;grid-template-columns:1.25fr .85fr .85fr;gap:7px}
+.bbtn{
+  display:flex;align-items:center;justify-content:center;gap:5px;
+  font-size:13px;font-weight:900;min-height:46px;border-radius:11px;cursor:pointer;
+  border:1.5px solid var(--line);background:#fbfcfe;color:#31445f;letter-spacing:-.01em;
+}
+.bbtn.main{background:var(--navy);border-color:var(--navy);color:#fff}
+.bbtn:active{transform:translateY(1px)}
+
+/* 토스트 */
+#toast{
+  position:fixed;left:50%;bottom:calc(78px + env(safe-area-inset-bottom));transform:translate(-50%,10px);
+  background:#101d31;color:#fff;font-size:12.5px;font-weight:800;border-radius:10px;
+  padding:10px 14px;max-width:min(86vw,420px);text-align:center;line-height:1.45;
+  opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:60;word-break:keep-all;
+}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (min-width:720px){
+  main{padding-top:18px}
+  .card{padding:20px;margin-bottom:14px}
+  .optgrid.two{grid-template-columns:1fr 1fr}
+  .optgrid.three{grid-template-columns:repeat(3,1fr)}
+  .optgrid.four{grid-template-columns:1fr 1fr}
+  .two{grid-template-columns:1fr 1fr}
+  .tiles{grid-template-columns:1fr 1fr}
+  .top h1{font-size:33px}
+  .top{padding-bottom:28px}
+  .btns{grid-template-columns:1fr 1fr}
+  .btns .full{grid-column:1 / -1}
+  .barrow{grid-template-columns:74px minmax(0,1fr)}
+  .bottombar .inner{max-width:560px}
+}
+@media (min-width:1000px){
+  main{padding:22px 20px 10px}
+  .top h1{font-size:36px}
+  .top .lead{font-size:13.5px}
+  .optgrid.four{grid-template-columns:repeat(4,1fr)}
+  .optgrid.three{grid-template-columns:repeat(3,1fr)}
+}
+
+@media print{
+  body{background:#fff;padding:0;font-size:12px}
+  .top{background:#fff;color:#000;padding:0 0 8px}
+  .top::after{display:none}
+  .top h1{font-size:20px;color:#000}
+  .top h1 b{color:#000}
+  .top .sub,.top .lead,.free,.lawchip{color:#333}
+  .mark{background:#eee;color:#000}
+  .card{box-shadow:none;border-color:#bbb;break-inside:auto;padding:8px 0;margin-bottom:8px}
+  .card > *{break-inside:avoid}
+  .result,.relief{break-inside:avoid}
+  .bottombar,#toast,.noprint,.btns,.telrow,.linkbtn,.chips,.badgeauto{display:none !important}
+  .chk,.doc,.opt,.chip{cursor:default}
+  .disclaim{border-color:#bbb;background:#fff;color:#000}
+  a{text-decoration:none;color:#000}
+  input,select{border-color:#ccc !important;background:#fff !important}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="inner">
+    <div class="brandrow">
+      <div class="mark" aria-hidden="true">구제</div>
+      <div class="brandtxt">
+        <b>임채호 행정사 사무소</b>
+        <span>영업정지 · 과태료 · 과징금 대응</span>
+      </div>
+      <span class="free">무료 진단</span>
+    </div>
+    <h1>사장님 <b>구제 진단</b></h1>
+    <p class="sub">영업정지·과태료 감경 &amp; 과징금 1분 계산기</p>
+    <p class="lead">통지서를 받으셨다면 먼저 숫자부터 확인하세요. 영업정지로 잃는 돈과 과징금으로 내는 돈을 나란히 놓고, 감경 사유와 마감 기한까지 한 화면에 정리했습니다.</p>
+    <span class="lawchip">국가법령정보센터 원문 기준 · 2026.12.13 확인</span>
+  </div>
+</header>
+
+<main>
+
+  <!-- STEP 1 : 업종 -->
+  <section class="card" aria-labelledby="h-biz">
+    <div class="steplabel"><i>1</i> 업종</div>
+    <h2 class="h2" id="h-biz">어떤 업종을 운영하세요?</h2>
+    <p class="sub2">업종에 따라 적용 법령과 과징금 산정표가 달라집니다.</p>
+    <div class="optgrid four" role="group" aria-label="업종 선택">
+      <button class="opt" type="button" data-biz="food" aria-pressed="false">
+        <span class="ico" aria-hidden="true">🍽️</span>
+        <span class="tx"><b>음식점·카페</b><span>식품접객업 · 식품위생법</span></span>
+        <span class="tick" aria-hidden="true">✓</span>
+      </button>
+      <button class="opt" type="button" data-biz="sanit" aria-pressed="false">
+        <span class="ico" aria-hidden="true">💇</span>
+        <span class="tx"><b>공중위생·미용</b><span>미용업·숙박업·목욕장업</span></span>
+        <span class="tick" aria-hidden="true">✓</span>
+      </button>
+      <button class="opt" type="button" data-biz="academy" aria-pressed="false">
+        <span class="ico" aria-hidden="true">📚</span>
+        <span class="tx"><b>학원·교습소</b><span>학원법 · 시·도 조례</span></span>
+        <span class="tick" aria-hidden="true">✓</span>
+      </button>
+      <button class="opt" type="button" data-biz="etc" aria-pressed="false">
+        <span class="ico" aria-hidden="true">🏪</span>
+        <span class="tx"><b>기타 업종</b><span>산정표 직접 확인</span></span>
+        <span class="tick" aria-hidden="true">✓</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- STEP 2 : 처분 -->
+  <section class="card" aria-labelledby="h-kind">
+    <div class="steplabel"><i>2</i> 처분</div>
+    <h2 class="h2" id="h-kind">통지서에 적힌 처분은 무엇인가요?</h2>
+    <p class="sub2">사전통지서·고지서의 처분 내용을 그대로 고르시면 됩니다.</p>
+    <div class="optgrid three" role="group" aria-label="처분 유형 선택">
+      <button class="opt" type="button" data-kind="suspend" aria-pressed="false">
+        <span class="ico" aria-hidden="true">⏸️</span>
+        <span class="tx"><b>영업정지</b><span>기간을 정해 영업을 못 합니다</span></span>
+        <span class="tick" aria-hidden="true">✓</span>
+      </button>
+      <button class="opt" type="button" data-kind="fine" aria-pressed="false">
+        <span class="ico" aria-hidden="true">💸</span>
+        <span class="tx"><b>과태료</b><span>금액으로 부과되는 제재</span></span>
+        <span class="tick" aria-hidden="true">✓</span>
+      </button>
+      <button class="opt" type="button" data-kind="convert" aria-pressed="false">
+        <span class="ico" aria-hidden="true">⚖️</span>
+        <span class="tx"><b>영업정지→과징금 전환</b><span>정지 대신 과징금으로</span></span>
+        <span class="tick" aria-hidden="true">✓</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- STEP 3 : 입력 -->
+  <section class="card" id="s3" hidden aria-labelledby="h-input">
+    <div class="steplabel"><i>3</i> 조건 입력</div>
+    <h2 class="h2" id="h-input">숫자만 넣으면 바로 계산됩니다</h2>
+    <p class="sub2">모르는 항목은 비워 두셔도 됩니다. 입력값은 이 기기에만 저장됩니다.</p>
+
+    <div class="fields">
+      <div class="field">
+        <label for="inShop">상호 <span class="hint">(선택 · 요약·인쇄에만 쓰입니다)</span></label>
+        <input type="text" id="inShop" placeholder="예: 홍길동분식" autocomplete="off" maxlength="30">
+      </div>
+
+      <div class="field" id="fDays">
+        <label for="inDays">영업정지 일수 <span class="hint">통지서에 적힌 기간</span></label>
+        <div class="inputwrap">
+          <input type="number" id="inDays" inputmode="numeric" min="0" max="365" step="1" placeholder="예: 30">
+          <span class="unit">일</span>
+        </div>
+        <div class="chips" role="group" aria-label="영업정지 일수 빠른 선택">
+          <button class="chip" type="button" data-chip-days="7" aria-pressed="false">7일</button>
+          <button class="chip" type="button" data-chip-days="15" aria-pressed="false">15일</button>
+          <button class="chip" type="button" data-chip-days="30" aria-pressed="false">30일</button>
+          <button class="chip" type="button" data-chip-days="60" aria-pressed="false">2개월(60일)</button>
+          <button class="chip" type="button" data-chip-days="90" aria-pressed="false">3개월(90일)</button>
+        </div>
+      </div>
+
+      <div class="field" id="fRev">
+        <label for="inRev">전년도 연매출 <span class="hint">과징금 산정 기준</span></label>
+        <div class="inputwrap">
+          <input type="number" id="inRev" inputmode="numeric" min="0" step="1" placeholder="예: 30000">
+          <span class="unit">만원</span>
+        </div>
+        <div class="minirow">
+          <span class="hint" id="revHint">3억이면 30,000 / 5천만원이면 5,000</span>
+        </div>
+      </div>
+
+      <div class="field" id="fDaily">
+        <label for="inDaily">일 평균 매출 <span class="badgeauto" id="autoBadge">자동 계산</span></label>
+        <div class="inputwrap">
+          <input type="number" id="inDaily" inputmode="decimal" min="0" step="0.1" placeholder="예: 82.2">
+          <span class="unit">만원</span>
+        </div>
+        <div class="minirow">
+          <span class="hint">직접 고치면 그 값으로 손실을 계산합니다.</span>
+          <button class="linkbtn" type="button" id="btnAutoDaily">연매출로 다시 계산</button>
+        </div>
+      </div>
+
+      <div class="field" id="fTable" hidden>
+        <label for="inTable">참고 산정표 <span class="hint">통지서의 근거 법령과 가장 비슷한 표</span></label>
+        <select id="inTable">
+          <option value="food">식품접객업 기준 (식품위생법 시행령 별표 1)</option>
+          <option value="sanit">공중위생업 기준 (공중위생관리법 시행령 별표 1)</option>
+        </select>
+      </div>
+
+      <div class="field" id="fFine" hidden>
+        <label for="inFine">과태료 고지 금액 <span class="hint">통지서에 적힌 금액</span></label>
+        <div class="inputwrap">
+          <input type="number" id="inFine" inputmode="numeric" min="0" step="1" placeholder="예: 1000000">
+          <span class="unit">원</span>
+        </div>
+        <div class="minirow">
+          <span class="hint" id="fineHint">부과 예정 금액이면 그대로 넣으세요.</span>
+        </div>
+      </div>
+
+      <div class="field" id="fMargin">
+        <label for="inMargin">영업이익률 <span class="hint">(선택 · 실질 손실 참고치)</span></label>
+        <div class="inputwrap">
+          <input type="number" id="inMargin" inputmode="decimal" min="0" max="100" step="1" placeholder="20">
+          <span class="unit">%</span>
+        </div>
+      </div>
+    </div>
+
+    <p class="note" id="inputNote">영업정지 기간에는 매출이 멈추지만 임대료·인건비 같은 고정비는 계속 나갑니다. 아래 손실은 <b>매출 감소액</b> 기준입니다.</p>
+  </section>
+
+  <!-- 결과 -->
+  <section class="card result" id="result" hidden aria-labelledby="h-result">
+    <div class="reshead">
+      <h2 id="h-result">1분 계산 결과</h2>
+      <span class="tag">참고치</span>
+    </div>
+    <p class="resmeta" id="resMeta"></p>
+    <p class="disclaim">법령 기준에 따른 참고용 예상치이며, 실제 처분 결과와 다를 수 있습니다</p>
+
+    <div class="tiles">
+      <div class="tile a">
+        <div class="lb" id="tileALb">예상 과징금</div>
+        <div class="vl num" id="tileA">—</div>
+        <div class="sb" id="tileASub"></div>
+      </div>
+      <div class="tile b">
+        <div class="lb" id="tileBLb">영업정지 예상 손실</div>
+        <div class="vl num" id="tileB">—</div>
+        <div class="sb" id="tileBSub"></div>
+      </div>
+    </div>
+
+    <div class="bars" id="bars" hidden>
+      <div class="barrow"><span class="bl">과징금</span><span class="bar a"><i id="barA" style="width:0%"></i></span></div>
+      <div class="barrow"><span class="bl">정지 손실</span><span class="bar b"><i id="barB" style="width:0%"></i></span></div>
+    </div>
+
+    <div class="verdict" id="verdict" hidden>
+      <b id="verdictTitle"></b>
+      <span id="verdictSub"></span>
+    </div>
+
+    <table class="brk" id="brk" hidden>
+      <tbody id="brkBody"></tbody>
+    </table>
+
+    <p class="note" id="resultNote"></p>
+  </section>
+
+  <!-- 감경 -->
+  <section class="card" id="relief" hidden aria-labelledby="h-relief">
+    <div class="steplabel"><i>4</i> 감경</div>
+    <h2 class="h2" id="h-relief">감경 사유가 있으신가요?</h2>
+    <p class="sub2">해당하는 항목을 눌러 주세요. 예상 금액과 기간이 바로 다시 계산됩니다.</p>
+
+    <div class="relief" role="group" aria-label="감경 사유 체크리스트">
+      <button class="chk" type="button" data-relief="first" aria-pressed="false">
+        <span class="box" aria-hidden="true">✓</span>
+        <span class="tx"><b>초범입니다</b><span>최근 1년 안에 같은 위반으로 처분받은 적이 없습니다 — 1차 위반 기준이 적용됩니다.</span></span>
+      </button>
+      <button class="chk" type="button" data-relief="fix" aria-pressed="false">
+        <span class="box" aria-hidden="true">✓</span>
+        <span class="tx"><b>위반 후 바로 시정했습니다</b><span>원상회복·폐기·교육 이수 등 시정한 사실이 있습니다 — 감경 참작 사유입니다.</span></span>
+      </button>
+      <button class="chk" type="button" data-relief="minor" aria-pressed="false">
+        <span class="box" aria-hidden="true">✓</span>
+        <span class="tx"><b>경미하거나 사소한 부주의였습니다</b><span id="reliefMinorDesc">고의성이 없는 단순 실수 — 영업정지 기간의 <em>2분의 1 이하</em> 감경 사유입니다.</span></span>
+      </button>
+      <button class="chk" type="button" data-relief="pay" aria-pressed="false" id="chkPay">
+        <span class="box" aria-hidden="true">✓</span>
+        <span class="tx"><b>의견제출 기한 안에 자진납부하겠습니다</b><span>과태료 <em>20% 감경</em> (질서위반행위규제법 제18조, 시행령 제5조)</span></span>
+      </button>
+      <button class="chk" type="button" data-relief="welfare" aria-pressed="false" id="chkWelfare">
+        <span class="box" aria-hidden="true">✓</span>
+        <span class="tx"><b>감경 대상자입니다</b><span>수급자·한부모가족 보호대상자·중증장애인·국가유공자·미성년자 — 과태료 <em>50% 범위 감경</em></span></span>
+      </button>
+      <button class="chk" type="button" data-relief="public" aria-pressed="false" id="chkPublic">
+        <span class="box" aria-hidden="true">✓</span>
+        <span class="tx"><b>영업을 멈추면 이용자가 크게 불편합니다</b><span>공중위생업에서 과징금 전환 요건이 됩니다 (공중위생관리법 제11조의2)</span></span>
+      </button>
+    </div>
+
+    <div class="sumbox">
+      <h4>예상 감경 요약</h4>
+      <ul class="sumlist" id="reliefSum"></ul>
+    </div>
+    <p class="note">감경은 <b>행정청의 재량</b>이라 사유가 있어도 그대로 인정되지는 않습니다. 사유가 여러 개여도 거듭 감경되지 않으며, 자진납부 감경(제18조)만 예외적으로 함께 적용됩니다.</p>
+  </section>
+
+  <!-- D-day -->
+  <section class="card" id="deadline" hidden aria-labelledby="h-deadline">
+    <div class="steplabel"><i>5</i> 기한</div>
+    <h2 class="h2" id="h-deadline">마감일을 놓치면 문이 닫힙니다</h2>
+    <p class="sub2">통지서를 받은 날을 넣으면 남은 기한을 자동으로 계산합니다.</p>
+
+    <div class="fields two" style="margin-top:14px">
+      <div class="field">
+        <label for="inNotice" id="noticeLb">통지서 수령일</label>
+        <div class="inputwrap">
+          <input type="date" id="inNotice">
+        </div>
+        <span class="hint" id="noticeHint"></span>
+      </div>
+      <div class="field">
+        <label for="inDue">통지서에 적힌 의견제출 기한 <span class="hint">(선택)</span></label>
+        <div class="inputwrap">
+          <input type="date" id="inDue">
+        </div>
+        <span class="hint" id="dueHint">비우면 법정 최소 기준(10일)으로 계산합니다.</span>
+      </div>
+    </div>
+
+    <div class="dl" id="dlList"></div>
+    <p class="note" id="dlNote"></p>
+  </section>
+
+  <!-- 서류 -->
+  <section class="card" id="docs" hidden aria-labelledby="h-docs">
+    <div class="steplabel"><i>6</i> 서류</div>
+    <h2 class="h2" id="h-docs">준비 서류 체크리스트</h2>
+    <p class="sub2">의견제출서에 붙일 자료입니다. 체크한 상태는 자동 저장됩니다.</p>
+    <div class="prog"><span class="track"><i id="docBar" style="width:0%"></i></span><b id="docProgress">0 / 0</b></div>
+    <div class="docs" id="docList"></div>
+    <p class="note">통지서에 적힌 <b>제출처·기한·방법(우편·방문·온라인)</b>을 먼저 확인하세요. 사본은 1부 더 준비해 두시면 좋습니다.</p>
+  </section>
+
+  <!-- CTA -->
+  <section class="card cta" id="cta" aria-labelledby="h-cta">
+    <h2 class="h2" id="h-cta">혼자 정리하기 어려우시면</h2>
+    <p class="sub2">이 화면의 요약과 통지서 사진만 보내주시면, 의견제출서·행정심판 청구서 작성까지 함께 진행합니다.</p>
+    <div class="btns">
+      <a class="btn primary" id="ctaKmong1" href="https://kmong.com/gig/891986" target="_blank" rel="noopener">
+        <span class="lb"><b>과태료·영업정지 의견제출서</b><span>크몽 #891986 · 통지서 단계 대응</span></span>
+      </a>
+      <a class="btn primary" id="ctaKmong2" href="https://kmong.com/gig/903305" target="_blank" rel="noopener">
+        <span class="lb"><b>행정심판 · 집행정지</b><span>크몽 #903305 · 처분에 불복할 때</span></span>
+      </a>
+      <a class="btn ghost" id="ctaGuide" href="https://lim3624-cloud.github.io/self-guide/" target="_blank" rel="noopener">
+        <span class="lb"><b>자가접수 PDF 01·02권</b><span>직접 작성 · 과태료 / 행정심판</span></span>
+      </a>
+      <a class="btn amber" id="ctaExpert" href="tel:01033585668">
+        <span class="lb"><b>전화 상담</b><span>010-3358-5668 · 평일 09:00~18:00</span></span>
+      </a>
+    </div>
+    <div class="telrow">
+      <span class="org"><b>임채호 행정사 사무소</b>인천광역시 계양구 아나지로 199</span>
+      <a class="tel" href="tel:01033585668">☎ 010-3358-5668</a>
+    </div>
+  </section>
+
+  <!-- 법령 -->
+  <section class="card" id="law" aria-labelledby="h-law">
+    <h2 class="h2" id="h-law">법령 근거</h2>
+    <p class="sub2">2026-12-13 국가법령정보센터 원문에서 확인한 조문과 시행일입니다.</p>
+    <div class="lawlist">
+      <div class="lawrow"><b>질서위반행위규제법 제18조 · 시행령 제5조</b>의견제출 기한 안에 자진납부하면 과태료 20% 범위 감경<span>시행 2026.10.2.(법률 제21490호) / 시행령 시행 2026.6.30.(대통령령 제36452호)</span></div>
+      <div class="lawrow"><b>질서위반행위규제법 제16조 · 제20조</b>과태료 사전통지 시 10일 이상 의견제출 / 부과 통지받은 날부터 60일 이내 이의제기<span>시행 2026.10.2.(법률 제21490호)</span></div>
+      <div class="lawrow"><b>질서위반행위규제법 시행령 제2조의2</b>수급자·한부모·중증장애인·국가유공자·미성년자는 과태료 50% 범위 감경<span>시행 2026.6.30.(대통령령 제36452호)</span></div>
+      <div class="lawrow"><b>행정절차법 제21조</b>의무를 부과하는 처분 전 사전통지, 의견제출 기한은 10일 이상<span>시행 2023.3.24.(법률 제18748호)</span></div>
+      <div class="lawrow"><b>행정심판법 제27조</b>처분이 있음을 안 날부터 90일, 처분이 있었던 날부터 180일 이내 청구<span>시행 2023.3.21.(법률 제19269호)</span></div>
+      <div class="lawrow"><b>식품위생법 제82조 · 시행령 제53조 [별표 1]</b>영업정지 갈음 과징금(10억원 이하), 매출 구간별 1일당 과징금<span>법 시행 2026.10.8.(법률 제21525호) / 별표 개정 2016.7.26.</span></div>
+      <div class="lawrow"><b>식품위생법 시행규칙 [별표 23] Ⅰ.15.</b>위반이 경미하거나 고의성 없는 부주의면 정지기간 2분의 1 이하 감경<span>별표 개정 2019.6.12.</span></div>
+      <div class="lawrow"><b>공중위생관리법 제11조의2 · 시행령 제7조의2 [별표 1]</b>영업정지 갈음 1억원 이하 과징금, 매출 구간별 1일당 과징금 (2분의 1 범위 증감)<span>법 시행 2026.11.12.(법률 제21098호) / 시행령 시행 2026.11.12.(대통령령 제36779호)</span></div>
+      <div class="lawrow"><b>학원의 설립·운영 및 과외교습에 관한 법률 제17조</b>1년 이내 교습정지·등록말소, 처분 기준은 시·도 조례 — 영업정지 갈음 과징금 규정 없음<span>시행 2026.10.1.(법률 제21501호)</span></div>
+    </div>
+    <p class="note">과징금은 <b>처분일이 속한 연도의 전년도 1년 총매출</b>을 기준으로 산정합니다. 신규·휴업으로 1년 매출이 없으면 분기·월·일 매출로 환산합니다. 상한은 식품위생법 10억원, 공중위생관리법 1억원입니다.</p>
+  </section>
+
+</main>
+
+<footer>
+  <p class="org">임채호 행정사 사무소 · ☎ 010-3358-5668</p>
+  <p>인천광역시 계양구 아나지로 199</p>
+  <p>법령 기준에 따른 참고용 예상치이며, 실제 처분 결과와 다를 수 있습니다</p>
+  <p class="fine">이 계산기는 참고용 안내 도구입니다. 법적 판단이나 대행 확인이 아니며, 실제 금액·기간은 통지서에 적힌 근거 법령과 처분청 기준으로 확인해야 합니다. 변호사·법무사·세무사·노무사 고유 업무는 다루지 않습니다.</p>
+</footer>
+
+<div class="bottombar noprint">
+  <div class="inner">
+    <button class="bbtn main" type="button" id="btnCopy">요약 복사</button>
+    <button class="bbtn" type="button" id="btnPrint">인쇄</button>
+    <button class="bbtn" type="button" id="btnReset">초기화</button>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ============================================================
+     링크·연락처 설정 — 값이 바뀌면 여기만 고치면 됩니다.
+     expertUrl: 네이버 eXpert 상담 주소. 비어 있으면 전화 상담으로 안내합니다.
+     ============================================================ */
+  var CONFIG = {
+    brand: '임채호 행정사 사무소',
+    addr: '인천광역시 계양구 아나지로 199',
+    tel: '010-3358-5668',
+    telHref: 'tel:01033585668',
+    hours: '평일 09:00~18:00',
+    expertUrl: 'https://m.expert.naver.com/mobile/expert/product/detail?productId=100194445&storeId=100062088',  /* 네이버 eXpert [1:1 서면 검토] 27,000원 상품 */
+    kmongNotice: 'https://kmong.com/gig/891986',                 /* 과태료·영업정지 의견제출서 */
+    kmongAppeal: 'https://kmong.com/gig/903305',                 /* 행정심판·집행정지 */
+    selfGuide: 'https://lim3624-cloud.github.io/self-guide/'     /* 자가접수 PDF 01·02권 */
+  };
+
+  /* ============================================================
+     과징금 산정표 — [연매출 상한(백만원), 1일당 과징금(원)]
+     food  : 식품위생법 시행령 [별표 1] 2.가 (식품접객업 등, 상한 10억원)
+     sanit : 공중위생관리법 시행령 [별표 1] (상한 1억원)
+     ============================================================ */
+  var TABLE = {
+    food: {
+      name: '식품접객업',
+      law: '식품위생법 시행령 별표 1',
+      cap: 1000000000,
+      rows: [
+        [20, 50000], [30, 80000], [50, 100000], [100, 130000], [150, 160000],
+        [210, 230000], [270, 310000], [330, 390000], [400, 470000], [470, 560000],
+        [550, 660000], [650, 780000], [750, 880000], [850, 940000], [1000, 1000000],
+        [1200, 1060000], [1500, 1120000], [2000, 1180000], [2500, 1240000], [3000, 1300000],
+        [4000, 1360000], [5000, 1650000], [6500, 2110000], [8000, 2660000], [10000, 3300000],
+        [Infinity, 3670000]
+      ]
+    },
+    sanit: {
+      name: '공중위생업',
+      law: '공중위생관리법 시행령 별표 1',
+      cap: 100000000,
+      rows: [
+        [100, 9400], [200, 41000], [310, 52000], [430, 63000], [560, 74000],
+        [700, 85000], [860, 96000], [1040, 105000], [1240, 114000], [1460, 123000],
+        [1710, 132000], [2000, 141000], [2300, 153000], [2600, 174000], [3000, 200000],
+        [3400, 228000], [3800, 256000], [4300, 288000], [4800, 324000], [5400, 363000],
+        [6000, 406000], [6700, 452000], [7500, 505000], [8600, 573000], [10000, 662000],
+        [12000, 783000], [15000, 961000], [20000, 1246000], [25000, 1602000], [30000, 1959000],
+        [35000, 2315000], [40000, 2671000], [Infinity, 2849000]
+      ]
+    }
+  };
+
+  var BIZ_LABEL = { food: '음식점·카페', sanit: '공중위생·미용', academy: '학원·교습소', etc: '기타 업종' };
+  var KIND_LABEL = { suspend: '영업정지', fine: '과태료', convert: '영업정지→과징금 전환' };
+  var RELIEF_LABEL = {
+    first: '초범', fix: '자진 시정', minor: '경미·사소한 부주의',
+    pay: '자진납부(20%)', welfare: '감경 대상자(50%)', public: '공익상 과징금 전환'
+  };
+  var STORE_KEY = 'sanction-calc-v1';
+  var skipSave = false;
+
+  /* ---------------- 상태 ---------------- */
+  var state = {
+    biz: '', kind: '', shop: '', days: '', rev: '', daily: '', dailyAuto: true,
+    margin: '20', fineAmount: '', table: 'food',
+    relief: { first: false, fix: false, minor: false, pay: false, welfare: false, public: false },
+    notice: '', due: '', docs: {}
+  };
+
+  /* ---------------- 도구 ---------------- */
+  function el(id) { return document.getElementById(id); }
+  function num(v) {
+    if (v === null || v === undefined) return 0;
+    var s = String(v).replace(/[,\s]/g, '');
+    if (!s) return 0;
+    var n = parseFloat(s);
+    return isFinite(n) ? n : 0;
+  }
+  function clamp0(n) { return n > 0 ? n : 0; }
+  function nf(n) {
+    return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+  function won(n) { return nf(n) + '원'; }
+  function manwon(n) {
+    var v = Math.round(n);
+    if (v >= 10000) {
+      var eok = Math.floor(v / 10000), rest = v % 10000;
+      return eok + '억' + (rest ? ' ' + nf(rest) + '만원' : '원');
+    }
+    return nf(v) + '만원';
+  }
+  function manwon1(n) {
+    var v = Math.round(n * 10) / 10;
+    var p = v.toFixed(1).split('.');
+    var whole = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return whole + (p[1] === '0' ? '' : '.' + p[1]) + '만원';
+  }
+  function shortWon(n) {
+    if (n >= 100000000) {
+      var e = n / 100000000;
+      return (e >= 10 ? Math.round(e) : Math.round(e * 10) / 10) + '억원';
+    }
+    if (n >= 10000) return nf(n / 10000) + '만원';
+    return nf(n) + '원';
+  }
+  function pct(n) { return (Math.round(n * 10) / 10) + '%'; }
+
+  function toast(msg) {
+    var t = el('toast');
+    t.textContent = msg;
+    t.classList.add('on');
+    clearTimeout(toast._tm);
+    toast._tm = setTimeout(function () { t.classList.remove('on'); }, 2200);
+  }
+  function save() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+  function load() {
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (!raw) return;
+      var o = JSON.parse(raw);
+      if (!o || typeof o !== 'object') return;
+      ['biz', 'kind', 'shop', 'days', 'rev', 'daily', 'margin', 'fineAmount', 'table', 'notice', 'due'].forEach(function (k) {
+        if (typeof o[k] === 'string') state[k] = o[k];
+      });
+      if (typeof o.dailyAuto === 'boolean') state.dailyAuto = o.dailyAuto;
+      if (o.relief && typeof o.relief === 'object') {
+        Object.keys(state.relief).forEach(function (k) { state.relief[k] = !!o.relief[k]; });
+      }
+      if (o.docs && typeof o.docs === 'object') {
+        Object.keys(o.docs).forEach(function (k) { if (o.docs[k]) state.docs[k] = true; });
+      }
+    } catch (e) {}
+  }
+
+  /* ---------------- 날짜 ---------------- */
+  function parseDate(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || '');
+    if (!m) return null;
+    return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  }
+  function addDays(d, n) {
+    var x = new Date(d.getTime());
+    x.setDate(x.getDate() + n);
+    return x;
+  }
+  function fmtDate(d) {
+    var w = ['일', '월', '화', '수', '목', '금', '토'][d.getDay()];
+    return d.getFullYear() + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + String(d.getDate()).padStart(2, '0') + ' (' + w + ')';
+  }
+  function today0() {
+    var t = new Date();
+    t.setHours(0, 0, 0, 0);
+    return t;
+  }
+  function ddayInfo(d) {
+    if (!d) return { text: '–', cls: 'gray', diff: null };
+    var diff = Math.round((d.getTime() - today0().getTime()) / 86400000);
+    if (diff > 7) return { text: 'D-' + diff, cls: 'gray', diff: diff };
+    if (diff > 3) return { text: 'D-' + diff, cls: 'amber', diff: diff };
+    if (diff > 0) return { text: 'D-' + diff, cls: 'red', diff: diff };
+    if (diff === 0) return { text: 'D-DAY', cls: 'now', diff: 0 };
+    return { text: 'D+' + (-diff), cls: 'done', diff: diff };
+  }
+
+  /* ---------------- 계산 ---------------- */
+  function gradeOf(tableKey, revManwon) {
+    var t = TABLE[tableKey] || TABLE.food;
+    var m = revManwon / 100; /* 만원 → 백만원 */
+    for (var i = 0; i < t.rows.length; i++) {
+      if (m <= t.rows[i][0]) {
+        return { grade: i + 1, perDay: t.rows[i][1], upper: t.rows[i][0], table: t };
+      }
+    }
+    var last = t.rows[t.rows.length - 1];
+    return { grade: t.rows.length, perDay: last[1], upper: Infinity, table: t };
+  }
+
+  function compute() {
+    var r = {
+      ready: false, kind: state.kind, biz: state.biz,
+      days: clamp0(num(state.days)), effDays: 0, minor: !!state.relief.minor,
+      rev: clamp0(num(state.rev)), daily: clamp0(num(state.daily)),
+      margin: state.margin === '' ? 20 : clamp0(num(state.margin)),
+      fine: clamp0(num(state.fineAmount))
+    };
+    r.effDays = r.minor && r.days > 0 ? Math.max(1, Math.floor(r.days / 2)) : r.days;
+
+    if (r.kind === 'fine') {
+      if (r.fine <= 0) return r;
+      r.ready = true;
+      r.welfareCut = state.relief.welfare ? Math.round(r.fine * 0.5) : 0;
+      var afterW = r.fine - r.welfareCut;
+      r.payCut = state.relief.pay ? Math.round(afterW * 0.2) : 0;
+      r.after = afterW - r.payCut;
+      r.rate = r.fine > 0 ? (r.fine - r.after) / r.fine : 0;
+      return r;
+    }
+
+    /* 영업정지 / 과징금 전환 */
+    if (r.days <= 0 || r.rev <= 0) return r;
+    if (r.dailyAuto || r.daily <= 0) r.daily = Math.round((r.rev / 365) * 10) / 10;
+    r.ready = true;
+
+    r.loss = Math.round(r.daily * r.effDays);            /* 만원 */
+    r.lossBase = Math.round(r.daily * r.days);
+    r.lossProfit = Math.round(r.loss * (r.margin / 100));
+
+    var tableKey = null;
+    if (r.biz === 'food') tableKey = 'food';
+    else if (r.biz === 'sanit') tableKey = 'sanit';
+    else if (r.biz === 'academy') tableKey = null;        /* 학원법: 과징금 없음 */
+    else tableKey = state.table === 'sanit' ? 'sanit' : 'food';
+
+    r.tableKey = tableKey;
+    r.canConvert = !!tableKey && !(r.biz === 'academy');
+
+    if (r.canConvert) {
+      var g = gradeOf(tableKey, r.rev);
+      r.grade = g.grade;
+      r.perDay = g.perDay;
+      r.upper = g.upper;
+      var raw = g.perDay * r.effDays;
+      r.cap = g.table.cap;
+      r.capped = raw > r.cap;
+      r.fineCalc = Math.min(raw, r.cap);
+      r.fineCalcBase = Math.min(g.perDay * r.days, r.cap);
+    }
+    return r;
+  }
+
+  /* ---------------- 렌더 ---------------- */
+  function paintPressed() {
+    document.querySelectorAll('[data-biz]').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-biz') === state.biz));
+    });
+    document.querySelectorAll('[data-kind]').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-kind') === state.kind));
+    });
+    document.querySelectorAll('[data-chip-days]').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(String(num(state.days)) === b.getAttribute('data-chip-days') && String(num(state.days)) !== '0'));
+    });
+    Object.keys(state.relief).forEach(function (k) {
+      var b = document.querySelector('[data-relief="' + k + '"]');
+      if (b) b.setAttribute('aria-pressed', String(!!state.relief[k]));
+    });
+    var bd = el('autoBadge');
+    bd.textContent = state.dailyAuto ? '자동 계산' : '직접 입력';
+    bd.setAttribute('data-manual', String(!state.dailyAuto));
+  }
+
+  function paintFields() {
+    var k = state.kind, biz = state.biz;
+    var isFine = k === 'fine';
+    var needsCalc = k === 'suspend' || k === 'convert';
+
+    el('fDays').hidden = !needsCalc;
+    el('fRev').hidden = !needsCalc;
+    el('fDaily').hidden = !needsCalc;
+    el('fMargin').hidden = needsCalc ? false : true;
+    el('fFine').hidden = !isFine;
+    el('fTable').hidden = !(needsCalc && biz === 'etc');
+
+    el('chkPay').hidden = !isFine;
+    el('chkWelfare').hidden = !isFine;
+    el('chkPublic').hidden = !(biz === 'sanit');
+
+    el('inDays').value = state.days === '' ? '' : state.days;
+    el('inRev').value = state.rev === '' ? '' : state.rev;
+    el('inDaily').value = state.daily === '' ? '' : state.daily;
+    el('inShop').value = state.shop || '';
+    el('inFine').value = state.fineAmount === '' ? '' : state.fineAmount;
+    el('inMargin').value = state.margin === '' ? '' : state.margin;
+    el('inTable').value = state.table || 'food';
+    el('inNotice').value = state.notice || '';
+    el('inDue').value = state.due || '';
+
+    el('noticeLb').textContent = isFine ? '통지서(고지서) 수령일' : '사전통지서 수령일';
+
+    var md = el('reliefMinorDesc');
+    if (md) {
+      if (isFine) md.innerHTML = '고의성이 없는 단순 실수 — 개별 법령의 과태료 부과기준에서 <em>1/2 범위</em> 감경 사유입니다.';
+      else if (biz === 'academy') md.innerHTML = '고의성이 없는 단순 실수 — 시·도 조례의 <em>벌점·처분기준</em>에서 감경 사유로 다툴 수 있습니다.';
+      else if (biz === 'sanit') md.innerHTML = '고의성이 없는 단순 실수 — 공중위생 처분기준에서 <em>감경 사유</em>로 다툴 수 있습니다.';
+      else md.innerHTML = '고의성이 없는 단순 실수 — 영업정지 기간의 <em>2분의 1 이하</em> 감경 사유입니다.';
+    }
+    el('dueHint').textContent = isFine
+      ? '비우면 법정 최소 기준(10일)으로 계산합니다.'
+      : '비우면 법정 최소 기준(10일)으로 계산합니다.';
+
+    el('inputNote').innerHTML = isFine
+      ? '과태료는 <b>감경 후 실제로 내는 금액</b>이 핵심입니다. 감경 사유를 체크하면 바로 다시 계산됩니다.'
+      : '영업정지 기간에는 매출이 멈추지만 임대료·인건비 같은 고정비는 계속 나갑니다. 아래 손실은 <b>매출 감소액</b> 기준입니다.';
+  }
+
+  function renderResult(r) {
+    var box = el('result');
+    if (!r.ready) { box.hidden = true; return; }
+    box.hidden = false;
+
+    var isFine = r.kind === 'fine';
+    var academyConvert = (r.kind === 'convert' || r.kind === 'suspend') && r.biz === 'academy';
+    var brk = [];
+
+    el('resMeta').textContent = (state.shop ? state.shop + ' · ' : '') +
+      (BIZ_LABEL[state.biz] || '') + ' / ' + (KIND_LABEL[state.kind] || '');
+
+    if (isFine) {
+      el('tileALb').textContent = '과태료 고지 금액';
+      el('tileA').textContent = won(r.fine);
+      el('tileASub').textContent = '통지서에 적힌 금액';
+      el('tileBLb').textContent = '감경 후 예상 납부액';
+      el('tileB').textContent = won(r.after);
+      el('tileBSub').textContent = r.rate > 0 ? '약 ' + pct(r.rate * 100) + ' 감경 · ' + won(r.fine - r.after) + ' 절약' : '체크한 감경 사유 없음';
+      el('bars').hidden = true;
+      el('verdict').hidden = true;
+
+      if (r.welfareCut > 0) brk.push(['감경 대상자 50% 감경', '-' + won(r.welfareCut)]);
+      if (r.payCut > 0) brk.push(['자진납부 20% 감경', '-' + won(r.payCut)]);
+      if (r.welfareCut > 0 || r.payCut > 0) brk.push(['예상 납부액', won(r.after)]);
+      brk.push(['적용 기준', '질서위반행위규제법 제18조 · 시행령 제2조의2']);
+      var note = el('resultNote');
+      note.innerHTML = '자진납부 감경을 받으면 과태료 부과·징수 절차가 끝나므로, 그 뒤에는 의견제출·이의제기를 할 수 없습니다(시행령 제3조).';
+    } else {
+      el('tileALb').textContent = r.canConvert ? '예상 과징금' : '과징금 전환';
+      el('tileA').textContent = r.canConvert ? manwon(r.fineCalc / 10000) : '해당 없음';
+      el('tileASub').textContent = r.canConvert
+        ? (r.tableKey === 'sanit' ? '공중위생관리법 시행령 별표 1' : '식품위생법 시행령 별표 1') + (r.biz === 'etc' ? ' 참고 적용' : '')
+        : (r.biz === 'academy' ? '학원법에는 영업정지 갈음 과징금 규정이 없습니다' : '업종 산정표 확인 필요');
+      el('tileBLb').textContent = '영업정지 예상 손실';
+      el('tileB').textContent = manwon(r.loss);
+      el('tileBSub').textContent = r.minor && r.effDays !== r.days
+        ? '감경 반영 ' + r.effDays + '일 기준 (감경 전 ' + manwon(r.lossBase) + ')'
+        : r.effDays + '일 × 일 평균 ' + manwon1(r.daily);
+
+      el('bars').hidden = !r.canConvert;
+      if (r.canConvert) {
+        var max = Math.max(r.fineCalc / 10000, r.loss, 1);
+        el('barA').style.width = Math.max(2, (r.fineCalc / 10000) / max * 100) + '%';
+        el('barB').style.width = Math.max(2, r.loss / max * 100) + '%';
+      }
+
+      var v = el('verdict'), vt = el('verdictTitle'), vs = el('verdictSub');
+      v.hidden = false;
+      v.className = 'verdict';
+
+      if (!r.canConvert) {
+        v.className = 'verdict muted';
+        vt.textContent = '과징금으로 바꿀 수 없는 업종입니다';
+        vs.textContent = r.biz === 'academy'
+          ? '학원법은 교습정지·등록말소만 정하고 있어, 돈을 내고 정지를 피하는 방법이 없습니다. 대신 벌점 산정과 정지 기간·시기를 다투는 쪽이 실익이 큽니다.'
+          : '기타 업종은 통지서에 적힌 근거 법령의 과징금 산정기준을 확인해야 합니다. 위 산정표를 참고해 대략의 규모만 가늠해 보세요.';
+      } else {
+        var diff = r.loss - r.fineCalc / 10000; /* 만원 */
+        if (diff > 0) {
+          v.className = 'verdict good';
+          vt.textContent = '과징금 전환이 약 ' + manwon(diff) + ' 유리합니다';
+          vs.textContent = '영업정지 ' + r.effDays + '일이면 매출 ' + manwon(r.loss) + '이 멈추지만, 과징금은 ' + manwon(r.fineCalc / 10000) + '입니다.';
+        } else if (diff < 0) {
+          v.className = 'verdict warn';
+          vt.textContent = '과징금이 손실보다 약 ' + manwon(-diff) + ' 큽니다';
+          vs.textContent = '이 조건에서는 영업정지를 감수하는 편이 금액상 낮습니다. 다만 단골·신뢰 손실과 매출 신고 이력은 따로 따져보셔야 합니다.';
+        } else {
+          v.className = 'verdict muted';
+          vt.textContent = '과징금과 정지 손실이 비슷합니다';
+          vs.textContent = '금액 차이가 크지 않으니 거래처·직원 상황과 매출 신고 부담을 함께 보세요.';
+        }
+      }
+
+      if (r.canConvert) {
+        brk.push(['연매출 구간', nf(r.rev) + '만원 · ' + r.grade + '등급']);
+        brk.push(['1일당 과징금', won(r.perDay) + ' × ' + r.effDays + '일']);
+        brk.push(['산정액', manwon(r.perDay * r.effDays / 10000) + (r.capped ? ' → 상한 적용' : '')]);
+        brk.push(['영업정지 손실', manwon(r.loss) + ' (일 평균 ' + manwon1(r.daily) + ')']);
+        brk.push(['영업이익 기준 손실', manwon(r.lossProfit) + ' (이익률 ' + r.margin + '%)']);
+      } else {
+        brk.push(['영업정지 손실', manwon(r.loss) + ' (' + r.effDays + '일)']);
+        brk.push(['영업이익 기준 손실', manwon(r.lossProfit) + ' (이익률 ' + r.margin + '%)']);
+      }
+
+      el('resultNote').innerHTML = r.canConvert
+        ? '과징금은 처분일이 속한 연도의 <b>전년도 총매출</b>로 산정하고, 신규·휴업이면 분기·월·일 매출로 환산합니다. 전환 여부와 금액은 처분청 재량이므로, 의견제출 단계에서 요청 근거를 함께 내야 합니다.'
+        : '영업이익 기준 손실은 매출에서 원가·인건비 등 변동비를 뺀 참고치입니다. 임대료·고정 인건비는 정지 중에도 나가므로 실제 부담은 이보다 큽니다.';
+    }
+
+    el('brk').hidden = false;
+    el('brkBody').innerHTML = brk.map(function (row) {
+      return '<tr><th scope="row">' + row[0] + '</th><td>' + row[1] + '</td></tr>';
+    }).join('');
+  }
+
+  function renderRelief(r) {
+    var box = el('relief');
+    if (!r.ready && state.kind !== 'fine') { /* 계산 전에도 보여줌 */ }
+    var parts = [];
+    var isFine = state.kind === 'fine';
+
+    if (isFine) {
+      if (r.ready && r.welfareCut > 0) parts.push({ cls: 'pay', t: '감경 대상자 50% — ' + won(r.welfareCut) + ' 감경 (질서위반행위규제법 시행령 제2조의2)' });
+      if (r.ready && r.payCut > 0) parts.push({ cls: 'pay', t: '자진납부 20% — ' + won(r.payCut) + ' 감경 (제18조·시행령 제5조)' });
+      if (r.ready && r.rate > 0) parts.push({ cls: 'pay', t: '예상 납부액 ' + won(r.after) + ' (약 ' + pct(r.rate * 100) + ' 감경)' });
+      if (state.relief.minor) parts.push({ t: '경미·사소한 부주의 — 개별법 과태료 부과기준상 1/2 범위 재량 감경, 별도 검토' });
+    } else {
+      if (r.ready && r.minor) parts.push({ t: '경미·사소한 부주의 — 영업정지 ' + r.days + '일 → ' + r.effDays + '일 예상 (2분의 1 이하 감경)' });
+      if (r.ready && r.minor) parts.push({ cls: 'pay', t: '감경 반영 손실 ' + manwon(r.loss) + ' (감경 전 ' + manwon(r.lossBase) + ')' });
+      if (r.ready && r.minor && r.canConvert) parts.push({ cls: 'pay', t: '감경 반영 과징금 ' + manwon(r.fineCalc / 10000) + ' (감경 전 ' + manwon(r.fineCalcBase / 10000) + ')' });
+      if (state.relief.public && state.biz === 'sanit') parts.push({ t: '공익상 필요 — 공중위생관리법 제11조의2 과징금 전환 요건' });
+    }
+    if (state.relief.first) parts.push({ t: '초범 — 1차 위반 기준 적용, 가중 없음' });
+    if (state.relief.fix) parts.push({ t: '자진 시정 — 감경 참작 사유, 시정 증빙을 함께 제출' });
+    if (state.relief.minor && isFine) parts.push({ t: '경미·부주의 — 과태료 부과기준의 1/2 범위 조항 확인' });
+    if (!parts.length) parts.push({ cls: 'none', t: '체크한 감경 사유가 없습니다. 해당하는 항목을 눌러 주세요.' });
+
+    el('reliefSum').innerHTML = parts.map(function (p) {
+      return '<li class="' + (p.cls || '') + '">' + p.t + '</li>';
+    }).join('');
+    box.hidden = false;
+  }
+
+  function renderDeadline() {
+    var isFine = state.kind === 'fine';
+    var base = parseDate(state.notice);
+    var dueInput = parseDate(state.due);
+    var due = dueInput || (base ? addDays(base, 10) : null);
+    var notLegal = !dueInput;
+    var rows = [];
+
+    if (!base) {
+      rows.push({ t: '의견제출 기한', s: '사전통지서를 받은 날을 입력해 주세요', d: null, badge: { text: '입력', cls: 'info' } });
+      if (isFine) rows.push({ t: '이의제기 60일', s: '고지서를 받은 날 기준', d: null, badge: { text: '입력', cls: 'info' } });
+      else {
+        rows.push({ t: '행정심판 90일', s: '처분이 있음을 안 날부터', d: null, badge: { text: '입력', cls: 'info' } });
+        rows.push({ t: '행정심판 180일', s: '처분이 있었던 날부터 (최종)', d: null, badge: { text: '입력', cls: 'info' } });
+      }
+    } else {
+      rows.push({
+        t: '의견제출 기한',
+        s: (isFine ? '질서위반행위규제법 제16조' : '행정절차법 제21조') + ' · 10일 이상' + (notLegal ? ' (법정 최소)' : ' (통지서 기재)'),
+        d: due,
+        badge: ddayInfo(due)
+      });
+      if (isFine) {
+        rows.push({ t: '자진납부 20% 감경 마감', s: '같은 기한 안에 납부를 마쳐야 합니다', d: due, badge: ddayInfo(due) });
+        rows.push({ t: '과태료 이의제기', s: '부과 통지를 받은 날부터 60일 (제20조)', d: addDays(base, 60), badge: ddayInfo(addDays(base, 60)) });
+      } else {
+        rows.push({ t: '행정심판 청구', s: '처분이 있음을 안 날부터 90일 (제27조①)', d: addDays(base, 90), badge: ddayInfo(addDays(base, 90)) });
+        rows.push({ t: '행정심판 최종 한도', s: '처분이 있었던 날부터 180일 (제27조③)', d: addDays(base, 180), badge: ddayInfo(addDays(base, 180)) });
+        rows.push({ t: '집행정지 신청', s: '처분 집행 전에 함께 신청해야 멈춥니다', d: null, badge: { text: '즉시', cls: 'info' } });
+      }
+    }
+
+    el('noticeHint').textContent = base ? fmtDate(base) + ' 수령 기준' : '통지서에 찍힌 날짜(송달일)를 넣어 주세요.';
+    if (dueInput) el('dueHint').textContent = '통지서 기재 기한: ' + fmtDate(dueInput);
+    else el('dueHint').textContent = '비우면 법정 최소 기준(10일)으로 계산합니다.';
+
+    el('dlList').innerHTML = rows.map(function (row) {
+      var dt = row.d ? '<b>' + fmtDate(row.d) + '</b>' : '<b>–</b>';
+      return '<div class="dlrow"><span class="tx"><b>' + row.t + '</b><span>' + row.s + '</span></span>' +
+        '<span class="dt">' + dt + '<span><span class="dday ' + row.badge.cls + '">' + row.badge.text + '</span></span></span></div>';
+    }).join('');
+
+    var note = el('dlNote');    if (isFine) {
+      note.innerHTML = '과태료는 <b>행정심판 대상이 아닙니다</b>. 이의제기(60일) → 법원 과태료 재판 순서로 다툽니다. 기한 계산은 수령일 다음 날부터 세는 것이 원칙입니다.';
+    } else {
+      note.innerHTML = '영업정지·과징금은 <b>행정심판 대상</b>입니다. 다만 청구만으로 처분이 멈추지 않으니, 급하면 <b>집행정지</b>를 함께 신청해야 합니다. 기한 계산은 수령일 다음 날부터 세는 것이 원칙입니다.';
+    }
+  }
+
+  /* ---------------- 서류 ---------------- */
+  function docGroups() {
+    var g = [];
+    if (state.kind === 'fine') {
+      g.push({ t: '기본 서류', items: [
+        ['통지서 사본', '사전통지서 또는 고지서 — 제출 기한·위반 내용 확인'],
+        ['의견제출서 또는 이의제기서', '다툴지 인정할지 먼저 정하고 문장 작성'],
+        ['위반 사실 확인 자료', '사진·CCTV 영상·문자·계약서 등'],
+        ['감경 대상 증빙', '수급자증명서·한부모가족증명서·장애인증명서·신분증'],
+        ['자진납부 영수증', '감경 적용 시 납부 사실을 증명']
+      ]});
+    } else {
+      var base = [
+        ['사전통지서 사본', '위반 내용과 의견제출 기한 확인'],
+        ['사업자등록증 사본', '상호·대표자·업종 확인'],
+        ['영업신고증·등록증 사본', '허가·등록·신고 번호'],
+        ['의견제출서', '감경 사유와 시정 내역을 한 장으로'],
+        ['위반 전후 현장 사진', '시정 전·후를 같은 각도로'],
+        ['시정 완료 증빙', '수리 영수증·폐기 확인서·교육 이수증'],
+        ['매출 증빙', '부가세 과세표준증명·매출장부'],
+        ['대리인 선임 시 위임장', '인감증명서·신분증 사본 첨부']
+      ];
+      if (state.kind === 'convert') {
+        base.push(['전년도 총매출 증빙', '부가세 신고서·손익계산서·세무사 확인서']);
+        base.push(['과징금 전환 요청 사유', '이용자 불편·공익 우려 등 근거']);
+        base.push(['분할납부·기한연기 신청서', '일시 납부가 어려울 때']);
+      }
+      g.push({ t: '기본 서류', items: base });
+    }
+
+    var byBiz = {
+      food: [
+        ['건강진단결과서', '종사자 전원'],
+        ['조리사·영양사 면허', '해당 업소'],
+        ['원산지 표시 자료', '표시 방법·표지판 사진'],
+        ['시설기준 자체점검표', '면적·조리장·화장실 등']
+      ],
+      sanit: [
+        ['미용기술자 자격증', '종사자별 사본'],
+        ['종사자 건강진단결과서', '유효기간 확인'],
+        ['시설·설비 기준 점검표', '시행규칙 별표 기준'],
+        ['위생교육 수료증', '업종별 교육 이수']
+      ],
+      academy: [
+        ['등록증·신고증명서 사본', '학원·교습소 구분'],
+        ['교습비 등록·게시 자료', '등록 교습비와 게시 사진'],
+        ['강사 명부·자격 증빙', '채용·변경 신고 내역'],
+        ['시설 기준 확인서', '면적·안전·환기'],
+        ['벌점 산정 내역 요청서', '위반사항별 점수 공개 요청'],
+        ['시·도 조례·교육규칙 별표', '우리 지역 처분 기준']
+      ],
+      etc: [
+        ['인허가증 사본', '근거 법령 확인용'],
+        ['위반 사실 확인 자료', '사진·검사 결과서'],
+        ['해당 법령 과징금 산정기준', '통지서에 적힌 별표 사본']
+      ]
+    };
+    var mine = byBiz[state.biz] || [];
+    if (mine.length) g.push({ t: (BIZ_LABEL[state.biz] || '업종') + ' 추가 서류', items: mine });
+    return g;
+  }
+
+  function docList() {
+    var out = [];
+    docGroups().forEach(function (grp) { grp.items.forEach(function (it) { out.push(it); }); });
+    return out;
+  }
+
+  /* 목록은 업종·처분이 바뀔 때만 다시 그립니다.
+     (입력칸에서 포커스가 빠질 때 발생하는 재렌더로 방금 누른 항목이 사라지는 것을 막습니다) */
+  var docSig = '';
+  function renderDocs() {
+    var groups = docGroups();
+    var sig = state.biz + '|' + state.kind;
+    if (sig !== docSig) {
+      docSig = sig;
+      var html = '';
+      groups.forEach(function (grp) {
+        html += '<div class="docgroup">' + grp.t + '</div>';
+        grp.items.forEach(function (d) {
+          var id = state.biz + '|' + state.kind + '|' + d[0];
+          html += '<button class="doc" type="button" data-doc="' + id.replace(/"/g, '') + '" aria-pressed="false">' +
+            '<span class="box" aria-hidden="true">✓</span>' +
+            '<span class="tx"><b style="font-weight:800;font-size:13px">' + d[0] + '</b><br><span style="color:#8794a8;font-size:11.5px">' + d[1] + '</span></span></button>';
+        });
+      });
+      el('docList').innerHTML = html;
+    }
+    var done = 0;
+    var nodes = el('docList').querySelectorAll('[data-doc]');
+    for (var i = 0; i < nodes.length; i++) {
+      var id = nodes[i].getAttribute('data-doc');
+      var on = !!state.docs[id];
+      if (on) done++;
+      nodes[i].setAttribute('aria-pressed', String(on));
+    }
+    el('docProgress').textContent = done + ' / ' + nodes.length;
+    el('docBar').style.width = nodes.length ? (done / nodes.length * 100) + '%' : '0%';
+  }
+
+  /* ---------------- 전체 렌더 ---------------- */
+  function render() {
+    paintPressed();
+    var ready = !!state.biz && !!state.kind;
+    el('s3').hidden = !ready;
+    el('relief').hidden = !ready;
+    el('deadline').hidden = !ready;
+    el('docs').hidden = !ready;
+    if (!ready) { el('result').hidden = true; }
+    paintFields();
+
+    var r = compute();
+    renderResult(r);
+    if (ready) { renderRelief(r); renderDeadline(); renderDocs(); }
+    if (!skipSave) save();
+  }
+
+  /* ---------------- 요약 텍스트 ---------------- */
+  function summaryText() {
+    var r = compute();
+    var L = [];
+    L.push('[사장님 구제 진단 요약]');
+    if (state.shop) L.push('상호: ' + state.shop);
+    L.push('업종: ' + (BIZ_LABEL[state.biz] || '-') + ' / 처분: ' + (KIND_LABEL[state.kind] || '-'));
+    if (state.kind === 'fine') {
+      if (r.ready) {
+        L.push('과태료 고지 ' + won(r.fine) + ' → 감경 후 예상 ' + won(r.after) + ' (약 ' + pct(r.rate * 100) + ' 감경)');
+        if (r.welfareCut) L.push(' - 감경 대상자 50%: -' + won(r.welfareCut));
+        if (r.payCut) L.push(' - 자진납부 20%: -' + won(r.payCut));
+      } else {
+        L.push('과태료 금액을 입력하지 않았습니다.');
+      }
+    } else {
+      L.push('영업정지 ' + r.effDays + '일' + (r.minor && r.effDays !== r.days ? ' (감경 전 ' + r.days + '일)' : '') +
+        ' · 전년도 연매출 ' + nf(r.rev) + '만원 (일 평균 ' + manwon(r.daily) + ')');
+      if (r.ready) {
+        L.push('영업정지 예상 손실: ' + manwon(r.loss));
+        if (r.canConvert) {
+          L.push('예상 과징금: ' + manwon(r.fineCalc / 10000) + ' (' + r.grade + '등급 · 1일 ' + won(r.perDay) + ' × ' + r.effDays + '일' + (r.capped ? ', 상한 적용' : '') + ')');
+          var diff = r.loss - r.fineCalc / 10000;
+          L.push(diff > 0 ? '→ 과징금 전환이 약 ' + manwon(diff) + ' 유리' : '→ 과징금이 약 ' + manwon(-diff) + ' 더 큼');
+        } else {
+          L.push('과징금 전환: 해당 없음 (학원법·업종 산정표 확인 필요)');
+        }
+      } else {
+        L.push('일수·연매출을 입력하면 과징금과 손실을 비교해 드립니다.');
+      }
+    }
+    var rel = [];
+    Object.keys(state.relief).forEach(function (k) { if (state.relief[k]) rel.push(RELIEF_LABEL[k]); });
+    L.push('감경 사유: ' + (rel.length ? rel.join(', ') : '없음'));
+
+    if (state.notice) {
+      var base = parseDate(state.notice);
+      var dueInput = parseDate(state.due);
+      var due = dueInput || addDays(base, 10);
+      L.push('의견제출 기한: ' + fmtDate(due) + (dueInput ? '' : ' (법정 최소 10일 기준)'));
+      if (state.kind === 'fine') L.push('이의제기 기한: ' + fmtDate(addDays(base, 60)));
+      else {
+        L.push('행정심판 90일: ' + fmtDate(addDays(base, 90)));
+        L.push('행정심판 180일: ' + fmtDate(addDays(base, 180)));
+      }
+    }
+    L.push('법령 기준에 따른 참고용 예상치이며, 실제 처분 결과와 다를 수 있습니다.');
+    L.push(CONFIG.brand + ' · ' + CONFIG.tel);
+    return L.join('\n');
+  }
+
+  function copyText() {
+    var text = summaryText();
+    var done = function () { toast('요약을 복사했어요. 상담 때 그대로 붙여 주세요.'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text, done); });
+    } else {
+      fallbackCopy(text, done);
+    }
+  }
+  function fallbackCopy(text, done) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) { toast('복사가 막혀 있어요. 화면을 길게 눌러 복사해 주세요.'); }
+    document.body.removeChild(ta);
+  }
+
+  /* ---------------- 이벤트 ---------------- */
+  function bind() {
+    document.querySelectorAll('[data-biz]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var v = b.getAttribute('data-biz');
+        state.biz = (state.biz === v) ? '' : v;
+        render();
+      });
+    });
+    document.querySelectorAll('[data-kind]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var v = b.getAttribute('data-kind');
+        state.kind = (state.kind === v) ? '' : v;
+        render();
+      });
+    });
+    document.querySelectorAll('[data-chip-days]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var v = b.getAttribute('data-chip-days');
+        state.days = (String(num(state.days)) === v) ? '' : v;
+        render();
+      });
+    });
+    document.querySelectorAll('[data-relief]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var k = b.getAttribute('data-relief');
+        state.relief[k] = !state.relief[k];
+        render();
+      });
+    });
+    el('docList').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-doc]');
+      if (!b) return;
+      var id = b.getAttribute('data-doc');
+      if (state.docs[id]) delete state.docs[id];
+      else state.docs[id] = true;
+      renderDocs();
+      save();
+    });
+
+    var ids = { inShop: 'shop', inDays: 'days', inRev: 'rev', inDaily: 'daily', inMargin: 'margin', inFine: 'fineAmount', inNotice: 'notice', inDue: 'due' };
+    Object.keys(ids).forEach(function (id) {
+      var node = el(id);
+      if (!node) return;
+      node.addEventListener('input', function () {
+        var key = ids[id];
+        if (key === 'daily') {
+          state.dailyAuto = false;
+        }
+        state[key] = node.value;
+        if (key === 'rev' && state.dailyAuto) {
+          var rev = clamp0(num(state.rev));
+          state.daily = rev > 0 ? String(Math.round((rev / 365) * 10) / 10) : '';
+        }
+        render();
+      });
+      node.addEventListener('change', function () {
+        state[ids[id]] = node.value;
+        render();
+      });
+    });
+    el('inTable').addEventListener('change', function () {
+      state.table = el('inTable').value;
+      render();
+    });
+    el('btnAutoDaily').addEventListener('click', function () {
+      state.dailyAuto = true;
+      var rev = clamp0(num(state.rev));
+      state.daily = rev > 0 ? String(Math.round((rev / 365) * 10) / 10) : '';
+      render();
+      toast('연매출 ÷ 365로 다시 계산했어요.');
+    });
+
+    el('btnCopy').addEventListener('click', copyText);
+    el('btnPrint').addEventListener('click', function () { window.print(); });
+
+    var resetArmed = false, resetTimer = null;
+    el('btnReset').addEventListener('click', function () {
+      if (!resetArmed) {
+        resetArmed = true;
+        toast('한 번 더 누르면 입력값이 모두 지워집니다.');
+        clearTimeout(resetTimer);
+        resetTimer = setTimeout(function () { resetArmed = false; }, 3000);
+        return;
+      }
+      resetArmed = false;
+      clearTimeout(resetTimer);
+      state.biz = ''; state.kind = ''; state.shop = ''; state.days = ''; state.rev = ''; state.daily = '';
+      state.dailyAuto = true; state.margin = '20'; state.fineAmount = ''; state.table = 'food';
+      state.notice = ''; state.due = ''; state.docs = {};
+      docSig = '';
+      Object.keys(state.relief).forEach(function (k) { state.relief[k] = false; });
+      try { localStorage.removeItem(STORE_KEY); } catch (e) {}
+      skipSave = true;
+      render();
+      skipSave = false;
+      try { localStorage.removeItem(STORE_KEY); } catch (e) {}
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      toast('입력값을 초기화했어요.');
+    });
+
+    /* CTA 설정 반영 */
+    el('ctaKmong1').href = CONFIG.kmongNotice;
+    el('ctaKmong2').href = CONFIG.kmongAppeal;
+    el('ctaGuide').href = CONFIG.selfGuide;
+    var ex = el('ctaExpert');
+    if (CONFIG.expertUrl) {
+      ex.href = CONFIG.expertUrl;
+      ex.target = '_blank';
+      ex.rel = 'noopener';
+      ex.querySelector('.lb b').textContent = '네이버 eXpert 상담';
+      ex.querySelector('.lb span').textContent = '질문 남기면 답변드립니다';
+    } else {
+      ex.href = CONFIG.telHref;
+      ex.querySelector('.lb b').textContent = '전화 상담';
+      ex.querySelector('.lb span').textContent = CONFIG.tel + ' · ' + CONFIG.hours;
+    }
+  }
+
+  /* ---------------- 시작 ---------------- */
+  load();
+  bind();
+  render();
+})();
+</script>
+</body>
+</html>
