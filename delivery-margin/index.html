@@ -1,0 +1,2003 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f7460">
+<meta name="color-scheme" content="light">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>배달앱 실정산 · 메뉴 가격 역산기</title>
+<meta name="description" content="배민·쿠팡이츠·요기요·땡겨요·먹깨비 수수료와 배달비·부가세를 떼고 통장에 남는 돈을 계산하고, 같은 마진이 남는 배달 메뉴 가격을 역산합니다. 비공식 참고용 계산기.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230f7460'/%3E%3Crect x='16' y='13' width='32' height='38' rx='5' fill='none' stroke='%23ffffff' stroke-width='3'/%3E%3Cpath d='M22 23h20M22 31h6M32 31h6M22 39h6M32 39h6' stroke='%23ffffff' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='45' cy='45' r='8' fill='%23f2b544'/%3E%3Cpath d='M42 45l2.4 2.4L49 42.6' stroke='%230f7460' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f2f5f2;
+  --card:#ffffff;
+  --ink:#14231f;
+  --sub:#56665f;
+  --mute:#8b9a93;
+  --line:#e0e7e2;
+  --line2:#eef2ef;
+  --brand:#0f7460;
+  --brand-d:#0a5748;
+  --brand-l:#e7f3ef;
+  --brand-l2:#f3faf7;
+  --amber:#e0962a;
+  --amber-l:#fdf3e0;
+  --amber-d:#9a6314;
+  --red:#bd453b;
+  --red-l:#fbeeec;
+  --blue:#2f6d8c;
+  --slate:#8d99a6;
+  --r:18px;
+  --shadow:0 1px 2px rgba(20,35,31,.04), 0 6px 18px rgba(20,35,31,.05);
+  --shadow-lg:0 2px 8px rgba(20,35,31,.06), 0 18px 44px rgba(20,35,31,.10);
+  --tab-h:56px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+  font-size:15px;line-height:1.55;letter-spacing:-.01em;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  word-break:keep-all;overflow-wrap:anywhere;
+  padding-bottom:calc(env(safe-area-inset-bottom,0px) + 12px);
+}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+input,select{font:inherit;color:inherit}
+h1,h2,h3,h4,p,ul,ol{margin:0}
+ul,ol{padding:0;list-style:none}
+b,strong{font-weight:800}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 16px}
+@media (min-width:640px){ .wrap{padding:0 22px} }
+
+/* ── 상단바 ─────────────────────────────── */
+.topbar{position:sticky;top:0;z-index:60;background:rgba(242,245,242,.92);backdrop-filter:saturate(150%) blur(10px);border-bottom:1px solid rgba(224,231,226,.9)}
+.topbar-in{display:flex;align-items:center;gap:10px;min-height:56px}
+.brand{display:flex;align-items:center;gap:9px;min-width:0}
+.brand-mark{width:33px;height:33px;border-radius:10px;flex:0 0 auto;display:grid;place-items:center;
+  background:linear-gradient(150deg,#0f7460,#0a4d3f);box-shadow:0 4px 12px rgba(15,116,96,.24)}
+.brand-mark svg{width:19px;height:19px;display:block}
+.brand-tx{min-width:0;display:flex;flex-direction:column;line-height:1.18}
+.brand-tx strong{font-size:15px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+.brand-tx span{font-size:9.5px;letter-spacing:.11em;color:var(--mute);margin-top:1px;white-space:nowrap}
+.top-chip{margin-left:auto;flex:0 0 auto;font-size:10.5px;font-weight:800;color:var(--amber-d);
+  background:var(--amber-l);border:1px solid #f2dfb8;border-radius:999px;padding:5px 9px;white-space:nowrap}
+
+/* ── 탭 ─────────────────────────────────── */
+.tabs{position:sticky;top:56px;z-index:55;background:rgba(242,245,242,.95);backdrop-filter:blur(10px);
+  padding:8px 0 10px;border-bottom:1px solid rgba(224,231,226,.75)}
+.tabs-in{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#e7ece8;border-radius:14px;padding:4px}
+.tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  padding:7px 2px;border-radius:11px;font-size:11.5px;font-weight:700;color:var(--sub);white-space:nowrap;transition:background .15s,color .15s,box-shadow .15s}
+.tab i{font-style:normal;font-size:14px;line-height:1}
+.tab[aria-selected="true"]{background:#fff;color:var(--brand-d);box-shadow:0 1px 3px rgba(20,35,31,.10)}
+@media (min-width:900px){
+  .tab i{display:none}
+  .tab{font-size:13px;padding:10px 4px}
+}
+
+/* ── 화면 ───────────────────────────────── */
+main{padding-top:14px}
+.view{display:none}
+.view.is-on{display:block;animation:fade .22s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.pad{padding:16px}
+@media (min-width:640px){ .pad{padding:20px} }
+
+/* 히어로 */
+.hero{position:relative;overflow:hidden;border-radius:20px;padding:18px 18px 17px;color:#fff;
+  background:linear-gradient(150deg,#0c3f35 0%,#0e5b4a 55%,#12755f 100%);box-shadow:var(--shadow-lg)}
+.hero:after{content:"";position:absolute;right:-60px;top:-80px;width:220px;height:220px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,rgba(242,181,68,.34),rgba(242,181,68,0) 62%)}
+.hero>*{position:relative;z-index:1}
+.hero-tag{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:800;letter-spacing:.02em;
+  background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:5px 10px}
+.hero-tag i{width:5px;height:5px;border-radius:50%;background:#f2b544;display:block}
+.hero h1{font-size:21px;line-height:1.3;font-weight:800;letter-spacing:-.04em;margin-top:10px}
+.hero h1 em{font-style:normal;color:#f7c86b}
+.hero p{margin-top:7px;font-size:12.5px;line-height:1.55;color:rgba(255,255,255,.82);max-width:34em}
+.hero-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.hero-chips span{font-size:10.5px;font-weight:700;color:rgba(255,255,255,.9);background:rgba(255,255,255,.1);
+  border:1px solid rgba(255,255,255,.16);border-radius:8px;padding:4px 8px}
+@media (min-width:900px){ .hero{padding:24px 26px} .hero h1{font-size:25px} .hero p{font-size:13.5px} }
+.hero-side{display:none}
+@media (min-width:960px){
+  .hero{display:grid;grid-template-columns:minmax(0,1fr) 258px;gap:26px;align-items:center}
+  .hero-side{display:block;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:13px 14px}
+  .hs-h{display:flex;align-items:baseline;justify-content:space-between;gap:6px;font-size:11.5px;font-weight:800;color:#fff}
+  .hs-h span{font-size:9.5px;font-weight:700;color:rgba(255,255,255,.55)}
+  .hero-side ul{margin-top:8px;display:flex;flex-direction:column;gap:5px}
+  .hero-side li{display:flex;align-items:baseline;justify-content:space-between;gap:6px;font-size:11.5px;color:rgba(255,255,255,.86);font-weight:600}
+  .hero-side li b{font-weight:800;color:#fff}
+  .hero-side li i{font-style:normal;font-weight:800;color:#f7c86b}
+  .hero-side p{font-size:9.5px;color:rgba(255,255,255,.55);margin-top:8px;line-height:1.45}
+}
+
+/* ── 공통 폼 ────────────────────────────── */
+.grid2{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+@media (min-width:960px){
+  .grid2{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:18px;align-items:start}
+  .col-sticky{position:sticky;top:126px}
+}
+.card-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.card-h h2{font-size:14.5px;font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;gap:6px}
+.card-h .hint{font-size:11px;color:var(--mute);font-weight:600;white-space:nowrap}
+.card-h h2 .dot{width:6px;height:6px;border-radius:50%;background:var(--brand);flex:0 0 auto}
+
+.field{display:block;margin-bottom:11px;min-width:0}
+.field:last-child{margin-bottom:0}
+.field > .lbl{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:5px}
+.field > .lbl span{font-size:12.5px;font-weight:700;color:#33443d}
+.field > .lbl em{font-style:normal;font-size:10.5px;color:var(--mute);font-weight:600}
+.inp{display:flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:#fff;border-radius:11px;
+  padding:0 11px;height:44px;transition:border-color .15s,box-shadow .15s;min-width:0}
+.inp:focus-within{border-color:var(--brand);box-shadow:0 0 0 3px rgba(15,116,96,.09)}
+.inp input{flex:1;min-width:0;width:100%;border:0;background:none;outline:none;font-size:15px;font-weight:700;padding:0;text-align:right;letter-spacing:-.01em}
+.inp input::placeholder{font-weight:600;color:#b6c1bb}
+.inp .u{flex:0 0 auto;font-size:12px;font-weight:700;color:var(--sub)}
+.inp input[type=number]{-moz-appearance:textfield}
+.inp input::-webkit-outer-spin-button,.inp input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+select.inp{width:100%;appearance:none;-webkit-appearance:none;font-size:14px;font-weight:700;color:var(--ink);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%2356665f' stroke-width='1.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 11px center;padding-right:30px;cursor:pointer;text-overflow:ellipsis}
+select.inp option{font-weight:600}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+@media (min-width:640px){ .save-row{grid-template-columns:minmax(0,1fr) 210px} }
+@media (max-width:359px){ .row2{grid-template-columns:1fr} }
+.sub-note{font-size:10.5px;line-height:1.5;color:var(--mute);margin-top:5px}
+.fee-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:-3px}
+.tag{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:800;border-radius:7px;padding:3px 7px;white-space:nowrap}
+.tag.auto{background:var(--brand-l);color:var(--brand-d)}
+.tag.edit{background:var(--amber-l);color:var(--amber-d)}
+.tag.warn{background:var(--red-l);color:var(--red)}
+.linkbtn{font-size:10.5px;font-weight:800;color:var(--brand);text-decoration:underline;text-underline-offset:2px;padding:2px}
+.checks{display:flex;flex-direction:column;gap:8px;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.chk{display:flex;align-items:flex-start;gap:8px;font-size:11.5px;color:#3d4c46;line-height:1.45;cursor:pointer}
+.chk input{margin:2px 0 0;width:15px;height:15px;accent-color:var(--brand);flex:0 0 auto}
+.chk b{color:var(--ink)}
+details.rate-info{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+details.rate-info summary{font-size:11.5px;font-weight:800;color:var(--brand-d);cursor:pointer;list-style:none;display:flex;align-items:center;gap:5px}
+details.rate-info summary::-webkit-details-marker{display:none}
+details.rate-info summary:after{content:"▾";font-size:10px;color:var(--mute)}
+details.rate-info[open] summary:after{content:"▴"}
+.rate-info ul{margin-top:8px;display:flex;flex-direction:column;gap:6px}
+.rate-info li{font-size:10.5px;line-height:1.55;color:var(--sub);padding-left:9px;position:relative}
+.rate-info li:before{content:"";position:absolute;left:0;top:7px;width:3px;height:3px;border-radius:50%;background:var(--mute)}
+
+/* ── 결과 카드 ──────────────────────────── */
+.result{background:linear-gradient(180deg,#0c3f35,#0e5142 62%,#0f5b4a);color:#fff;border-radius:20px;padding:18px;
+  box-shadow:var(--shadow-lg);position:relative;overflow:hidden}
+.result:after{content:"";position:absolute;left:-40px;bottom:-90px;width:200px;height:200px;border-radius:50%;
+  background:radial-gradient(circle at 50% 50%,rgba(18,117,95,.6),rgba(18,117,95,0) 65%)}
+.result>*{position:relative;z-index:1}
+.res-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.res-top .k{font-size:11.5px;font-weight:700;color:rgba(255,255,255,.72)}
+.res-top .chan{font-size:10px;font-weight:800;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);
+  border-radius:999px;padding:3px 8px;white-space:nowrap}
+.res-net{font-size:33px;font-weight:800;letter-spacing:-.045em;line-height:1.12;margin-top:5px}
+.res-net small{font-size:14px;font-weight:700;letter-spacing:-.02em;color:rgba(255,255,255,.7);margin-left:3px}
+.res-sub{font-size:11px;color:rgba(255,255,255,.68);margin-top:3px}
+.res-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:14px}
+.rs{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.11);border-radius:12px;padding:8px 9px;min-width:0}
+.rs i{display:block;font-style:normal;font-size:10px;font-weight:700;color:rgba(255,255,255,.66);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rs b{display:block;font-size:15px;font-weight:800;letter-spacing:-.03em;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rs b.neg{color:#ffb3ab}
+.rs b.pos{color:#a7ecc9}
+.rs em{display:block;font-style:normal;font-size:9.5px;color:rgba(255,255,255,.6);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.barwrap{margin-top:15px}
+.bar{display:flex;height:13px;border-radius:7px;overflow:hidden;background:rgba(255,255,255,.12);gap:1px}
+.bar i{display:block;height:100%;min-width:0}
+.legend{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:8px}
+.legend span{display:inline-flex;align-items:center;gap:4px;font-size:9.5px;color:rgba(255,255,255,.75);font-weight:600;white-space:nowrap}
+.legend b{width:7px;height:7px;border-radius:2px;display:block}
+
+/* 내역 표 */
+.brk{margin-top:14px;border-top:1px solid rgba(255,255,255,.12);padding-top:11px}
+.brk-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:4px 0;font-size:12px;min-width:0}
+.brk-row .n{color:rgba(255,255,255,.76);font-weight:600;display:flex;align-items:center;gap:5px;min-width:0}
+.brk-row .n b{font-weight:800;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.brk-row .n em{font-style:normal;font-size:10px;color:rgba(255,255,255,.5);white-space:nowrap}
+.brk-row .v{font-weight:800;white-space:nowrap;letter-spacing:-.02em}
+.brk-row.sum{border-top:1px dashed rgba(255,255,255,.2);margin-top:5px;padding-top:8px;font-size:13px}
+.brk-row.sum .n b{font-size:13px}
+.brk-row.sum .v{font-size:15px}
+
+/* 결과 카드 밖 */
+.out-card{margin-top:14px}
+.mini-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:11px}
+.ms{background:var(--brand-l2);border:1px solid #d9ece5;border-radius:12px;padding:10px 11px;min-width:0}
+.ms i{display:block;font-style:normal;font-size:10.5px;font-weight:700;color:var(--sub);white-space:nowrap}
+.ms b{display:block;font-size:16px;font-weight:800;letter-spacing:-.035em;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ms em{display:block;font-style:normal;font-size:10px;color:var(--mute);margin-top:1px}
+.verdict{display:flex;gap:9px;padding:11px 12px;border-radius:12px;background:var(--brand-l);border:1px solid #d5ebe3;margin-top:11px}
+.verdict.bad{background:var(--red-l);border-color:#f2d7d3}
+.verdict .ic{flex:0 0 auto;font-size:15px;line-height:1.3}
+.verdict p{font-size:11.5px;line-height:1.55;color:#2c4a41;min-width:0}
+.verdict.bad p{color:#7a2a24}
+.verdict p b{color:var(--brand-d)}
+.verdict.bad p b{color:var(--red)}
+
+/* 버튼 */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:12px;font-weight:800;
+  font-size:13.5px;padding:12px 14px;transition:transform .12s,background .15s,border-color .15s;white-space:nowrap}
+.btn:active{transform:scale(.985)}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 6px 16px rgba(15,116,96,.2)}
+.btn-primary:hover{background:var(--brand-d)}
+.btn-amber{background:#f2b544;color:#3a2708;box-shadow:0 6px 16px rgba(224,150,42,.24)}
+.btn-amber:hover{background:#f6c163}
+.btn-out{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn-out:hover{border-color:#c9d5cf;background:#fbfdfc}
+.btn-ghost{background:var(--brand-l);color:var(--brand-d)}
+.btn-ghost:hover{background:#dcefe8}
+.btn-sm{font-size:12px;padding:9px 11px;border-radius:10px}
+.btn-block{width:100%}
+.btn-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:12px}
+.btn-row .btn{padding:11px 4px;font-size:12px;min-width:0;flex-direction:column;gap:2px}
+.btn-row .btn span{font-size:15px;line-height:1}
+@media (min-width:760px){
+  .btn-row{display:flex;flex-wrap:wrap;gap:8px}
+  .btn-row .btn{flex:0 0 auto;flex-direction:row;gap:6px;padding:10px 15px;font-size:12.5px}
+  .btn-row .btn span{font-size:14px}
+}
+.btn:disabled{opacity:.45;cursor:default;box-shadow:none}
+
+/* 면책 */
+.disc{display:flex;gap:6px;font-size:10.5px;line-height:1.55;color:#6d7d76;background:#f4f7f4;border:1px solid var(--line2);
+  border-radius:10px;padding:9px 10px;margin-top:12px}
+.disc b{color:#4d5d56;flex:0 0 auto}
+.disc.on-dark{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14);color:rgba(255,255,255,.72)}
+.disc.on-dark b{color:#fff}
+
+/* ── 역산 ───────────────────────────────── */
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:#e9efeb;border-radius:12px;padding:4px;margin-bottom:13px}
+.seg button{font-size:11.5px;font-weight:800;color:var(--sub);padding:8px 3px;border-radius:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--brand-d);box-shadow:0 1px 3px rgba(20,35,31,.1)}
+.rev-hero{background:linear-gradient(160deg,#0c3f35,#116350);color:#fff;border-radius:18px;padding:17px}
+.rev-hero .k{font-size:11.5px;font-weight:700;color:rgba(255,255,255,.72)}
+.rev-hero .big{font-size:31px;font-weight:800;letter-spacing:-.045em;line-height:1.15;margin-top:3px}
+.rev-hero .big small{font-size:14px;color:rgba(255,255,255,.7);margin-left:2px;font-weight:700}
+.rev-hero .from{font-size:11px;color:rgba(255,255,255,.66);margin-top:5px;line-height:1.5}
+.rev-hero .up{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;background:rgba(242,181,68,.18);
+  border:1px solid rgba(242,181,68,.35);color:#ffd590;border-radius:8px;padding:4px 8px;margin-top:8px}
+.rev-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:13px}
+.rg{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 11px;min-width:0;color:var(--ink)}
+.rg i{display:block;font-style:normal;font-size:10.5px;font-weight:700;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rg b{display:block;font-size:17px;font-weight:800;letter-spacing:-.035em;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rg b.neg{color:var(--red)}
+.rg b.pos{color:var(--brand-d)}
+.rg em{display:block;font-style:normal;font-size:10px;color:var(--mute);margin-top:1px}
+@media (min-width:960px){
+  #view-reverse,#view-menu{max-width:860px;margin:0 auto}
+  .rev-grid{max-width:560px}
+  .avg-band .v{font-size:33px}
+}
+.round-table{margin-top:13px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.rt-row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);gap:4px;align-items:center;
+  padding:9px 11px;font-size:12px;border-bottom:1px solid var(--line2);background:#fff}
+.rt-row:last-child{border-bottom:0}
+.rt-row.head{background:#f6f9f7;font-size:10.5px;font-weight:800;color:var(--sub)}
+.rt-row.on{background:var(--brand-l2)}
+.rt-row .rt-l{font-weight:700;color:#33443d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rt-row .rt-p{text-align:right;font-weight:800;white-space:nowrap}
+.rt-row .rt-m{text-align:right;font-weight:700;color:var(--sub);white-space:nowrap;font-size:11px}
+
+/* ── 비교 ───────────────────────────────── */
+.cmp-ctrl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.cmp-ctrl .field{margin:0;flex:1 1 96px;min-width:0}
+.cmp-ctrl .field .lbl span{font-size:10.5px}
+.cmp-ctrl select.inp{height:38px;font-size:12px;padding:0 26px 0 9px;border-radius:9px}
+.cmp{display:flex;flex-direction:column;gap:6px}
+.cmp-head{display:none}
+.cmp-row{background:#fff;border:1px solid var(--line);border-radius:13px;padding:9px 11px;min-width:0}
+.cmp-row.best{border-color:#bfe0d5;background:linear-gradient(180deg,#f4fbf8,#fff);box-shadow:0 2px 8px rgba(15,116,96,.06)}
+.cmp-top{display:flex;align-items:center;gap:6px;min-width:0}
+.cmp-ch{font-size:13px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.cmp-rate{font-size:10px;font-weight:800;color:var(--brand-d);background:var(--brand-l);border-radius:6px;padding:2px 6px;white-space:nowrap}
+.cmp-best{margin-left:auto;font-size:9.5px;font-weight:800;color:#8a5a06;background:var(--amber-l);border-radius:6px;padding:2px 6px;white-space:nowrap}
+.cmp-diff{margin-left:auto;font-size:10.5px;font-weight:800;color:var(--sub);white-space:nowrap}
+.cmp-diff.zero{color:var(--brand-d)}
+.cmp-body{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:6px}
+.cmp-cell{min-width:0}
+.cmp-cell i{display:none;font-style:normal;font-size:9px;font-weight:700;color:var(--mute);white-space:nowrap}
+.cmp-cell b{display:block;font-size:13px;font-weight:800;letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
+.cmp-cell b.sub{font-weight:700;color:var(--sub);font-size:11.5px}
+.cmp-cell b.neg{color:var(--red)}
+.cmp-cell.diffcell{display:none}
+.cmp-note{display:flex;align-items:flex-start;gap:5px;font-size:10.5px;color:var(--mute);line-height:1.5;margin-top:10px}
+@media (min-width:760px){
+  .cmp-row{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr) minmax(0,.85fr) minmax(0,.8fr);gap:8px;align-items:center;padding:11px 13px}
+  .cmp-top{display:block}
+  .cmp-ch{font-size:13.5px}
+  .cmp-rate{display:inline-block;margin-top:2px}
+  .cmp-best{display:inline-block;margin-left:4px}
+  .cmp-diff{display:none}
+  .cmp-body{display:contents}
+  .cmp-cell i{display:block}
+  .cmp-cell b{font-size:14px}
+  .cmp-cell.diffcell b{font-size:13px}
+  .cmp-head{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr) minmax(0,.85fr) minmax(0,.8fr);gap:8px;padding:0 13px 2px;font-size:10px;font-weight:800;color:var(--mute)}
+  .cmp-head span:nth-child(n+2){text-align:left}
+  .cmp-cell i{display:none}
+  .cmp-cell.diffcell{display:block}
+}
+
+/* ── 메뉴판 ─────────────────────────────── */
+.shop-field{display:flex;gap:7px;align-items:center;margin-bottom:12px}
+.shop-field .inp{height:40px;flex:1;min-width:0}
+.shop-field .inp input{text-align:left;font-size:14px}
+.avg-band{background:linear-gradient(160deg,#0c3f35,#116350);color:#fff;border-radius:16px;padding:15px 16px}
+.avg-band .k{font-size:11px;font-weight:700;color:rgba(255,255,255,.7)}
+.avg-band .v{font-size:30px;font-weight:800;letter-spacing:-.045em;line-height:1.15;margin-top:2px}
+.avg-band .v small{font-size:13px;color:rgba(255,255,255,.7);font-weight:700;margin-left:2px}
+.avg-band .row{display:flex;flex-wrap:wrap;gap:5px 12px;margin-top:9px;font-size:10.5px;color:rgba(255,255,255,.78)}
+.avg-band .row b{color:#fff;font-weight:800}
+.menu-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+.menu-bar h2{font-size:14px;font-weight:800}
+.menu-count{font-size:11px;font-weight:800;color:var(--brand-d);background:var(--brand-l);border-radius:999px;padding:4px 9px;white-space:nowrap}
+.menu-list{display:flex;flex-direction:column;gap:7px}
+.menu-item{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 11px;min-width:0}
+.menu-item .mi-main{flex:1;min-width:0}
+.menu-item .mi-name{font-size:13px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.menu-item .mi-meta{font-size:10.5px;color:var(--mute);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.menu-item .mi-val{text-align:right;flex:0 0 auto}
+.menu-item .mi-val b{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+.menu-item .mi-val b.neg{color:var(--red)}
+.menu-item .mi-val em{font-style:normal;font-size:10px;color:var(--mute);white-space:nowrap}
+.mi-del{width:28px;height:28px;flex:0 0 auto;border-radius:8px;display:grid;place-items:center;color:var(--mute);background:#f4f7f5}
+.mi-del:hover{background:var(--red-l);color:var(--red)}
+.mi-del svg{width:14px;height:14px}
+.empty{text-align:center;padding:22px 14px;border:1.5px dashed var(--line);border-radius:14px;background:#fafcfb}
+.empty .ic{font-size:24px}
+.empty p{font-size:12px;color:var(--sub);margin-top:5px;line-height:1.55}
+.empty p b{color:var(--ink)}
+.plan-chip{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:800;color:var(--sub);background:#eef2ef;border-radius:999px;padding:4px 9px}
+.plan-chip.app{background:var(--brand-l);color:var(--brand-d)}
+.free-meter{height:5px;border-radius:3px;background:#e6ece8;overflow:hidden;margin-top:7px}
+.free-meter i{display:block;height:100%;background:var(--brand);border-radius:3px;transition:width .3s}
+.pro-box{display:flex;align-items:center;gap:10px;background:var(--amber-l);border:1px solid #f2dfb8;border-radius:13px;padding:11px 12px;margin-top:12px}
+.pro-box .pb-ic{font-size:18px}
+.pro-box .pb-tx{flex:1;min-width:0}
+.pro-box .pb-tx b{display:block;font-size:12px;font-weight:800;color:#6b4a0d}
+.pro-box .pb-tx small{display:block;font-size:10.5px;color:#8a6a2a;margin-top:1px;line-height:1.45}
+
+/* ── 푸터 ───────────────────────────────── */
+footer{margin-top:22px;padding:18px 0 26px;border-top:1px solid var(--line)}
+footer .f-brand{font-size:12px;font-weight:800;color:#33443d;display:flex;align-items:center;gap:6px}
+footer .f-disc{font-size:10.5px;line-height:1.65;color:var(--mute);margin-top:7px}
+footer .f-links{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:9px;font-size:10.5px;color:var(--mute)}
+footer .f-links a{color:var(--sub);text-decoration:underline;text-underline-offset:2px}
+footer .f-copy{font-size:10px;color:#a7b3ad;margin-top:10px}
+
+/* ── 모달 ───────────────────────────────── */
+.modal{position:fixed;inset:0;z-index:200;display:flex;align-items:flex-end;justify-content:center}
+@media (min-width:640px){ .modal{align-items:center} }
+.modal[hidden]{display:none}
+.modal-bg{position:absolute;inset:0;background:rgba(10,24,20,.5);backdrop-filter:blur(2px)}
+.modal-card{position:relative;background:#fff;border-radius:22px 22px 0 0;width:100%;max-width:420px;padding:22px 20px calc(20px + env(safe-area-inset-bottom,0px));
+  box-shadow:0 -8px 40px rgba(10,24,20,.24);animation:sheet .26s cubic-bezier(.2,.8,.3,1) both;max-height:92vh;overflow:auto}
+@media (min-width:640px){ .modal-card{border-radius:22px;padding:24px 22px;animation:pop .22s ease both} }
+@keyframes sheet{from{transform:translateY(30px);opacity:.6}to{transform:none;opacity:1}}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
+.mo-ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:21px;background:var(--brand-l);margin-bottom:11px}
+.modal-card h3{font-size:17px;font-weight:800;letter-spacing:-.03em;line-height:1.35}
+.modal-card .mo-body{font-size:12.5px;color:var(--sub);line-height:1.6;margin-top:7px}
+.ao-list{display:flex;flex-direction:column;gap:7px;margin-top:14px}
+.ao-list li{font-size:11.5px;line-height:1.55;color:var(--sub);padding-left:13px;position:relative}
+.ao-list li:before{content:"";position:absolute;left:2px;top:7px;width:4px;height:4px;border-radius:50%;background:var(--brand)}
+.ao-list li b{color:var(--ink)}
+.ao-cta{margin-top:15px}
+.mo-note{font-size:10px;color:#a3aea8;line-height:1.5;margin-top:11px}
+.mo-close{width:100%;margin-top:10px;font-size:12px;font-weight:800;color:var(--sub);padding:9px}
+/* 앱 전용 안내 카드 · 예시 목록 */
+.app-only-card{border-color:#cfe3da;background:linear-gradient(180deg,#f7fcfa,#fff)}
+.app-only-top{display:flex;align-items:center;gap:11px}
+.app-only-top .ao-ic{width:42px;height:42px;flex:0 0 auto;border-radius:13px;display:grid;place-items:center;font-size:20px;background:var(--brand-l)}
+.app-only-top .ao-tx{min-width:0}
+.app-only-top .ao-tx b{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.02em}
+.app-only-top .ao-tx small{display:block;font-size:11px;color:var(--sub);margin-top:2px;line-height:1.45}
+.demo-list .menu-item{opacity:.94}
+.demo-list .mi-val em{font-size:9.5px}
+.hero-free{margin-top:11px;font-size:11px;font-weight:700;color:#cdeade;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:9px;padding:6px 10px;display:inline-block}
+.hero-free b{color:#f7c86b;font-weight:800}@keyframes sp{to{transform:rotate(360deg)}}
+
+/* ── 토스트 ─────────────────────────────── */
+/* 모바일 결과 바 */
+.minibar{display:none}
+@media (max-width:959px){
+  body{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 74px)}
+  .minibar{position:fixed;left:0;right:0;bottom:0;z-index:70;display:flex;align-items:center;gap:10px;
+    padding:9px 14px calc(9px + env(safe-area-inset-bottom,0px));background:rgba(12,63,53,.97);
+    color:#fff;backdrop-filter:blur(8px);box-shadow:0 -4px 18px rgba(10,24,20,.2);text-align:left;width:100%}
+  .minibar .mb{flex:1;min-width:0}
+  .minibar .mb i{display:block;font-style:normal;font-size:9px;font-weight:700;color:rgba(255,255,255,.62);white-space:nowrap}
+  .minibar .mb b{display:block;font-size:14px;font-weight:800;letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .minibar .mb b.neg{color:#ffb3ab}
+  .minibar .mb span{font-size:9.5px;color:rgba(255,255,255,.62);margin-left:2px;font-weight:700}
+  .minibar .mb-go{flex:0 0 auto;font-size:10.5px;font-weight:800;color:#8a5a06;background:#f2b544;border-radius:8px;padding:6px 9px;white-space:nowrap}
+  #toast{bottom:calc(env(safe-area-inset-bottom,0px) + 84px)}
+}
+#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);z-index:300;background:#14231f;color:#fff;
+  font-size:12px;font-weight:700;padding:11px 16px;border-radius:12px;box-shadow:0 10px 28px rgba(10,24,20,.3);
+  opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:calc(100vw - 32px);text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ── 인쇄 전용 ───────────────────────────── */
+#printDoc{display:none}
+@media print{
+  @page{size:A4;margin:12mm}
+  body{background:#fff;padding:0}
+  body.printing .topbar,body.printing .tabs,body.printing main,body.printing footer,
+  body.printing .modal,body.printing #toast,body.printing .minibar{display:none !important}
+  body.printing #printDoc{display:block !important}
+  #printDoc .page{page-break-after:always;break-after:page;padding-bottom:6mm}
+  #printDoc .page:last-child{page-break-after:auto;break-after:auto}
+}
+#printDoc .page{color:#111;font-size:11pt;line-height:1.5}
+#printDoc h1{font-size:18pt;font-weight:800;letter-spacing:-.02em}
+#printDoc h2{font-size:13pt;font-weight:800;margin-top:14pt}
+#printDoc .ph{display:flex;align-items:flex-end;justify-content:space-between;border-bottom:2px solid #0f7460;padding-bottom:6pt}
+#printDoc .ph small{font-size:9pt;color:#5b6b66}
+#printDoc .meta{display:flex;flex-wrap:wrap;gap:4pt 14pt;font-size:9pt;color:#4d5d56;margin-top:8pt}
+#printDoc table{width:100%;border-collapse:collapse;margin-top:8pt;font-size:9.5pt}
+#printDoc th,#printDoc td{border-bottom:1px solid #dde4e0;padding:5pt 4pt;text-align:right}
+#printDoc th:first-child,#printDoc td:first-child{text-align:left}
+#printDoc thead th{background:#f2f5f2;border-bottom:1px solid #c9d5cf;font-weight:800}
+#printDoc tfoot td{font-weight:800;border-top:1.5px solid #0f7460;border-bottom:0}
+#printDoc .note{font-size:8.5pt;color:#5b6b66;line-height:1.55;margin-top:10pt;border-top:1px dashed #c9d5cf;padding-top:6pt}
+#printDoc .badge{display:inline-block;font-size:8pt;font-weight:800;color:#9a6314;background:#fdf3e0;border:1px solid #f0dcb4;border-radius:4pt;padding:2pt 6pt}
+#printDoc .src{font-size:8.5pt;color:#4d5d56;line-height:1.6}
+#printDoc .src li{margin-bottom:3pt;padding-left:10pt;position:relative}
+#printDoc .src li:before{content:"·";position:absolute;left:2pt}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap topbar-in">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="2.5" width="16" height="19" rx="3" stroke="#fff" stroke-width="1.7"/><path d="M8 7h8M8 11h3M13.5 11h2.5M8 15h3M13.5 15h2.5" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </div>
+      <div class="brand-tx"><strong>배달앱 실정산</strong><span>DELIVERY MARGIN</span></div>
+    </div>
+    <span class="top-chip">비공식 참고용</span>
+  </div>
+</div>
+
+<div class="tabs">
+  <div class="wrap">
+    <div class="tabs-in" role="tablist" aria-label="화면 선택">
+      <button class="tab" role="tab" id="tab-calc" aria-selected="true" aria-controls="view-calc" data-view="calc"><i>🧾</i>실정산</button>
+      <button class="tab" role="tab" id="tab-reverse" aria-selected="false" aria-controls="view-reverse" data-view="reverse"><i>↔️</i>가격 역산</button>
+      <button class="tab" role="tab" id="tab-compare" aria-selected="false" aria-controls="view-compare" data-view="compare"><i>📊</i>3사 비교</button>
+      <button class="tab" role="tab" id="tab-menu" aria-selected="false" aria-controls="view-menu" data-view="menu"><i>📋</i>내 메뉴판</button>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- ══════════ 실정산 ══════════ -->
+  <section class="view is-on" id="view-calc" role="tabpanel" aria-labelledby="tab-calc">
+    <div class="hero">
+      <div class="hero-copy">
+        <span class="hero-tag"><i></i>사장님 정산 기준 · 2026 요율</span>
+        <h1>수수료 떼고 <em>통장에 남는 돈</em><br>한 건마다 계산해요</h1>
+        <p>중개이용료·결제수수료·부가세·배달비·광고비를 모두 빼고 실제 입금액과 건당 순마진을 보여줘요.</p>
+        <div class="hero-chips"><span>배민</span><span>쿠팡이츠</span><span>요기요</span><span>땡겨요</span><span>먹깨비</span></div>
+        <div class="hero-free">실정산 · 가격 역산 · 3사 비교 · 요약 복사 <b>웹에서 무료</b></div>
+      </div>
+      <div class="hero-side">
+        <div class="hs-h">2026 중개이용료<span>부가세 별도</span></div>
+        <ul>
+          <li><b>배민</b><i>2.0~7.8%</i></li>
+          <li><b>쿠팡이츠</b><i>2.0~7.8%</i></li>
+          <li><b>요기요</b><i>4.7~9.7%</i></li>
+          <li><b>땡겨요</b><i>2.0%</i></li>
+          <li><b>먹깨비</b><i>1.5%</i></li>
+        </ul>
+        <p>결제수수료 3% · 업주부담 배달비 1,900~3,400원은 직접 고칠 수 있어요.</p>
+      </div>
+    </div>
+
+    <div class="grid2" style="margin-top:14px">
+      <div>
+        <div class="card pad">
+          <div class="card-h"><h2><span class="dot"></span>메뉴 정보</h2><span class="hint">광고·쿠폰은 건당</span></div>
+
+          <div class="field">
+            <div class="lbl"><span>판매가</span><em>고객이 앱에서 보는 가격</em></div>
+            <div class="inp"><input id="inPrice" data-money="price" inputmode="numeric" value="12,000" aria-label="판매가"><span class="u">원</span></div>
+          </div>
+
+          <div class="row2">
+            <div class="field">
+              <div class="lbl"><span>재료비(원가)</span></div>
+              <div class="inp"><input id="inCost" data-money="cost" inputmode="numeric" value="4,000" aria-label="재료비"><span class="u">원</span></div>
+            </div>
+            <div class="field">
+              <div class="lbl"><span>포장·용기비</span></div>
+              <div class="inp"><input id="inPack" data-money="pack" inputmode="numeric" value="500" aria-label="포장 용기비"><span class="u">원</span></div>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="lbl"><span>배달앱</span><em>요금제 기준</em></div>
+            <select id="inChannel" class="inp" aria-label="배달앱 선택"></select>
+            <p class="sub-note" id="chanNote"></p>
+          </div>
+
+          <div class="row2">
+            <div class="field">
+              <div class="lbl"><span id="tierLbl">매출 구간</span></div>
+              <select id="inTier" class="inp" aria-label="매출 구간"></select>
+            </div>
+            <div class="field">
+              <div class="lbl"><span>중개이용료율</span><em id="feeRange">2.0~7.8%</em></div>
+              <div class="inp"><input id="inFee" data-pct="fee" type="text" inputmode="decimal" value="7.8" aria-label="중개이용료율"><span class="u">%</span></div>
+            </div>
+          </div>
+          <div class="fee-row"><span class="tag auto" id="feeTag">요금제 자동</span><button class="linkbtn" id="btnFeeReset" type="button">요율 초기화</button></div>
+
+          <div class="row2" style="margin-top:11px">
+            <div class="field">
+              <div class="lbl"><span>결제수수료율</span></div>
+              <div class="inp"><input id="inPay" data-pct="pay" type="text" inputmode="decimal" value="3.0" aria-label="결제수수료율"><span class="u">%</span></div>
+            </div>
+            <div class="field">
+              <div class="lbl"><span>업주부담 배달비</span></div>
+              <div class="inp"><input id="inDeliv" data-money="deliv" inputmode="numeric" value="2,900" aria-label="업주부담 배달비"><span class="u">원</span></div>
+            </div>
+          </div>
+
+          <div class="row2">
+            <div class="field">
+              <div class="lbl"><span>광고비</span><em>건당</em></div>
+              <div class="inp"><input id="inAd" data-money="ad" inputmode="numeric" value="0" aria-label="건당 광고비"><span class="u">원</span></div>
+            </div>
+            <div class="field">
+              <div class="lbl"><span>쿠폰 부담</span><em>건당</em></div>
+              <div class="inp"><input id="inCoupon" data-money="coupon" inputmode="numeric" value="0" aria-label="건당 쿠폰 부담"><span class="u">원</span></div>
+            </div>
+          </div>
+
+          <div class="checks">
+            <label class="chk"><input type="checkbox" id="chkVat" checked><span><b>수수료 부가세 10% 반영</b> — 정산서처럼 중개·결제 수수료에 부가세를 더해요</span></label>
+            <label class="chk" id="rowFree10k"><input type="checkbox" id="chkFree10k"><span><b>1만원 이하 주문 중개이용료 0원</b> — 배민 상생안 기준</span></label>
+          </div>
+
+          <details class="rate-info">
+            <summary>요율 근거 보기 (2026년 12월 확인)</summary>
+            <ul>
+              <li>배민1플러스 상생요금제 — 2025.2.26 시행. 매출 상위 35% 7.8% · 35~50% 6.8% · 50~80% 6.8% · 하위 20% 2.0%(부가세 별도), 업주부담 배달비 1,900~3,400원.</li>
+              <li>쿠팡이츠 상생요금제 — 2025.4.1 시행, 2026.4.1 개정. 배민과 같은 4구간·같은 요율, 배달비 1,900~3,400원. 정산 때 1구간 적용 후 월 마감 뒤 차액 환급.</li>
+              <li>요기요라이트 — 기본 9.7%, 주문 성과에 따라 최저 4.7%. 요기배달은 건당 배달대행 이용료 2,900원 별도.</li>
+              <li>땡겨요 2.0% · 먹깨비 1.5%(부가세 별도) — 입점비·광고비 없음. 배달은 자체배달이거나 대행사 비용이 따로 들어요.</li>
+              <li>결제수수료는 업계 3%(부가세 별도)를 기본값으로 두었고, 영세·중소 우대수수료를 받으면 정산서 숫자로 고쳐 주세요.</li>
+            </ul>
+          </details>
+        </div>
+      </div>
+
+      <div class="col-sticky">
+        <div class="result" id="resultCalc">
+          <div class="res-top"><span class="k">실제 통장 입금액</span><span class="chan" id="oChan">배민 · 7.8%</span></div>
+          <div class="res-net"><span id="oNet">7,674</span><small>원</small></div>
+          <div class="res-sub" id="oNetSub">판매가 12,000원 중 63.9%</div>
+
+          <div class="res-stats">
+            <div class="rs"><i>실질 원가율</i><b id="oCostRate">37.5%</b><em id="oCostRateSub">재료 4,000 + 용기 500</em></div>
+            <div class="rs"><i>건당 순마진</i><b id="oMargin">3,174원</b><em id="oMarginRate">26.4%</em></div>
+            <div class="rs"><i>총 차감</i><b id="oFeeTotal">4,326원</b><em id="oEffRate">36.1%</em></div>
+          </div>
+
+          <div class="barwrap">
+            <div class="bar" id="bar" role="img" aria-label="판매가 구성 막대"></div>
+            <div class="legend" id="legend"></div>
+          </div>
+
+          <div class="brk" id="brkList"></div>
+
+          <div class="disc on-dark"><b>※</b><span>비공식 참고용 계산기예요. 요율·세액은 계약 조건과 매출 구간·프로모션에 따라 다를 수 있는 참고용 계산이며, 실제 정산서 및 세무 확인이 우선입니다.</span></div>
+        </div>
+
+        <div class="card pad out-card">
+          <div class="verdict" id="verdict"><span class="ic" id="verdictIc">✅</span><p id="verdictTx"></p></div>
+          <div class="mini-stats">
+            <div class="ms"><i>수수료만 떼면</i><b id="oAfterFee">10,574원</b><em id="oAfterFeeSub">배달비·원가 전</em></div>
+            <div class="ms"><i>하루 30건이면</i><b id="oDaily">95,220원</b><em id="oDailySub">순마진 × 30건</em></div>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-ghost" id="btnCopyCalc" type="button"><span>📄</span>요약 복사</button>
+            <button class="btn btn-out" id="btnPngCalc" type="button"><span>🖼</span>PNG</button>
+            <button class="btn btn-out" id="btnPdfCalc" type="button"><span>🖨</span>PDF</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 가격 역산 ══════════ -->
+  <section class="view" id="view-reverse" role="tabpanel" aria-labelledby="tab-reverse">
+    <div class="card pad">
+      <div class="card-h"><h2><span class="dot"></span>무엇을 맞출까요</h2><span class="hint">수수료는 실정산 탭 값</span></div>
+      <div class="seg" id="revMode" role="group" aria-label="역산 기준">
+        <button type="button" data-mode="hol" aria-pressed="true">홀 가격과 같게</button>
+        <button type="button" data-mode="amount" aria-pressed="false">목표 순마진(원)</button>
+        <button type="button" data-mode="rate" aria-pressed="false">목표 마진율(%)</button>
+      </div>
+
+      <div id="revFieldHol">
+        <div class="field">
+          <div class="lbl"><span>홀(매장) 판매가</span><em>같은 마진이 남게</em></div>
+          <div class="inp"><input id="inHol" data-money="hol" inputmode="numeric" value="7,000" aria-label="홀 판매가"><span class="u">원</span></div>
+          <p class="sub-note">홀 가격에서 재료비와 같은 마진이 남도록 배달 가격을 올려요. 포장비는 배달에서만 더 들어가요.</p>
+        </div>
+      </div>
+      <div id="revFieldAmount" hidden>
+        <div class="field">
+          <div class="lbl"><span>목표 순마진</span><em>한 건당</em></div>
+          <div class="inp"><input id="inTargetMargin" data-money="targetMargin" inputmode="numeric" value="3,000" aria-label="목표 순마진"><span class="u">원</span></div>
+        </div>
+      </div>
+      <div id="revFieldRate" hidden>
+        <div class="field">
+          <div class="lbl"><span>목표 마진율</span><em>판매가 대비</em></div>
+          <div class="inp"><input id="inTargetRate" data-pct="targetRate" type="text" inputmode="decimal" value="25.0" aria-label="목표 마진율"><span class="u">%</span></div>
+        </div>
+      </div>
+
+      <div class="field" style="margin-top:11px">
+        <div class="lbl"><span>가격 끝전 처리</span><em>올림</em></div>
+        <select id="roundSel" class="inp" aria-label="가격 올림 단위">
+          <option value="0">그대로 (1원 단위)</option>
+          <option value="100">100원 단위 올림</option>
+          <option value="500" selected>500원 단위 올림</option>
+          <option value="1000">1,000원 단위 올림</option>
+        </select>
+      </div>
+
+      <div class="disc"><b>※</b><span id="revBasis">배민 · 상위 35% 7.8% · 결제 3.0% · 배달비 2,900원 · 부가세 10% 기준이에요. 조건은 실정산 탭에서 바꿔요.</span></div>
+    </div>
+
+    <div class="rev-hero" style="margin-top:14px">
+      <div class="k">배달앱에 올릴 적정 판매가</div>
+      <div class="big"><span id="oRevPrice">10,500</span><small>원</small></div>
+      <div class="from" id="oRevFrom">최소 10,338원 → 500원 단위 올림</div>
+      <span class="up" id="oRevUp">+3,500원 · 홀 7,000원 대비</span>
+      <div class="rev-grid">
+        <div class="rg"><i>이 가격의 실수령</i><b id="oRevNet">7,275원</b><em id="oRevNetSub">판매가의 69.3%</em></div>
+        <div class="rg"><i>이 가격의 순마진</i><b id="oRevMargin" class="pos">2,775원</b><em id="oRevMarginRate">26.4%</em></div>
+      </div>
+      <div class="disc on-dark"><b>※</b><span>요율·세액은 계약 조건과 매출 구간·프로모션에 따라 다를 수 있는 참고용 계산이며, 실제 정산서 및 세무 확인이 우선입니다.</span></div>
+    </div>
+
+    <div class="card pad" style="margin-top:14px">
+      <div class="card-h"><h2><span class="dot"></span>끝전 단위별 비교</h2><span class="hint">목표 마진 유지</span></div>
+      <div class="round-table" id="roundTable"></div>
+      <button class="btn btn-primary btn-block" id="btnApplyPrice" type="button" style="margin-top:13px">이 가격을 실정산에 넣고 다시 계산</button>
+      <div class="btn-row">
+        <button class="btn btn-ghost" id="btnCopyRev" type="button"><span>📄</span>요약 복사</button>
+        <button class="btn btn-out" id="btnPngRev" type="button"><span>🖼</span>PNG</button>
+        <button class="btn btn-out" id="btnPdfRev" type="button"><span>🖨</span>PDF</button>
+      </div>
+      <div class="disc"><b>※</b><span>비공식 참고용 계산기예요. 실제 정산 금액과 차이가 날 수 있으니 정산서로 확인해 주세요.</span></div>
+    </div>
+  </section>
+
+  <!-- ══════════ 3사 비교 ══════════ -->
+  <section class="view" id="view-compare" role="tabpanel" aria-labelledby="tab-compare">
+    <div class="card pad">
+      <div class="card-h"><h2><span class="dot"></span>같은 메뉴, 어디가 남을까</h2><span class="hint" id="cmpPriceHint">판매가 12,000원</span></div>
+      <div class="cmp-ctrl">
+        <div class="field"><div class="lbl"><span>배민 구간</span></div><select id="cmpBm" class="inp" aria-label="배민 구간"></select></div>
+        <div class="field"><div class="lbl"><span>쿠팡이츠 구간</span></div><select id="cmpCp" class="inp" aria-label="쿠팡이츠 구간"></select></div>
+        <div class="field"><div class="lbl"><span>요기요 요율</span></div><select id="cmpYg" class="inp" aria-label="요기요 요율"></select></div>
+      </div>
+      <div class="cmp" role="table" aria-label="배달앱 3사 실수령 비교" id="cmpTable">
+        <div class="cmp-head" role="row"><span>채널</span><span>실수령</span><span>순마진</span><span>마진율</span><span>차액</span></div>
+        <div id="cmpBody"></div>
+      </div>
+      <div class="cmp-note"><span>↕</span><span>순마진이 큰 순서로 정렬했어요. 배달비·광고비·쿠폰은 실정산 탭 값을 모든 채널에 똑같이 적용해 요율 차이만 비교합니다.</span></div>
+      <div class="buttons" style="display:flex;gap:7px;margin-top:12px;flex-wrap:wrap">
+        <label class="chk" style="flex:1 1 120px"><input type="checkbox" id="cmpDdangyo"><span>땡겨요 2.0% 추가</span></label>
+        <label class="chk" style="flex:1 1 120px"><input type="checkbox" id="cmpMeokgaebi"><span>먹깨비 1.5% 추가</span></label>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-ghost" id="btnCopyCmp" type="button"><span>📄</span>요약 복사</button>
+        <button class="btn btn-out" id="btnPngCmp" type="button"><span>🖼</span>PNG</button>
+        <button class="btn btn-out" id="btnPdfCmp" type="button"><span>🖨</span>PDF</button>
+      </div>
+      <div class="disc"><b>※</b><span>요율·세액은 계약 조건과 매출 구간·프로모션에 따라 다를 수 있는 참고용 계산이며, 실제 정산서 및 세무 확인이 우선입니다.</span></div>
+      <div class="disc" style="margin-top:8px"><b>※</b><span>비공식 참고용 계산기예요. 각 사 상표·로고는 쓰지 않았고, 요금제 이름만 인용했습니다.</span></div>
+    </div>
+  </section>
+
+  <!-- ══════════ 내 메뉴판 (웹 맛보기: Google Play 앱 전용) ══════════ -->
+  <section class="view" id="view-menu" role="tabpanel" aria-labelledby="tab-menu">
+    <div class="card pad">
+      <div class="card-h"><h2><span class="dot"></span>내 가게</h2><span class="plan-chip" id="planChip">앱 전용 기능</span></div>
+      <div class="shop-field">
+        <div class="inp"><input id="shopName" value="홍길동김밥" aria-label="가게 이름" placeholder="가게 이름"></div>
+      </div>
+      <div class="row2 save-row">
+        <div class="field" style="margin:0">
+          <div class="lbl"><span>메뉴 이름</span></div>
+          <div class="inp" style="height:40px"><input id="menuName" value="참치김밥" aria-label="메뉴 이름" style="text-align:left"></div>
+        </div>
+        <button class="btn btn-primary" id="btnSaveMenu" type="button" style="align-self:end;height:40px;font-size:12.5px">앱에서 저장</button>
+      </div>
+      <p class="sub-note" style="margin-top:9px">웹에서는 메뉴판이 저장되지 않아요. <b>내 가게 메뉴판 저장</b>은 Google Play 앱에서 무료·무제한으로 쓸 수 있어요.</p>
+    </div>
+
+    <div class="card pad app-only-card" style="margin-top:14px">
+      <div class="app-only-top">
+        <span class="ao-ic">📱</span>
+        <div class="ao-tx">
+          <b>내 가게 메뉴판은 Google Play 앱에서</b>
+          <small>메뉴를 무제한으로 담고, 가게 전체 평균 마진율을 한눈에 봐요.</small>
+        </div>
+      </div>
+      <ul class="ao-list">
+        <li><b>메뉴 무제한 저장</b> — 계산한 메뉴를 이름과 함께 담고, 탭해서 다시 불러와요.</li>
+        <li><b>메뉴판 평균 마진율</b> — 판매가 가중 평균으로 가게 전체 수익성을 확인해요.</li>
+        <li><b>PNG · PDF 내보내기</b> — 메뉴판을 이미지 한 장, A4 3장 문서로 저장해요.</li>
+      </ul>
+      <div class="ao-cta" id="aoCta"></div>
+      <p class="sub-note">앱은 광고 포함 무료로 내려받을 수 있어요.</p>
+    </div>
+
+    <div class="card pad" style="margin-top:14px">
+      <div class="card-h"><h2><span class="dot"></span>앱에서 이렇게 보여요</h2><span class="hint">예시</span></div>
+      <div class="menu-list demo-list">
+        <div class="menu-item">
+          <div class="mi-main"><div class="mi-name">참치김밥</div><div class="mi-meta">배민 7.8% · 12,000원 → 실수령 7,674원</div></div>
+          <div class="mi-val"><b>3,174원</b><em>26.5%</em></div>
+        </div>
+        <div class="menu-item">
+          <div class="mi-main"><div class="mi-name">불고기김밥</div><div class="mi-meta">배민 7.8% · 13,000원 → 실수령 8,556원</div></div>
+          <div class="mi-val"><b>4,056원</b><em>31.2%</em></div>
+        </div>
+        <div class="menu-item">
+          <div class="mi-main"><div class="mi-name">계란말이김밥</div><div class="mi-meta">배민 7.8% · 15,000원 → 실수령 10,318원</div></div>
+          <div class="mi-val"><b>5,818원</b><em>38.8%</em></div>
+        </div>
+      </div>
+      <div class="disc" style="margin-top:12px"><b>※</b><span>위 3개는 화면 예시예요. 웹 맛보기에서는 저장되지 않습니다.</span></div>
+      <div class="btn-row">
+        <button class="btn btn-ghost" id="btnCopySummary" type="button"><span>📄</span>요약 복사</button>
+        <button class="btn btn-out" id="btnPngMenu" type="button"><span>🖼</span>PNG</button>
+        <button class="btn btn-out" id="btnPdfMenu" type="button"><span>🖨</span>PDF</button>
+      </div>
+      <div class="disc"><b>※</b><span>요율·세액은 계약 조건과 매출 구간·프로모션에 따라 다를 수 있는 참고용 계산이며, 실제 정산서 및 세무 확인이 우선입니다.</span></div>
+      <div class="disc" style="margin-top:8px"><b>※</b><span>앱에서는 저장한 메뉴가 이 기기 브라우저(localStorage)에만 보관되고 서버로 보내지 않아요.</span></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="f-brand">🧾 배달앱 실정산 · 메뉴 가격 역산기</div>
+    <div class="f-disc">
+      <b>비공식 참고용 계산기</b>입니다. 배민·쿠팡이츠·요기요·땡겨요·먹깨비와 제휴하거나 공식 승인을 받은 도구가 아니며, 상표·로고는 사용하지 않았습니다.<br>
+      요율·세액은 계약 조건과 매출 구간·프로모션에 따라 다를 수 있는 참고용 계산이며, 실제 정산서 및 세무 확인이 우선입니다.<br>
+      기준 확인: 2026년 12월 · 배민 상생요금제(2025.2.26 시행) · 쿠팡이츠 상생요금제(2025.4.1 시행·2026.4.1 개정) · 요기요라이트 · 땡겨요 2.0% · 먹깨비 1.5%
+    </div>
+    <div class="f-links">
+      <span>실정산 · 역산 · 비교 · 요약 복사 무료</span><span>메뉴판 저장 · PNG·PDF는 Play 앱</span><span>한서솔루션</span>
+    </div>
+    <div class="f-copy">© 2026 한서솔루션 · 개인정보 수집 없음</div>
+  </footer>
+</main>
+
+<!-- ── Google Play 앱 전용 기능 안내 ── -->
+<div class="modal" id="appOnly" hidden>
+  <div class="modal-bg" data-ao-close></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="aoTitle">
+    <div class="mo-ico" id="aoIco">📱</div>
+    <h3 id="aoTitle">Google Play 앱 전용 기능입니다</h3>
+    <p class="mo-body" id="aoBody">내 가게 메뉴판 저장은 Google Play 앱에서 무료로 쓸 수 있어요.</p>
+    <ul class="ao-list">
+      <li><b>메뉴 무제한 저장</b> — 가게 메뉴판과 평균 마진율을 관리해요.</li>
+      <li><b>PNG · PDF 내보내기</b> — 계산서·비교표·메뉴판을 이미지와 A4 문서로 저장해요.</li>
+      <li><b>광고 포함 무료</b> — 앱은 무료로 내려받고, 저장할 때만 짧은 광고를 봐요.</li>
+    </ul>
+    <div class="ao-cta" id="aoCtaModal"></div>
+    <button class="mo-close" id="aoClose" type="button">닫기</button>
+    <p class="mo-note">실정산 계산 · 가격 역산 · 3사 비교 · 요약 복사는 웹에서 그대로 무료로 쓸 수 있어요.</p>
+  </div>
+</div>
+
+<button class="minibar" id="miniBar" type="button" aria-label="계산 결과로 이동">
+  <span class="mb"><i>실수령</i><b id="mbNet">7,674원</b></span>
+  <span class="mb"><i>건당 순마진</i><b id="mbMargin">3,174원<span>26.5%</span></b></span>
+  <span class="mb-go">결과 보기</span>
+</button>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="printDoc"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* =========================================================
+   0. 유틸
+   ========================================================= */
+var $ = function(s){ return document.querySelector(s); };
+var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+  return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
+function num(v){ var n = parseFloat(String(v == null ? '' : v).replace(/[^0-9.\-]/g, '')); return isFinite(n) ? n : 0; }
+function round(n){ return Math.round(n); }
+function fmt(n){
+  var v = Math.round(Number(n) || 0);
+  var neg = v < 0 ? '-' : '';
+  v = Math.abs(v);
+  return neg + String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+}
+function won(n){ return fmt(n) + '원'; }
+function signWon(n){ return (n > 0 ? '+' : n < 0 ? '-' : '') + fmt(Math.abs(n)) + '원'; }
+function pct(n, d){
+  if (d == null) d = 1;
+  var p = Math.pow(10, d);
+  var v = Math.round((Number(n) || 0) * p) / p;
+  if (Math.abs(v) < 0.05) v = 0;
+  return (Math.round(v * p) / p).toFixed(d) + '%';
+}
+function clamp(n, a, b){ return Math.max(a, Math.min(b, n)); }
+function todayStr(){
+  var d = new Date();
+  return d.getFullYear() + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + String(d.getDate()).padStart(2, '0');
+}
+function fileDate(){
+  var d = new Date();
+  return String(d.getFullYear()) + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
+}
+var toastTimer = null;
+function toast(msg){
+  var t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove('on'); }, 2200);
+}
+
+/* =========================================================
+   1. 요금제 데이터 (2026년 12월 확인)
+   ========================================================= */
+var BM_TIERS = [
+  { id:'t1', label:'상위 35% 이내', fee:7.8, deliv:2900, range:'2,400~3,400원' },
+  { id:'t2', label:'35% 초과 ~ 50%', fee:6.8, deliv:2600, range:'2,100~3,100원' },
+  { id:'t3', label:'50% 초과 ~ 80%', fee:6.8, deliv:2400, range:'1,900~2,900원' },
+  { id:'t4', label:'하위 20% (80% 초과)', fee:2.0, deliv:2400, range:'1,900~2,900원' }
+];
+var CP_TIERS = [
+  { id:'t1', label:'1구간 · 상위 35%', fee:7.8, deliv:2900, range:'2,400~3,400원' },
+  { id:'t2', label:'2구간 · 35~50%', fee:6.8, deliv:2600, range:'2,100~3,100원' },
+  { id:'t3', label:'3구간 · 50~80%', fee:6.8, deliv:2400, range:'1,900~2,900원' },
+  { id:'t4', label:'4구간 · 하위 20%', fee:2.0, deliv:2400, range:'1,900~2,900원' }
+];
+var YG_TIERS = [
+  { id:'base', label:'기본 9.7%', fee:9.7, deliv:2900, range:'9.7%' },
+  { id:'perf', label:'성과 최저 4.7%', fee:4.7, deliv:2900, range:'4.7~9.7%' },
+  { id:'low', label:'포장 7.7%', fee:7.7, deliv:0, range:'7.7%' }
+];
+var CHANNELS = {
+  baemin: {
+    name:'배민', full:'배민1플러스 상생요금제', feeRange:'2.0~7.8%', tiers:BM_TIERS, pay:3.0,
+    note:'배민배달 매출 규모(직전 3개월)로 4개 구간을 정해요. 신규 입점은 7.8%로 시작합니다.',
+    free10k:true
+  },
+  coupang: {
+    name:'쿠팡이츠', full:'쿠팡이츠 상생요금제', feeRange:'2.0~7.8%', tiers:CP_TIERS, pay:3.0,
+    note:'정산 때 1구간으로 먼저 떼고, 월 마감 뒤 실제 구간과의 차액을 돌려줘요.',
+    free10k:false
+  },
+  yogiyo: {
+    name:'요기요', full:'요기요라이트', feeRange:'4.7~9.7%', tiers:YG_TIERS, pay:3.0,
+    note:'기본 9.7%에서 주문 성과에 따라 최저 4.7%까지 내려가요. 요기배달은 건당 2,900원 별도.',
+    free10k:false
+  },
+  ddangyo: {
+    name:'땡겨요', full:'공공배달앱', feeRange:'2.0%', tiers:[{ id:'std', label:'기본 2.0%', fee:2.0, deliv:0, range:'2.0%' }], pay:3.0,
+    note:'신한은행 공공배달앱. 중개이용료 2.0%(VAT 별도), 입점비·광고비 없음. 배달은 자체배달이거나 대행사 비용 별도.',
+    free10k:false
+  },
+  meokgaebi: {
+    name:'먹깨비', full:'공공배달앱', feeRange:'1.5%', tiers:[{ id:'std', label:'기본 1.5%', fee:1.5, deliv:0, range:'1.5%' }], pay:3.0,
+    note:'지자체 협약 공공배달앱. 1.5%(VAT 별도), 주문중개수수료 외 비용 없음 공지. 배달은 지역 정책에 따라 달라요.',
+    free10k:false
+  },
+  custom: {
+    name:'직접 입력', full:'계약 요율 직접 입력', feeRange:'직접 입력', pay:3.0,
+    tiers:[{ id:'custom', label:'직접 입력', fee:7.8, deliv:2900, range:'직접 입력' }],
+    note:'계약서·정산서에 찍힌 요율을 그대로 넣어 주세요. 배달비도 실제 부담액으로 고쳐요.',
+    free10k:false
+  }
+};
+var CH_ORDER = ['baemin','coupang','yogiyo','ddangyo','meokgaebi','custom'];
+
+/* =========================================================
+   2. 상태 · 저장
+   ========================================================= */
+var KEY = 'delivery-margin-web-v1';
+var DEFAULTS = {
+  price:12000, cost:4000, pack:500, channel:'baemin', tier:'t1', fee:7.8, feeEdited:false,
+  pay:3.0, deliv:2900, ad:0, coupon:0, vat:true, free10k:false,
+  revMode:'hol', hol:7000, targetMargin:3000, targetRate:25, step:500,
+  shop:'홍길동김밥'
+};
+var S = {
+  inputs: JSON.parse(JSON.stringify(DEFAULTS)),
+  shop:'홍길동김밥',
+  menus:[],
+  cmp:{ bm:'t1', cp:'t1', yg:'base', dd:false, mg:false }
+};
+
+function persist(){
+  try {
+    localStorage.setItem(KEY, JSON.stringify({
+      v:1, inputs:S.inputs, shop:S.shop, menus:S.menus, cmp:S.cmp
+    }));
+  } catch (e) {}
+}
+function restore(){
+  var raw = null;
+  try { raw = localStorage.getItem(KEY); } catch (e) {}
+  if (!raw) return;
+  var d;
+  try { d = JSON.parse(raw); } catch (e) { return; }
+  if (!d || typeof d !== 'object') return;
+  if (d.inputs) {
+    Object.keys(DEFAULTS).forEach(function(k){
+      if (typeof d.inputs[k] !== 'undefined' && d.inputs[k] !== null) S.inputs[k] = d.inputs[k];
+    });
+  }
+  if (typeof d.shop === 'string' && d.shop) S.shop = d.shop;
+  if (Array.isArray(d.menus)) S.menus = d.menus.filter(function(m){ return m && typeof m === 'object'; });
+  if (d.cmp && typeof d.cmp === 'object') {
+    Object.keys(S.cmp).forEach(function(k){ if (typeof d.cmp[k] !== 'undefined') S.cmp[k] = d.cmp[k]; });
+  }
+  // 채널·구간 정합성
+  if (!CHANNELS[S.inputs.channel]) S.inputs.channel = 'baemin';
+  var ch = CHANNELS[S.inputs.channel];
+  if (!ch.tiers.some(function(t){ return t.id === S.inputs.tier; })) S.inputs.tier = ch.tiers[0].id;
+}
+
+/* =========================================================
+   3. 계산
+   ========================================================= */
+function tierOf(channel, tierId){
+  var ch = CHANNELS[channel] || CHANNELS.baemin;
+  var t = ch.tiers.filter(function(x){ return x.id === tierId; })[0];
+  return t || ch.tiers[0];
+}
+function options(){
+  var i = S.inputs;
+  var ch = CHANNELS[i.channel];
+  return {
+    feePct: i.fee,
+    payPct: i.pay,
+    deliv: i.deliv,
+    ad: i.ad,
+    coupon: i.coupon,
+    cost: i.cost,
+    pack: i.pack,
+    vat: !!i.vat,
+    free10k: !!(i.free10k && ch.free10k)
+  };
+}
+function core(price, o){
+  var p = Math.max(0, Number(price) || 0);
+  var feeFree = o.free10k && p <= 10000;
+  var fee = feeFree ? 0 : round(p * o.feePct / 100);
+  var pay = round(p * o.payPct / 100);
+  var vat = o.vat ? round((fee + pay) * 0.1) : 0;
+  var fees = fee + pay + vat;
+  var totalCut = fees + o.deliv + o.ad + o.coupon;
+  var net = p - totalCut;
+  var cost = o.cost + o.pack;
+  var margin = net - cost;
+  return {
+    price:p, fee:fee, pay:pay, vat:vat, fees:fees, deliv:o.deliv, ad:o.ad, coupon:o.coupon,
+    totalCut:totalCut, net:net, cost:cost, margin:margin,
+    costRate: p > 0 ? cost / p * 100 : 0,
+    marginRate: p > 0 ? margin / p * 100 : 0,
+    netRate: p > 0 ? net / p * 100 : 0,
+    feeRateOnPrice: p > 0 ? fees / p * 100 : 0,
+    effFeeRate: p > 0 ? totalCut / p * 100 : 0,
+    feeFree: feeFree && o.feePct > 0
+  };
+}
+function fixedBase(o){ return o.cost + o.pack + o.deliv + o.ad + o.coupon; }
+
+/* 목표 마진을 만족하는 최소 정수 가격 */
+function solvePrice(mode, target, o){
+  var payRate = (o.payPct / 100) * (o.vat ? 1.1 : 1);
+  function denom(extraFeeRate){ return 1 - (extraFeeRate + payRate); }
+  function ok(p){
+    var r = core(p, o);
+    if (mode === 'rate') return r.margin >= p * target / 100 - 1e-9;
+    return r.margin >= target - 1e-9;
+  }
+  function fromRate(feeRate, extra){ // extra: 'margin'|'rate'
+    var d = denom(feeRate);
+    if (mode === 'rate') d = d - target / 100;
+    if (d <= 0.02) return null;
+    return (extra + fixedBase(o)) / d;
+  }
+  var feeRate = (o.feePct / 100) * (o.vat ? 1.1 : 1);
+  var baseExtra = mode === 'rate' ? 0 : target;
+  var p0 = fromRate(feeRate, baseExtra);
+  if (p0 == null) return { error:'수수료율이 너무 높아 계산할 수 없어요' };
+
+  var p = Math.ceil(p0);
+  if (o.free10k && p <= 10000) {
+    var p1 = fromRate(0, baseExtra);
+    if (p1 != null) {
+      var cand = Math.ceil(p1);
+      if (cand <= 10000) p = cand;
+    }
+  }
+  if (p < 0) p = 0;
+  var guard = 0;
+  while (p < 1000000 && !ok(p) && guard < 5000) { p++; guard++; }
+  return { min:p, exact:p0 };
+}
+
+/* =========================================================
+   4. CONFIG · Google Play 앱 전용 기능 안내
+   ---------------------------------------------------------
+   웹 맛보기는 계산·역산·비교·요약 복사까지 무료이고,
+   메뉴판 저장과 PNG·PDF 내보내기는 Google Play 앱에서 엽니다.
+   가짜 잠금·결제 모달은 두지 않습니다.
+   ========================================================= */
+var CONFIG = {
+  /* Play 스토어 주소. 출시 후 이 한 줄만 채우면
+     웹의 모든 안내 버튼이 스토어로 연결됩니다.
+     예: 'https://play.google.com/store/apps/details?id=com.hanseo.deliverymargin' */
+  playStoreUrl: '',
+  packageName: 'com.hanseo.deliverymargin'
+};
+var APP_ONLY = {
+  menu_save:{
+    icon:'📋',
+    body:'내 가게 메뉴판 저장은 Google Play 앱에서 무료로 쓸 수 있어요. 메뉴를 무제한으로 담고 가게 전체 평균 마진율을 확인해 보세요.'
+  },
+  png_export:{
+    icon:'🖼',
+    body:'PNG 저장은 Google Play 앱에서 쓸 수 있어요. 실정산·역산·3사 비교·메뉴판을 이미지 한 장으로 저장해요.'
+  },
+  pdf_export:{
+    icon:'🖨',
+    body:'PDF 저장은 Google Play 앱에서 쓸 수 있어요. A4 3장짜리 계산서로 인쇄하거나 보관해요.'
+  }
+};
+window.__appOnlyCalls = [];
+
+function storeButtonHTML(){
+  if (CONFIG.playStoreUrl) {
+    return '<a class="btn btn-primary btn-block" href="' + esc(CONFIG.playStoreUrl) + '" target="_blank" rel="noopener">Google Play에서 열기</a>';
+  }
+  return '<button class="btn btn-primary btn-block" type="button" disabled>Google Play 출시 준비 중</button>' +
+    '<p class="sub-note" style="text-align:center;margin-top:7px">출시되면 이 자리에서 바로 앱을 열 수 있어요.</p>';
+}
+function mountStoreButtons(){
+  ['#aoCta', '#aoCtaModal'].forEach(function(sel){
+    var el = $(sel);
+    if (el) el.innerHTML = storeButtonHTML();
+  });
+}
+function showAppOnly(feature, message){
+  var meta = APP_ONLY[feature] || { icon:'📱', body:'이 기능은 Google Play 앱에서 쓸 수 있어요.' };
+  window.__appOnlyCalls.push(feature);
+  if ($('#aoIco')) $('#aoIco').textContent = meta.icon;
+  if ($('#aoBody')) $('#aoBody').textContent = message || meta.body;
+  $('#appOnly').hidden = false;
+  document.body.style.overflow = 'hidden';
+}
+function closeAppOnly(){
+  $('#appOnly').hidden = true;
+  document.body.style.overflow = '';
+}
+window.AppOnlyGate = {
+  version:'1.0.0',
+  features:['menu_save', 'png_export', 'pdf_export'],
+  config:CONFIG,
+  storeUrl:function(){ return CONFIG.playStoreUrl; },
+  show:showAppOnly,
+  close:closeAppOnly,
+  refreshStoreButtons:mountStoreButtons
+};
+
+/* =========================================================
+   5. 렌더 — 실정산
+   ========================================================= */
+var SEG_COLORS = {
+  fee:'#0f7460', pay:'#2f9e86', vat:'#8bcbb6', deliv:'#e0962a', ad:'#c4703a', cost:'#93a29b', margin:'#14392f'
+};
+function segs(r){
+  return [
+    { k:'fee', label:'중개이용료', v:r.fee, color:SEG_COLORS.fee },
+    { k:'pay', label:'결제수수료', v:r.pay, color:SEG_COLORS.pay },
+    { k:'vat', label:'수수료 부가세', v:r.vat, color:SEG_COLORS.vat },
+    { k:'deliv', label:'배달비', v:r.deliv, color:SEG_COLORS.deliv },
+    { k:'ad', label:'광고·쿠폰', v:r.ad + r.coupon, color:SEG_COLORS.ad },
+    { k:'cost', label:'원가·포장', v:r.cost, color:SEG_COLORS.cost },
+    { k:'margin', label:'순마진', v:r.margin, color:SEG_COLORS.margin }
+  ];
+}
+function renderCalc(){
+  var o = options();
+  var r = core(S.inputs.price, o);
+  var ch = CHANNELS[S.inputs.channel];
+  var t = tierOf(S.inputs.channel, S.inputs.tier);
+  var effFee = (o.free10k && r.price <= 10000) ? 0 : S.inputs.fee;
+
+  $('#oChan').textContent = ch.name + ' · ' + pct(effFee) + (r.feeFree ? ' 면제' : '');
+  $('#oNet').textContent = fmt(r.net);
+  $('#oNetSub').textContent = r.price > 0 ? ('판매가 ' + won(r.price) + ' 중 ' + pct(r.netRate)) : '판매가를 넣어 주세요';
+  $('#oCostRate').textContent = r.price > 0 ? pct(r.costRate) : '—';
+  $('#oCostRateSub').textContent = fmt(o.cost) + ' + 용기 ' + fmt(o.pack);
+  $('#oMargin').textContent = r.price > 0 ? won(r.margin) : '—';
+  $('#oMargin').className = r.margin < 0 ? 'neg' : '';
+  $('#oMarginRate').textContent = r.price > 0 ? (pct(r.marginRate) + ' · 판매가 대비') : '';
+  $('#oFeeTotal').textContent = won(r.totalCut);
+  $('#oEffRate').textContent = '판매가의 ' + pct(r.effFeeRate);
+  $('#oAfterFee').textContent = won(r.price - r.fees);
+  $('#oAfterFeeSub').textContent = '수수료 ' + won(r.fees) + ' 차감 후';
+  $('#oDaily').textContent = won(r.margin * 30);
+  $('#oDailySub').textContent = '순마진 ' + won(r.margin) + ' × 30건';
+  if ($('#mbNet')) {
+    $('#mbNet').textContent = won(r.net);
+    var mb = $('#mbMargin');
+    mb.innerHTML = won(r.margin) + '<span>' + pct(r.marginRate) + '</span>';
+    mb.className = r.margin < 0 ? 'neg' : '';
+  }
+
+  // 막대
+  var list = segs(r);
+  var total = r.price > 0 ? r.price : 1;
+  var barHtml = '';
+  list.forEach(function(s){
+    var w = clamp((s.v / total) * 100, 0, 100);
+    if (w <= 0) return;
+    barHtml += '<i style="width:' + w.toFixed(2) + '%;background:' + s.color + '" title="' + esc(s.label + ' ' + won(s.v)) + '"></i>';
+  });
+  $('#bar').innerHTML = barHtml;
+  $('#legend').innerHTML = list.filter(function(s){ return s.v > 0; }).map(function(s){
+    return '<span><b style="background:' + s.color + '"></b>' + esc(s.label) + ' ' + Math.round(s.v / total * 100) + '%</span>';
+  }).join('');
+
+  // 내역
+  var rows = [
+    ['중개이용료', r.fee, ch.name + (r.feeFree ? ' · 1만원 이하 면제' : ' · ' + pct(S.inputs.fee))],
+    ['결제수수료', r.pay, pct(S.inputs.pay) + ' 기준'],
+    ['수수료 부가세', r.vat, o.vat ? '수수료의 10%' : '미반영'],
+    ['업주부담 배달비', r.deliv, ch.name + ' 정산 기준'],
+    ['광고비', r.ad, '건당'],
+    ['쿠폰 부담', r.coupon, '건당'],
+    ['원가·포장', r.cost, '재료 ' + fmt(o.cost) + ' + 용기 ' + fmt(o.pack)]
+  ];
+  var html = '';
+  rows.forEach(function(row){
+    if (row[0] === '쿠폰 부담' && r.coupon === 0) return;
+    if (row[0] === '광고비' && r.ad === 0) return;
+    html += '<div class="brk-row"><span class="n"><b>' + esc(row[0]) + '</b><em>' + esc(row[2]) + '</em></span>' +
+      '<span class="v">-' + fmt(row[1]) + '원</span></div>';
+  });
+  html += '<div class="brk-row sum"><span class="n"><b>건당 순마진</b><em>실수령 ' + fmt(r.net) + ' − 원가 ' + fmt(r.cost) + '</em></span>' +
+    '<span class="v" style="' + (r.margin < 0 ? 'color:#ffb3ab' : '') + '">' + signWon(r.margin) + '</span></div>';
+  $('#brkList').innerHTML = html;
+
+  // 판정
+  var v = $('#verdict'), vt = $('#verdictTx'), vi = $('#verdictIc');
+  if (r.price <= 0) {
+    v.className = 'verdict bad'; vi.textContent = '✏️';
+    vt.innerHTML = '판매가를 넣으면 바로 계산돼요.';
+  } else if (r.margin < 0) {
+    v.className = 'verdict bad'; vi.textContent = '⚠️';
+    vt.innerHTML = '이 가격이면 <b>건당 ' + fmt(Math.abs(r.margin)) + '원 손해</b>예요. 배달 가격을 올리거나 원가·배달비를 다시 확인해 보세요.';
+  } else {
+    v.className = 'verdict'; vi.textContent = '✅';
+    var line = '실수령 <b>' + won(r.net) + '</b>에서 원가·포장 <b>' + won(r.cost) + '</b>을 빼면 <b>건당 ' + won(r.margin) + '</b>이 남아요.';
+    if (r.marginRate < 15) line += ' 마진율이 ' + pct(r.marginRate) + '로 낮은 편이에요.';
+    vt.innerHTML = line;
+  }
+
+  // 단계 라벨
+  $('#feeRange').textContent = r.feeFree ? '1만원 이하 면제' : t.range;
+  $('#feeTag').textContent = S.inputs.feeEdited ? '직접 수정' : '요금제 자동';
+  $('#feeTag').className = 'tag ' + (S.inputs.feeEdited ? 'edit' : 'auto');
+  $('#chanNote').textContent = ch.note;
+  $('#rowFree10k').style.display = ch.free10k ? '' : 'none';
+
+  persistSoon();
+}
+
+function renderTierOptions(){
+  var ch = CHANNELS[S.inputs.channel];
+  $('#inTier').innerHTML = ch.tiers.map(function(t){
+    return '<option value="' + t.id + '">' + esc(t.label) + '</option>';
+  }).join('');
+  $('#inTier').value = S.inputs.tier;
+  $('#tierLbl').textContent = S.inputs.channel === 'baemin' ? '매출 구간' : (S.inputs.channel === 'coupang' ? '매출 구간' : '요율 선택');
+  $('#inTier').disabled = ch.tiers.length <= 1 && S.inputs.channel !== 'custom';
+}
+
+/* =========================================================
+   6. 렌더 — 역산
+   ========================================================= */
+function revTarget(){
+  var mode = S.inputs.revMode;
+  var o = options();
+  if (mode === 'hol') return { mode:'amount', target: Math.max(0, S.inputs.hol) - S.inputs.cost };
+  if (mode === 'rate') return { mode:'rate', target:S.inputs.targetRate };
+  return { mode:'amount', target:S.inputs.targetMargin };
+}
+function renderReverse(){
+  var tg = revTarget();
+  var o = options();
+  var step = Number(S.inputs.step) || 0;
+  var res = solvePrice(tg.mode, tg.target, o);
+  var ch = CHANNELS[S.inputs.channel];
+  var t = tierOf(S.inputs.channel, S.inputs.tier);
+  var freeNote = (o.free10k) ? ' · 1만원 이하 면제 반영' : '';
+  $('#revBasis').textContent = ch.name + ' · ' + t.label + ' ' + pct(S.inputs.fee) + ' · 결제 ' + pct(S.inputs.pay) +
+    ' · 배달비 ' + won(S.inputs.deliv) + (o.vat ? ' · 부가세 10%' : ' · 부가세 미반영') + freeNote + ' 기준이에요. 조건은 실정산 탭에서 바꿔요.';
+
+  if (res.error) {
+    $('#oRevPrice').textContent = '—';
+    $('#oRevFrom').textContent = res.error;
+    $('#oRevUp').textContent = '요율을 낮추거나 목표를 조정해 주세요';
+    $('#oRevNet').textContent = '—'; $('#oRevMargin').textContent = '—'; $('#oRevMarginRate').textContent = '';
+    $('#roundTable').innerHTML = '';
+    return;
+  }
+  var minPrice = res.min;
+  var price = step > 0 ? Math.ceil(minPrice / step) * step : minPrice;
+  var r = core(price, o);
+  var rMin = core(minPrice, o);
+
+  $('#oRevPrice').textContent = fmt(price);
+  $('#oRevFrom').textContent = '최소 ' + won(minPrice) + ' → ' + (step > 0 ? fmt(step) + '원 단위 올림' : '1원 단위');
+  $('#oRevNet').textContent = won(r.net);
+  $('#oRevNetSub').textContent = '판매가의 ' + pct(r.netRate);
+  $('#oRevMargin').textContent = won(r.margin);
+  $('#oRevMargin').className = r.margin < 0 ? 'neg' : 'pos';
+  $('#oRevMarginRate').textContent = pct(r.marginRate) + ' · 목표 ' + (tg.mode === 'rate' ? pct(tg.target) : won(tg.target));
+
+  var upAmt = price - (S.inputs.revMode === 'hol' ? S.inputs.hol : price);
+  if (S.inputs.revMode === 'hol') {
+    $('#oRevUp').textContent = signWon(upAmt) + ' · 홀 ' + won(S.inputs.hol) + ' 대비';
+  } else if (S.inputs.revMode === 'amount') {
+    $('#oRevUp').textContent = '목표 ' + won(tg.target) + ' 대비 ' + signWon(r.margin - tg.target);
+  } else {
+    $('#oRevUp').textContent = '목표 ' + pct(tg.target) + ' 대비 ' + signWon(r.margin - price * tg.target / 100);
+  }
+
+  // 단위별 비교
+  var steps = [0, 100, 500, 1000];
+  var html = '<div class="rt-row head"><span class="rt-l">끝전 처리</span><span class="rt-p">판매가</span><span class="rt-m">순마진</span></div>';
+  steps.forEach(function(st){
+    var p = st > 0 ? Math.ceil(minPrice / st) * st : minPrice;
+    var rr = core(p, o);
+    var on = (st === step) ? ' on' : '';
+    html += '<div class="rt-row' + on + '"><span class="rt-l">' + (st > 0 ? fmt(st) + '원 올림' : '그대로') + '</span>' +
+      '<span class="rt-p">' + fmt(p) + '원</span>' +
+      '<span class="rt-m">' + fmt(rr.margin) + '원 · ' + pct(rr.marginRate) + '</span></div>';
+  });
+  $('#roundTable').innerHTML = html;
+
+  persistSoon();
+}
+
+/* =========================================================
+   7. 렌더 — 비교
+   ========================================================= */
+function cmpRows(){
+  var o = options();
+  var price = S.inputs.price;
+  var rows = [];
+  function push(channel, tierId, extra){
+    var ch = CHANNELS[channel];
+    var t = tierOf(channel, tierId);
+    var oo = {
+      feePct: channel === S.inputs.channel ? S.inputs.fee : t.fee,
+      payPct: S.inputs.pay,
+      deliv: S.inputs.deliv,
+      ad: S.inputs.ad,
+      coupon: S.inputs.coupon,
+      cost: S.inputs.cost,
+      pack: S.inputs.pack,
+      vat: S.inputs.vat,
+      free10k: !!(S.inputs.free10k && ch.free10k)
+    };
+    var r = core(price, oo);
+    rows.push({
+      key:channel, name:ch.name, tierLabel:t.label, fee:oo.feePct, r:r,
+      sub: extra || ''
+    });
+  }
+  push('baemin', S.cmp.bm);
+  push('coupang', S.cmp.cp);
+  push('yogiyo', S.cmp.yg);
+  if (S.cmp.dd) push('ddangyo', 'std');
+  if (S.cmp.mg) push('meokgaebi', 'std');
+  rows.sort(function(a, b){ return b.r.margin - a.r.margin; });
+  return rows;
+}
+function renderCompare(){
+  var rows = cmpRows();
+  var top = rows.length ? rows[0].r.margin : 0;
+  var html = '';
+  rows.forEach(function(row, idx){
+    var diff = row.r.margin - top;
+    var best = idx === 0;
+    html += '<div class="cmp-row' + (best ? ' best' : '') + '" role="row" data-ch="' + row.key + '" data-margin="' + Math.round(row.r.margin) + '">' +
+      '<div class="cmp-top" role="cell">' +
+        '<span class="cmp-ch">' + esc(row.name) + '</span> ' +
+        '<span class="cmp-rate">' + pct(row.fee) + '</span>' +
+        (best ? '<span class="cmp-best">최고</span>' : '<span class="cmp-diff' + (diff === 0 ? ' zero' : '') + '">' + (diff === 0 ? '—' : signWon(diff)) + '</span>') +
+      '</div>' +
+      '<div class="cmp-body">' +
+        '<div class="cmp-cell"><i>실수령</i><b>' + won(row.r.net) + '</b></div>' +
+        '<div class="cmp-cell"><i>순마진</i><b class="' + (row.r.margin < 0 ? 'neg' : '') + '">' + won(row.r.margin) + '</b></div>' +
+        '<div class="cmp-cell"><i>마진율</i><b class="sub">' + pct(row.r.marginRate) + '</b></div>' +
+        '<div class="cmp-cell diffcell"><i>차액</i><b class="sub">' + (diff === 0 ? '—' : signWon(diff)) + '</b></div>' +
+      '</div>' +
+    '</div>';
+  });
+  $('#cmpBody').innerHTML = html;
+  $('#cmpPriceHint').textContent = '판매가 ' + won(S.inputs.price) + ' 기준';
+  persistSoon();
+}
+
+/* =========================================================
+   8. 렌더 — 메뉴판
+   ========================================================= */
+function menuStats(){
+  if (!S.menus.length) return { n:0, rate:0, margin:0, net:0, sumPrice:0 };
+  var sumM = 0, sumP = 0, sumNet = 0;
+  S.menus.forEach(function(m){
+    sumM += Number(m.margin) || 0;
+    sumP += Number(m.price) || 0;
+    sumNet += Number(m.net) || 0;
+  });
+  return {
+    n:S.menus.length,
+    rate: sumP > 0 ? sumM / sumP * 100 : 0,
+    margin: sumM / S.menus.length,
+    net: sumNet / S.menus.length,
+    sumPrice: sumP
+  };
+}
+function renderMenu(){
+  /* 웹 맛보기는 메뉴판을 저장하지 않습니다.
+     저장·내보내기는 「Google Play 앱 전용」 안내(showAppOnly)로만 연결됩니다. */
+}
+
+/* =========================================================
+   9. 입력 처리
+   ========================================================= */
+var saveTimer = null;
+function persistSoon(){
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(persist, 250);
+}
+function renderAll(){
+  renderCalc();
+  renderReverse();
+  renderCompare();
+  renderMenu();
+}
+function onInputsChanged(){
+  renderCalc();
+  renderReverse();
+  renderCompare();
+}
+
+function bindMoney(input){
+  input.addEventListener('input', function(){
+    var caret = input.selectionStart == null ? input.value.length : input.selectionStart;
+    var digitsBefore = input.value.slice(0, caret).replace(/[^0-9]/g, '').length;
+    var raw = input.value.replace(/[^0-9]/g, '').slice(0, 9);
+    input.value = raw ? fmt(parseInt(raw, 10)) : '';
+    var pos = 0, c = 0;
+    while (pos < input.value.length && c < digitsBefore) {
+      if (/[0-9]/.test(input.value[pos])) c++;
+      pos++;
+    }
+    try { input.setSelectionRange(pos, pos); } catch (e) {}
+    var k = input.getAttribute('data-money');
+    if (k === 'hol') S.inputs.hol = raw ? parseInt(raw, 10) : 0;
+    else if (k) S.inputs[k] = raw ? parseInt(raw, 10) : 0;
+    onInputsChanged();
+  });
+}
+function bindPct(input){
+  input.addEventListener('input', function(){
+    var v = input.value.replace(/[^0-9.]/g, '');
+    var parts = v.split('.');
+    if (parts.length > 2) v = parts[0] + '.' + parts.slice(1).join('');
+    if (v.length > 6) v = v.slice(0, 6);
+    if (input.value !== v) input.value = v;
+    var k = input.getAttribute('data-pct');
+    var n = num(v);
+    if (n > 100) n = 100;
+    if (k === 'fee') {
+      S.inputs.fee = n;
+      S.inputs.feeEdited = true;
+    } else if (k === 'pay') {
+      S.inputs.pay = n;
+    } else if (k === 'targetRate') {
+      S.inputs.targetRate = n;
+    }
+    onInputsChanged();
+  });
+}
+
+function applyChannel(resetFee){
+  var ch = CHANNELS[S.inputs.channel];
+  if (!ch.tiers.some(function(t){ return t.id === S.inputs.tier; })) S.inputs.tier = ch.tiers[0].id;
+  var t = tierOf(S.inputs.channel, S.inputs.tier);
+  if (resetFee) {
+    S.inputs.fee = t.fee;
+    S.inputs.deliv = t.deliv;
+    S.inputs.feeEdited = false;
+  }
+  if (!ch.free10k) { S.inputs.free10k = false; $('#chkFree10k').checked = false; }
+  $('#inFee').value = String(S.inputs.fee);
+  $('#inDeliv').value = fmt(S.inputs.deliv);
+  renderTierOptions();
+  renderAll();
+}
+
+/* =========================================================
+   10. 요약 텍스트
+   ========================================================= */
+var DISC = '요율·세액은 계약 조건과 매출 구간·프로모션에 따라 다를 수 있는 참고용 계산이며, 실제 정산서 및 세무 확인이 우선입니다.';
+function lineFor(price, o){
+  var r = core(price, o);
+  return r;
+}
+function summaryLines(){
+  var ch = CHANNELS[S.inputs.channel];
+  var t = tierOf(S.inputs.channel, S.inputs.tier);
+  var o = options();
+  var r = core(S.inputs.price, o);
+  var L = [];
+  L.push('[배달앱 실정산 요약] ' + S.shop);
+  L.push('· 메뉴: ' + (S.inputs.price ? won(S.inputs.price) : '—') + ' (원가 ' + won(S.inputs.cost) + ' + 용기 ' + won(S.inputs.pack) + ')');
+  L.push('· 채널: ' + ch.name + ' · ' + t.label + ' ' + pct(S.inputs.fee) + (r.feeFree ? ' (1만원 이하 면제)' : ''));
+  L.push('· 결제수수료 ' + pct(S.inputs.pay) + ' · 배달비 ' + won(S.inputs.deliv) + (o.vat ? ' · 부가세 10% 포함' : ''));
+  L.push('· 실수령 ' + won(r.net) + ' / 순마진 ' + won(r.margin) + ' (' + pct(r.marginRate) + ') / 실질 원가율 ' + pct(r.costRate));
+  if (S.menus.length) {
+    var st = menuStats();
+    L.push('');
+    L.push('[메뉴판] ' + st.n + '개 · 평균 마진율 ' + pct(st.rate) + ' · 메뉴당 평균 순마진 ' + won(st.margin));
+    S.menus.forEach(function(m){
+      L.push('· ' + m.name + ' — ' + won(m.price) + ' / 실수령 ' + won(m.net) + ' / 순마진 ' + won(m.margin) + ' (' + pct(m.marginRate) + ')');
+    });
+  }
+  L.push('');
+  L.push('※ ' + DISC);
+  L.push('※ 비공식 참고용 계산기 · ' + todayStr());
+  return L;
+}
+function compareSummary(){
+  var rows = cmpRows();
+  var L = ['[배달앱 3사 비교] ' + S.shop + ' · 판매가 ' + won(S.inputs.price)];
+  rows.forEach(function(row, i){
+    L.push((i + 1) + '. ' + row.name + ' ' + pct(row.fee) + ' — 실수령 ' + won(row.r.net) + ' / 순마진 ' + won(row.r.margin) + ' (' + pct(row.r.marginRate) + ')');
+  });
+  if (rows.length > 1) {
+    L.push('→ 가장 많이 남는 곳: ' + rows[0].name + ' (2위 대비 ' + signWon(rows[0].r.margin - rows[1].r.margin) + ')');
+  }
+  L.push('※ ' + DISC);
+  L.push('※ 비공식 참고용 계산기');
+  return L;
+}
+function reverseSummary(){
+  var tg = revTarget();
+  var o = options();
+  var res = solvePrice(tg.mode, tg.target, o);
+  var step = Number(S.inputs.step) || 0;
+  var L = ['[배달 메뉴 가격 역산] ' + S.shop];
+  if (res.error) { L.push('· ' + res.error); return L; }
+  var price = step > 0 ? Math.ceil(res.min / step) * step : res.min;
+  var r = core(price, o);
+  L.push('· 기준: ' + (S.inputs.revMode === 'hol' ? ('홀 ' + won(S.inputs.hol)) : (S.inputs.revMode === 'amount' ? ('목표 순마진 ' + won(tg.target)) : ('목표 마진율 ' + pct(tg.target)))));
+  L.push('· 최소 필요가 ' + won(res.min) + ' → 권장 판매가 ' + won(price) + (step > 0 ? ' (' + fmt(step) + '원 올림)' : ''));
+  L.push('· 이 가격의 실수령 ' + won(r.net) + ' / 순마진 ' + won(r.margin) + ' (' + pct(r.marginRate) + ')');
+  L.push('※ ' + DISC);
+  L.push('※ 비공식 참고용 계산기');
+  return L;
+}
+
+/* =========================================================
+   11. 복사 · PNG · PDF
+   ========================================================= */
+function copyText(text, okMsg){
+  function fallback(){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    toast(ok ? (okMsg || '복사했어요') : '복사가 막혀 있어요. 길게 눌러 복사해 주세요.');
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function(){ toast(okMsg || '복사했어요'); }, fallback);
+  } else fallback();
+}
+
+function drawPNG(kind){
+  var W = 1080, pad = 64;
+  var o = options();
+  var ch = CHANNELS[S.inputs.channel];
+  var t = tierOf(S.inputs.channel, S.inputs.tier);
+  var r = core(S.inputs.price, o);
+  var rows = [], heads = [], title = '', sub = '', stamp = '';
+
+  function R(a, s, c1, c2, c3, c4, hi, neg){
+    return { a:a, s:s || '', c:[c1 || '', c2 || '', c3 || '', c4 || ''], hi:!!hi, neg:!!neg };
+  }
+
+  if (kind === 'compare') {
+    title = '배달앱 3사 비교';
+    sub = S.shop + ' · 판매가 ' + won(S.inputs.price);
+    heads = ['채널', '', '실수령', '순마진', '마진율'];
+    var cr = cmpRows();
+    cr.forEach(function(row){
+      rows.push(R(row.name, pct(row.fee), '', won(row.r.net), won(row.r.margin), pct(row.r.marginRate), true, row.r.margin < 0));
+    });
+    if (cr.length) {
+      stamp = '순마진 1위: ' + cr[0].name + (cr[1] ? ' · 2위 ' + cr[1].name + ' 대비 ' + signWon(cr[0].r.margin - cr[1].r.margin) : '');
+    }
+  } else if (kind === 'reverse') {
+    var tg = revTarget();
+    var res = solvePrice(tg.mode, tg.target, o);
+    var step = Number(S.inputs.step) || 0;
+    var price = res.error ? 0 : (step > 0 ? Math.ceil(res.min / step) * step : res.min);
+    var rr = core(price, o);
+    title = '배달 메뉴 가격 역산';
+    sub = S.shop + ' · ' + ch.name + ' ' + pct(S.inputs.fee);
+    heads = ['항목', '', '', '', '금액'];
+    rows.push(R('권장 판매가', (step > 0 ? fmt(step) + '원 단위 올림' : '1원 단위'), '', '', '', won(price), true));
+    rows.push(R('최소 필요가', '올림 전', '', '', '', won(res.error ? 0 : res.min)));
+    rows.push(R('이 가격의 실수령', '판매가의 ' + pct(rr.netRate), '', '', '', won(rr.net)));
+    rows.push(R('이 가격의 순마진', '목표 ' + (tg.mode === 'rate' ? pct(tg.target) : won(tg.target)), '', '', '', won(rr.margin), true, rr.margin < 0));
+    stamp = '홀 ' + won(S.inputs.hol) + ' 대비 ' + signWon(price - S.inputs.hol);
+  } else if (kind === 'calc') {
+    title = '한 건 실정산';
+    sub = S.shop + ' · ' + ch.name + ' · ' + todayStr();
+    heads = ['항목', '', '', '', '금액'];
+    rows.push(R('판매가', '고객이 앱에서 보는 가격', '', '', '', won(r.price), true));
+    rows.push(R('중개이용료', r.feeFree ? '1만원 이하 면제' : pct(S.inputs.fee) + ' 기준', '', '', '', '-' + fmt(r.fee) + '원'));
+    rows.push(R('결제수수료', pct(S.inputs.pay) + ' 기준', '', '', '', '-' + fmt(r.pay) + '원'));
+    rows.push(R('수수료 부가세', o.vat ? '수수료의 10%' : '미반영', '', '', '', '-' + fmt(r.vat) + '원'));
+    rows.push(R('업주부담 배달비', '정산 기준', '', '', '', '-' + fmt(r.deliv) + '원'));
+    if (r.ad) rows.push(R('광고비', '건당', '', '', '', '-' + fmt(r.ad) + '원'));
+    if (r.coupon) rows.push(R('쿠폰 부담', '건당', '', '', '', '-' + fmt(r.coupon) + '원'));
+    rows.push(R('원가·포장', '재료 ' + won(o.cost) + ' + 용기 ' + won(o.pack), '', '', '', '-' + fmt(r.cost) + '원'));
+    stamp = '실수령 ' + won(r.net) + ' · 순마진 ' + won(r.margin) + ' (' + pct(r.marginRate) + ')';
+  } else {
+    title = '내 가게 메뉴판';
+    sub = S.shop + ' · ' + todayStr();
+    heads = ['메뉴', '판매가', '실수령', '순마진', '마진율'];
+    var noMenu = !S.menus.length;
+  var list = S.menus.length ? S.menus : [{
+      name:(($('#menuName') && $('#menuName').value) || '현재 메뉴'), price:r.price, net:r.net, margin:r.margin,
+      marginRate:r.marginRate, channelName:ch.name + ' ' + pct(S.inputs.fee)
+    }];
+    list.forEach(function(m){
+      rows.push(R(m.name, (m.channelName || '') + ' · 원가율 ' + pct(m.costRate || 0), won(m.price), won(m.net), won(m.margin), pct(m.marginRate), true, m.margin < 0));
+    });
+    var st = menuStats();
+    stamp = st.n ? ('메뉴 ' + st.n + '개 · 평균 마진율 ' + pct(st.rate) + ' · 메뉴당 평균 순마진 ' + won(st.margin))
+                 : ('실수령 ' + won(r.net) + ' · 순마진 ' + won(r.margin) + ' (' + pct(r.marginRate) + ')');
+  }
+
+  var rowH = 98, headH = 246, tableH = 58, footH = 224;
+  var H = headH + tableH + rows.length * rowH + 30 + footH;
+  var c = document.createElement('canvas');
+  c.width = W; c.height = H;
+  var g = c.getContext('2d');
+  var font = '"Noto Sans CJK KR","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+  var colX = [W - pad - 576, W - pad - 416, W - pad - 232, W - pad];
+
+  g.fillStyle = '#f2f5f2'; g.fillRect(0, 0, W, H);
+  g.fillStyle = '#0c3f35'; g.fillRect(0, 0, W, headH);
+  g.fillStyle = 'rgba(242,181,68,.14)';
+  g.beginPath(); g.arc(W - 40, 20, 210, 0, Math.PI * 2); g.fill();
+  g.fillStyle = '#f2b544'; g.font = '800 27px ' + font;
+  g.fillText('비공식 참고용 계산기', pad, 72);
+  g.fillStyle = '#ffffff'; g.font = '800 58px ' + font;
+  g.fillText(title, pad, 152);
+  g.fillStyle = 'rgba(255,255,255,.74)'; g.font = '600 28px ' + font;
+  g.fillText(sub, pad, 200);
+
+  var y = headH;
+  g.fillStyle = '#eef2ef'; g.fillRect(0, y, W, tableH);
+  g.fillStyle = '#7d8d86'; g.font = '800 21px ' + font;
+  g.fillText(heads[0], pad, y + 37);
+  g.textAlign = 'right';
+  for (var i = 0; i < 4; i++) {
+    if (heads[i + 1]) g.fillText(heads[i + 1], colX[i], y + 37);
+  }
+  g.textAlign = 'left';
+  y += tableH;
+
+  rows.forEach(function(row, idx){
+    if (idx % 2 === 0) { g.fillStyle = '#ffffff'; g.fillRect(0, y, W, rowH); }
+    g.fillStyle = '#14231f'; g.font = '800 30px ' + font;
+    g.fillText(String(row.a).slice(0, 14), pad, y + 42);
+    if (row.s) {
+      g.fillStyle = '#8b9a93'; g.font = '600 21px ' + font;
+      g.fillText(String(row.s).slice(0, 28), pad, y + 74);
+    }
+    g.textAlign = 'right';
+    for (var k = 0; k < 4; k++) {
+      var v = row.c[k];
+      if (!v) continue;
+      var isPct = /%$/.test(v);
+      g.font = (k === 3 && isPct ? '800 28px ' : '800 30px ') + font;
+      g.fillStyle = k === 3
+        ? (row.neg ? '#bd453b' : (row.hi ? '#0f7460' : '#33443d'))
+        : (k === 0 ? '#5a6a63' : '#33443d');
+      g.fillText(v, colX[k], y + 56);
+    }
+    g.textAlign = 'left';
+    g.fillStyle = '#e6ece8'; g.fillRect(pad, y + rowH - 1, W - pad * 2, 1);
+    y += rowH;
+  });
+
+  y += 36;
+  if (stamp) {
+    g.fillStyle = '#0c3f35'; g.font = '800 27px ' + font;
+    g.fillText(stamp, pad, y + 8);
+    y += 36;
+  }
+  g.fillStyle = '#6d7d76'; g.font = '600 21px ' + font;
+  var discLines = wrapText(g, '요율·세액은 계약 조건과 매출 구간·프로모션에 따라 다를 수 있는 참고용 계산이며, 실제 정산서 및 세무 확인이 우선입니다.', W - pad * 2);
+  discLines.forEach(function(ln){ g.fillText(ln, pad, y + 30); y += 30; });
+  g.fillStyle = '#93a29b'; g.font = '600 19px ' + font;
+  g.fillText('기준 ' + todayStr() + ' · 배민·쿠팡이츠 상생요금제 / 요기요라이트 / 땡겨요 2.0% / 먹깨비 1.5%', pad, y + 34);
+  g.fillText('배달앱 실정산 · 메뉴 가격 역산기 · 상표·로고 미사용 · 서버 전송 없음', pad, y + 62);
+
+  return c;
+}
+function wrapText(g, text, maxW){
+  var out = [], line = '';
+  for (var i = 0; i < text.length; i++) {
+    var test = line + text[i];
+    if (g.measureText(test).width > maxW && line) { out.push(line); line = text[i]; }
+    else line = test;
+  }
+  if (line) out.push(line);
+  return out;
+}
+function downloadCanvas(canvas, name){
+  var url = canvas.toDataURL('image/png');
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = name + '_' + fileDate() + '.png';
+  a.rel = 'noopener';
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function(){ if (a.parentNode) a.parentNode.removeChild(a); }, 600);
+}
+function exportPNG(kind){
+  showAppOnly('png_export');
+}
+
+function printTable(head, rows, foot){
+  var h = '<table><thead><tr>' + head.map(function(x){ return '<th>' + esc(x) + '</th>'; }).join('') + '</tr></thead><tbody>';
+  rows.forEach(function(r){
+    h += '<tr>' + r.map(function(x){ return '<td>' + esc(x) + '</td>'; }).join('') + '</tr>';
+  });
+  h += '</tbody>';
+  if (foot) h += '<tfoot><tr>' + foot.map(function(x){ return '<td>' + esc(x) + '</td>'; }).join('') + '</tr></tfoot>';
+  return h + '</table>';
+}
+function buildPrint(){
+  var o = options();
+  var ch = CHANNELS[S.inputs.channel];
+  var t = tierOf(S.inputs.channel, S.inputs.tier);
+  var r = core(S.inputs.price, o);
+  var st = menuStats();
+
+  var pr = [
+    ['판매가', won(r.price), '고객이 앱에서 보는 가격'],
+    ['중개이용료', '-' + won(r.fee), r.feeFree ? '1만원 이하 면제' : pct(S.inputs.fee) + ' 기준'],
+    ['결제수수료', '-' + won(r.pay), pct(S.inputs.pay) + ' 기준'],
+    ['수수료 부가세', '-' + won(r.vat), o.vat ? '수수료의 10%' : '미반영'],
+    ['업주부담 배달비', '-' + won(r.deliv), '정산 기준']
+  ];
+  if (r.ad) pr.push(['광고비', '-' + won(r.ad), '건당']);
+  if (r.coupon) pr.push(['쿠폰 부담', '-' + won(r.coupon), '건당']);
+  pr.push(['원가·포장', '-' + won(r.cost), '재료 ' + won(o.cost) + ' + 용기 ' + won(o.pack)]);
+
+  var p1 = '<section class="page">' +
+    '<div class="ph"><div><h1>배달앱 실정산 계산서</h1><small>' + esc(S.shop) + ' · ' + todayStr() + '</small></div><span class="badge">비공식 참고용</span></div>' +
+    '<div class="meta"><span>채널: ' + esc(ch.name + ' · ' + t.label + ' ' + pct(S.inputs.fee)) + '</span><span>결제수수료 ' + pct(S.inputs.pay) + '</span><span>업주부담 배달비 ' + won(S.inputs.deliv) + '</span><span>' + (o.vat ? '수수료 부가세 10% 반영' : '부가세 미반영') + '</span></div>' +
+    printTable(['항목', '금액', '비고'], pr, ['실수령 ' + won(r.net) + ' · 순마진 ' + won(r.margin) + ' (' + pct(r.marginRate) + ')']) +
+    '<h2>한 줄 요약</h2>' +
+    '<p>실수령 ' + won(r.net) + ', 실질 원가율 ' + pct(r.costRate) + ', 건당 순마진 ' + won(r.margin) + ' (' + pct(r.marginRate) + ')입니다. 하루 30건이면 순마진 ' + won(r.margin * 30) + '입니다.</p>' +
+    '<p class="note">' + esc(DISC) + '<br>비공식 참고용 계산기이며 각 배달앱과 제휴·승인 관계가 없습니다. 상표·로고는 사용하지 않았습니다.</p>' +
+  '</section>';
+
+  var noMenu = !S.menus.length;
+  var list = S.menus.length ? S.menus : [{
+    name:(($('#menuName') && $('#menuName').value) || '현재 메뉴'), price:r.price, net:r.net, margin:r.margin,
+    marginRate:r.marginRate, channelName:ch.name
+  }];
+  var p2 = '<section class="page">' +
+    '<div class="ph"><div><h1>내 가게 메뉴판</h1><small>' + esc(S.shop) + ' · 메뉴 ' + list.length + '개</small></div><span class="badge">비공식 참고용</span></div>' +
+    printTable(['메뉴', '판매가', '실수령', '순마진', '마진율'], list.map(function(m){
+      return [m.name, won(m.price), won(m.net), won(m.margin), pct(m.marginRate)];
+    }), st.n ? ['평균', won(st.sumPrice / st.n), won(st.net), won(st.margin), pct(st.rate)] : null) +
+    (noMenu ? '<p class="note">아직 저장한 메뉴가 없어 지금 계산 중인 메뉴 1개만 담았습니다. 앱의 「내 메뉴판」에서 메뉴를 저장하면 이 장에 모두 들어갑니다.</p>' : '') +
+    '<p class="note">' + esc(DISC) + '</p>' +
+  '</section>';
+
+  var rows = cmpRows();
+  var p3 = '<section class="page">' +
+    '<div class="ph"><div><h1>배달앱 3사 비교</h1><small>' + esc(S.shop) + ' · 판매가 ' + won(S.inputs.price) + '</small></div><span class="badge">비공식 참고용</span></div>' +
+    printTable(['채널', '중개이용료', '실수령', '순마진', '마진율', '차액'], rows.map(function(row, i){
+      var diff = row.r.margin - rows[0].r.margin;
+      return [row.name, pct(row.fee), won(row.r.net), won(row.r.margin), pct(row.r.marginRate), diff === 0 ? '—' : signWon(diff)];
+    })) +
+    '<h2>요율 근거</h2><ul class="src">' +
+      '<li>배민1플러스 상생요금제 — 2025.2.26 시행. 상위 35% 7.8% · 35~50% 6.8% · 50~80% 6.8% · 하위 20% 2.0%(부가세 별도), 업주부담 배달비 1,900~3,400원.</li>' +
+      '<li>쿠팡이츠 상생요금제 — 2025.4.1 시행, 2026.4.1 개정. 같은 4구간·같은 요율, 배달비 1,900~3,400원. 월 마감 뒤 구간 차액 환급.</li>' +
+      '<li>요기요라이트 — 기본 9.7%, 성과에 따라 최저 4.7%. 요기배달 건당 2,900원, 포장 7.7%. 멤버십 주문은 1.2%p 추가.</li>' +
+      '<li>땡겨요 2.0% · 먹깨비 1.5% (부가세 별도) — 입점비·광고비 없음.</li>' +
+      '<li>결제수수료는 업계 3%(부가세 별도) 기본값. 영세·중소 우대수수료는 정산서 금액으로 수정.</li>' +
+    '</ul>' +
+    '<p class="note">' + esc(DISC) + '<br>2026년 4월부터 배달앱 수수료 체계 개편 논의가 진행 중이라 구간·요율이 바뀔 수 있습니다. 최신 값은 각 사 사장님 사이트 정산 메뉴에서 확인해 주세요.</p>' +
+  '</section>';
+
+  return p1 + p2 + p3;
+}
+function exportPDF(){
+  showAppOnly('pdf_export');
+}
+
+/* =========================================================
+   12. 메뉴 저장
+   ========================================================= */
+function currentMenu(){
+  var o = options();
+  var ch = CHANNELS[S.inputs.channel];
+  var t = tierOf(S.inputs.channel, S.inputs.tier);
+  var r = core(S.inputs.price, o);
+  return {
+    id:'m' + Date.now() + Math.floor(Math.random() * 1000),
+    name:(($('#menuName') && $('#menuName').value) || '').trim() || ('메뉴 ' + (S.menus.length + 1)),
+    price:r.price, cost:o.cost, pack:o.pack, fee:S.inputs.fee, pay:S.inputs.pay, deliv:o.deliv,
+    ad:o.ad, coupon:o.coupon, vat:o.vat, free10k:o.free10k,
+    channel:S.inputs.channel, channelName:ch.name + ' ' + pct(S.inputs.fee),
+    net:r.net, margin:r.margin, marginRate:r.marginRate, costRate:r.costRate,
+    created:new Date().toISOString()
+  };
+}
+function saveMenu(){
+  showAppOnly('menu_save');
+}
+function deleteMenu(id){
+  var idx = S.menus.findIndex(function(m){ return m.id === id; });
+  if (idx < 0) return;
+  var name = S.menus[idx].name;
+  S.menus.splice(idx, 1);
+  persist();
+  renderMenu();
+  toast(name + ' 삭제했어요');
+}
+function loadMenu(id){
+  var m = S.menus.filter(function(x){ return x.id === id; })[0];
+  if (!m) return;
+  S.inputs.price = m.price;
+  S.inputs.cost = m.cost;
+  S.inputs.pack = m.pack;
+  S.inputs.fee = m.fee;
+  S.inputs.pay = m.pay;
+  S.inputs.deliv = m.deliv;
+  S.inputs.ad = m.ad;
+  S.inputs.coupon = m.coupon;
+  S.inputs.vat = !!m.vat;
+  S.inputs.free10k = !!m.free10k;
+  S.inputs.channel = m.channel || 'baemin';
+  if (!CHANNELS[S.inputs.channel]) S.inputs.channel = 'baemin';
+  var ch = CHANNELS[S.inputs.channel];
+  if (!ch.tiers.some(function(t){ return t.id === S.inputs.tier; })) S.inputs.tier = ch.tiers[0].id;
+  S.inputs.feeEdited = true;
+  $('#menuName').value = m.name;
+  syncInputsToDOM();
+  renderAll();
+  switchView('calc');
+  toast(m.name + ' 불러왔어요');
+}
+
+/* =========================================================
+   13. 화면 전환 · 초기화
+   ========================================================= */
+function switchView(name){
+  $$('.view').forEach(function(v){ v.classList.toggle('is-on', v.id === 'view-' + name); });
+  $$('.tab').forEach(function(t){ t.setAttribute('aria-selected', String(t.getAttribute('data-view') === name)); });
+  window.scrollTo({ top:0, behavior:'smooth' });
+}
+function syncInputsToDOM(){
+  $('#inPrice').value = fmt(S.inputs.price);
+  $('#inCost').value = fmt(S.inputs.cost);
+  $('#inPack').value = fmt(S.inputs.pack);
+  $('#inDeliv').value = fmt(S.inputs.deliv);
+  $('#inAd').value = fmt(S.inputs.ad);
+  $('#inCoupon').value = fmt(S.inputs.coupon);
+  $('#inFee').value = String(S.inputs.fee);
+  $('#inPay').value = String(S.inputs.pay);
+  $('#inChannel').value = S.inputs.channel;
+  $('#chkVat').checked = !!S.inputs.vat;
+  $('#chkFree10k').checked = !!S.inputs.free10k;
+  $('#inHol').value = fmt(S.inputs.hol);
+  $('#inTargetMargin').value = fmt(S.inputs.targetMargin);
+  $('#inTargetRate').value = String(S.inputs.targetRate);
+  $('#roundSel').value = String(S.inputs.step);
+  $('#shopName').value = S.shop;
+
+  renderTierOptions();
+  // 역산 모드
+  $$('#revMode button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-mode') === S.inputs.revMode)); });
+  $('#revFieldHol').hidden = S.inputs.revMode !== 'hol';
+  $('#revFieldAmount').hidden = S.inputs.revMode !== 'amount';
+  $('#revFieldRate').hidden = S.inputs.revMode !== 'rate';
+}
+function buildChannelSelect(){
+  $('#inChannel').innerHTML = CH_ORDER.map(function(k){
+    return '<option value="' + k + '">' + esc(CHANNELS[k].name) + ' · ' + esc(CHANNELS[k].full) + '</option>';
+  }).join('');
+  $('#cmpBm').innerHTML = BM_TIERS.map(function(t){ return '<option value="' + t.id + '">' + esc(t.label) + ' ' + pct(t.fee) + '</option>'; }).join('');
+  $('#cmpCp').innerHTML = CP_TIERS.map(function(t){ return '<option value="' + t.id + '">' + esc(t.label) + ' ' + pct(t.fee) + '</option>'; }).join('');
+  $('#cmpYg').innerHTML = YG_TIERS.map(function(t){ return '<option value="' + t.id + '">' + esc(t.label) + '</option>'; }).join('');
+}
+
+/* =========================================================
+   14. 이벤트
+   ========================================================= */
+function bindEvents(){
+  $$('[data-money]').forEach(bindMoney);
+  $$('[data-pct]').forEach(bindPct);
+
+  $('#inChannel').addEventListener('change', function(){
+    S.inputs.channel = this.value;
+    S.inputs.tier = CHANNELS[S.inputs.channel].tiers[0].id;
+    applyChannel(true);
+  });
+  $('#inTier').addEventListener('change', function(){
+    S.inputs.tier = this.value;
+    applyChannel(true);
+  });
+  $('#btnFeeReset').addEventListener('click', function(){
+    var t = tierOf(S.inputs.channel, S.inputs.tier);
+    S.inputs.fee = t.fee;
+    S.inputs.deliv = t.deliv;
+    S.inputs.feeEdited = false;
+    $('#inFee').value = String(t.fee);
+    $('#inDeliv').value = fmt(t.deliv);
+    renderAll();
+    toast('요금제 기본 요율로 되돌렸어요');
+  });
+  $('#chkVat').addEventListener('change', function(){ S.inputs.vat = this.checked; onInputsChanged(); });
+  $('#chkFree10k').addEventListener('change', function(){ S.inputs.free10k = this.checked; onInputsChanged(); });
+
+  // 탭
+  $$('.tab').forEach(function(tab){
+    tab.addEventListener('click', function(){ switchView(tab.getAttribute('data-view')); });
+  });
+
+  // 역산 모드
+  $$('#revMode button').forEach(function(b){
+    b.addEventListener('click', function(){
+      S.inputs.revMode = b.getAttribute('data-mode');
+      $$('#revMode button').forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); });
+      $('#revFieldHol').hidden = S.inputs.revMode !== 'hol';
+      $('#revFieldAmount').hidden = S.inputs.revMode !== 'amount';
+      $('#revFieldRate').hidden = S.inputs.revMode !== 'rate';
+      renderReverse();
+    });
+  });
+  $('#roundSel').addEventListener('change', function(){ S.inputs.step = Number(this.value) || 0; renderReverse(); persist(); });
+  $('#btnApplyPrice').addEventListener('click', function(){
+    var tg = revTarget();
+    var o = options();
+    var res = solvePrice(tg.mode, tg.target, o);
+    if (res.error) { toast(res.error); return; }
+    var step = Number(S.inputs.step) || 0;
+    var price = step > 0 ? Math.ceil(res.min / step) * step : res.min;
+    S.inputs.price = price;
+    $('#inPrice').value = fmt(price);
+    renderCalc();
+    renderCompare();
+    switchView('calc');
+    toast('판매가 ' + won(price) + '로 계산했어요');
+  });
+
+  // 비교
+  $('#cmpBm').addEventListener('change', function(){ S.cmp.bm = this.value; renderCompare(); });
+  $('#cmpCp').addEventListener('change', function(){ S.cmp.cp = this.value; renderCompare(); });
+  $('#cmpYg').addEventListener('change', function(){ S.cmp.yg = this.value; renderCompare(); });
+  $('#cmpDdangyo').addEventListener('change', function(){ S.cmp.dd = this.checked; renderCompare(); });
+  $('#cmpMeokgaebi').addEventListener('change', function(){ S.cmp.mg = this.checked; renderCompare(); });
+
+  // 가게 이름
+  $('#shopName').addEventListener('input', function(){ S.shop = this.value.slice(0, 24) || '내 가게'; persistSoon(); });
+  $('#menuName').addEventListener('input', function(){ persistSoon(); });
+
+  // 메뉴 저장 · 내보내기 → Google Play 앱 전용 안내
+  $('#btnSaveMenu').addEventListener('click', saveMenu);
+  $('#miniBar').addEventListener('click', function(){
+    if (!$('#view-calc').classList.contains('is-on')) switchView('calc');
+    var el = $('#resultCalc');
+    var y = el.getBoundingClientRect().top + window.pageYOffset - 130;
+    window.scrollTo({ top:y, behavior:'smooth' });
+  });
+  // 복사
+  $('#btnCopyCalc').addEventListener('click', function(){ copyText(summaryLines().join('\n'), '요약을 복사했어요'); });
+  $('#btnCopyRev').addEventListener('click', function(){ copyText(reverseSummary().join('\n'), '역산 요약을 복사했어요'); });
+  $('#btnCopyCmp').addEventListener('click', function(){ copyText(compareSummary().join('\n'), '비교 요약을 복사했어요'); });
+  $('#btnCopySummary').addEventListener('click', function(){ copyText(summaryLines().join('\n'), '메뉴판 요약을 복사했어요'); });
+
+  // 내보내기
+  $('#btnPngCalc').addEventListener('click', function(){ exportPNG('calc'); });
+  $('#btnPngRev').addEventListener('click', function(){ exportPNG('reverse'); });
+  $('#btnPngCmp').addEventListener('click', function(){ exportPNG('compare'); });
+  $('#btnPngMenu').addEventListener('click', function(){ exportPNG('menu'); });
+  $('#btnPdfCalc').addEventListener('click', exportPDF);
+  $('#btnPdfRev').addEventListener('click', exportPDF);
+  $('#btnPdfCmp').addEventListener('click', exportPDF);
+  $('#btnPdfMenu').addEventListener('click', exportPDF);
+
+  // Google Play 앱 전용 안내
+  $('#aoClose').addEventListener('click', closeAppOnly);
+  $$('[data-ao-close]').forEach(function(el){ el.addEventListener('click', closeAppOnly); });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && !$('#appOnly').hidden) closeAppOnly();
+  });
+}
+
+/* =========================================================
+   15. 시작
+   ========================================================= */
+function init(){
+  restore();
+  buildChannelSelect();
+  $('#shopName').value = S.shop;
+  if (S.menus.length) $('#menuName').value = '메뉴 ' + (S.menus.length + 1);
+  syncInputsToDOM();
+  $('#inChannel').value = S.inputs.channel;
+  $('#inTier').value = S.inputs.tier;
+  $('#cmpBm').value = S.cmp.bm;
+  $('#cmpCp').value = S.cmp.cp;
+  $('#cmpYg').value = S.cmp.yg;
+  $('#cmpDdangyo').checked = !!S.cmp.dd;
+  $('#cmpMeokgaebi').checked = !!S.cmp.mg;
+  bindEvents();
+  mountStoreButtons();
+  renderAll();
+}
+init();
+
+})();
+</script>
+</body>
+</html>
