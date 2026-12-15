@@ -343,6 +343,59 @@ footer .fine{color:var(--soft);font-size:11px}
   .optgrid.three{grid-template-columns:repeat(3,1fr)}
 }
 
+
+/* ── 탭 ── */
+.tabbar{
+  position:sticky;top:0;z-index:25;
+  background:rgba(238,242,248,.95);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.tabbar .inner{
+  max-width:980px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:7px;
+  padding:8px 14px;
+  padding-left:calc(14px + env(safe-area-inset-left));
+  padding-right:calc(14px + env(safe-area-inset-right));
+}
+.tab{
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  min-height:46px;padding:7px 9px;border-radius:11px;border:1.5px solid var(--line);
+  background:#fff;color:#40536f;font:inherit;font-size:13.5px;font-weight:900;
+  letter-spacing:-.01em;line-height:1.25;cursor:pointer;text-align:center;
+}
+.tab .em{font-size:15px;line-height:1}
+.tab[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 4px 12px rgba(18,52,92,.16)}
+.tab:active{transform:translateY(1px)}
+.tab:focus-visible{outline:3px solid rgba(37,99,235,.45);outline-offset:2px}
+.panel{display:block;animation:none}
+
+/* 판정보조 · 배지 */
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:900;letter-spacing:.02em;border-radius:999px;padding:4px 9px;margin-top:2px;white-space:nowrap}
+.pill.ok{background:var(--green-s);color:var(--green)}
+.pill.over{background:var(--red-s);color:var(--red)}
+.pill.hold{background:var(--amber-s);color:#8a5a00}
+.pill.info{background:#eef3fb;color:#2b5fa8}
+input[readonly]{background:#f1f4f9;color:#31445f;font-weight:800}
+
+/* 다음 행동 */
+.acts{display:grid;gap:9px;margin-top:12px}
+.act{
+  display:flex;gap:10px;align-items:flex-start;min-width:0;
+  border:1px solid var(--line);border-radius:12px;background:#fbfcfe;padding:11px 12px;
+}
+.act .n{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:11px;font-weight:900;margin-top:1px}
+.act .tx{flex:1;min-width:0}
+.act .tx b{display:block;font-size:13.5px;font-weight:900;letter-spacing:-.01em;word-break:keep-all}
+.act .tx span{display:block;font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.5;word-break:keep-all}
+
+/* 헷갈리는 점 */
+.qna{display:grid;gap:8px;margin-top:12px}
+.qa{border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:#fbfcfe;min-width:0}
+.qa b{display:block;font-size:13px;font-weight:900;color:var(--navy);line-height:1.45;word-break:keep-all}
+.qa p{font-size:12px;color:#31445f;margin-top:5px;line-height:1.6;word-break:keep-all}
+.qa p b{display:inline;font-size:12px;color:var(--navy2)}
+.qa p em{font-style:normal;color:#a5620a;font-weight:900}
+
 @media print{
   body{background:#fff;padding:0;font-size:12px}
   .top{background:#fff;color:#000;padding:0 0 8px}
@@ -367,21 +420,34 @@ footer .fine{color:var(--soft);font-size:11px}
 <header class="top">
   <div class="inner">
     <div class="brandrow">
-      <div class="mark" aria-hidden="true">구제</div>
+      <div class="mark" id="brandMark" aria-hidden="true">구제</div>
       <div class="brandtxt">
         <b>임채호 행정사 사무소</b>
-        <span>영업정지 · 과태료 · 과징금 대응</span>
+        <span id="brandRole">영업정지 · 과태료 · 과징금 대응</span>
       </div>
-      <span class="free">무료 진단</span>
+      <span class="free" id="freeBadge">무료 진단</span>
     </div>
-    <h1>사장님 <b>구제 진단</b></h1>
-    <p class="sub">영업정지·과태료 감경 &amp; 과징금 1분 계산기</p>
-    <p class="lead">통지서를 받으셨다면 먼저 숫자부터 확인하세요. 영업정지로 잃는 돈과 과징금으로 내는 돈을 나란히 놓고, 감경 사유와 마감 기한까지 한 화면에 정리했습니다.</p>
-    <span class="lawchip">국가법령정보센터 원문 기준 · 2026.12.13 확인</span>
+    <h1 id="pageTitle">사장님 <b>구제 진단</b></h1>
+    <p class="sub" id="pageSub">영업정지·과태료 감경 &amp; 과징금 1분 계산기</p>
+    <p class="lead" id="pageLead">통지서를 받으셨다면 먼저 숫자부터 확인하세요. 영업정지로 잃는 돈과 과징금으로 내는 돈을 나란히 놓고, 감경 사유와 마감 기한까지 한 화면에 정리했습니다.</p>
+    <span class="lawchip" id="lawChip">국가법령정보센터 원문 기준 · 2026.12.13 확인</span>
   </div>
 </header>
 
+<div class="tabbar noprint">
+  <div class="inner" role="tablist" aria-label="도구 선택">
+    <button class="tab" type="button" id="tab-diag" role="tab" aria-selected="true" aria-controls="panel-diag">
+      <span class="em" aria-hidden="true">🧮</span>구제 진단
+    </button>
+    <button class="tab" type="button" id="tab-rent" role="tab" aria-selected="false" aria-controls="panel-rent">
+      <span class="em" aria-hidden="true">🏪</span>임대료 5% 상한
+    </button>
+  </div>
+</div>
+
 <main>
+
+<div class="panel" id="panel-diag" role="tabpanel" aria-labelledby="tab-diag">
 
   <!-- STEP 1 : 업종 -->
   <section class="card" aria-labelledby="h-biz">
@@ -675,13 +741,342 @@ footer .fine{color:var(--soft);font-size:11px}
     <p class="note">과징금은 <b>처분일이 속한 연도의 전년도 1년 총매출</b>을 기준으로 산정합니다. 신규·휴업으로 1년 매출이 없으면 분기·월·일 매출로 환산합니다. 상한은 식품위생법 10억원, 공중위생관리법 1억원입니다.</p>
   </section>
 
+</div><!-- /panel-diag -->
+
+<div class="panel" id="panel-rent" hidden role="tabpanel" aria-labelledby="tab-rent">
+
+  <!-- STEP 1 : 계약 조건 -->
+  <section class="card" aria-labelledby="r-h1">
+    <div class="steplabel"><i>1</i> 계약 조건</div>
+    <h2 class="h2" id="r-h1">보증금·월세·관리비만 넣으세요</h2>
+    <p class="sub2">금액은 <b>만원</b> 단위입니다. 보증금 5,000만원이면 <b>5000</b>, 월세 300만원이면 <b>300</b>을 넣으세요.</p>
+
+    <div class="fields two">
+      <div class="field">
+        <label for="rRegion">지역 <span class="hint">법 적용 기준액이 달라집니다</span></label>
+        <select id="rRegion">
+          <option value="">지역을 선택하세요</option>
+          <option value="seoul">서울특별시 · 9억원</option>
+          <option value="metro">과밀억제권역·부산 · 6억 9천만원</option>
+          <option value="city">광역시·세종·파주·화성·안산·용인·김포·광주 · 5억 4천만원</option>
+          <option value="etc">그 밖의 지역 · 3억 7천만원</option>
+        </select>
+        <span class="hint">인천·성남·부천 등 수도권 과밀억제권역은 두 번째 항목입니다.</span>
+      </div>
+      <div class="field">
+        <label for="rShop">상호·건물명 <span class="hint">(선택 · 요약·인쇄에만 쓰입니다)</span></label>
+        <input type="text" id="rShop" placeholder="예: 홍길동분식" autocomplete="off" maxlength="30">
+      </div>
+    </div>
+
+    <div class="fields two">
+      <div class="field">
+        <label for="rDep">보증금</label>
+        <div class="inputwrap">
+          <input type="number" id="rDep" inputmode="numeric" min="0" step="1" placeholder="예: 5000">
+          <span class="unit">만원</span>
+        </div>
+      </div>
+      <div class="field">
+        <label for="rRent">월 차임(월세)</label>
+        <div class="inputwrap">
+          <input type="number" id="rRent" inputmode="numeric" min="0" step="100" placeholder="예: 300">
+          <span class="unit">만원</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="fields">
+      <div class="field">
+        <label for="rMaint">관리비 <span class="hint">(별도 · 선택)</span></label>
+        <div class="inputwrap">
+          <input type="number" id="rMaint" inputmode="numeric" min="0" step="1" placeholder="예: 30">
+          <span class="unit">만원</span>
+        </div>
+        <span class="hint">관리비는 법이 말하는 차임이 아니라 5% 상한 대상이 아닙니다. 대신 부과 내역 제공을 요청할 수 있습니다(제19조의2).</span>
+      </div>
+    </div>
+
+    <p class="note" id="rPayLine"><span id="rPayText">보증금과 월세를 넣으면 환산보증금과 법정 상한을 바로 계산합니다.</span> <button class="linkbtn" type="button" id="rDemo">예시로 채워보기</button></p>
+  </section>
+
+  <!-- 결과 1 : 법 적용 판정 -->
+  <section class="card result" id="rCard1" hidden aria-labelledby="r-h2">
+    <div class="reshead">
+      <h2 id="r-h2">① 법 적용 판정</h2>
+      <span class="pill info" id="rApplyPill">–</span>
+    </div>
+    <p class="resmeta" id="rMeta"></p>
+    <p class="disclaim">법령 기준에 따른 참고용 예상치이며, 실제 분쟁 결과와 다를 수 있습니다</p>
+
+    <div class="tiles">
+      <div class="tile a">
+        <div class="lb">환산보증금</div>
+        <div class="vl num" id="rConv">—</div>
+        <div class="sb" id="rConvSub"></div>
+      </div>
+      <div class="tile b">
+        <div class="lb">지역 기준액</div>
+        <div class="vl num" id="rCap">—</div>
+        <div class="sb" id="rCapSub"></div>
+      </div>
+    </div>
+
+    <div class="verdict" id="rVerdict">
+      <b id="rVerdictT"></b>
+      <span id="rVerdictS"></span>
+    </div>
+
+    <table class="brk" id="rBrk1"><tbody id="rBrk1Body"></tbody></table>
+    <p class="note" id="rNote1"></p>
+  </section>
+
+  <!-- STEP 2 : 5% 상한 -->
+  <section class="card" id="rCard2" hidden aria-labelledby="r-h3">
+    <div class="steplabel"><i>2</i> 법정 5% 상한</div>
+    <h2 class="h2" id="r-h3">법으로 정한 최대 인상액</h2>
+    <p class="sub2">증액청구는 <b>청구 당시</b> 차임 또는 보증금의 5%를 넘을 수 없습니다(제11조① 단서 · 시행령 제4조).</p>
+
+    <div class="tiles">
+      <div class="tile a">
+        <div class="lb">최대 월 차임</div>
+        <div class="vl num" id="rMaxRent">—</div>
+        <div class="sb" id="rMaxRentSub"></div>
+      </div>
+      <div class="tile b">
+        <div class="lb">최대 보증금</div>
+        <div class="vl num" id="rMaxDep">—</div>
+        <div class="sb" id="rMaxDepSub"></div>
+      </div>
+    </div>
+
+    <table class="brk" id="rBrk2"><tbody id="rBrk2Body"></tbody></table>
+    <p class="note" id="rNote2"></p>
+  </section>
+
+  <!-- STEP 3 : 요구액 판정 -->
+  <section class="card" id="rCard3" hidden aria-labelledby="r-h4">
+    <div class="steplabel"><i>3</i> 집주인 요구액</div>
+    <h2 class="h2" id="r-h4">요구받은 금액이 상한을 넘었나요?</h2>
+    <p class="sub2">문자·통화로 들은 금액을 그대로 넣으세요. 둘 중 하나만 넣어도 됩니다.</p>
+
+    <div class="fields two">
+      <div class="field">
+        <label for="rReqRent">요구받은 월 차임</label>
+        <div class="inputwrap">
+          <input type="number" id="rReqRent" inputmode="numeric" min="0" step="1" placeholder="예: 330">
+          <span class="unit">만원</span>
+        </div>
+        <span class="hint" id="rReqRentHint"></span>
+      </div>
+      <div class="field">
+        <label for="rReqDep">요구받은 보증금</label>
+        <div class="inputwrap">
+          <input type="number" id="rReqDep" inputmode="numeric" min="0" step="1" placeholder="예: 5500">
+          <span class="unit">만원</span>
+        </div>
+        <span class="hint" id="rReqDepHint"></span>
+      </div>
+    </div>
+
+    <p class="note" id="rReqEmpty">요구받은 금액을 넣으면 법정 상한과 비교해 초과액을 계산합니다.</p>
+
+    <div id="rReqOut" hidden>
+    <div class="verdict" id="rReqVerdict">
+      <b id="rReqVerdictT"></b>
+      <span id="rReqVerdictS"></span>
+    </div>
+
+    <div class="tiles" id="rReqTiles">
+      <div class="tile a">
+        <div class="lb" id="rOverRentLb">월 차임 초과액</div>
+        <div class="vl num" id="rOverRent">—</div>
+        <div class="sb" id="rOverRentSub"></div>
+      </div>
+      <div class="tile b">
+        <div class="lb" id="rOverDepLb">보증금 초과액</div>
+        <div class="vl num" id="rOverDep">—</div>
+        <div class="sb" id="rOverDepSub"></div>
+      </div>
+    </div>
+
+    <div class="bars" id="rReqBars">
+      <div class="barrow"><span class="bl">요구 증액</span><span class="bar a"><i id="rBarReq" style="width:0%"></i></span></div>
+      <div class="barrow"><span class="bl">법정 한도</span><span class="bar b"><i id="rBarMax" style="width:0%"></i></span></div>
+    </div>
+
+    <table class="brk" id="rBrk3"><tbody id="rBrk3Body"></tbody></table>
+    <p class="note" id="rNote3"></p>
+    </div><!-- /rReqOut -->
+  </section>
+
+  <!-- STEP 4 : 보증금 ↔ 월세 전환 -->
+  <section class="card" id="rCard4" hidden aria-labelledby="r-h5">
+    <div class="steplabel"><i>4</i> 보증금 ↔ 월세 전환</div>
+    <h2 class="h2" id="r-h5">전환하면 월세는 얼마까지인가요?</h2>
+    <p class="sub2">보증금을 월세로 돌릴 때는 <b>연 12%</b>와 <b>기준금리×4.5</b> 중 낮은 비율이 상한입니다(제12조 · 시행령 제5조).</p>
+
+    <div class="fields two">
+      <div class="field">
+        <label for="rDir">전환 방향</label>
+        <select id="rDir">
+          <option value="dep2rent">보증금을 낮추고 월세를 올림</option>
+          <option value="rent2dep">월세를 낮추고 보증금을 올림</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="rAmount">전환할 금액</label>
+        <div class="inputwrap">
+          <input type="number" id="rAmount" inputmode="numeric" min="0" step="100" placeholder="예: 1000">
+          <span class="unit">만원</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="fields two">
+      <div class="field">
+        <label for="rBaseRate">한국은행 기준금리 <span class="hint">전환하는 날 기준</span></label>
+        <div class="inputwrap">
+          <input type="number" id="rBaseRate" inputmode="decimal" min="0" max="15" step="0.25">
+          <span class="unit">%</span>
+        </div>
+        <span class="hint">2026.11.26 인상 이후 연 3.25%입니다.</span>
+      </div>
+      <div class="field">
+        <label for="rRateOut">적용 전환율 <span class="badgeauto" id="rRateBadge">자동 계산</span></label>
+        <div class="inputwrap">
+          <input type="text" id="rRateOut" readonly tabindex="-1">
+          <span class="unit">연</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tiles">
+      <div class="tile a">
+        <div class="lb" id="rSwLb1">월 차임 상한</div>
+        <div class="vl num" id="rSw1">—</div>
+        <div class="sb" id="rSw1Sub"></div>
+      </div>
+      <div class="tile b">
+        <div class="lb" id="rSwLb2">환산보증금</div>
+        <div class="vl num" id="rSw2">—</div>
+        <div class="sb" id="rSw2Sub"></div>
+      </div>
+    </div>
+
+    <table class="brk" id="rBrk4"><tbody id="rBrk4Body"></tbody></table>
+    <p class="note" id="rNote4"></p>
+  </section>
+
+  <!-- STEP 5 : 다음 행동 -->
+  <section class="card" id="rCard5" hidden aria-labelledby="r-h6">
+    <div class="steplabel"><i>5</i> 다음 행동</div>
+    <h2 class="h2" id="r-h6">상한을 넘는 요구를 받았다면 이 순서로</h2>
+
+    <div class="acts">
+      <div class="act">
+        <span class="n" aria-hidden="true">1</span>
+        <span class="tx"><b>요구 내용을 기록으로 남기세요</b><span>문자·카카오톡·통화 내용, 계약서, 납부 내역. 구두 요구만으로는 나중에 다투기 어렵습니다.</span></span>
+      </div>
+      <div class="act">
+        <span class="n" aria-hidden="true">2</span>
+        <span class="tx"><b>내용증명으로 조정을 요청하세요</b><span>근거 조문(제11조·시행령 제4조)과 이 화면의 계산 내역, 회신 기한(보통 7~14일)을 적어 보냅니다. 아래 <b>요약 복사</b>를 그대로 붙이면 됩니다.</span></span>
+      </div>
+      <div class="act">
+        <span class="n" aria-hidden="true">3</span>
+        <span class="tx"><b>상가건물임대차분쟁조정위원회에 조정을 신청하세요</b><span>차임·보증금 증감 분쟁은 조정 대상입니다(제20조②). 대한법률구조공단 지부, LH 지사·사무소, 한국부동산원 지사·사무소에 있습니다. 조정안을 수락하면 합의와 같은 효력이 생깁니다.</span></span>
+      </div>
+      <div class="act">
+        <span class="n" aria-hidden="true">4</span>
+        <span class="tx"><b>기한을 놓치지 마세요</b><span>갱신요구는 만료 6개월 전부터 1개월 전까지입니다(제10조①). 임대인의 거절 통지도 같은 기간에 있어야 하고, 없으면 묵시적 갱신이 됩니다(제10조④ · 기준 초과 임대차는 민법 제639조).</span></span>
+      </div>
+    </div>
+
+    <div class="sumbox">
+      <h4>갱신요구 기한 계산</h4>
+      <div class="field" style="margin-top:8px">
+        <label for="rExpiry">계약 만료일</label>
+        <div class="inputwrap">
+          <input type="date" id="rExpiry">
+        </div>
+        <span class="hint" id="rExpiryHint">만료일을 넣으면 요구할 수 있는 기간을 계산합니다.</span>
+      </div>
+      <div class="dl" id="rDlList"></div>
+    </div>
+    <p class="note">조정은 임차인·임대인 누구나 신청할 수 있고, 조정안을 수락해야 성립합니다. 성립하지 않으면 민사조정·소송으로 이어집니다.</p>
+  </section>
+
+  <!-- 자주 헷갈리는 점 -->
+  <section class="card" id="rFaq" aria-labelledby="r-h7">
+    <h2 class="h2" id="r-h7">자주 헷갈리는 4가지</h2>
+    <p class="sub2">상담에서 가장 많이 나오는 오해입니다.</p>
+    <div class="qna">
+      <div class="qa">
+        <b>① 환산보증금이 기준을 넘으면 갱신요구권도 없나요?</b>
+        <p>아닙니다. 갱신요구권(제10조①~③ 본문)은 기준을 넘는 임대차에도 적용됩니다(제2조③). 다만 갱신할 때의 차임 인상은 5% 상한이 아니라 <b>제10조의2</b>(주변 시세·공과금 부담 등을 고려한 증감청구)로 다툽니다. <em>5% 상한이 빠지는 것과 갱신요구권이 빠지는 것은 다릅니다.</em></p>
+      </div>
+      <div class="qa">
+        <b>② 임대인이면 매년 5%씩은 무조건 올릴 수 있나요?</b>
+        <p>아닙니다. 5%는 권리가 아니라 <b>증액청구의 천장</b>입니다. 조세·공과금 부담의 증감이나 경제사정 변동으로 차임이 상당하지 않게 되었다는 사유가 있어야 청구할 수 있고(제11조①), 계약 후 또는 마지막 증액 후 <b>1년이 지나야</b> 다시 청구할 수 있습니다(제11조②).</p>
+      </div>
+      <div class="qa">
+        <b>③ 재계약할 때도 5% 상한이 적용되나요?</b>
+        <p>임대차가 끝난 뒤 새로 계약하거나 서로 합의해 올리는 경우에는 적용되지 않습니다(대법원 2013다80481). 다만 임차인이 갱신요구권을 행사했는데 형식만 신규계약으로 바꾼 경우에는 갱신으로 보아 초과분이 무효가 될 수 있습니다(대법원 2013다35115).</p>
+      </div>
+      <div class="qa">
+        <b>④ 관리비도 5% 안에서만 올릴 수 있나요?</b>
+        <p>관리비는 법이 말하는 차임이 아니라 5% 상한 대상이 아닙니다. 대신 합의로 관리비를 내고 있다면 <b>부과 내역 제공을 요청할 수 있고 임대인은 이에 따라야 합니다</b>(제19조의2). 내역 없이 올린 관리비는 근거를 요구해 보세요.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 법령 -->
+  <section class="card" id="rLaw" aria-labelledby="r-h8">
+    <h2 class="h2" id="r-h8">법령 근거</h2>
+    <p class="sub2">2026-12-15 국가법령정보센터 원문에서 확인한 조문과 시행일입니다.</p>
+    <div class="lawlist">
+      <div class="lawrow"><b>상가건물 임대차보호법 제2조①·②</b>사업자등록 대상 상가건물의 임대차에 적용. 다만 상가건물임대차위원회 심의를 거쳐 대통령령으로 정한 보증금액을 초과하는 임대차는 제외. 차임이 있으면 대통령령이 정한 비율로 환산해 보증금액에 더함<span>시행 2026.5.12.(법률 제21083호, 2025.11.11. 일부개정)</span></div>
+      <div class="lawrow"><b>같은 법 제2조③</b>기준액을 초과하는 임대차에도 제3조, 제10조①·②·③ 본문, 제10조의2~제10조의9, 제11조의2, 제19조는 적용 — 제11조(5% 상한)와 제12조(전환율)는 목록에 없음<span>시행 2026.5.12.</span></div>
+      <div class="lawrow"><b>같은 법 시행령 제2조</b>지역별 기준액: 서울 9억원 / 과밀억제권역(서울 제외)·부산 6억 9천만원 / 광역시(과밀억제권역 포함 지역·군지역·부산 제외)·세종특별자치시·파주시·화성시·안산시·용인시·김포시·광주시 5억 4천만원 / 그 밖의 지역 3억 7천만원. 차임 환산 비율은 100분의 100<span>시행 2026.7.1.(대통령령 제36423호)</span></div>
+      <div class="lawrow"><b>같은 법 제11조</b>조세·공과금 등 부담의 증감이나 제1급감염병 등에 의한 경제사정 변동으로 차임·보증금이 상당하지 않게 되면 장래의 증감을 청구. 증액은 대통령령이 정한 비율 초과 금지, 증액청구는 계약 또는 증액 후 1년 이내 금지<span>시행 2026.5.12.</span></div>
+      <div class="lawrow"><b>같은 법 시행령 제4조</b>증액청구는 청구 당시의 차임 또는 보증금의 100분의 5를 초과하지 못함<span>시행 2026.7.1.</span></div>
+      <div class="lawrow"><b>같은 법 제10조</b>임차인은 만료 6개월 전부터 1개월 전까지 갱신요구, 전체 10년까지. 갱신 시 차임·보증금은 제11조 범위에서 증감. 통지가 없으면 1년 묵시적 갱신<span>시행 2026.5.12.</span></div>
+      <div class="lawrow"><b>같은 법 제10조의2</b>기준액을 초과하는 임대차의 계약갱신에서는 조세·공과금·주변 차임·보증금·경제사정 변동을 고려해 증감청구 — 숫자로 정한 상한 없음<span>시행 2026.5.12.</span></div>
+      <div class="lawrow"><b>같은 법 제12조 · 시행령 제5조</b>보증금을 월 차임으로 전환하면 전환금액에 ①연 12% ②기준금리×4.5배 중 낮은 비율을 곱한 월 차임을 초과할 수 없음<span>법 시행 2026.5.12. / 영 시행 2026.7.1.</span></div>
+      <div class="lawrow"><b>같은 법 제15조</b>이 법의 규정에 위반된 약정으로서 임차인에게 불리한 것은 효력이 없음<span>시행 2026.5.12.</span></div>
+      <div class="lawrow"><b>같은 법 제19조의2 · 제20조</b>관리비 부과 내역 제공 요청권 / 상가건물임대차분쟁조정위원회가 차임·보증금 증감 등 분쟁을 심의·조정<span>시행 2026.5.12.</span></div>
+    </div>
+    <p class="note">기준액과 5% 상한은 <b>계약을 체결하거나 갱신할 때</b>의 보증금·차임으로 대조합니다(시행령 부칙). 한국은행 기준금리는 2026.11.26 인상된 연 3.25%가 2026-12-15 현재 값입니다.</p>
+  </section>
+
+  <!-- CTA -->
+  <section class="card cta" id="rCta" aria-labelledby="r-h9">
+    <h2 class="h2" id="r-h9">서면 검토가 필요하시면</h2>
+    <p class="sub2">이 화면의 요약과 계약서·요구 문자만 보내주시면, 5% 상한 계산과 내용증명 초안까지 함께 정리합니다.</p>
+    <div class="btns">
+      <a class="btn amber" id="rCtaExpert" href="tel:01033585668">
+        <span class="lb"><b>전화 상담</b><span>010-3358-5668 · 평일 09:00~18:00</span></span>
+      </a>
+      <button class="btn ghost" type="button" id="rCtaCopy">
+        <span class="lb"><b>요약 복사</b><span>내용증명·상담에 붙여넣기</span></span>
+      </button>
+    </div>
+    <div class="telrow">
+      <span class="org"><b>임채호 행정사 사무소</b>인천광역시 계양구 아나지로 199</span>
+      <a class="tel" href="tel:01033585668">☎ 010-3358-5668</a>
+    </div>
+    <p class="note">임대차 분쟁의 법률 대리는 변호사 업무입니다. 사무소는 계산 확인과 <b>서면(내용증명·조정신청서) 작성 보조</b>까지 돕습니다.</p>
+  </section>
+
+</div><!-- /panel-rent -->
+
 </main>
 
 <footer>
-  <p class="org">임채호 행정사 사무소 · ☎ 010-3358-5668</p>
-  <p>인천광역시 계양구 아나지로 199</p>
-  <p>법령 기준에 따른 참고용 예상치이며, 실제 처분 결과와 다를 수 있습니다</p>
-  <p class="fine">이 계산기는 참고용 안내 도구입니다. 법적 판단이나 대행 확인이 아니며, 실제 금액·기간은 통지서에 적힌 근거 법령과 처분청 기준으로 확인해야 합니다. 변호사·법무사·세무사·노무사 고유 업무는 다루지 않습니다.</p>
+  <p class="org" id="footOrg">임채호 행정사 사무소 · ☎ 010-3358-5668</p>
+  <p id="footAddr">인천광역시 계양구 아나지로 199</p>
+  <p id="footDisc">법령 기준에 따른 참고용 예상치이며, 실제 처분 결과와 다를 수 있습니다</p>
+  <p class="fine" id="footFine">이 계산기는 참고용 안내 도구입니다. 법적 판단이나 대행 확인이 아니며, 실제 금액·기간은 통지서에 적힌 근거 법령과 처분청 기준으로 확인해야 합니다. 변호사·법무사·세무사·노무사 고유 업무는 다루지 않습니다.</p>
 </footer>
 
 <div class="bottombar noprint">
@@ -713,6 +1108,7 @@ footer .fine{color:var(--soft);font-size:11px}
     kmongAppeal: 'https://kmong.com/gig/903305',                 /* 행정심판·집행정지 */
     selfGuide: 'https://lim3624-cloud.github.io/self-guide/'     /* 자가접수 PDF 01·02권 */
   };
+  window.SC_CONFIG = CONFIG;  /* 임대료 5% 상한 모듈도 같은 연락처 설정을 씁니다 */
 
   /* ============================================================
      과징금 산정표 — [연매출 상한(백만원), 1일당 과징금(원)]
@@ -1480,5 +1876,737 @@ footer .fine{color:var(--soft);font-size:11px}
   render();
 })();
 </script>
+
+<script>
+/* ============================================================
+   상가 임대료 5% 상한 계산기 (부속 모듈)
+   상가건물 임대차보호법 제11조 · 시행령 제4조 / 제2조 / 제12조
+   2026-12-15 국가법령정보센터 원문 확인
+   ============================================================ */
+(function () {
+  'use strict';
+
+  var CFG = window.SC_CONFIG || {
+    brand: '임채호 행정사 사무소',
+    addr: '인천광역시 계양구 아나지로 199',
+    tel: '010-3358-5668',
+    telHref: 'tel:01033585668',
+    hours: '평일 09:00~18:00',
+    expertUrl: ''
+  };
+
+  /* 시행령 제2조① — 지역별 적용 기준액 */
+  var REGIONS = [
+    { key: 'seoul', label: '서울특별시', cap: 900000000 },
+    { key: 'metro', label: '수도권 과밀억제권역·부산광역시', cap: 690000000 },
+    { key: 'city',  label: '광역시·세종·파주·화성·안산·용인·김포·광주', cap: 540000000 },
+    { key: 'etc',   label: '그 밖의 지역', cap: 370000000 }
+  ];
+  var KEY = 'rent-calc-v1';
+  var UP_RATE = 0.05;      /* 시행령 제4조 */
+  var CONV_MAX = 12;       /* 시행령 제5조① 연 1할2푼 */
+  var CONV_MULT = 4.5;     /* 시행령 제5조② */
+  var DISCLAIM = '법령 기준에 따른 참고용 예상치이며, 실제 분쟁 결과와 다를 수 있습니다';
+
+  var state = {
+    region: '', shop: '', dep: '', rent: '', maint: '',
+    reqRent: '', reqDep: '', dir: 'dep2rent', amount: '', baseRate: '3.25', expiry: ''
+  };
+  var skipSave = false;
+
+  /* ---------------- 도구 ---------------- */
+  function $(id) { return document.getElementById(id); }
+  function num(v) {
+    if (v === null || v === undefined) return 0;
+    var s = String(v).replace(/[,\s]/g, '');
+    if (!s) return 0;
+    var n = parseFloat(s);
+    return isFinite(n) ? n : 0;
+  }
+  function toWon(v) { return Math.round(num(v) * 10000); }
+  function nf(n) { return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function won(n) { return nf(n) + '원'; }
+  function man(n) {
+    var m = Math.round(n / 10000);
+    if (m >= 10000) {
+      var e = Math.floor(m / 10000), rest = m % 10000;
+      return e + '억' + (rest ? ' ' + nf(rest) + '만원' : '원');
+    }
+    return nf(m) + '만원';
+  }
+  function money(n) {
+    n = Math.round(n);
+    if (!n) return '0원';
+    return (n % 10000 === 0) ? man(n) : won(n);
+  }
+  function signed(n) { return (n > 0 ? '+' : n < 0 ? '-' : '') + money(Math.abs(n)); }
+  function pct1(n) { return (Math.round(n * 100) / 100) + '%'; }
+  function regionOf(k) {
+    for (var i = 0; i < REGIONS.length; i++) if (REGIONS[i].key === k) return REGIONS[i];
+    return null;
+  }
+  function toast(msg) {
+    var t = $('toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add('on');
+    clearTimeout(toast._tm);
+    toast._tm = setTimeout(function () { t.classList.remove('on'); }, 2400);
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+  }
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return;
+      var o = JSON.parse(raw);
+      if (!o || typeof o !== 'object') return;
+      ['region', 'shop', 'dep', 'rent', 'maint', 'reqRent', 'reqDep', 'dir', 'amount', 'baseRate', 'expiry'].forEach(function (k) {
+        if (typeof o[k] === 'string') state[k] = o[k];
+      });
+    } catch (e) {}
+  }
+
+  /* ---------------- 날짜 ---------------- */
+  function parseDate(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || '');
+    if (!m) return null;
+    return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  }
+  function addMonths(d, n) {
+    var y = d.getFullYear(), mo = d.getMonth() + n, day = d.getDate();
+    var last = new Date(y, mo + 1, 0).getDate();
+    return new Date(y, mo, Math.min(day, last));
+  }
+  function fmtDate(d) {
+    var w = ['일', '월', '화', '수', '목', '금', '토'][d.getDay()];
+    return d.getFullYear() + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + String(d.getDate()).padStart(2, '0') + ' (' + w + ')';
+  }
+  function dday(d) {
+    var t = new Date(); t.setHours(0, 0, 0, 0);
+    var x = new Date(d.getTime()); x.setHours(0, 0, 0, 0);
+    var diff = Math.round((x.getTime() - t.getTime()) / 86400000);
+    var cls = diff > 7 ? 'gray' : diff > 3 ? 'amber' : diff > 0 ? 'red' : diff === 0 ? 'now' : 'done';
+    var text = diff > 0 ? 'D-' + diff : diff === 0 ? 'D-DAY' : 'D+' + (-diff);
+    return { text: text, cls: cls, diff: diff };
+  }
+
+  /* ---------------- 계산 ---------------- */
+  function calc() {
+    var o = {};
+    o.dep = toWon(state.dep);
+    o.rent = toWon(state.rent);
+    o.maint = toWon(state.maint);
+    o.conv = o.dep + o.rent * 100;              /* 제2조②, 시행령 제2조③ */
+    o.reg = regionOf(state.region);
+    o.ready = o.dep > 0 || o.rent > 0;
+    o.applies = o.reg ? (o.conv <= o.reg.cap) : null;
+    o.gap = o.reg ? (o.reg.cap - o.conv) : 0;
+
+    o.maxRent = Math.round(o.rent * (1 + UP_RATE));
+    o.rentAdd = o.maxRent - o.rent;
+    o.maxDep = Math.round(o.dep * (1 + UP_RATE));
+    o.depAdd = o.maxDep - o.dep;
+
+    o.reqRent = toWon(state.reqRent);
+    o.reqDep = toWon(state.reqDep);
+    o.hasReq = o.reqRent > 0 || o.reqDep > 0;
+    o.reqRentAdd = (o.reqRent > 0 && o.rent > 0) ? o.reqRent - o.rent : 0;
+    o.reqDepAdd = (o.reqDep > 0 && o.dep > 0) ? o.reqDep - o.dep : 0;
+    o.overRent = (o.reqRent > 0 && o.rent > 0) ? o.reqRent - o.maxRent : 0;
+    o.overDep = (o.reqDep > 0 && o.dep > 0) ? o.reqDep - o.maxDep : 0;
+    o.rentRate = (o.reqRent > 0 && o.rent > 0) ? (o.reqRent / o.rent - 1) * 100 : null;
+    o.depRate = (o.reqDep > 0 && o.dep > 0) ? (o.reqDep / o.dep - 1) * 100 : null;
+
+    o.base = num(state.baseRate);
+    o.alt = o.base > 0 ? o.base * CONV_MULT : 0;
+    o.convRate = o.base > 0 ? Math.min(CONV_MAX, o.alt) : 0;   /* 연 % */
+
+    o.amount = toWon(state.amount);
+    o.amt = 0; o.swMonthly = 0; o.swDeposit = 0; o.newConv = o.conv;
+    if (o.amount > 0 && o.convRate > 0) {
+      if (state.dir === 'rent2dep') {
+        o.amt = o.rent > 0 ? Math.min(o.amount, o.rent) : o.amount;
+        o.swDeposit = Math.round(o.amt * 12 / (o.convRate / 100));
+        o.newConv = (o.dep + o.swDeposit) + (o.rent - o.amt) * 100;
+      } else {
+        o.amt = o.dep > 0 ? Math.min(o.amount, o.dep) : o.amount;
+        o.swMonthly = Math.round(o.amt * (o.convRate / 100) / 12);
+        o.newConv = (o.dep - o.amt) + (o.rent + o.swMonthly) * 100;
+      }
+    }
+    o.convDiff = o.newConv - o.conv;
+    o.expiry = parseDate(state.expiry);
+    return o;
+  }
+
+  /* ---------------- 입력칸 반영 ---------------- */
+  function paintInputs() {
+    $('rShop').value = state.shop || '';
+    $('rDep').value = state.dep === '' ? '' : state.dep;
+    $('rRent').value = state.rent === '' ? '' : state.rent;
+    $('rMaint').value = state.maint === '' ? '' : state.maint;
+    $('rReqRent').value = state.reqRent === '' ? '' : state.reqRent;
+    $('rReqDep').value = state.reqDep === '' ? '' : state.reqDep;
+    $('rAmount').value = state.amount === '' ? '' : state.amount;
+    $('rBaseRate').value = state.baseRate === '' ? '' : state.baseRate;
+    $('rExpiry').value = state.expiry || '';
+    $('rRegion').value = state.region || '';
+    $('rDir').value = state.dir || 'dep2rent';
+  }
+
+  /* ---------------- ① 적용 판정 ---------------- */
+  function paint1(o) {
+    var c = $('rCard1');
+    if (!o.ready) { c.hidden = true; return; }
+    c.hidden = false;
+
+    $('rMeta').textContent = (state.shop ? state.shop + ' · ' : '') +
+      (o.reg ? o.reg.label : '지역 미선택') +
+      ' · 보증금 ' + money(o.dep) + ' / 월세 ' + money(o.rent);
+
+    $('rConv').textContent = money(o.conv);
+    $('rConvSub').textContent = '보증금 ' + money(o.dep) + ' + 월세 ' + money(o.rent) + ' × 100';
+    $('rCap').textContent = o.reg ? man(o.reg.cap) : '—';
+    $('rCapSub').textContent = o.reg ? o.reg.label : '지역을 고르면 기준액이 적용됩니다';
+
+    var pill = $('rApplyPill'), v = $('rVerdict');
+    var vt = $('rVerdictT'), vs = $('rVerdictS');
+    v.className = 'verdict';
+
+    if (!o.reg) {
+      pill.className = 'pill hold'; pill.textContent = '지역 선택';
+      v.className = 'verdict muted';
+      vt.textContent = '지역을 먼저 골라 주세요';
+      vs.textContent = '같은 보증금·월세라도 지역에 따라 기준액이 다릅니다. 서울 9억원, 과밀억제권역·부산 6억 9천만원, 광역시 등 5억 4천만원, 그 밖의 지역 3억 7천만원입니다.';
+    } else if (o.applies) {
+      pill.className = 'pill ok'; pill.textContent = '5% 상한 적용';
+      v.className = 'verdict good';
+      vt.textContent = '법정 5% 상한이 적용되는 임대차입니다';
+      vs.textContent = '환산보증금 ' + man(o.conv) + '이 기준액 ' + man(o.reg.cap) + ' 이하입니다. 제11조·시행령 제4조의 5% 상한과 계약갱신요구권(제10조)이 함께 적용됩니다.';
+    } else {
+      pill.className = 'pill over'; pill.textContent = '기준 초과';
+      v.className = 'verdict warn';
+      vt.textContent = '기준액을 ' + money(o.conv - o.reg.cap) + ' 넘어 5% 상한이 적용되지 않습니다';
+      vs.textContent = '제2조③이 열거한 조문만 적용됩니다. 제11조(5% 상한)와 제12조(전환율 상한)는 그 목록에 없습니다. 다만 계약갱신요구권(제10조)은 이 임대차에도 적용됩니다.';
+    }
+
+    var rows = [
+      ['보증금', money(o.dep)],
+      ['월 차임 × 100', money(o.rent * 100)],
+      ['환산보증금', money(o.conv)]
+    ];
+    if (o.reg) {
+      rows.push(['지역 기준액', man(o.reg.cap)]);
+      rows.push([o.applies ? '기준액까지 여유' : '기준액 초과분', money(Math.abs(o.gap))]);
+    }
+    if (o.maint > 0) rows.push(['월세 + 관리비', money(o.rent + o.maint)]);
+    $('rBrk1Body').innerHTML = rows.map(function (r) {
+      return '<tr><th scope="row">' + r[0] + '</th><td>' + r[1] + '</td></tr>';
+    }).join('');
+
+    var n = $('rNote1');
+    if (!o.reg) {
+      n.innerHTML = '환산보증금은 <b>보증금 + 월 차임 × 100</b>입니다(제2조②, 시행령 제2조③). 관리비는 차임이 아니라 환산에 들어가지 않습니다.';
+    } else if (o.applies) {
+      n.innerHTML = '기준액 초과 여부는 <b>계약을 체결하거나 갱신할 때</b>의 보증금·차임으로 대조합니다(시행령 부칙). 월세가 올라 환산보증금이 기준을 넘더라도, 이미 적용 중인 계약이 곧바로 법 적용에서 빠지는 것은 아니라는 것이 실무 해석입니다.';
+    } else {
+      n.innerHTML = '이 임대차에는 제11조가 적용되지 않습니다. 존속 중 증액은 <b>민법 제628조</b>(사정변경)로 다투고, 갱신할 때는 <b>제10조의2</b>에 따라 주변 시세·공과금 부담 등을 고려해 증감을 청구합니다. 숫자로 정해진 상한은 없습니다.';
+    }
+  }
+
+  /* ---------------- ② 5% 상한 ---------------- */
+  function paint2(o) {
+    var c = $('rCard2');
+    if (!o.ready) { c.hidden = true; return; }
+    c.hidden = false;
+
+    if (o.applies === false) {
+      $('rMaxRent').textContent = '—';
+      $('rMaxRentSub').textContent = '기준 초과 — 제11조 미적용';
+      $('rMaxDep').textContent = '—';
+      $('rMaxDepSub').textContent = '제10조의2로 증감청구';
+    } else {
+      $('rMaxRent').textContent = money(o.maxRent);
+      $('rMaxRentSub').textContent = '현재 ' + money(o.rent) + ' + 5% (' + money(o.rentAdd) + ')';
+      $('rMaxDep').textContent = money(o.maxDep);
+      $('rMaxDepSub').textContent = '현재 ' + money(o.dep) + ' + 5% (' + money(o.depAdd) + ')';
+    }
+
+    var rows;
+    if (o.applies === false) {
+      rows = [
+        ['5% 상한', '이 임대차에는 적용되지 않음'],
+        ['존속 중 증액', '민법 제628조 (사정변경)'],
+        ['갱신 시 차임·보증금', '제10조의2 — 상한 없음'],
+        ['계약갱신요구권', '제10조 — 적용됨']
+      ];
+    } else {
+      rows = [
+        ['증액 상한 비율', '5% (시행령 제4조)'],
+        ['월 차임 증액 한도', money(o.rentAdd)],
+        ['보증금 증액 한도', money(o.depAdd)]
+      ];
+      if (o.applies === true) rows.push(['갱신요구로 갱신될 때', '제10조③ 단서 → 같은 5% 범위']);
+      if (o.applies === null) rows.push(['적용 여부', '지역을 고르면 판정']);
+    }
+    $('rBrk2Body').innerHTML = rows.map(function (r) {
+      return '<tr><th scope="row">' + r[0] + '</th><td>' + r[1] + '</td></tr>';
+    }).join('');
+
+    var n = $('rNote2');
+    if (o.applies === false) {
+      n.innerHTML = '기준을 넘는 임대차에는 5%라는 숫자 상한이 없습니다. 대신 갱신할 때 <b>주변 상가의 차임·보증금, 조세·공과금 부담, 경제사정 변동</b>을 근거로 증감을 청구하고(제10조의2), 합의가 안 되면 분쟁조정으로 갑니다.';
+    } else if (o.applies === null) {
+      n.innerHTML = '위 금액은 차임·보증금의 <b>5%를 그대로 계산한 참고값</b>입니다. 지역을 고르면 이 5% 상한이 실제로 적용되는 임대차인지 판정합니다.';
+    } else {
+      n.innerHTML = '증액청구는 계약을 체결한 뒤 또는 마지막 증액 후 <b>1년이 지나야</b> 할 수 있습니다(제11조②). 조세·공과금 부담의 증감 같은 청구 요건도 따로 필요합니다(제11조①).';
+    }
+  }
+
+  /* ---------------- ③ 요구액 판정 ---------------- */
+  function paint3(o) {
+    var c = $('rCard3');
+    if (!o.ready) { c.hidden = true; return; }
+    c.hidden = false;
+    $('rReqOut').hidden = !o.hasReq;
+    $('rReqEmpty').hidden = !!o.hasReq;
+    if (!o.hasReq) return;
+
+    $('rReqRentHint').textContent = o.rent > 0 ? '현재 ' + money(o.rent) : '';
+    $('rReqDepHint').textContent = o.dep > 0 ? '현재 ' + money(o.dep) : '';
+
+    var judge = o.applies === true;      /* 5% 상한으로 초과 판정이 가능한지 */
+    var over = o.overRent > 0 || o.overDep > 0;
+    var v = $('rReqVerdict'), vt = $('rReqVerdictT'), vs = $('rReqVerdictS');
+    v.className = 'verdict';
+
+    if (o.applies === null) {
+      v.className = 'verdict muted';
+      vt.textContent = '지역을 고르면 초과 여부를 판정합니다';
+      vs.textContent = '5% 상한은 지역 기준액 이내인 임대차에만 적용됩니다. 지금은 요구받은 인상액과 인상률만 계산해 두었습니다.';
+    } else if (o.applies === false) {
+      v.className = 'verdict muted';
+      vt.textContent = '이 임대차에는 5% 상한이 없습니다';
+      vs.textContent = '환산보증금이 기준액을 넘어 제11조가 적용되지 않으므로 법정 초과 판정을 할 수 없습니다. 인상액과 인상률만 정리했으니 주변 시세와 비교해 협의하거나 조정을 신청하세요.';
+    } else if (over) {
+      v.className = 'verdict warn';
+      var overTxt = [];
+      if (o.overRent > 0) overTxt.push('월 차임 ' + money(o.overRent) + '/월(연 ' + money(o.overRent * 12) + ')');
+      if (o.overDep > 0) overTxt.push('보증금 ' + money(o.overDep));
+      vt.textContent = '법정 상한을 넘습니다 — ' + overTxt.join(', ');
+      vs.textContent = '5% 상한을 넘는 부분은 법에 반하는 약정으로 임차인에게 불리하므로 효력이 없을 수 있습니다(제15조). 이미 냈다면 부당이득으로 반환을 청구할 수 있습니다.';
+    } else {
+      v.className = 'verdict good';
+      vt.textContent = '법정 상한 이내입니다';
+      var leftR = o.reqRent > 0 ? Math.max(0, o.maxRent - o.reqRent) : 0;
+      var leftD = o.reqDep > 0 ? Math.max(0, o.maxDep - o.reqDep) : 0;
+      vs.textContent = '요구받은 금액이 5% 상한 안에 있습니다. 상한까지 남은 여유는 월 차임 ' + money(leftR) + ', 보증금 ' + money(leftD) + '입니다.';
+    }
+
+    $('rOverRentLb').textContent = judge ? '월 차임 초과액' : '월 차임 인상액';
+    $('rOverDepLb').textContent = judge ? '보증금 초과액' : '보증금 인상액';
+
+    if (o.reqRent > 0) {
+      var rv = judge ? o.overRent : o.reqRentAdd;
+      $('rOverRent').textContent = judge && rv <= 0 ? '없음' : money(rv);
+      $('rOverRentSub').textContent = (o.rentRate !== null ? '인상률 ' + pct1(o.rentRate) : '') + (judge ? ' (법정 5%)' : ' (5% 상한 없음)');
+    } else {
+      $('rOverRent').textContent = '—';
+      $('rOverRentSub').textContent = '요구 금액 없음';
+    }
+    if (o.reqDep > 0) {
+      var dv = judge ? o.overDep : o.reqDepAdd;
+      $('rOverDep').textContent = judge && dv <= 0 ? '없음' : money(dv);
+      $('rOverDepSub').textContent = (o.depRate !== null ? '인상률 ' + pct1(o.depRate) : '') + (judge ? ' (법정 5%)' : ' (5% 상한 없음)');
+    } else {
+      $('rOverDep').textContent = '—';
+      $('rOverDepSub').textContent = '요구 금액 없음';
+    }
+
+    var bars = $('rReqBars');
+    if (judge && o.reqRent > 0 && o.rent > 0) {
+      bars.hidden = false;
+      var mx = Math.max(o.reqRentAdd, o.rentAdd, 1);
+      $('rBarReq').style.width = Math.max(2, o.reqRentAdd / mx * 100) + '%';
+      $('rBarMax').style.width = Math.max(2, o.rentAdd / mx * 100) + '%';
+    } else {
+      bars.hidden = true;
+    }
+
+    var rows = [];
+    if (o.reqRent > 0) {
+      rows.push(['요구 월 차임', money(o.reqRent) + (o.rentRate !== null ? ' · ' + pct1(o.rentRate) : '')]);
+      if (judge) {
+        rows.push(['법정 최대 월 차임', money(o.maxRent) + ' (+' + money(o.rentAdd) + ')']);
+        rows.push(['월 초과액', o.overRent > 0 ? money(o.overRent) : '없음']);
+        rows.push(['연간 초과액', o.overRent > 0 ? money(o.overRent * 12) : '없음']);
+      } else {
+        rows.push(['월 인상액', money(o.reqRentAdd)]);
+        rows.push(['연간 인상액', money(o.reqRentAdd * 12)]);
+        rows.push(['5% 상한', '적용 없음']);
+      }
+    }
+    if (o.reqDep > 0) {
+      rows.push(['요구 보증금', money(o.reqDep) + (o.depRate !== null ? ' · ' + pct1(o.depRate) : '')]);
+      if (judge) {
+        rows.push(['법정 최대 보증금', money(o.maxDep) + ' (+' + money(o.depAdd) + ')']);
+        rows.push(['보증금 초과액', o.overDep > 0 ? money(o.overDep) : '없음']);
+      } else {
+        rows.push(['보증금 인상액', money(o.reqDepAdd)]);
+      }
+    }
+    $('rBrk3Body').innerHTML = rows.map(function (r) {
+      return '<tr><th scope="row">' + r[0] + '</th><td>' + r[1] + '</td></tr>';
+    }).join('');
+
+    var n = $('rNote3');
+    if (judge && over) {
+      n.innerHTML = '초과분은 임차인에게 불리한 약정으로 <b>효력이 없을 수 있습니다</b>(제15조). 다만 임대차가 끝난 뒤 <b>새로 계약하거나 서로 합의해</b> 올리는 경우에는 5% 상한이 적용되지 않습니다(대법원 2013다80481). 갱신요구권을 행사했는데 형식만 신규계약으로 바꾼 경우라면 갱신으로 보아 초과분이 무효가 될 수 있습니다(2013다35115).';
+    } else if (judge) {
+      n.innerHTML = '5% 상한은 <b>증액청구</b>에만 적용됩니다. 임대차가 끝난 뒤 새로 계약할 때에는 시세에 따라 정해질 수 있으니, 갱신요구권(만료 6개월 전 ~ 1개월 전)을 챙기세요.';
+    } else {
+      n.innerHTML = '5% 상한이 적용되지 않는 임대차에서는 인상 폭 자체를 법으로 막을 수 없습니다. 대신 <b>주변 시세 자료</b>와 <b>관리비 내역</b>(제19조의2)을 확보해 협상 근거로 쓰고, 결렬되면 분쟁조정을 신청하세요.';
+    }
+  }
+
+  /* ---------------- ④ 보증금 ↔ 월세 전환 ---------------- */
+  function paint4(o) {
+    var c = $('rCard4');
+    if (!o.ready) { c.hidden = true; return; }
+    c.hidden = false;
+
+    var isDep2Rent = state.dir !== 'rent2dep';
+    $('rRateOut').value = o.convRate > 0 ? pct1(o.convRate) : '—';
+
+    var lb1 = $('rSwLb1'), lb2 = $('rSwLb2');
+    if (isDep2Rent) {
+      lb1.textContent = '월 차임 상한';
+      $('rSw1').textContent = o.convRate > 0 && o.amount > 0 ? money(o.swMonthly) : '—';
+      $('rSw1Sub').textContent = o.amount > 0
+        ? '전환금액 ' + money(o.amt) + ' × ' + pct1(o.convRate) + ' ÷ 12'
+        : '전환할 금액을 넣으세요';
+    } else {
+      lb1.textContent = '보증금 환산액';
+      $('rSw1').textContent = o.convRate > 0 && o.amount > 0 ? money(o.swDeposit) : '—';
+      $('rSw1Sub').textContent = o.amount > 0
+        ? '월세 ' + money(o.amt) + ' × 12 ÷ ' + pct1(o.convRate)
+        : '전환할 금액을 넣으세요';
+    }
+
+    lb2.textContent = '환산보증금';
+    if (o.amount > 0 && o.convRate > 0) {
+      $('rSw2').textContent = money(o.newConv);
+      $('rSw2Sub').textContent = Math.abs(o.convDiff) < 1
+        ? '현재 ' + money(o.conv) + ' → 변화 없음'
+        : '현재 ' + money(o.conv) + ' → ' + signed(o.convDiff);
+    } else {
+      $('rSw2').textContent = money(o.conv);
+      $('rSw2Sub').textContent = '현재 값';
+    }
+
+    var rows = [
+      ['① 시행령 제5조① 비율', '연 12%']
+    ];
+    if (o.base > 0) rows.push(['② 기준금리 ' + pct1(o.base) + ' × 4.5', pct1(o.alt)]);
+    rows.push(['적용 비율 (낮은 쪽)', o.convRate > 0 ? '연 ' + pct1(o.convRate) : '기준금리를 입력하세요']);
+    if (o.amount > 0 && o.convRate > 0) {
+      rows.push(['전환 금액', money(o.amt)]);
+      rows.push(isDep2Rent
+        ? ['보증금 감소 → 월 차임 증가 상한', '-' + money(o.amt) + ' → +' + money(o.swMonthly) + '/월']
+        : ['월 차임 감소 → 보증금 증가', '-' + money(o.amt) + '/월 → +' + money(o.swDeposit)]);
+      rows.push(['환산보증금 변화', Math.abs(o.convDiff) < 1 ? '변화 없음' : signed(o.convDiff)]);
+    }
+    $('rBrk4Body').innerHTML = rows.map(function (r) {
+      return '<tr><th scope="row">' + r[0] + '</th><td>' + r[1] + '</td></tr>';
+    }).join('');
+
+    var n = $('rNote4');
+    var extra = '';
+    if (o.amount > 0 && o.amt < o.amount) {
+      extra += '전환 금액이 ' + (isDep2Rent ? '보증금' : '월세') + '보다 커서 ' + money(o.amt) + '으로 계산했습니다. ';
+    }
+    if (o.applies === false) {
+      extra += '<b>환산보증금이 기준액을 넘는 임대차에는 제12조가 적용되지 않으므로</b> 이 상한을 그대로 주장할 수는 없습니다. ';
+    }
+    if (isDep2Rent) {
+      n.innerHTML = extra + '제12조는 <b>보증금을 월 차임으로 바꿀 때</b>의 상한만 정합니다. 연 12%는 환산보증금을 그대로 두는 비율입니다(월 차임 × 100 = 보증금). 기준금리가 오르면 ②가 ①을 넘어 상한이 12%로 고정됩니다.';
+    } else {
+      n.innerHTML = (extra ? extra + ' ' : '') + '월세를 줄이고 보증금을 올리는 방향은 임차인에게 유리해 상한 규정이 없습니다. 위 보증금은 <b>법정 전환율로 환산한 참고값</b>이며, 보증금을 올릴수록 환산보증금도 함께 올라 법 적용 구간이 달라질 수 있습니다.';
+    }
+  }
+
+  /* ---------------- ⑤ 다음 행동 · 갱신 기한 ---------------- */
+  function paint5(o) {
+    var c = $('rCard5');
+    c.hidden = !o.ready;
+    if (!o.ready) return;
+
+    var box = $('rDlList'), hint = $('rExpiryHint');
+    if (!o.expiry) {
+      box.innerHTML = '<div class="dlrow"><span class="tx"><b>계약 만료일을 넣어 주세요</b><span>갱신요구는 만료 6개월 전부터 1개월 전까지입니다(제10조①)</span></span>' +
+        '<span class="dt"><b>–</b><span><span class="dday info">입력</span></span></span></div>';
+      hint.textContent = '만료일을 넣으면 요구할 수 있는 기간을 계산합니다.';
+      return;
+    }
+
+    var exp = o.expiry;
+    var open = addMonths(exp, -6);
+    var close = addMonths(exp, -1);
+    var bOpen = dday(open), bClose = dday(close), bExp = dday(exp);
+
+    if (bOpen.diff > 0) hint.textContent = '아직 요구 기간이 아닙니다 — ' + fmtDate(open) + '(' + bOpen.text + ')부터 요구할 수 있습니다.';
+    else if (bClose.diff >= 0) hint.textContent = '지금 요구할 수 있습니다 — 마감 ' + fmtDate(close) + '(' + bClose.text + ').';
+    else hint.textContent = '요구 기간이 지났습니다 — 묵시적 갱신(1년) 여부를 확인하세요.';
+
+    var noNotice = o.applies === false
+      ? '이 기간에 통지가 없으면 민법 제639조로 처리(제10조④ 미적용)'
+      : '이 기간에 통지가 없으면 묵시적 갱신(제10조④)';
+    var rows = [
+      ['갱신요구 시작', '만료 6개월 전', open, bOpen],
+      ['갱신요구 마감', '만료 1개월 전 (제10조①)', close, bClose],
+      ['임대인 거절 통지 마감', noNotice, close, bClose],
+      ['계약 만료', '갱신하면 전체 10년까지 요구 가능(제10조②)', exp, bExp]
+    ];
+    box.innerHTML = rows.map(function (r) {
+      return '<div class="dlrow"><span class="tx"><b>' + r[0] + '</b><span>' + r[1] + '</span></span>' +
+        '<span class="dt"><b>' + fmtDate(r[2]) + '</b><span><span class="dday ' + r[3].cls + '">' + r[3].text + '</span></span></span></div>';
+    }).join('');
+  }
+
+  /* ---------------- 전체 렌더 ---------------- */
+  function render() {
+    var o = calc();
+    paintInputs();
+    paint1(o); paint2(o); paint3(o); paint4(o); paint5(o);
+
+    var pay = $('rPayText');
+    if (pay) {
+      if (o.dep || o.rent) {
+        var detail = o.maint > 0
+          ? ' (월세 ' + money(o.rent) + ' + 관리비 ' + money(o.maint) + ')'
+          : '';
+        pay.innerHTML = '월 실제 부담은 <b>' + money(o.rent + o.maint) + '</b>입니다' + detail + '. 5% 상한은 월 차임에만 적용됩니다.';
+      } else {
+        pay.innerHTML = '보증금과 월세를 넣으면 환산보증금과 법정 상한을 바로 계산합니다.';
+      }
+    }
+    if (!skipSave) save();
+  }
+
+  /* ---------------- 요약 ---------------- */
+  function summaryText() {
+    var o = calc(), L = [];
+    L.push('[상가 임대료 5% 상한 진단 요약]');
+    if (state.shop) L.push('상호: ' + state.shop);
+    L.push('지역: ' + (o.reg ? o.reg.label : '미선택'));
+    L.push('보증금 ' + money(o.dep) + ' / 월세 ' + money(o.rent) + (o.maint ? ' / 관리비 ' + money(o.maint) : ''));
+    L.push('환산보증금: ' + money(o.conv) + (o.reg ? ' (기준액 ' + man(o.reg.cap) + ')' : ''));
+    if (o.applies === true) L.push('판정: 기준 이내 — 제11조 5% 상한 적용');
+    else if (o.applies === false) L.push('판정: 기준 초과 — 제11조 5% 상한 미적용, 갱신 시 제10조의2');
+    else L.push('판정: 지역 미선택');
+
+    if (o.applies === true) {
+      L.push('최대 월세: ' + money(o.maxRent) + ' (월 증액 한도 ' + money(o.rentAdd) + ')');
+      L.push('최대 보증금: ' + money(o.maxDep) + ' (증액 한도 ' + money(o.depAdd) + ')');
+    }
+    if (o.hasReq) {
+      if (o.reqRent > 0) L.push('요구 월세 ' + money(o.reqRent) + (o.rentRate !== null ? ' (' + pct1(o.rentRate) + ')' : '') +
+        (o.overRent > 0 ? ' → 상한 초과 ' + money(o.overRent) + '/월' : ' → 상한 이내'));
+      if (o.reqDep > 0) L.push('요구 보증금 ' + money(o.reqDep) + (o.depRate !== null ? ' (' + pct1(o.depRate) + ')' : '') +
+        (o.overDep > 0 ? ' → 상한 초과 ' + money(o.overDep) : ' → 상한 이내'));
+    }
+    if (o.amount > 0 && o.convRate > 0) {
+      L.push(state.dir === 'rent2dep'
+        ? '전환: 월세 ' + money(o.amt) + ' → 보증금 ' + money(o.swDeposit) + ' (연 ' + pct1(o.convRate) + ' 기준)'
+        : '전환: 보증금 ' + money(o.amt) + ' → 월세 ' + money(o.swMonthly) + ' (연 ' + pct1(o.convRate) + ' 기준)');
+    }
+    if (o.expiry) {
+      L.push('갱신요구 기간: ' + fmtDate(addMonths(o.expiry, -6)) + ' ~ ' + fmtDate(addMonths(o.expiry, -1)));
+    }
+    L.push(DISCLAIM + '.');
+    L.push(CFG.brand + ' · ' + CFG.tel);
+    return L.join('\n');
+  }
+
+  function copyText() {
+    var text = summaryText();
+    var done = function () { toast('요약을 복사했어요. 내용증명·상담에 그대로 붙여 주세요.'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text, done); });
+    } else {
+      fallbackCopy(text, done);
+    }
+  }
+  function fallbackCopy(text, done) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) { toast('복사가 막혀 있어요. 화면을 길게 눌러 복사해 주세요.'); }
+    document.body.removeChild(ta);
+  }
+
+  /* ---------------- 탭 ---------------- */
+  var HEAD = {
+    diag: {
+      mark: '구제', role: '영업정지 · 과태료 · 과징금 대응', free: '무료 진단',
+      h1: '사장님 <b>구제 진단</b>',
+      sub: '영업정지·과태료 감경 & 과징금 1분 계산기',
+      lead: '통지서를 받으셨다면 먼저 숫자부터 확인하세요. 영업정지로 잃는 돈과 과징금으로 내는 돈을 나란히 놓고, 감경 사유와 마감 기한까지 한 화면에 정리했습니다.',
+      chip: '국가법령정보센터 원문 기준 · 2026.12.13 확인',
+      title: '사장님 구제 진단 · 영업정지·과태료 감경 & 과징금 1분 계산기',
+      footDisc: '법령 기준에 따른 참고용 예상치이며, 실제 처분 결과와 다를 수 있습니다',
+      footFine: '이 계산기는 참고용 안내 도구입니다. 법적 판단이나 대행 확인이 아니며, 실제 금액·기간은 통지서에 적힌 근거 법령과 처분청 기준으로 확인해야 합니다. 변호사·법무사·세무사·노무사 고유 업무는 다루지 않습니다.'
+    },
+    rent: {
+      mark: '임대', role: '상가 임대료 · 계약갱신 상담', free: '무료 계산',
+      h1: '상가 <b>임대료 5% 상한</b>',
+      sub: '상가건물 임대차보호법 제11조 · 시행령 제4조 계산기',
+      lead: '환산보증금으로 법 적용 여부를 먼저 가리고, 5% 상한액과 집주인 요구액의 초과 여부, 보증금↔월세 전환 상한까지 한 화면에서 확인하세요.',
+      chip: '국가법령정보센터 원문 기준 · 2026.12.15 확인',
+      title: '상가 임대료 5% 상한 계산기 · 환산보증금·증액 한도 1분 진단',
+      footDisc: '법령 기준에 따른 참고용 예상치이며, 실제 분쟁 결과와 다를 수 있습니다',
+      footFine: '이 계산기는 참고용 안내 도구입니다. 법적 판단이나 대리가 아니며, 실제 차임·보증금은 계약서와 당사자 합의, 분쟁조정 결과로 확인해야 합니다. 변호사·법무사·세무사·노무사 고유 업무는 다루지 않습니다.'
+    }
+  };
+
+  function tabOf() {
+    var h = (location.hash || '').replace('#', '');
+    if (h === 'rent') return 'rent';
+    try {
+      var q = new URLSearchParams(location.search || '');
+      if (q.get('tab') === 'rent') return 'rent';
+    } catch (e) {}
+    return 'diag';
+  }
+
+  function setTab(name, scroll) {
+    var isRent = name === 'rent';
+    $('panel-diag').hidden = isRent;
+    $('panel-rent').hidden = !isRent;
+    $('tab-diag').setAttribute('aria-selected', String(!isRent));
+    $('tab-rent').setAttribute('aria-selected', String(isRent));
+    document.body.setAttribute('data-tab', name);
+
+    var h = HEAD[name];
+    $('brandMark').textContent = h.mark;
+    $('brandRole').textContent = h.role;
+    $('freeBadge').textContent = h.free;
+    $('pageTitle').innerHTML = h.h1;
+    $('pageSub').textContent = h.sub;
+    $('pageLead').textContent = h.lead;
+    $('lawChip').textContent = h.chip;
+    $('footDisc').textContent = h.footDisc;
+    $('footFine').textContent = h.footFine;
+    document.title = h.title;
+
+    if (isRent) render();
+    if (scroll) window.scrollTo(0, 0);
+  }
+
+  function goTab(name) {
+    setTab(name, true);
+    try { history.replaceState(null, '', '#' + name); } catch (e) { try { location.hash = name; } catch (e2) {} }
+  }
+
+  /* ---------------- 이벤트 ---------------- */
+  function bind() {
+    $('tab-diag').addEventListener('click', function () { goTab('diag'); });
+    $('tab-rent').addEventListener('click', function () { goTab('rent'); });
+    window.addEventListener('hashchange', function () { setTab(tabOf(), false); });
+
+    var FIELDS = {
+      rShop: 'shop', rDep: 'dep', rRent: 'rent', rMaint: 'maint',
+      rReqRent: 'reqRent', rReqDep: 'reqDep', rAmount: 'amount',
+      rBaseRate: 'baseRate', rExpiry: 'expiry'
+    };
+    Object.keys(FIELDS).forEach(function (id) {
+      var node = $(id);
+      if (!node) return;
+      node.addEventListener('input', function () { state[FIELDS[id]] = node.value; render(); });
+      node.addEventListener('change', function () { state[FIELDS[id]] = node.value; render(); });
+    });
+    $('rRegion').addEventListener('change', function () { state.region = $('rRegion').value; render(); });
+    $('rDir').addEventListener('change', function () { state.dir = $('rDir').value; render(); });
+
+    $('rDemo').addEventListener('click', function () {
+      state.region = 'seoul';
+      state.shop = '홍길동분식';
+      state.dep = '5000';
+      state.rent = '300';
+      state.maint = '30';
+      state.reqRent = '330';
+      state.reqDep = '5500';
+      state.amount = '1000';
+      state.baseRate = '3.25';
+      render();
+      toast('예시 값을 넣었어요. 숫자를 바꿔 보세요.');
+    });
+
+    $('rCtaCopy').addEventListener('click', copyText);
+
+    var ex = $('rCtaExpert');
+    if (CFG.expertUrl) {
+      ex.href = CFG.expertUrl;
+      ex.target = '_blank';
+      ex.rel = 'noopener';
+      ex.querySelector('.lb b').textContent = '네이버 eXpert 상담';
+      ex.querySelector('.lb span').textContent = '질문 남기면 답변드립니다';
+    } else {
+      ex.href = CFG.telHref || 'tel:';
+      ex.querySelector('.lb b').textContent = '전화 상담';
+      ex.querySelector('.lb span').textContent = CFG.tel + ' · ' + CFG.hours;
+    }
+
+    /* 하단 바: 임대료 탭에서는 임대료 요약 복사 / 초기화로 동작 */
+    document.addEventListener('click', function (e) {
+      if (document.body.getAttribute('data-tab') !== 'rent') return;
+      var t = e.target && e.target.closest ? e.target.closest('#btnCopy, #btnReset') : null;
+      if (!t) return;
+      e.preventDefault();
+      e.stopPropagation();
+      if (t.id === 'btnCopy') { copyText(); return; }
+      if (!resetArmed) {
+        resetArmed = true;
+        toast('한 번 더 누르면 임대료 입력값이 모두 지워집니다.');
+        clearTimeout(resetTimer);
+        resetTimer = setTimeout(function () { resetArmed = false; }, 3000);
+        return;
+      }
+      resetArmed = false;
+      clearTimeout(resetTimer);
+      resetRent();
+    }, true);
+
+  }
+
+  var resetArmed = false, resetTimer = null;
+  function resetRent() {
+    state = {
+      region: '', shop: '', dep: '', rent: '', maint: '',
+      reqRent: '', reqDep: '', dir: 'dep2rent', amount: '', baseRate: '3.25', expiry: ''
+    };
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    skipSave = true;
+    render();
+    skipSave = false;
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    window.scrollTo(0, 0);
+    toast('임대료 입력값을 초기화했어요.');
+  }
+
+  /* ---------------- 시작 ---------------- */
+  load();
+  bind();
+  render();
+  setTab(tabOf(), false);
+})();
+</script>
+
 </body>
 </html>
