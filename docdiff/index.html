@@ -1,0 +1,2173 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>DocDiff · 계약서·견적서 PDF 변경점 3초 비교</title>
+<meta name="description" content="계약서·견적서 원본과 수정본을 올리면 금액·날짜·조항 변경점을 3초 만에 표시합니다. 파일은 서버로 전송되지 않고 브라우저 안에서만 처리됩니다.">
+<style>
+  :root{
+    --bg:#f5f6f8; --bg-2:#eef0f4; --panel:#ffffff; --ink:#0f172a; --ink-2:#334155;
+    --muted:#64748b; --muted-2:#94a3b8; --line:#e4e7ec; --line-2:#d5dae2;
+    --accent:#2563eb; --accent-ink:#1d4ed8; --accent-weak:#eff4ff; --accent-line:#c7d7fe;
+    --green:#16a34a; --green-ink:#15803d; --green-bg:rgba(22,163,74,.14);
+    --red:#dc2626; --red-ink:#b91c1c; --red-bg:rgba(220,38,38,.11);
+    --amber:#b45309; --amber-bg:#fffbeb; --amber-line:#fde68a;
+    --radius:20px; --radius-sm:14px;
+    --shadow:0 1px 2px rgba(15,23,42,.04), 0 10px 30px rgba(15,23,42,.055);
+    --shadow-soft:0 1px 2px rgba(15,23,42,.05);
+    --ease:cubic-bezier(.22,.61,.36,1);
+    --font:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", system-ui, "Segoe UI", Roboto, sans-serif;
+    --mono:ui-monospace, SFMono-Regular, "SF Mono", Menlo, "Roboto Mono", monospace;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink); font-family:var(--font);
+    font-size:16px; line-height:1.55; letter-spacing:-.01em; word-break:keep-all; overflow-wrap:break-word;
+    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  }
+  body::before{
+    content:""; position:fixed; inset:0 0 auto 0; height:340px; z-index:0; pointer-events:none;
+    background:linear-gradient(180deg,#eaf0ff 0%, rgba(245,246,248,0) 100%);
+  }
+  .app{position:relative; z-index:1; display:flex; flex-direction:column; min-height:100vh; min-height:100dvh}
+  .app>main{flex:1 0 auto}
+  .app>footer{margin-top:auto}
+  button{font-family:inherit; font-size:inherit; color:inherit; border:0; background:none; cursor:pointer}
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:7px;
+    padding:11px 18px; border-radius:12px; background:var(--panel); color:var(--ink-2);
+    border:1px solid var(--line-2); font-weight:600; font-size:14.5px; white-space:nowrap;
+    transition:transform .12s var(--ease), background-color .18s var(--ease), border-color .18s var(--ease), box-shadow .18s var(--ease), color .18s var(--ease);
+    touch-action:manipulation; -webkit-tap-highlight-color:transparent;
+  }
+  .btn:hover{background:#fafbfc; border-color:#c3cad6}
+  .btn:active{transform:scale(.965); transition-duration:.06s}
+  .btn:focus-visible{outline:2.5px solid var(--accent); outline-offset:2px}
+  .btn.primary{
+    background:linear-gradient(180deg,#3b7bf6,#2563eb); color:#fff; border-color:#2160e0;
+    box-shadow:0 6px 16px rgba(37,99,235,.24), inset 0 1px 0 rgba(255,255,255,.18);
+  }
+  .btn.primary:hover{background:linear-gradient(180deg,#4a86f7,#2b6bf0)}
+  .btn.primary:active{transform:scale(.975); box-shadow:0 3px 10px rgba(37,99,235,.22)}
+  .btn[disabled]{opacity:.45; cursor:not-allowed; box-shadow:none; transform:none}
+  .btn.small{padding:8px 13px; font-size:13.5px; border-radius:10px}
+  .btn.ghost{border-color:transparent; background:transparent; color:var(--muted)}
+  .btn.ghost:hover{background:#eef1f6; color:var(--ink-2)}
+  .icon{width:18px; height:18px; flex:none; stroke:currentColor; fill:none; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:sticky; top:0; z-index:40;
+    backdrop-filter:saturate(180%) blur(16px); -webkit-backdrop-filter:saturate(180%) blur(16px);
+    background:rgba(255,255,255,.78); border-bottom:1px solid rgba(228,231,236,.9);
+  }
+  .topbar-in{
+    max-width:1120px; margin:0 auto; padding:11px 20px;
+    display:flex; align-items:center; gap:12px;
+  }
+  .brand{display:flex; align-items:center; gap:9px; min-width:0}
+  .brand-mark{
+    width:34px; height:34px; border-radius:10px; flex:none; display:grid; place-items:center;
+    background:linear-gradient(160deg,#2563eb,#4f46e5); color:#fff;
+    box-shadow:0 4px 12px rgba(37,99,235,.28), inset 0 1px 0 rgba(255,255,255,.25);
+  }
+  .brand-mark svg{width:19px;height:19px}
+  .brand-name{font-size:17.5px; font-weight:800; letter-spacing:-.02em; line-height:1.1}
+  .brand-sub{font-size:11.5px; color:var(--muted); line-height:1.2; letter-spacing:-.01em}
+  .topbar-spacer{flex:1}
+  .badge-local{
+    display:inline-flex; align-items:center; gap:7px; padding:7px 12px; border-radius:999px;
+    background:rgba(236,253,245,.9); border:1px solid #bbf7d0; color:#166534;
+    font-size:12.5px; font-weight:700; white-space:nowrap;
+  }
+  .badge-local svg{width:14px;height:14px;stroke-width:2.1}
+  .badge-long{display:inline}
+  .badge-short{display:none}
+  .seg{
+    display:inline-flex; padding:3px; gap:2px; border-radius:11px; background:#eceff4; border:1px solid transparent;
+  }
+  .seg button{
+    padding:6px 11px; border-radius:8px; font-size:13px; font-weight:700; color:var(--muted);
+    transition:background-color .18s var(--ease), color .18s var(--ease), box-shadow .18s var(--ease), transform .1s var(--ease);
+    touch-action:manipulation; -webkit-tap-highlight-color:transparent;
+  }
+  .seg button:active{transform:scale(.95)}
+  .seg button[aria-pressed="true"]{background:#fff; color:var(--ink); box-shadow:0 1px 3px rgba(15,23,42,.12)}
+
+  /* ---------- layout ---------- */
+  main{max-width:1120px; margin:0 auto; padding:0 20px 72px}
+  .hero{padding:44px 0 26px; text-align:center}
+  .hero h1{
+    margin:0 auto; max-width:760px; font-size:38px; line-height:1.24; letter-spacing:-.035em; font-weight:850;
+    text-wrap:balance;
+    background:linear-gradient(180deg,#0b1220 20%,#334155 100%); -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .hero p{margin:14px auto 0; max-width:590px; color:var(--muted); font-size:15.5px}
+  .nw{white-space:nowrap}
+  .hero-actions{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:22px}
+  .hero-note{margin-top:12px; font-size:12.5px; color:var(--muted-2)}
+
+  .grid-2{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+  .panel{
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    box-shadow:var(--shadow-soft); padding:16px; display:flex; flex-direction:column; gap:12px; min-width:0;
+    transition:border-color .2s var(--ease), box-shadow .2s var(--ease);
+  }
+  .panel.dragover{border-color:var(--accent-line); box-shadow:0 0 0 4px rgba(37,99,235,.09), var(--shadow-soft)}
+  .panel-head{display:flex; align-items:center; gap:9px; min-width:0}
+  .side-dot{width:9px; height:9px; border-radius:50%; background:var(--muted-2); flex:none}
+  .panel[data-side="orig"] .side-dot{background:#6366f1}
+  .panel[data-side="mod"] .side-dot{background:var(--green)}
+  .panel-head h2{margin:0; font-size:15px; font-weight:800; letter-spacing:-.02em}
+  .panel-head .seg{margin-left:auto}
+  .pane{min-width:0}
+  .drop{
+    border:1.6px dashed #cdd5e0; border-radius:var(--radius-sm); background:#fbfcfe;
+    padding:26px 16px; text-align:center; display:flex; flex-direction:column; align-items:center; gap:7px;
+    transition:background-color .2s var(--ease), border-color .2s var(--ease), transform .12s var(--ease);
+    cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent;
+  }
+  .drop:hover{background:var(--accent-weak); border-color:var(--accent-line)}
+  .drop:active{transform:scale(.993)}
+  .drop:focus-visible{outline:2.5px solid var(--accent); outline-offset:2px}
+  .drop-ico{
+    width:42px; height:42px; border-radius:13px; display:grid; place-items:center; color:var(--accent);
+    background:#eef3ff; border:1px solid #dbe6ff; margin-bottom:2px;
+  }
+  .drop-ico svg{width:21px;height:21px}
+  .drop-t{font-weight:700; font-size:14.5px; margin:0}
+  .drop-s{color:var(--muted); font-size:12.5px; margin:0}
+  .file-card{
+    display:flex; align-items:center; gap:10px; padding:12px 13px; border-radius:var(--radius-sm);
+    background:#f7f9fc; border:1px solid var(--line); min-width:0;
+  }
+  .file-ico{width:34px; height:34px; border-radius:9px; background:#fff; border:1px solid var(--line); display:grid; place-items:center; color:var(--muted); flex:none}
+  .file-ico svg{width:16px;height:16px}
+  .file-main{min-width:0; flex:1}
+  .file-name{font-size:13.5px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .file-meta{font-size:12px; color:var(--muted)}
+  textarea{
+    width:100%; min-height:168px; resize:vertical; padding:13px 14px; border-radius:var(--radius-sm);
+    border:1px solid var(--line-2); background:#fff; font-family:var(--font); font-size:13.5px; line-height:1.65;
+    color:var(--ink); transition:border-color .18s var(--ease), box-shadow .18s var(--ease);
+  }
+  textarea::placeholder{color:#a3adbb}
+  textarea:focus{outline:none; border-color:var(--accent); box-shadow:0 0 0 3.5px rgba(37,99,235,.12)}
+  .banner{
+    display:flex; gap:9px; padding:11px 13px; border-radius:12px; font-size:12.8px; line-height:1.5; align-items:flex-start;
+    background:var(--amber-bg); border:1px solid var(--amber-line); color:#78350f;
+  }
+  .banner svg{width:16px;height:16px; flex:none; margin-top:1px; color:var(--amber)}
+  .banner.info{background:var(--accent-weak); border-color:var(--accent-line); color:#1e3a8a}
+  .banner.info svg{color:var(--accent)}
+
+  .compare-bar{display:flex; align-items:center; gap:14px; margin-top:18px; flex-wrap:wrap}
+  .compare-bar .hint{color:var(--muted); font-size:12.8px; flex:1; min-width:180px}
+  .compare-bar .btn.primary{padding:13px 24px; font-size:15px; border-radius:13px}
+
+  /* ---------- result ---------- */
+  #result{margin-top:34px; scroll-margin-top:calc(var(--topH, 58px) + 14px)}
+  .result-head{display:flex; align-items:flex-end; gap:12px; margin-bottom:14px; flex-wrap:wrap}
+  .result-head h2{margin:0; font-size:21px; letter-spacing:-.03em}
+  .result-head .meta{color:var(--muted); font-size:12.5px; margin-left:auto; text-align:right}
+  .stats{display:grid; grid-template-columns:repeat(3,1fr); gap:12px}
+  .stat{
+    background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:14px 15px; box-shadow:var(--shadow-soft);
+    transition:transform .14s var(--ease), box-shadow .18s var(--ease);
+  }
+  .stat-label{font-size:12px; color:var(--muted); font-weight:600; display:flex; align-items:center; gap:6px}
+  .stat-value{font-size:26px; font-weight:820; letter-spacing:-.03em; line-height:1.2; margin-top:3px}
+  .stat-value small{font-size:13px; font-weight:700; color:var(--muted); margin-left:3px}
+  .stat.tone-num .stat-value{color:var(--accent-ink)}
+  .stat.tone-diff .stat-value{color:var(--ink)}
+  .stat.tone-lines .stat-value{display:flex; gap:8px; align-items:baseline; font-size:22px}
+  .plus{color:var(--green-ink)} .minus{color:var(--red-ink)}
+
+  .num-card{
+    margin-top:14px; background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    box-shadow:var(--shadow-soft); overflow:hidden;
+  }
+  .num-head{display:flex; align-items:center; gap:10px; padding:14px 16px 10px}
+  .num-head h3{margin:0; font-size:14.5px; font-weight:800; letter-spacing:-.02em}
+  .num-head .sub{color:var(--muted); font-size:12px}
+  .num-count{
+    margin-left:auto; font-size:12px; font-weight:800; color:var(--accent-ink); background:var(--accent-weak);
+    border:1px solid var(--accent-line); padding:3px 9px; border-radius:999px;
+  }
+  .num-list{display:flex; flex-direction:column; gap:1px; padding:0 8px 8px}
+  .num-item{
+    display:grid; grid-template-columns:64px minmax(0,340px) minmax(0,1fr); align-items:center; gap:10px; width:100%;
+    text-align:left; padding:10px 10px; border-radius:11px; min-width:0;
+    transition:background-color .16s var(--ease), transform .1s var(--ease); touch-action:manipulation;
+  }
+  .num-item:hover{background:#f6f8fc}
+  .num-item:active{transform:scale(.995); background:#eef2f9}
+  .num-item:focus-visible{outline:2px solid var(--accent); outline-offset:-2px}
+  .kind{
+    font-size:11px; font-weight:800; padding:4px 7px; border-radius:7px; text-align:center; white-space:nowrap;
+    background:#eef1f6; color:var(--ink-2); border:1px solid #e3e7ee;
+  }
+  .kind.k-amount{background:#eff6ff; color:#1d4ed8; border-color:#dbeafe}
+  .kind.k-date{background:#f5f3ff; color:#6d28d9; border-color:#ede9fe}
+  .kind.k-rate{background:#fff7ed; color:#b45309; border-color:#ffedd5}
+  .kind.k-period{background:#ecfdf5; color:#047857; border-color:#d1fae5}
+  .kind.k-number{background:#f1f5f9; color:#475569; border-color:#e2e8f0}
+  .vals{display:flex; align-items:center; gap:7px; min-width:0; font-size:13.5px; flex-wrap:wrap}
+  .vals .old{color:var(--red-ink); background:var(--red-bg); padding:2px 5px; border-radius:5px; text-decoration:line-through; text-decoration-thickness:1px; font-weight:700; word-break:break-word}
+  .vals .new{color:var(--green-ink); background:var(--green-bg); padding:2px 5px; border-radius:5px; font-weight:800; word-break:break-word}
+  .vals .arrow{color:var(--muted-2); flex:none}
+  .ctx{font-size:12.2px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0}
+  .num-empty{padding:6px 18px 16px; color:var(--muted); font-size:13px}
+  .num-more{margin:0 16px 14px; font-size:12.5px}
+
+  .toolbar{
+    display:flex; align-items:center; gap:10px; margin:18px 0 10px; flex-wrap:wrap;
+    position:sticky; top:calc(var(--topH, 58px) + 4px); z-index:20; padding:8px 0;
+    background:linear-gradient(180deg, var(--bg) 62%, rgba(245,246,248,0));
+  }
+  .toolbar .seg button{padding:7px 13px}
+  .switch{display:inline-flex; align-items:center; gap:8px; font-size:13px; font-weight:600; color:var(--ink-2); cursor:pointer; user-select:none; touch-action:manipulation}
+  .switch input{position:absolute; opacity:0; width:0; height:0}
+  .switch .track{
+    width:38px; height:22px; border-radius:999px; background:#dbe0e8; position:relative; flex:none;
+    transition:background-color .2s var(--ease);
+  }
+  .switch .track::after{
+    content:""; position:absolute; top:3px; left:3px; width:16px; height:16px; border-radius:50%; background:#fff;
+    box-shadow:0 1px 2px rgba(15,23,42,.2); transition:transform .22s var(--ease);
+  }
+  .switch input:checked + .track{background:var(--accent)}
+  .switch input:checked + .track::after{transform:translateX(16px)}
+  .switch input:focus-visible + .track{outline:2.5px solid var(--accent); outline-offset:2px}
+  .legend{display:flex; gap:12px; margin-left:auto; font-size:12px; color:var(--muted); flex-wrap:wrap}
+  .legend span{display:inline-flex; align-items:center; gap:5px}
+  .sw{width:11px; height:11px; border-radius:3px; display:inline-block}
+  .sw.ins{background:var(--green-bg); border:1px solid rgba(22,163,74,.4)}
+  .sw.del{background:var(--red-bg); border:1px solid rgba(220,38,38,.35)}
+
+  .diff-card{
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow);
+    overflow:hidden;
+  }
+  .diff-head{
+    display:grid; grid-template-columns:1fr 1fr; border-bottom:1px solid var(--line); background:#fafbfd;
+    font-size:12px; font-weight:800; color:var(--muted); letter-spacing:.02em;
+  }
+  .diff-head div{padding:9px 14px}
+  .diff-head div:first-child{border-right:1px solid var(--line)}
+  .diff-body{max-height:none}
+  .row{display:grid; grid-template-columns:1fr 1fr; border-bottom:1px solid #f0f2f6; transition:background-color .18s var(--ease)}
+  .row:last-child{border-bottom:0}
+  .cell{
+    padding:7px 12px 7px 8px; display:grid; grid-template-columns:34px minmax(0,1fr); gap:2px; min-width:0;
+    font-size:13.6px; line-height:1.6; transition:background-color .18s var(--ease);
+  }
+  .cell.l{border-right:1px solid #f0f2f6}
+  .cell .ln{font-family:var(--mono); font-size:10.5px; color:#b6bfcc; text-align:right; padding-top:3px; user-select:none}
+  .cell .tx{min-width:0; overflow-wrap:anywhere; white-space:pre-wrap}
+  .cell.void{background:repeating-linear-gradient(135deg,#fbfcfe,#fbfcfe 6px,#f4f6fa 6px,#f4f6fa 12px)}
+  .cell.void .tx{color:transparent}
+  .row.hunk:hover{background:#fbfcff}
+  d-el{}
+  .d-del{background:var(--red-bg); color:var(--red-ink); text-decoration:line-through; text-decoration-color:rgba(220,38,38,.55); border-radius:3px; padding:0 1px}
+  .d-ins{background:var(--green-bg); color:var(--green-ink); border-radius:3px; padding:0 1px; box-shadow:inset 0 -1px 0 rgba(22,163,74,.35)}
+  .cell.del-side{background:rgba(220,38,38,.035)}
+  .cell.ins-side{background:rgba(22,163,74,.04)}
+  .cell.mod-side.l{background:rgba(220,38,38,.03)}
+  .cell.mod-side.r{background:rgba(22,163,74,.035)}
+
+  .row.uni{grid-template-columns:1fr}
+  .uline{display:grid; grid-template-columns:22px minmax(0,1fr); gap:6px; padding:7px 12px; font-size:13.6px; line-height:1.6; min-width:0}
+  .uline .mark{font-family:var(--mono); font-size:13px; font-weight:800; text-align:center; color:var(--muted-2); user-select:none}
+  .uline .tx{min-width:0; overflow-wrap:anywhere; white-space:pre-wrap}
+  .uline.del{background:rgba(220,38,38,.045); border-left:2.5px solid rgba(220,38,38,.5)}
+  .uline.del .mark{color:var(--red-ink)}
+  .uline.ins{background:rgba(22,163,74,.05); border-left:2.5px solid rgba(22,163,74,.55)}
+  .uline.ins .mark{color:var(--green-ink)}
+  .row.uni.eq .uline{grid-template-columns:22px minmax(0,1fr)}
+  .row.flash{animation:flash 1.5s var(--ease)}
+  @keyframes flash{
+    0%{background:rgba(37,99,235,.14); box-shadow:inset 3px 0 0 var(--accent)}
+    60%{background:rgba(37,99,235,.07); box-shadow:inset 3px 0 0 var(--accent)}
+    100%{background:transparent; box-shadow:inset 3px 0 0 transparent}
+  }
+  .empty-state{padding:52px 22px; text-align:center; color:var(--muted)}
+  .empty-state svg{width:38px; height:38px; color:#c7ceda; margin-bottom:10px}
+  .empty-state p{margin:0; font-size:14px}
+  .empty-state .em{font-weight:800; color:var(--ink); font-size:16px; margin-bottom:4px}
+
+  .result-foot{display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:16px}
+  .result-foot .note{color:var(--muted); font-size:12.2px; flex:1; min-width:200px}
+
+  footer.site{
+    border-top:1px solid var(--line); margin-top:8px; padding:22px 20px 34px; text-align:center;
+    color:var(--muted); font-size:12.2px; background:rgba(255,255,255,.55);
+  }
+  footer.site b{color:var(--ink-2); font-weight:700}
+  footer.site .disclaimer{margin-top:5px; font-size:11.5px; color:var(--muted-2)}
+
+  #toast{
+    position:fixed; left:50%; bottom:24px; transform:translate(-50%,14px); z-index:80;
+    background:rgba(15,23,42,.94); color:#fff; padding:11px 18px; border-radius:12px; font-size:13.5px; font-weight:600;
+    box-shadow:0 10px 30px rgba(15,23,42,.28); opacity:0; pointer-events:none;
+    transition:opacity .22s var(--ease), transform .22s var(--ease); max-width:88vw; text-align:center;
+  }
+  #toast.show{opacity:1; transform:translate(-50%,0)}
+  [hidden]{display:none !important}
+  .sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:860px){
+    .hero{padding:32px 0 20px}
+    .hero h1{font-size:29px}
+    .hero p{font-size:14.5px}
+  }
+  @media (max-width:719px){
+    .topbar-in{padding:9px 14px; gap:8px}
+    main{padding:0 14px 56px}
+    .grid-2{grid-template-columns:1fr; gap:12px}
+    .hero h1{font-size:23px; line-height:1.32; letter-spacing:-.03em; max-width:100%}
+    .hero p{font-size:14px; max-width:340px}
+    .hero-actions{flex-direction:column; align-items:stretch; margin-top:18px}
+    .hero-actions .btn{width:100%}
+    .topbar-in{flex-wrap:wrap; row-gap:7px}
+    .badge-real{order:5; flex:1 0 100%; justify-content:center; padding:5px 10px; font-size:11px; gap:5px}
+    .badge-long{display:inline}
+    .badge-short{display:none}
+    .brand-sub{display:none}
+    .topbar .btn-print .label{display:none}
+    .topbar .btn-print{padding:9px 11px}
+    .stats{grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}
+    .stat{padding:11px 10px; border-radius:13px}
+    .stat-label{font-size:10.5px; line-height:1.35; display:block}
+    .stat-value{font-size:19px; margin-top:2px}
+    .stat-value small{font-size:11px; margin-left:1px}
+    .stat.tone-lines .stat-value{font-size:15.5px; gap:3px; flex-wrap:wrap}
+    .num-head{flex-wrap:wrap; gap:6px; padding:13px 13px 7px}
+    .num-head .sub{display:none}
+    .num-head h3{font-size:13.5px}
+    textarea{font-size:16px}
+    .num-item{grid-template-columns:auto minmax(0,1fr); gap:5px 8px; padding:11px 10px}
+    .num-item .kind{justify-self:start}
+    .num-item .ctx{grid-column:1 / -1}
+    .ctx{white-space:normal; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; font-size:11.8px}
+
+    .seg-side-wrap{display:none}
+    .legend{display:none}
+    .compare-bar{gap:10px}
+    .compare-bar .btn.primary{width:100%}
+    .compare-bar .hint{order:2; width:100%; text-align:center; font-size:12px}
+    .diff-head{grid-template-columns:1fr}
+    .diff-head div:first-child{display:none}
+    .diff-head div:last-child{padding:8px 12px}
+    .cell{grid-template-columns:26px minmax(0,1fr); padding:7px 9px; font-size:13.2px}
+    .result-head h2{font-size:18px}
+    .result-head .meta{width:100%; text-align:left; margin-left:0}
+    .panel{padding:13px}
+    .drop{padding:22px 12px}
+  }
+  @media (max-width:400px){
+    .brand-name{font-size:16px}
+    .badge-local{padding:6px 9px; font-size:11.5px}
+  }
+
+  /* ---------- print ---------- */
+  .ait-note{display:none}
+  html.in-ait .no-ait{display:none !important}
+  html.in-ait .ait-note{display:block}
+  #printRoot{display:none}
+  @media print{
+    @page{size:A4; margin:14mm 13mm}
+    html,body{background:#fff !important}
+    body::before{display:none}
+    .app{display:none !important}
+    #printRoot{display:block !important; color:#111827; font-family:var(--font); font-size:10.5pt; line-height:1.5}
+    #printRoot *{-webkit-print-color-adjust:exact; print-color-adjust:exact}
+    .pr-h1{font-size:19pt; font-weight:800; margin:0 0 2pt; letter-spacing:-.02em}
+    .pr-sub{color:#4b5563; font-size:9pt; margin:0 0 12pt}
+    .pr-meta{width:100%; border-collapse:collapse; font-size:9pt; margin-bottom:12pt}
+    .pr-meta th{width:22mm; text-align:left; color:#6b7280; font-weight:600; padding:2.4pt 0; vertical-align:top}
+    .pr-meta td{padding:2.4pt 0; word-break:break-word}
+    .pr-sec{margin:0 0 13pt}
+    .pr-sec h2{font-size:11.5pt; margin:0 0 5pt; padding-bottom:3pt; border-bottom:1.2pt solid #111827}
+    .pr-sum{display:flex; gap:8pt; margin-bottom:12pt}
+    .pr-sum div{flex:1; border:.8pt solid #d1d5db; border-radius:4pt; padding:6pt 8pt}
+    .pr-sum b{display:block; font-size:15pt; line-height:1.15}
+    .pr-sum span{font-size:8pt; color:#6b7280}
+    table.pr-t{width:100%; border-collapse:collapse; font-size:8.6pt; table-layout:fixed}
+    table.pr-t th{background:#f3f4f6; border:.7pt solid #d1d5db; padding:4pt 5pt; text-align:left; font-weight:700}
+    table.pr-t td{border:.7pt solid #d1d5db; padding:4pt 5pt; vertical-align:top; word-break:break-word}
+    table.pr-t col.c1{width:20mm} table.pr-t col.c2{width:33mm} table.pr-t col.c3{width:33mm}
+    .pr-b{color:#b91c1c; background:#fef2f2; text-decoration:line-through; padding:0 2pt; border-radius:2pt}
+    .pr-a{color:#15803d; background:#f0fdf4; font-weight:600; padding:0 2pt; border-radius:2pt}
+    .pr-clause{border-left:2pt solid #d1d5db; padding:1pt 0 1pt 7pt; margin:0 0 7pt; page-break-inside:avoid}
+    .pr-clause .no{font-size:8pt; color:#6b7280; font-weight:700; letter-spacing:.03em}
+    .pr-clause .lb{font-size:8pt; color:#6b7280; margin-top:2pt}
+    .pr-clause .txt{margin:0; white-space:pre-wrap; word-break:break-word}
+    .pr-clause .txt.old{color:#991b1b; background:#fef2f2ec; text-decoration:line-through; text-decoration-color:#fca5a5}
+    .pr-clause .txt.new{color:#166534; background:#f0fdf4ec}
+    .pr-empty{color:#6b7280; font-size:9pt; font-style:italic}
+    .pr-foot{margin-top:14pt; padding-top:6pt; border-top:.7pt solid #d1d5db; font-size:8pt; color:#6b7280; display:flex; justify-content:space-between; gap:10pt}
+    .pr-pagebreak{page-break-before:always}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="topbar-in">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 3.5h7a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V8.5z"/><path d="M9 3.5V8.5h7"/><path d="M8.6 12.4h4.2"/><path d="M8.6 16h6.6"/>
+          </svg>
+        </span>
+        <div>
+          <div class="brand-name">DocDiff</div>
+          <div class="brand-sub" data-i18n="tagline">계약서·PDF 변경점 비교</div>
+        </div>
+      </div>
+      <div class="topbar-spacer"></div>
+      <div class="badge-local badge-real" title="파일과 텍스트는 서버로 전송되지 않습니다">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/><path d="M12 14.6v2.2"/></svg>
+        <span class="badge-long" data-i18n="badge">100% 브라우저 로컬 처리 · 파일/텍스트 서버 미전송</span>
+        <span class="badge-short" data-i18n="badgeShort">100% 로컬 · 서버 미전송</span>
+      </div>
+      <div class="seg" id="langSeg" role="group" aria-label="Language">
+        <button type="button" data-lang="ko" aria-pressed="true">KO</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button type="button" class="btn small btn-print no-ait" id="btnPrint" disabled aria-label="인쇄 / PDF 저장" title="인쇄 / PDF 저장">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4.5h10V9"/><rect x="4" y="9" width="16" height="7.5" rx="2"/><path d="M7 16.5h10V21H7z"/><path d="M17 12h.01"/></svg>
+        <span class="label" data-i18n="printBtn">인쇄 / PDF 저장</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1 data-i18n-html="heroTitle">계약서 두 장, 3초 만에 바뀐 곳만.</h1>
+      <p data-i18n="heroLede">원본과 수정본을 올리면 금액·날짜·조항이 어디서 바뀌었는지 표시합니다. 파일은 서버로 가지 않고 이 브라우저 안에서만 처리됩니다.</p>
+      <div class="hero-actions">
+        <button type="button" class="btn primary" id="sampleContract">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h8l4 4V20a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 20z"/><path d="M14 3.5V8h4"/><path d="M9 13h5"/><path d="M9 16.5h3.5"/></svg>
+          <span data-i18n="sampleContractBtn">샘플 계약서 불러오기</span>
+        </button>
+        <button type="button" class="btn" id="sampleQuote">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M8 9h8"/><path d="M8 12.5h8"/><path d="M8 16h4.5"/></svg>
+          <span data-i18n="sampleQuoteBtn">샘플 견적서 불러오기</span>
+        </button>
+      </div>
+      <div class="hero-note" data-i18n="sampleNote">가상의 회사·이름으로 만든 예시 문서입니다. 실제 계약서가 아닙니다.</div>
+    </section>
+
+    <section class="grid-2" id="panels" aria-label="문서 입력">
+      <article class="panel" data-side="orig">
+        <div class="panel-head">
+          <span class="side-dot" aria-hidden="true"></span>
+          <h2 data-i18n="panelOrig">원본</h2>
+          <div class="seg mode-seg" role="group" aria-label="입력 방식">
+            <button type="button" data-mode="pdf" aria-pressed="true" data-i18n="modePdf">PDF</button>
+            <button type="button" data-mode="text" aria-pressed="false" data-i18n="modeText">텍스트</button>
+          </div>
+        </div>
+        <div class="pane" data-pane="pdf">
+          <div class="drop" tabindex="0" role="button">
+            <span class="drop-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4.5"/><path d="M7.5 9 12 4.5 16.5 9"/><path d="M4.5 15v3.5a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V15"/></svg></span>
+            <p class="drop-t" data-i18n="dropTitle">PDF를 끌어다 놓으세요</p>
+            <p class="drop-s" data-i18n="dropSub">또는 파일 선택 · 텍스트 PDF · 최대 25MB</p>
+            <button type="button" class="btn small pick" data-i18n="chooseFile">파일 선택</button>
+            <input type="file" accept=".pdf,application/pdf" hidden>
+          </div>
+          <div class="file-card" hidden>
+            <span class="file-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h8l4 4V20a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 20z"/><path d="M14 3.5V8h4"/></svg></span>
+            <div class="file-main">
+              <div class="file-name"></div>
+              <div class="file-meta"></div>
+            </div>
+            <button type="button" class="btn ghost small clear" data-i18n="remove">지우기</button>
+          </div>
+        </div>
+        <div class="pane" data-pane="text" hidden>
+          <textarea rows="8" spellcheck="false"></textarea>
+        </div>
+        <div class="banner warn" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 4.5 3 20h18z"/><path d="M12 10v4.5"/><path d="M12 17.2h.01"/></svg>
+          <span></span>
+        </div>
+      </article>
+
+      <article class="panel" data-side="mod">
+        <div class="panel-head">
+          <span class="side-dot" aria-hidden="true"></span>
+          <h2 data-i18n="panelMod">수정본</h2>
+          <div class="seg mode-seg" role="group" aria-label="입력 방식">
+            <button type="button" data-mode="pdf" aria-pressed="true" data-i18n="modePdf">PDF</button>
+            <button type="button" data-mode="text" aria-pressed="false" data-i18n="modeText">텍스트</button>
+          </div>
+        </div>
+        <div class="pane" data-pane="pdf">
+          <div class="drop" tabindex="0" role="button">
+            <span class="drop-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4.5"/><path d="M7.5 9 12 4.5 16.5 9"/><path d="M4.5 15v3.5a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V15"/></svg></span>
+            <p class="drop-t" data-i18n="dropTitle">PDF를 끌어다 놓으세요</p>
+            <p class="drop-s" data-i18n="dropSub">또는 파일 선택 · 텍스트 PDF · 최대 25MB</p>
+            <button type="button" class="btn small pick" data-i18n="chooseFile">파일 선택</button>
+            <input type="file" accept=".pdf,application/pdf" hidden>
+          </div>
+          <div class="file-card" hidden>
+            <span class="file-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h8l4 4V20a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 20z"/><path d="M14 3.5V8h4"/></svg></span>
+            <div class="file-main">
+              <div class="file-name"></div>
+              <div class="file-meta"></div>
+            </div>
+            <button type="button" class="btn ghost small clear" data-i18n="remove">지우기</button>
+          </div>
+        </div>
+        <div class="pane" data-pane="text" hidden>
+          <textarea rows="8" spellcheck="false"></textarea>
+        </div>
+        <div class="banner warn" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 4.5 3 20h18z"/><path d="M12 10v4.5"/><path d="M12 17.2h.01"/></svg>
+          <span></span>
+        </div>
+      </article>
+    </section>
+
+    <div class="compare-bar">
+      <div class="hint" data-i18n="compareHint">두 문서를 준비하면 비교할 수 있습니다. 모든 처리는 브라우저 안에서 실행됩니다.</div>
+      <button type="button" class="btn primary" id="btnCompare">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9"/><path d="M4 12h13"/><path d="M4 17h7"/><path d="M17.5 16.5l2.5 2.5 3-3.5"/></svg>
+        <span data-i18n="compareBtn">비교하기</span>
+      </button>
+    </div>
+
+    <section id="result" hidden>
+      <div class="result-head">
+        <h2 data-i18n="resultTitle">비교 결과</h2>
+        <div class="meta" id="resultMeta"></div>
+      </div>
+
+      <div class="stats">
+        <div class="stat tone-diff">
+          <div class="stat-label" data-i18n="statHunks">변경 구간</div>
+          <div class="stat-value" id="stHunks">0<small data-i18n="unitHunk">곳</small></div>
+        </div>
+        <div class="stat tone-lines">
+          <div class="stat-label" data-i18n="statLines">추가 / 삭제 줄</div>
+          <div class="stat-value"><span class="plus" id="stAdd">+0</span><span class="minus" id="stDel">−0</span></div>
+        </div>
+        <div class="stat tone-num">
+          <div class="stat-label" data-i18n="statNumbers">숫자·금액·날짜 변경</div>
+          <div class="stat-value" id="stNums">0<small data-i18n="unitCase">건</small></div>
+        </div>
+      </div>
+
+      <div class="num-card">
+        <div class="num-head">
+          <h3 data-i18n="numbersTitle">숫자·금액·날짜 변경</h3>
+          <span class="sub" data-i18n="numbersSub">누르면 해당 위치로 이동합니다</span>
+          <span class="num-count" id="numCount">0</span>
+        </div>
+        <div class="num-list" id="numList"></div>
+        <p class="num-empty" id="numEmpty" hidden data-i18n="noNumbers">숫자·금액·날짜 변경이 없습니다.</p>
+        <button type="button" class="btn ghost small num-more" id="numMore" hidden></button>
+      </div>
+
+      <div class="toolbar">
+        <div class="seg-side-wrap">
+          <div class="seg" id="viewSeg" role="group" aria-label="보기 방식">
+            <button type="button" data-view="side" aria-pressed="true" data-i18n="viewSide">나란히</button>
+            <button type="button" data-view="unified" aria-pressed="false" data-i18n="viewUnified">통합</button>
+          </div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="chgOnly">
+          <span class="track" aria-hidden="true"></span>
+          <span data-i18n="changesOnly">변경만 보기</span>
+        </label>
+        <div class="legend">
+          <span><i class="sw ins"></i><span data-i18n="legendIns">추가</span></span>
+          <span><i class="sw del"></i><span data-i18n="legendDel">삭제</span></span>
+        </div>
+      </div>
+
+      <div class="diff-card">
+        <div class="diff-head" id="diffHead">
+          <div data-i18n="panelOrig">원본</div>
+          <div data-i18n="panelMod">수정본</div>
+        </div>
+        <div class="diff-body" id="diff"></div>
+      </div>
+
+      <div class="result-foot">
+        <div class="note" data-i18n="printHint">숫자·금액·날짜 변경표와 변경된 조항을 A4 인쇄물로 저장할 수 있습니다.</div>
+        <div class="note ait-note" data-i18n="aitNote">토스 앱에서는 결과 화면을 캡처해 보관해 주세요. PDF 저장은 브라우저에서 이용할 수 있습니다.</div>
+        <button type="button" class="btn no-ait" id="btnPrint2">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4.5h10V9"/><rect x="4" y="9" width="16" height="7.5" rx="2"/><path d="M7 16.5h10V21H7z"/></svg>
+          <span data-i18n="printBtn">인쇄 / PDF 저장</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div><b>DocDiff</b> · <span data-i18n="footerNote">파일과 텍스트는 어디에도 저장·전송되지 않습니다. 탭을 닫으면 사라집니다.</span></div>
+    <div class="disclaimer" data-i18n="disclaimer">참고용 도구입니다. 법률 자문이나 계약 검토를 대신하지 않습니다.</div>
+  </footer>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="printRoot"></div>
+
+<script src="vendor/pdf.min.js"></script>
+<script>
+(function(){
+  'use strict';
+
+  /* ============================================================
+     1. i18n
+     ============================================================ */
+  var I18N = {
+    ko: {
+      tagline:'계약서·PDF 변경점 비교',
+      badge:'100% 브라우저 로컬 처리 · 파일/텍스트 서버 미전송',
+      badgeShort:'100% 로컬 · 서버 미전송',
+      heroTitle:'계약서 두 장, <span class="nw">3초 만에 바뀐 곳만.</span>',
+      heroLede:'원본과 수정본을 올리면 금액·날짜·조항이 어디서 바뀌었는지 표시합니다. 파일은 서버로 가지 않고 이 브라우저 안에서만 처리됩니다.',
+      sampleContractBtn:'샘플 계약서 불러오기',
+      sampleQuoteBtn:'샘플 견적서 불러오기',
+      sampleNote:'가상의 회사·이름으로 만든 예시 문서입니다. 실제 계약서가 아닙니다.',
+      panelOrig:'원본', panelMod:'수정본',
+      modePdf:'PDF', modeText:'텍스트',
+      dropTitle:'PDF를 끌어다 놓으세요',
+      dropSub:'또는 파일 선택 · 텍스트 PDF · 최대 25MB',
+      chooseFile:'파일 선택',
+      textPh:'계약서·견적서 내용을 붙여넣으세요. (Ctrl+V)',
+      loadedMeta:'{pages}쪽 · {chars}자',
+      remove:'지우기',
+      compareBtn:'비교하기',
+      compareHint:'두 문서를 준비하면 비교할 수 있습니다. 모든 처리는 브라우저 안에서 실행됩니다.',
+      needBoth:'원본과 수정본을 모두 준비해 주세요.',
+      scanBanner:'스캔·이미지 PDF는 OCR 없이 텍스트 추출이 불가합니다. 텍스트를 복사해 붙여넣거나 텍스트 PDF를 사용해 주세요.',
+      pdfFail:'PDF를 읽지 못했습니다. 암호가 걸린 PDF이거나 손상된 파일일 수 있습니다.',
+      pdfType:'PDF 파일만 올릴 수 있습니다.',
+      tooLarge:'파일이 너무 큽니다. 최대 25MB까지 올릴 수 있습니다.',
+      pdfMissing:'PDF 엔진을 불러오지 못해 PDF를 열 수 없습니다. 텍스트를 붙여넣어 비교해 주세요.',
+      shortText:'내용이 너무 짧습니다. 문서 전체 텍스트를 넣어 주세요.',
+      reading:'PDF에서 텍스트를 읽는 중…',
+      statHunks:'변경 구간', unitHunk:'곳',
+      statLines:'추가 / 삭제 줄',
+      statNumbers:'숫자·금액·날짜 변경', unitCase:'건',
+      numbersTitle:'숫자·금액·날짜 변경', numbersSub:'누르면 해당 위치로 이동합니다',
+      noNumbers:'숫자·금액·날짜 변경이 없습니다.',
+      more:'전체 {n}건 보기', less:'접기',
+      viewSide:'나란히', viewUnified:'통합',
+      changesOnly:'변경만 보기',
+      printBtn:'인쇄 / PDF 저장',
+      printHint:'숫자·금액·날짜 변경표와 변경된 조항을 A4 인쇄물로 저장할 수 있습니다.',
+      aitNote:'토스 앱에서는 결과 화면을 캡처해 보관해 주세요. PDF 저장은 브라우저에서 이용할 수 있습니다.',
+      resultTitle:'비교 결과',
+      same:'두 문서가 같은 내용입니다. 바뀐 곳이 없습니다.',
+      metaLine:'{o} ↔ {m} · {hunks}곳 변경 · {nums}건 숫자',
+      footerNote:'파일과 텍스트는 어디에도 저장·전송되지 않습니다. 탭을 닫으면 사라집니다.',
+      disclaimer:'참고용 도구입니다. 법률 자문이나 계약 검토를 대신하지 않습니다.',
+      kind_amount:'금액', kind_date:'날짜', kind_rate:'비율', kind_period:'기간·수량', kind_number:'숫자',
+      added:'추가', removed:'삭제',
+      printTitle:'문서 비교 결과',
+      printSub:'DocDiff · 계약서·견적서 변경점 비교',
+      printAt:'비교 일시', printSrc:'원본', printDst:'수정본',
+      printNumHead:'숫자·금액·날짜 변경', printClauseHead:'변경된 조항 발췌',
+      colKind:'구분', colBefore:'변경 전', colAfter:'변경 후', colWhere:'위치·문맥',
+      printNoNum:'숫자·금액·날짜 변경이 없습니다.', printNoClause:'변경된 조항이 없습니다.',
+      printFooter:'브라우저에서 로컬로 처리됨 · {date}',
+      clauseNo:'변경 {n}',
+      textMode:'텍스트', pdfMode:'PDF',
+      chars:'{n}자',
+      sampleTag:'샘플'
+    },
+    en: {
+      tagline:'Contract & PDF change finder',
+      badge:'100% in-browser · files never leave your device',
+      badgeShort:'100% local · no upload',
+      heroTitle:'Two contracts. <span class="nw">Only what changed.</span>',
+      heroLede:'Drop the original and the revised file, and DocDiff marks every changed amount, date and clause. Nothing is uploaded — everything runs inside this browser.',
+      sampleContractBtn:'Load sample contract',
+      sampleQuoteBtn:'Load sample quote',
+      sampleNote:'Fictional companies and names. Not a real agreement.',
+      panelOrig:'Original', panelMod:'Revised',
+      modePdf:'PDF', modeText:'Text',
+      dropTitle:'Drop a PDF here',
+      dropSub:'or choose a file · text PDFs · up to 25 MB',
+      chooseFile:'Choose file',
+      textPh:'Paste the contract or quote text here. (Ctrl+V)',
+      loadedMeta:'{pages} p · {chars} chars',
+      remove:'Remove',
+      compareBtn:'Compare',
+      compareHint:'Prepare both documents. All processing runs inside your browser.',
+      needBoth:'Add both the original and the revised document.',
+      scanBanner:'This looks like a scanned or image-only PDF. Without OCR we cannot read its text. Copy the text and paste it, or use a text-based PDF.',
+      pdfFail:'Could not read this PDF. It may be encrypted or damaged.',
+      pdfType:'Only PDF files are supported.',
+      tooLarge:'File is too large. Maximum 25 MB.',
+      pdfMissing:'The PDF engine could not load, so PDFs cannot be opened. Paste the text instead.',
+      shortText:'The text is too short. Paste the full document.',
+      reading:'Reading text from the PDF…',
+      statHunks:'Changed passages', unitHunk:'',
+      statLines:'Lines added / removed',
+      statNumbers:'Amount, date & number changes', unitCase:'',
+      numbersTitle:'Amount, date & number changes', numbersSub:'Tap an item to jump to it',
+      noNumbers:'No amount, date or number changes.',
+      more:'Show all {n}', less:'Show less',
+      viewSide:'Side by side', viewUnified:'Unified',
+      changesOnly:'Changes only',
+      printBtn:'Print / Save PDF',
+      printHint:'Save an A4 report with the change table and changed clauses.',
+      aitNote:'In the Toss app, capture the result screen to keep it. PDF export is available in a browser.',
+      resultTitle:'Comparison',
+      same:'The two documents are identical. Nothing changed.',
+      metaLine:'{o} ↔ {m} · {hunks} changes · {nums} numbers',
+      footerNote:'Files and text are never stored or sent. They disappear when you close the tab.',
+      disclaimer:'For reference only. This tool does not replace legal advice or contract review.',
+      kind_amount:'Amount', kind_date:'Date', kind_rate:'Rate', kind_period:'Period/Qty', kind_number:'Number',
+      added:'Added', removed:'Removed',
+      printTitle:'Document Comparison Report',
+      printSub:'DocDiff · contract & quote change finder',
+      printAt:'Compared at', printSrc:'Original', printDst:'Revised',
+      printNumHead:'Amount, date & number changes', printClauseHead:'Changed clauses (excerpt)',
+      colKind:'Type', colBefore:'Before', colAfter:'After', colWhere:'Location',
+      printNoNum:'No amount, date or number changes.', printNoClause:'No changed clauses.',
+      printFooter:'Processed locally in the browser · {date}',
+      clauseNo:'Change {n}',
+      textMode:'Text', pdfMode:'PDF',
+      chars:'{n} chars',
+      sampleTag:'Sample'
+    }
+  };
+
+  var state = {
+    lang:'ko',
+    view:'side',
+    changesOnly:false,
+    mode:{orig:'pdf', mod:'pdf'},                       // 입력 방식 탭
+    cache:{orig:{pdf:null, text:null}, mod:{pdf:null, text:null}}, // 방식별로 보관
+    diff:null,
+    numExpanded:false,
+    rendering:false
+  };
+  function sideDoc(s){ return state.cache[s][state.mode[s]]; }
+
+  /*
+   * 토스 앱인토스 전환 지표 브리지(선택).
+   * 웹/Fello 단독 실행에서는 window.AITBridge 가 없으므로 아무 일도 하지 않고,
+   * 브리지가 예외를 던져도 앱 동작에는 영향이 없습니다.
+   */
+  function track(name, params){
+    try{
+      var b = window.AITBridge;
+      if(!b) return;
+      if(typeof b.track === 'function'){ b.track(name, params || {}); return; }
+      if(name === 'tool_open' && typeof b.screen === 'function'){ b.screen(); return; }
+      if(name === 'save_complete'){
+        if(typeof b.logSave === 'function') b.logSave((params && params.kind) || 'compare');
+      }
+    }catch(e){ /* 계측 실패는 앱 동작에 영향을 주지 않습니다 */ }
+  }
+
+  function t(key, vars){
+    var s = (I18N[state.lang] && I18N[state.lang][key]) || I18N.ko[key] || key;
+    if(vars){ Object.keys(vars).forEach(function(k){ s = s.split('{'+k+'}').join(vars[k]); }); }
+    return s;
+  }
+  function fmtNum(n){ return Number(n).toLocaleString(state.lang==='ko'?'ko-KR':'en-US'); }
+  function pad2(n){ return (n<10?'0':'')+n; }
+  function nowStamp(){
+    var d = new Date();
+    return state.lang==='ko'
+      ? d.getFullYear()+'.'+pad2(d.getMonth()+1)+'.'+pad2(d.getDate())+' '+pad2(d.getHours())+':'+pad2(d.getMinutes())
+      : d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())+' '+pad2(d.getHours())+':'+pad2(d.getMinutes());
+  }
+
+  /* ============================================================
+     2. sample documents (fully fictional)
+     ============================================================ */
+  var SAMPLES = {
+    contract: {
+      ko: {
+        orig: [
+'용역(가맹) 계약서 · 가상 예시 문서',
+'',
+'갑: 주식회사 한빛커머스 (대표 홍길동)',
+'을: 주식회사 두루솔루션 (대표 김철수)',
+'계약일: 2025년 12월 20일',
+'사업자등록번호: 123-45-67890',
+'주소: 서울특별시 한성구 세종대로 100, 3층',
+'',
+'제1조 (목적)',
+'본 계약은 갑이 운영하는 온라인 스토어의 상품 상세페이지 제작과 운영 대행에 관하여 갑과 을 간의 권리와 의무를 정함을 목적으로 한다.',
+'',
+'제2조 (계약 기간)',
+'본 계약의 기간은 2026-01-01부터 2026-12-31까지로 한다.',
+'',
+'제3조 (대금 지급)',
+'① 갑은 계약 체결 시 계약금으로 10,000,000원을 을에게 지급한다.',
+'② 잔금은 매월 말일 기준으로 정산하여 다음 달 15일까지 지급한다.',
+'③ 월 이용료는 1,200,000원으로 하며 부가세는 별도로 한다.',
+'',
+'제4조 (업무 범위)',
+'을은 상품 상세페이지 기획·디자인·업로드, 월 20건의 콘텐츠 제작, 고객 문의 응대를 수행한다.',
+'',
+'제5조 (추가 투자)',
+'프로모션을 위한 추가 투자금은 500만원으로 하며, 집행 내역은 매월 보고한다.',
+'',
+'제6조 (지연 이자)',
+'대금 지급이 15일 이상 지연되는 경우 지연 이자는 연 12%를 적용한다.',
+'',
+'제7조 (위약금)',
+'을이 본 계약을 중도 해지하는 경우 총 계약금액의 20%를 위약금으로 지급한다.',
+'',
+'제8조 (비밀 유지)',
+'양 당사자는 계약 기간 중 알게 된 상대방의 영업 비밀을 제3자에게 공개하지 않는다.',
+'',
+'제9조 (계약 갱신)',
+'① 계약 갱신은 만료 30일 전까지 서면으로 통지한다.',
+'② 갱신 시 대금은 5% 범위에서 조정할 수 있다.',
+'',
+'제10조 (분쟁 해결)',
+'본 계약과 관련한 분쟁은 갑의 본점 소재지 관할 법원에서 해결한다.',
+'',
+'부속 합의: 을은 계약 기간 중 동종 업종 경쟁사와 유사 용역을 수행하지 않는다.',
+'',
+'갑: 주식회사 한빛커머스 (인)',
+'을: 주식회사 두루솔루션 (인)'
+        ].join('\n'),
+        mod: [
+'용역(가맹) 계약서 · 가상 예시 문서',
+'',
+'갑: 주식회사 한빛커머스 (대표 홍길동)',
+'을: 주식회사 두루솔루션 (대표 김철수)',
+'계약일: 2026년 1월 5일',
+'사업자등록번호: 123-45-67890',
+'주소: 서울특별시 한성구 세종대로 100, 3층',
+'',
+'제1조 (목적)',
+'본 계약은 갑이 운영하는 온라인 스토어의 상품 상세페이지 제작과 운영 대행에 관하여 갑과 을 간의 권리와 의무를 정함을 목적으로 한다.',
+'',
+'제2조 (계약 기간)',
+'본 계약의 기간은 2026-02-01부터 2027-01-31까지로 한다.',
+'',
+'제3조 (대금 지급)',
+'① 갑은 계약 체결 시 계약금으로 15,000,000원을 을에게 지급한다.',
+'② 잔금은 매월 말일 기준으로 정산하여 다음 달 10일까지 지급한다.',
+'③ 월 이용료는 1,350,000원으로 하며 부가세는 별도로 한다.',
+'',
+'제4조 (업무 범위)',
+'을은 상품 상세페이지 기획·디자인·업로드, 월 30건의 콘텐츠 제작, 고객 문의 응대를 수행한다.',
+'',
+'제5조 (추가 투자)',
+'프로모션을 위한 추가 투자금은 700만원으로 하며, 집행 내역은 매월 보고한다.',
+'',
+'제6조 (지연 이자)',
+'대금 지급이 15일 이상 지연되는 경우 지연 이자는 연 15%를 적용한다.',
+'',
+'제7조 (위약금)',
+'을이 본 계약을 중도 해지하는 경우 총 계약금액의 30%를 위약금으로 지급한다.',
+'',
+'제8조 (비밀 유지)',
+'양 당사자는 계약 기간 중 알게 된 상대방의 영업 비밀을 제3자에게 공개하지 않는다.',
+'',
+'제9조 (계약 갱신)',
+'① 계약 갱신은 만료 60일 전까지 서면으로 통지한다.',
+'② 갱신 시 대금은 3% 범위에서 조정할 수 있다.',
+'',
+'제9조의2 (개인정보 보호)',
+'을은 업무 수행 중 알게 된 개인정보를 계약 목적 외로 이용하지 않으며, 계약 종료 시 즉시 파기한다.',
+'',
+'제10조 (분쟁 해결)',
+'본 계약과 관련한 분쟁은 갑의 본점 소재지 관할 법원에서 해결한다.',
+'',
+'제11조 (준거법)',
+'본 계약은 대한민국 법률에 따르며, 계약서에 정하지 않은 사항은 상관례에 따른다.',
+'',
+'갑: 주식회사 한빛커머스 (인)',
+'을: 주식회사 두루솔루션 (인)'
+        ].join('\n')
+      },
+      en: {
+        orig: [
+'SERVICE AGREEMENT · SAMPLE DOCUMENT (FICTIONAL)',
+'',
+'Client: Hanbit Commerce Inc. (CEO: Gil-dong Hong)',
+'Provider: Duru Solutions Inc. (CEO: Chul-soo Kim)',
+'Date: December 20, 2025',
+'Business No.: 123-45-67890',
+'Address: 100 Sejong-daero, Hanseong-gu, Seoul',
+'',
+'1. Purpose',
+'This Agreement sets out the rights and obligations of the Client and the Provider for the production and operation of online store product pages.',
+'',
+'2. Term',
+'This Agreement begins on 2026-01-01 and ends on 2026-12-31.',
+'',
+'3. Fees',
+'(a) The Client pays a deposit of KRW 10,000,000 upon signing.',
+'(b) Invoices are settled at month end and paid by the 15th of the following month.',
+'(c) The monthly service fee is KRW 1,200,000, VAT excluded.',
+'',
+'4. Scope of work',
+'The Provider produces 20 content pieces per month, designs and uploads product pages, and answers customer inquiries.',
+'',
+'5. Additional budget',
+'The additional promotion budget is USD 5,000, reported monthly.',
+'',
+'6. Late payment',
+'Payments delayed by more than 15 days bear interest of 12% per year.',
+'',
+'7. Termination fee',
+'If the Provider terminates early, it pays a termination fee of 20% of the total contract value.',
+'',
+'8. Confidentiality',
+'Neither party discloses the other party business secrets learned during the term.',
+'',
+'9. Renewal',
+'(a) Renewal must be notified in writing 30 days before expiry.',
+'(b) Fees may be adjusted by up to 5% on renewal.',
+'',
+'10. Disputes',
+'Disputes are resolved by the court where the Client head office is located.',
+'',
+'Attachment: the Provider does not perform similar work for competitors during the term.',
+'',
+'Client: Hanbit Commerce Inc. (seal)',
+'Provider: Duru Solutions Inc. (seal)'
+        ].join('\n'),
+        mod: [
+'SERVICE AGREEMENT · SAMPLE DOCUMENT (FICTIONAL)',
+'',
+'Client: Hanbit Commerce Inc. (CEO: Gil-dong Hong)',
+'Provider: Duru Solutions Inc. (CEO: Chul-soo Kim)',
+'Date: January 5, 2026',
+'Business No.: 123-45-67890',
+'Address: 100 Sejong-daero, Hanseong-gu, Seoul',
+'',
+'1. Purpose',
+'This Agreement sets out the rights and obligations of the Client and the Provider for the production and operation of online store product pages.',
+'',
+'2. Term',
+'This Agreement begins on 2026-02-01 and ends on 2027-01-31.',
+'',
+'3. Fees',
+'(a) The Client pays a deposit of KRW 15,000,000 upon signing.',
+'(b) Invoices are settled at month end and paid by the 10th of the following month.',
+'(c) The monthly service fee is KRW 1,350,000, VAT excluded.',
+'',
+'4. Scope of work',
+'The Provider produces 30 content pieces per month, designs and uploads product pages, and answers customer inquiries.',
+'',
+'5. Additional budget',
+'The additional promotion budget is USD 7,000, reported monthly.',
+'',
+'6. Late payment',
+'Payments delayed by more than 15 days bear interest of 15% per year.',
+'',
+'7. Termination fee',
+'If the Provider terminates early, it pays a termination fee of 30% of the total contract value.',
+'',
+'8. Confidentiality',
+'Neither party discloses the other party business secrets learned during the term.',
+'',
+'9. Renewal',
+'(a) Renewal must be notified in writing 60 days before expiry.',
+'(b) Fees may be adjusted by up to 3% on renewal.',
+'',
+'9-2. Data protection',
+'The Provider uses personal data only for the purpose of this Agreement and destroys it when the Agreement ends.',
+'',
+'10. Disputes',
+'Disputes are resolved by the court where the Client head office is located.',
+'',
+'11. Governing law',
+'This Agreement is governed by the laws of the Republic of Korea.',
+'',
+'Client: Hanbit Commerce Inc. (seal)',
+'Provider: Duru Solutions Inc. (seal)'
+        ].join('\n')
+      }
+    },
+    quote: {
+      ko: {
+        orig: [
+'견 적 서 · 가상 예시 문서',
+'',
+'공급자: 주식회사 두루솔루션 (대표 김철수)',
+'수요자: 주식회사 한빛커머스 (대표 홍길동)',
+'견적일: 2026-01-05',
+'견적 유효기간: 30일',
+'',
+'[항목]',
+'1. 상품 상세페이지 디자인 · 수량 20 · 단가 150,000원 · 금액 3,000,000원',
+'2. 월 콘텐츠 제작 · 수량 12 · 단가 250,000원 · 금액 3,000,000원',
+'3. 촬영 및 보정 · 수량 4 · 단가 300,000원 · 금액 1,200,000원',
+'',
+'공급가액: 7,200,000원',
+'부가세 (10%): 720,000원',
+'합계: 7,920,000원',
+'',
+'납기: 2026-01-15',
+'결제 조건: 납기 후 15일 이내',
+'비고: 항목 1은 2차 수정까지 포함한다.'
+        ].join('\n'),
+        mod: [
+'견 적 서 · 가상 예시 문서',
+'',
+'공급자: 주식회사 두루솔루션 (대표 김철수)',
+'수요자: 주식회사 한빛커머스 (대표 홍길동)',
+'견적일: 2026-01-12',
+'견적 유효기간: 14일',
+'',
+'[항목]',
+'1. 상품 상세페이지 디자인 · 수량 24 · 단가 150,000원 · 금액 3,600,000원',
+'2. 월 콘텐츠 제작 · 수량 12 · 단가 280,000원 · 금액 3,360,000원',
+'3. 촬영 및 보정 · 수량 4 · 단가 300,000원 · 금액 1,200,000원',
+'',
+'공급가액: 8,160,000원',
+'부가세 (10%): 816,000원',
+'합계: 8,976,000원',
+'',
+'납기: 2026-01-22',
+'결제 조건: 납기 후 30일 이내',
+'비고: 항목 1은 2차 수정까지 포함하며, 추가 수정은 별도 견적한다.'
+        ].join('\n')
+      },
+      en: {
+        orig: [
+'QUOTATION · SAMPLE DOCUMENT (FICTIONAL)',
+'',
+'Supplier: Duru Solutions Inc. (CEO: Chul-soo Kim)',
+'Customer: Hanbit Commerce Inc. (CEO: Gil-dong Hong)',
+'Quote date: 2026-01-05',
+'Valid for: 30 days',
+'',
+'[Items]',
+'1. Product page design · qty 20 · unit price KRW 150,000 · amount KRW 3,000,000',
+'2. Monthly content · qty 12 · unit price KRW 250,000 · amount KRW 3,000,000',
+'3. Photo shoot & retouch · qty 4 · unit price KRW 300,000 · amount KRW 1,200,000',
+'',
+'Subtotal: KRW 7,200,000',
+'VAT (10%): KRW 720,000',
+'Total: KRW 7,920,000',
+'',
+'Delivery: 2026-01-15',
+'Payment: within 15 days of delivery',
+'Note: item 1 includes two rounds of revisions.'
+        ].join('\n'),
+        mod: [
+'QUOTATION · SAMPLE DOCUMENT (FICTIONAL)',
+'',
+'Supplier: Duru Solutions Inc. (CEO: Chul-soo Kim)',
+'Customer: Hanbit Commerce Inc. (CEO: Gil-dong Hong)',
+'Quote date: 2026-01-12',
+'Valid for: 14 days',
+'',
+'[Items]',
+'1. Product page design · qty 24 · unit price KRW 150,000 · amount KRW 3,600,000',
+'2. Monthly content · qty 12 · unit price KRW 280,000 · amount KRW 3,360,000',
+'3. Photo shoot & retouch · qty 4 · unit price KRW 300,000 · amount KRW 1,200,000',
+'',
+'Subtotal: KRW 8,160,000',
+'VAT (10%): KRW 816,000',
+'Total: KRW 8,976,000',
+'',
+'Delivery: 2026-01-22',
+'Payment: within 30 days of delivery',
+'Note: item 1 includes two rounds of revisions; further rounds are quoted separately.'
+        ].join('\n')
+      }
+    }
+  };
+
+  /* ============================================================
+     3. utilities
+     ============================================================ */
+  var $ = function(sel, root){ return (root||document).querySelector(sel); };
+  var $$ = function(sel, root){ return Array.prototype.slice.call((root||document).querySelectorAll(sel)); };
+
+  function toast(msg){
+    var el = $('#toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function(){ el.classList.remove('show'); }, 2600);
+  }
+
+  function normLine(s){ return s.replace(/\s+/g,' ').trim(); }
+  function splitLines(text){
+    return String(text).replace(/\r\n?/g,'\n').split('\n').map(function(l){ return l.replace(/[ \t]+$/,''); })
+      .filter(function(l){ return l.trim().length > 0; });
+  }
+  function countChars(text){ return String(text).replace(/\s/g,'').length; }
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+
+  /* ============================================================
+     4. diff engine
+     ============================================================ */
+  // Myers O(ND) diff over two arrays of strings. op: 0 equal, -1 delete, 1 insert
+  function myers(a, b, eq){
+    eq = eq || function(x,y){ return x === y; };
+    var N = a.length, M = b.length, MAX = N + M;
+    if(MAX === 0) return [];
+    var offset = MAX, v = new Int32Array(2*MAX + 1), trace = [], d, k, x, y;
+    for(d = 0; d <= MAX; d++){
+      trace.push(v.slice());
+      for(k = -d; k <= d; k += 2){
+        if(k === -d || (k !== d && v[offset+k-1] < v[offset+k+1])) x = v[offset+k+1];
+        else x = v[offset+k-1] + 1;
+        y = x - k;
+        while(x < N && y < M && eq(a[x], b[y])){ x++; y++; }
+        v[offset+k] = x;
+        if(x >= N && y >= M) return backtrack(trace, a.length, b.length, d, offset);
+      }
+    }
+    return [];
+  }
+  function backtrack(trace, alen, blen, dEnd, offset){
+    var ops = [], x = alen, y = blen, dd, k, v, prevK, prevX, prevY;
+    for(dd = dEnd; dd > 0; dd--){
+      v = trace[dd];
+      k = x - y;
+      if(k === -dd || (k !== dd && v[offset+k-1] < v[offset+k+1])) prevK = k + 1;
+      else prevK = k - 1;
+      prevX = v[offset+prevK];
+      prevY = prevX - prevK;
+      while(x > prevX && y > prevY){ ops.push({op:0, a:x-1, b:y-1}); x--; y--; }
+      if(x === prevX){ ops.push({op:1, b:y-1}); y--; }
+      else { ops.push({op:-1, a:x-1}); x--; }
+    }
+    while(x > 0 && y > 0){ x--; y--; ops.push({op:0, a:x, b:y}); }
+    while(x > 0){ x--; ops.push({op:-1, a:x}); }
+    while(y > 0){ y--; ops.push({op:1, b:y}); }
+    return ops.reverse();
+  }
+
+  function similarity(a, b){
+    a = normLine(a); b = normLine(b);
+    if(!a || !b) return 0;
+    if(a === b) return 1;
+    var wa = a.split(' '), wb = b.split(' ');
+    var setB = Object.create(null), i, hit = 0;
+    for(i = 0; i < wb.length; i++) setB[wb[i]] = (setB[wb[i]] || 0) + 1;
+    for(i = 0; i < wa.length; i++){
+      if(setB[wa[i]]){ hit++; setB[wa[i]]--; }
+    }
+    var dice = (2*hit) / (wa.length + wb.length);
+    // character-level head/tail bonus for near-identical lines
+    var minLen = Math.min(a.length, b.length), same = 0;
+    while(same < minLen && a.charAt(same) === b.charAt(same)) same++;
+    var tail = 0;
+    while(tail < minLen - same && a.charAt(a.length-1-tail) === b.charAt(b.length-1-tail)) tail++;
+    var charScore = (same + tail) / Math.max(a.length, b.length);
+    return Math.max(dice, charScore * 0.95);
+  }
+
+  function pushMarked(parts, text, mark){
+    if(!text) return;
+    if(mark === 'eq'){ parts.push({v:text, mark:'eq'}); return; }
+    var segs = text.split(/(\s+)/);
+    for(var i = 0; i < segs.length; i++){
+      var s = segs[i];
+      if(!s) continue;
+      parts.push({v:s, mark: /^\s+$/.test(s) ? 'eq' : mark});
+    }
+  }
+  function refineChars(a, b){
+    var i = 0, n = Math.min(a.length, b.length);
+    while(i < n && a.charAt(i) === b.charAt(i)) i++;
+    var j = 0;
+    while(j < n - i && a.charAt(a.length-1-j) === b.charAt(b.length-1-j)) j++;
+    var pre = a.slice(0, i), suf = a.slice(a.length - j);
+    var am = a.slice(i, a.length - j), bm = b.slice(i, b.length - j);
+    function build(mid){
+      var parts = [];
+      if(pre) parts.push({v:pre, mark:'eq'});
+      if(mid) parts.push({v:mid, mark:'chg'});
+      if(suf) parts.push({v:suf, mark:'eq'});
+      return parts;
+    }
+    return [build(am), build(bm)];
+  }
+  var WS_ONLY = /^\s+$/;
+  function singleWord(run){ return run && run.items.length === 1 && !WS_ONLY.test(run.items[0]); }
+
+  // word-level diff → parts for both sides
+  function diffWords(aText, bText){
+    var A = aText.split(/(\s+)/).filter(function(s){ return s !== ''; });
+    var B = bText.split(/(\s+)/).filter(function(s){ return s !== ''; });
+    var ops = myers(A, B);
+    var runs = [], i, op, type, val, last;
+    for(i = 0; i < ops.length; i++){
+      op = ops[i];
+      type = op.op === 0 ? 'eq' : (op.op === -1 ? 'del' : 'ins');
+      val = type === 'ins' ? B[op.b] : A[op.a];
+      last = runs[runs.length-1];
+      if(last && last.type === type) last.items.push(val);
+      else runs.push({type:type, items:[val]});
+    }
+    var aParts = [], bParts = [];
+    for(i = 0; i < runs.length; i++){
+      var r = runs[i];
+      if(r.type === 'eq'){
+        pushMarked(aParts, r.items.join(''), 'eq');
+        pushMarked(bParts, r.items.join(''), 'eq');
+      } else if(r.type === 'del'){
+        var next = runs[i+1];
+        if(next && next.type === 'ins' && singleWord(r) && singleWord(next)){
+          var refined = refineChars(r.items[0], next.items[0]);
+          refined[0].forEach(function(p){ pushMarked(aParts, p.v, p.mark === 'chg' ? 'chg' : 'eq'); });
+          refined[1].forEach(function(p){ pushMarked(bParts, p.v, p.mark === 'chg' ? 'chg' : 'eq'); });
+          i++;
+        } else {
+          pushMarked(aParts, r.items.join(''), 'chg');
+        }
+      } else {
+        pushMarked(bParts, r.items.join(''), 'chg');
+      }
+    }
+    return {aParts:aParts, bParts:bParts};
+  }
+
+  /* ---- numeric / amount / date entities ---- */
+  var ENTITY_PATTERNS = [
+    {kind:'date', re:/(?:\d{4}\s*[-./년]\s*\d{1,2}\s*[-./월]\s*\d{1,2}\s*일?)|(?:\d{1,2}\s*월\s*\d{1,2}\s*일)|(?:\b(?:January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept|Sep|Oct|Nov|Dec)\.?\s+\d{1,2}(?:st|nd|rd|th)?,?\s+\d{4})|(?:\d{1,2}(?:st|nd|rd|th)?\s+(?:January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept|Sep|Oct|Nov|Dec)\.?,?\s+\d{4})/gi},
+    {kind:'amount', re:/(?:KRW|USD|EUR|JPY|CNY|₩|\$|€|£|¥)\s?\d[\d,]*(?:\.\d+)?|\d{1,3}(?:,\d{3})+(?:\.\d+)?\s*원|\d+\s*원|\d+(?:\.\d+)?\s*(?:만|억|천)\s*원/gi},
+    {kind:'amount', re:/\d[\d,]*(?:\.\d+)?\s*(?:달러|엔|유로|파운드|위안|dollars?|euros?|yen|yuan)/gi},
+    {kind:'rate', re:/\d+(?:\.\d+)?\s*%/g},
+    {kind:'period', re:/\d+\s*(?:개월|일|년|주|시간|분|회|건|명|개|매|박|층|호|days?|months?|years?|weeks?|hours?|minutes?|times?|pieces?|units?)|\d+(?:st|nd|rd|th)\b/gi},
+    {kind:'number', re:/\d[\d,]*(?:\.\d+)?/g}
+  ];
+
+  function extractEntities(line){
+    var found = [], pri, p, m, i;
+    for(pri = 0; pri < ENTITY_PATTERNS.length; pri++){
+      p = ENTITY_PATTERNS[pri];
+      p.re.lastIndex = 0;
+      while((m = p.re.exec(line)) !== null){
+        if(m[0] === ''){ p.re.lastIndex++; continue; }
+        var raw = m[0].replace(/\s+/g, ' ').trim();
+        var cleaned = raw.replace(/[.,;:]+$/, '');
+        var end = m.index + m[0].length;
+        if(cleaned !== raw && cleaned.length > 0){
+          end = m.index + m[0].indexOf(raw) + cleaned.length;
+          raw = cleaned;
+        }
+        found.push({kind:p.kind, pri:pri, start:m.index, end:end, raw:raw});
+      }
+    }
+    found.sort(function(a,b){
+      return a.start - b.start || a.pri - b.pri || (b.end - b.start) - (a.end - a.start);
+    });
+    var out = [], lastEnd = -1;
+    for(i = 0; i < found.length; i++){
+      if(found[i].start < lastEnd) continue;
+      // 조문 번호(제3조·제2항·제9조의2)는 금액·날짜 변경이 아니므로 제외합니다.
+      if(isOrdinal(line, found[i])) continue;
+      out.push(found[i]);
+      lastEnd = found[i].end;
+    }
+    return out;
+  }
+
+  function isOrdinal(line, e){
+    if(e.kind !== 'number') return false;
+    var before = line.slice(0, e.start).replace(/\s+$/, '');
+    var prevChar = before.slice(-1);
+    if(prevChar === '제') return true;
+    if(/(?:조|항|호|장|절)의$/.test(before)) return true;
+    var after = line.slice(e.end, e.end + 1);
+    if(/^[조항호차쪽]/.test(after)) return true;
+    if(/^[pP]\.?$/.test(line.slice(e.end, e.end + 2))) return true;
+    // 목록·조문 번호 라벨: "11. Governing law", "9-2. Data protection", "3) 항목"
+    if(/\s*[.)]/.test(line.slice(e.end, e.end + 2)) && /^[\s\d.\-–)]*$/.test(line.slice(0, e.start))) return true;
+    var lead = line.match(/^\s*\d+(?:\s*[-–.]\s*\d+)*(?:\s*[.)])?\s+/);
+    if(lead && e.start < lead[0].length) return true;
+    return false;
+  }
+
+  function entityKey(e){ return e.kind + '|' + e.raw; }
+
+  var KIND_ORDER = {date:0, amount:1, rate:2, period:3, number:4};
+
+  // 숫자·금액·날짜 변경: 줄 단위 diff 결과(rows)에서 문맥을 그대로 가져와 쌍을 만듭니다.
+  // 같은 값이 반복되는 문서(예: "15일"이 두 조항에 등장)에서도 다른 줄끼리 잘못 묶이지 않습니다.
+  function buildNumberChanges(rows, A, B){
+    var changes = [];
+
+    function addChange(kind, before, after, row, ctx){
+      changes.push({kind:kind, before:before, after:after, row:row || null, ctx:(ctx || '').trim()});
+    }
+
+    function pairLists(delItems, insItems){
+      var used = [], j, k, at;
+      for(j = 0; j < insItems.length; j++) used.push(false);
+      for(k = 0; k < delItems.length; k++){
+        at = -1;
+        for(j = 0; j < insItems.length; j++){
+          if(!used[j] && insItems[j].kind === delItems[k].kind){ at = j; break; }
+        }
+        if(at < 0){
+          for(j = 0; j < insItems.length; j++){ if(!used[j]){ at = j; break; } }
+        }
+        if(at >= 0){
+          used[at] = true;
+          addChange(delItems[k].kind, delItems[k].raw, insItems[at].raw,
+            insItems[at].row || delItems[k].row, insItems[at].ctx || delItems[k].ctx);
+        } else {
+          addChange(delItems[k].kind, delItems[k].raw, null, delItems[k].row, delItems[k].ctx);
+        }
+      }
+      for(j = 0; j < insItems.length; j++){
+        if(!used[j]) addChange(insItems[j].kind, null, insItems[j].raw, insItems[j].row, insItems[j].ctx);
+      }
+    }
+
+    function entitiesOf(line, rowId, ctx){
+      return extractEntities(line).map(function(e){
+        return {kind:e.kind, raw:e.raw, row:rowId, ctx:ctx};
+      });
+    }
+
+    var i = 0;
+    while(i < rows.length){
+      if(rows[i].type === 'eq'){ i++; continue; }
+      var seg = [], restDel = [], restIns = [];
+      while(i < rows.length && rows[i].type !== 'eq'){ seg.push(rows[i]); i++; }
+
+      for(var s = 0; s < seg.length; s++){
+        var r = seg[s];
+        if(r.type === 'mod'){
+          var ea = extractEntities(A[r.a]), eb = extractEntities(B[r.b]);
+          var ops = myers(ea.map(entityKey), eb.map(entityKey));
+          var d = [], n = [], k;
+          for(k = 0; k < ops.length; k++){
+            if(ops[k].op === -1) d.push(ea[ops[k].a]);
+            else if(ops[k].op === 1) n.push(eb[ops[k].b]);
+          }
+          pairLists(
+            d.map(function(e){ return {kind:e.kind, raw:e.raw, row:r.id, ctx:A[r.a]}; }),
+            n.map(function(e){ return {kind:e.kind, raw:e.raw, row:r.id, ctx:B[r.b]}; })
+          );
+        } else if(r.type === 'del'){
+          restDel = restDel.concat(entitiesOf(A[r.a], r.id, A[r.a]));
+        } else if(r.type === 'ins'){
+          restIns = restIns.concat(entitiesOf(B[r.b], r.id, B[r.b]));
+        }
+      }
+      if(restDel.length || restIns.length) pairLists(restDel, restIns);
+    }
+
+    // 같은 위치의 중복 기록을 정리하고 행 순서로 정렬합니다.
+    var seen = Object.create(null), unique = [];
+    changes.forEach(function(c){
+      var key = c.row + '|' + c.kind + '|' + c.before + '|' + c.after;
+      if(seen[key]) return;
+      seen[key] = 1;
+      unique.push(c);
+    });
+    unique.sort(function(a, b){
+      var ra = a.row ? parseInt(a.row.slice(1), 10) : 1e9;
+      var rb = b.row ? parseInt(b.row.slice(1), 10) : 1e9;
+      return ra - rb || KIND_ORDER[a.kind] - KIND_ORDER[b.kind];
+    });
+    return unique;
+  }
+
+  function buildDiff(origText, modText){
+    var A = splitLines(origText), B = splitLines(modText);
+    var keysA = A.map(normLine), keysB = B.map(normLine);
+    var ops = myers(keysA, keysB);
+    var rows = [], rowByA = {}, rowByB = {}, i, hunkCount = 0;
+    var addCount = 0, delCount = 0;
+
+    function addRow(type, a, b, pa, pb){
+      var id = 'r' + rows.length;
+      var row = {id:id, type:type, a:(a == null ? null : a), b:(b == null ? null : b), aParts:pa || null, bParts:pb || null};
+      rows.push(row);
+      if(a != null) rowByA[a] = id;
+      if(b != null) rowByB[b] = id;
+      if(type === 'ins' || type === 'mod') addCount++;
+      if(type === 'del' || type === 'mod') delCount++;
+      return row;
+    }
+
+    i = 0;
+    while(i < ops.length){
+      if(ops[i].op === 0){
+        addRow('eq', ops[i].a, ops[i].b);
+        i++;
+        continue;
+      }
+      var dels = [], inss = [];
+      while(i < ops.length && ops[i].op === -1){ dels.push(ops[i].a); i++; }
+      while(i < ops.length && ops[i].op === 1){ inss.push(ops[i].b); i++; }
+      hunkCount++;
+
+      // similarity pairing (monotonic, greedy by score)
+      var pairs = {}, usedIns = {}, usedDel = {}, cand = [];
+      var p, q;
+      for(p = 0; p < dels.length; p++){
+        for(q = 0; q < inss.length; q++){
+          cand.push({p:p, q:q, s:similarity(A[dels[p]], B[inss[q]])});
+        }
+      }
+      cand.sort(function(x,y){ return y.s - x.s; });
+      var lastQ = -1, usedQ = {};
+      for(var ci = 0; ci < cand.length; ci++){
+        var c = cand[ci];
+        if(c.s < 0.34) break;
+        if(pairs[c.p] != null || usedQ[c.q]) continue;
+        pairs[c.p] = c.q;
+        usedQ[c.q] = true;
+      }
+      // keep side-by-side order: paired insert indexes must increase with delete indexes
+      var seq = Object.keys(pairs).map(Number).sort(function(x,y){ return x - y; });
+      var maxQ = -1, filtered = {};
+      seq.forEach(function(pi){
+        if(pairs[pi] > maxQ){ filtered[pi] = pairs[pi]; maxQ = pairs[pi]; }
+      });
+      pairs = filtered;
+
+      var usedQ2 = {};
+      for(p = 0; p < dels.length; p++){
+        if(pairs[p] != null){
+          q = pairs[p];
+          usedQ2[q] = true;
+          var wd = diffWords(A[dels[p]], B[inss[q]]);
+          addRow('mod', dels[p], inss[q], wd.aParts, wd.bParts);
+        } else {
+          addRow('del', dels[p], null);
+        }
+      }
+      for(q = 0; q < inss.length; q++){
+        if(!usedQ2[q]) addRow('ins', null, inss[q]);
+      }
+    }
+
+    var changes = buildNumberChanges(rows, A, B);
+
+    // changed blocks for print excerpt
+    var blocks = [], cur = null;
+    rows.forEach(function(r){
+      if(r.type === 'eq'){ if(cur){ blocks.push(cur); cur = null; } return; }
+      if(!cur) cur = {items:[]};
+      cur.items.push(r);
+    });
+    if(cur) blocks.push(cur);
+    blocks = blocks.map(function(b){
+      var oldLines = [], newLines = [];
+      b.items.forEach(function(r){
+        if(r.a != null) oldLines.push(A[r.a]);
+        if(r.b != null) newLines.push(B[r.b]);
+      });
+      return {oldText:oldLines.join('\n'), newText:newLines.join('\n')};
+    });
+
+    return {
+      rows:rows, A:A, B:B, rowByA:rowByA, rowByB:rowByB,
+      hunks:hunkCount, added:addCount, removed:delCount,
+      numbers:changes, blocks:blocks,
+      same: hunkCount === 0
+    };
+  }
+
+  /* ============================================================
+     5. PDF text extraction
+     ============================================================ */
+  function pdfReady(){
+    return typeof window.pdfjsLib !== 'undefined' && window.pdfjsLib && window.pdfjsLib.getDocument;
+  }
+  function pageTextFromItems(items){
+    var rows = [], i, it, y, x, row;
+    for(i = 0; i < items.length; i++){
+      it = items[i];
+      if(!it || typeof it.str !== 'string') continue;
+      if(it.str === '') continue;
+      y = Math.round(it.transform[5]);
+      x = it.transform[4];
+      row = null;
+      for(var r = 0; r < rows.length; r++){
+        if(Math.abs(rows[r].y - y) <= 2.2){ row = rows[r]; break; }
+      }
+      if(!row){ row = {y:y, parts:[]}; rows.push(row); }
+      row.parts.push({x:x, s:it.str});
+    }
+    rows.sort(function(a,b){ return b.y - a.y; });
+    return rows.map(function(r){
+      return r.parts.sort(function(a,b){ return a.x - b.x; })
+        .map(function(p){ return p.s; }).join(' ')
+        .replace(/\s+/g,' ').trim();
+    }).filter(function(s){ return s.length > 0; }).join('\n');
+  }
+
+  async function readPdf(file){
+    if(!pdfReady()) throw new Error('pdf-missing');
+    var buf = await file.arrayBuffer();
+    var task = window.pdfjsLib.getDocument({
+      data:new Uint8Array(buf),
+      isEvalSupported:false,
+      useWorkerFetch:false,
+      disableFontFace:true
+    });
+    var doc = await task.promise;
+    var texts = [], p;
+    for(p = 1; p <= doc.numPages; p++){
+      var page = await doc.getPage(p);
+      var content = await page.getTextContent();
+      texts.push(pageTextFromItems(content.items));
+    }
+    var total = doc.numPages;
+    try { doc.destroy(); } catch(e){}
+    return {text:texts.join('\n\n'), pages:total, emptyPages:texts.filter(function(s){ return !s.trim(); }).length};
+  }
+
+  /* ============================================================
+     6. panels
+     ============================================================ */
+  function panelOf(side){ return $('.panel[data-side="' + side + '"]'); }
+
+  function setMode(side, mode){
+    var panel = panelOf(side);
+    state.mode[side] = mode;
+    $$('.mode-seg button', panel).forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-mode') === mode));
+    });
+    $$('.pane', panel).forEach(function(p){ p.hidden = p.getAttribute('data-pane') !== mode; });
+    var s = sideDoc(side);
+    if(mode === 'text'){
+      $('textarea', panel).value = (s && s.text) ? s.text : '';
+    }
+    showFileCard(side);
+    showBanner(side, s && s.scan ? 'scan' : null);
+    updateCompareState();
+  }
+
+  function showFileCard(side){
+    var panel = panelOf(side);
+    var s = sideDoc(side);
+    var card = $('.file-card', panel);
+    var drop = $('.drop', panel);
+    if(s && s.mode === 'pdf'){
+      card.hidden = false; drop.hidden = true;
+      $('.file-name', card).textContent = s.name || 'PDF';
+      $('.file-meta', card).textContent = t('loadedMeta', {pages:s.pages || '?', chars:fmtNum(countChars(s.text || ''))});
+    } else {
+      card.hidden = true; drop.hidden = false;
+    }
+  }
+
+  function showBanner(side, kind){
+    var panel = panelOf(side);
+    var b = $('.banner', panel);
+    if(!kind){ b.hidden = true; return; }
+    b.hidden = false;
+    b.classList.toggle('info', kind === 'info');
+    $('span', b).textContent = t(kind === 'scan' ? 'scanBanner' : kind);
+  }
+
+  function clearSide(side){
+    var panel = panelOf(side);
+    state.cache[side][state.mode[side]] = null;
+    if(state.mode[side] === 'text') $('textarea', panel).value = '';
+    var input = $('input[type=file]', panel);
+    if(input) input.value = '';
+    showFileCard(side);
+    showBanner(side, null);
+    updateCompareState();
+  }
+
+  async function handleFile(side, file){
+    if(!file) return;
+    if(!/\.pdf$/i.test(file.name) && file.type !== 'application/pdf'){
+      toast(t('pdfType')); return;
+    }
+    if(file.size > 25 * 1024 * 1024){ toast(t('tooLarge')); return; }
+    if(!pdfReady()){ toast(t('pdfMissing')); return; }
+    var panel = panelOf(side);
+    showBanner(side, null);
+    $('.file-name', $('.file-card', panel)) && ($('.file-name', $('.file-card', panel)).textContent = file.name);
+    try{
+      var res = await readPdf(file);
+      var meaningful = countChars(res.text);
+      var perPage = res.pages ? meaningful / res.pages : meaningful;
+      var scan = (meaningful < 10 || perPage < 10);
+      state.cache[side].pdf = {mode:'pdf', name:file.name, text:res.text, pages:res.pages, scan:scan};
+      state.mode[side] = 'pdf';
+      setMode(side, 'pdf');
+      showFileCard(side);
+      showBanner(side, scan ? 'scan' : null);
+      if(scan) toast(t('scanBanner'));
+      updateCompareState();
+    }catch(err){
+      state.cache[side].pdf = null;
+      showFileCard(side);
+      showBanner(side, null);
+      toast(t('pdfFail'));
+      if(window.console) console.warn('[DocDiff] pdf error', err && err.message);
+    }
+  }
+
+  function updateCompareState(){
+    var o = sideDoc('orig'), m = sideDoc('mod');
+    var ok = !!(o && m && countChars(o.text || '') >= 2 && countChars(m.text || '') >= 2 && !o.scan && !m.scan);
+    $('#btnCompare').disabled = !ok;
+    return ok;
+  }
+
+  /* ============================================================
+     7. rendering
+     ============================================================ */
+  function renderParts(container, parts, sideName){
+    for(var i = 0; i < parts.length; i++){
+      var p = parts[i];
+      if(!p.v) continue;
+      if(p.mark === 'eq'){ container.appendChild(document.createTextNode(p.v)); }
+      else {
+        var span = document.createElement('span');
+        span.className = sideName === 'old' ? 'd-del' : 'd-ins';
+        span.textContent = p.v;
+        container.appendChild(span);
+      }
+    }
+  }
+
+  function rowEl(row, n, sideMode){
+    var el = document.createElement('div');
+    el.id = row.id;
+    if(row.type === 'eq') el.className = 'row eq hunk';
+    else el.className = 'row hunk ' + row.type;
+
+    if(sideMode === 'side'){
+      el.classList.add('side');
+      el.appendChild(makeCell('l', row, true, n));
+      el.appendChild(makeCell('r', row, false, n));
+    } else {
+      el.classList.add('uni');
+      if(row.type === 'mod'){
+        el.appendChild(makeUniLine('del', row.aParts || [{v:state.diff.A[row.a], mark:'eq'}], state.diff.A[row.a], row.a != null ? row.a + 1 : ''));
+        el.appendChild(makeUniLine('ins', row.bParts || [], state.diff.B[row.b], row.b != null ? row.b + 1 : ''));
+      } else if(row.type === 'del'){
+        el.appendChild(makeUniLine('del', null, state.diff.A[row.a], row.a + 1));
+      } else if(row.type === 'ins'){
+        el.appendChild(makeUniLine('ins', null, state.diff.B[row.b], row.b + 1));
+      } else {
+        el.appendChild(makeUniLine('eq', null, state.diff.A[row.a], row.a + 1));
+      }
+    }
+    return el;
+  }
+
+  function makeCell(sideName, row, isOld, n){
+    var cell = document.createElement('div');
+    cell.className = 'cell ' + sideName;
+    var idx = isOld ? row.a : row.b;
+    var hasText = idx != null;
+    if(!hasText){ cell.classList.add('void'); }
+    if(row.type === 'del' && isOld) cell.classList.add('del-side');
+    if(row.type === 'ins' && !isOld) cell.classList.add('ins-side');
+    if(row.type === 'mod') cell.classList.add('mod-side');
+
+    var ln = document.createElement('span');
+    ln.className = 'ln';
+    ln.textContent = hasText ? String(idx + 1) : '';
+    cell.appendChild(ln);
+
+    var tx = document.createElement('div');
+    tx.className = 'tx';
+    if(hasText){
+      if(row.type === 'eq'){
+        tx.textContent = isOld ? state.diff.A[idx] : state.diff.B[idx];
+      } else if(isOld){
+        renderParts(tx, row.aParts || [{v:state.diff.A[idx], mark:'chg'}], 'old');
+      } else {
+        renderParts(tx, row.bParts || [{v:state.diff.B[idx], mark:'chg'}], 'new');
+      }
+    }
+    cell.appendChild(tx);
+    return cell;
+  }
+
+  function makeUniLine(type, parts, text, label){
+    var line = document.createElement('div');
+    line.className = 'uline ' + type;
+    var mark = document.createElement('span');
+    mark.className = 'mark';
+    mark.textContent = type === 'del' ? '−' : (type === 'ins' ? '+' : '');
+    line.appendChild(mark);
+    var tx = document.createElement('div');
+    tx.className = 'tx';
+    if(type === 'eq'){ tx.textContent = text || ''; }
+    else if(parts){ renderParts(tx, parts, type === 'del' ? 'old' : 'new'); }
+    else { tx.textContent = text || ''; }
+    line.appendChild(tx);
+    return line;
+  }
+
+  function renderNumbers(){
+    var list = $('#numList'), more = $('#numMore'), empty = $('#numEmpty');
+    var nums = state.diff ? state.diff.numbers : [];
+    list.textContent = '';
+    $('#numCount').textContent = fmtNum(nums.length);
+    empty.hidden = nums.length > 0;
+    more.hidden = nums.length <= 6;
+    var showN = state.numExpanded ? nums.length : Math.min(6, nums.length);
+    for(var i = 0; i < showN; i++){
+      var c = nums[i];
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'num-item';
+      if(c.row) btn.setAttribute('data-row', c.row);
+
+      var kind = document.createElement('span');
+      kind.className = 'kind k-' + c.kind;
+      kind.textContent = t('kind_' + c.kind);
+      btn.appendChild(kind);
+
+      var vals = document.createElement('span');
+      vals.className = 'vals';
+      var old = document.createElement('b');
+      old.className = 'old';
+      old.textContent = c.before == null ? '—' : c.before;
+      if(c.before == null) old.style.textDecoration = 'none';
+      var arrow = document.createElement('span');
+      arrow.className = 'arrow';
+      arrow.textContent = '→';
+      var neu = document.createElement('b');
+      neu.className = 'new';
+      neu.textContent = c.after == null ? '—' : c.after;
+      if(c.after == null) neu.style.textDecoration = 'none';
+      vals.appendChild(old); vals.appendChild(arrow); vals.appendChild(neu);
+      btn.appendChild(vals);
+
+      var ctx = document.createElement('span');
+      ctx.className = 'ctx';
+      ctx.textContent = c.ctx || '';
+      btn.appendChild(ctx);
+
+      list.appendChild(btn);
+    }
+    if(nums.length > 6){
+      more.hidden = false;
+      more.textContent = state.numExpanded ? t('less') : t('more', {n:fmtNum(nums.length)});
+    }
+  }
+
+  function renderDiff(){
+    var box = $('#diff'), head = $('#diffHead');
+    box.textContent = '';
+    var sideMode = (state.view === 'side' && window.innerWidth >= 720) ? 'side' : 'unified';
+    head.hidden = sideMode !== 'side';
+
+    if(!state.diff) return;
+    if(state.diff.same){
+      var empty = document.createElement('div');
+      empty.className = 'empty-state';
+      empty.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.2 2.4 2.4 4.6-4.9"/></svg>';
+      var p = document.createElement('p');
+      p.className = 'em';
+      p.textContent = t('same');
+      empty.appendChild(p);
+      box.appendChild(empty);
+      return;
+    }
+    var rows = state.changesOnly ? state.diff.rows.filter(function(r){ return r.type !== 'eq'; }) : state.diff.rows;
+    var frag = document.createDocumentFragment();
+    var n = 0;
+    rows.forEach(function(r){
+      n++;
+      frag.appendChild(rowEl(r, n, sideMode));
+    });
+    box.appendChild(frag);
+  }
+
+  function renderSummary(){
+    var d = state.diff;
+    var o = sideDoc('orig') || {}, m = sideDoc('mod') || {};
+    $('#stHunks').innerHTML = fmtNum(d.hunks) + '<small>' + esc(t('unitHunk')) + '</small>';
+    $('#stAdd').textContent = '+' + fmtNum(d.added);
+    $('#stDel').textContent = '−' + fmtNum(d.removed);
+    $('#stNums').innerHTML = fmtNum(d.numbers.length) + '<small>' + esc(t('unitCase')) + '</small>';
+    var oName = o.mode === 'pdf' ? (o.name || 'PDF') : t('textMode');
+    var mName = m.mode === 'pdf' ? (m.name || 'PDF') : t('textMode');
+    $('#resultMeta').textContent = t('metaLine', {
+      o:oName, m:mName, hunks:fmtNum(d.hunks), nums:fmtNum(d.numbers.length)
+    });
+  }
+
+  function renderResult(){
+    if(!state.diff) return;
+    $('#result').hidden = false;
+    renderSummary();
+    renderNumbers();
+    renderDiff();
+    $('#btnPrint').disabled = false;
+  }
+
+  /* ============================================================
+     8. compare
+     ============================================================ */
+  function runCompare(scroll){
+    var o = sideDoc('orig'), m = sideDoc('mod');
+    if(!o || !m || countChars(o.text || '') < 2 || countChars(m.text || '') < 2){
+      toast(t('needBoth'));
+      return false;
+    }
+    if(o.scan || m.scan){
+      if(o.scan) showBanner('orig','scan');
+      if(m.scan) showBanner('mod','scan');
+      toast(t('scanBanner'));
+      return false;
+    }
+    state.diff = buildDiff(o.text, m.text);
+    state.numExpanded = false;
+    renderResult();
+    track('save_complete', {kind:'compare'});
+    if(scroll !== false){
+      var top = $('#result').getBoundingClientRect().top + window.pageYOffset - 70;
+      window.scrollTo({top:top, behavior:'smooth'});
+    }
+    return true;
+  }
+
+  function loadSample(which){
+    var pack = SAMPLES[which][state.lang];
+    ['orig','mod'].forEach(function(side){
+      state.cache[side].text = {mode:'text', text:pack[side], name:'sample', pages:null, scan:false};
+      state.mode[side] = 'text';
+      setMode(side, 'text');
+      $('textarea', panelOf(side)).value = pack[side];
+      showBanner(side, null);
+    });
+    updateCompareState();
+    runCompare(true);
+  }
+
+  /* ============================================================
+     9. print / PDF report
+     ============================================================ */
+  function makeEl(tag, cls, text){
+    var e = document.createElement(tag);
+    if(cls) e.className = cls;
+    if(text != null) e.textContent = text;
+    return e;
+  }
+
+  function buildPrint(){
+    var root = $('#printRoot');
+    root.textContent = '';
+    if(!state.diff) return;
+
+    var d = state.diff;
+    root.appendChild(makeEl('h1','pr-h1', t('printTitle')));
+    root.appendChild(makeEl('p','pr-sub', t('printSub') + ' · ' + nowStamp()));
+
+    var meta = makeEl('table','pr-meta');
+    function metaRow(label, value){
+      var tr = document.createElement('tr');
+      tr.appendChild(makeEl('th', null, label));
+      var td = makeEl('td', null, value);
+      tr.appendChild(td);
+      meta.appendChild(tr);
+    }
+    function sideDesc(s){
+      if(!s) return '—';
+      var chars = fmtNum(countChars(s.text || ''));
+      if(s.mode === 'pdf') return (s.name || 'PDF') + ' · ' + t('loadedMeta', {pages:s.pages || '?', chars:chars});
+      return t('textMode') + ' · ' + t('chars', {n:chars});
+    }
+    metaRow(t('printAt'), nowStamp());
+    metaRow(t('printSrc'), sideDesc(sideDoc('orig')));
+    metaRow(t('printDst'), sideDesc(sideDoc('mod')));
+    root.appendChild(meta);
+
+    var sum = makeEl('div','pr-sum');
+    [[fmtNum(d.hunks), t('statHunks')], ['+' + fmtNum(d.added) + ' / −' + fmtNum(d.removed), t('statLines')], [fmtNum(d.numbers.length), t('statNumbers')]].forEach(function(pair){
+      var box = makeEl('div');
+      box.appendChild(makeEl('b', null, pair[0]));
+      box.appendChild(makeEl('span', null, pair[1]));
+      sum.appendChild(box);
+    });
+    root.appendChild(sum);
+
+    // number change table
+    var sec1 = makeEl('section','pr-sec');
+    sec1.appendChild(makeEl('h2', null, t('printNumHead')));
+    if(d.numbers.length){
+      var table = makeEl('table','pr-t');
+      var colgroup = document.createElement('colgroup');
+      ['c1','c2','c3',''].forEach(function(c){ var col = document.createElement('col'); if(c) col.className = c; colgroup.appendChild(col); });
+      table.appendChild(colgroup);
+      var thead = document.createElement('thead');
+      var htr = document.createElement('tr');
+      [t('colKind'), t('colBefore'), t('colAfter'), t('colWhere')].forEach(function(h){ htr.appendChild(makeEl('th', null, h)); });
+      thead.appendChild(htr);
+      table.appendChild(thead);
+      var tbody = document.createElement('tbody');
+      d.numbers.forEach(function(c){
+        var tr = document.createElement('tr');
+        tr.appendChild(makeEl('td', null, t('kind_' + c.kind)));
+        var b = makeEl('td');
+        b.appendChild(makeEl('span', c.before == null ? '' : 'pr-b', c.before == null ? '—' : c.before));
+        tr.appendChild(b);
+        var a = makeEl('td');
+        a.appendChild(makeEl('span', c.after == null ? '' : 'pr-a', c.after == null ? '—' : c.after));
+        tr.appendChild(a);
+        tr.appendChild(makeEl('td', null, c.ctx || ''));
+        tbody.appendChild(tr);
+      });
+      table.appendChild(tbody);
+      sec1.appendChild(table);
+    } else {
+      sec1.appendChild(makeEl('p','pr-empty', t('printNoNum')));
+    }
+    root.appendChild(sec1);
+
+    // changed clauses excerpt
+    var sec2 = makeEl('section','pr-sec');
+    sec2.appendChild(makeEl('h2', null, t('printClauseHead')));
+    if(!d.blocks.length){
+      sec2.appendChild(makeEl('p','pr-empty', t('printNoClause')));
+    } else {
+      d.blocks.slice(0, 40).forEach(function(block, i){
+        var box = makeEl('div','pr-clause');
+        box.appendChild(makeEl('div','no', t('clauseNo', {n:i+1})));
+        var oTx = block.oldText || '';
+        var nTx = block.newText || '';
+        var max = 420;
+        if(oTx.length > max) oTx = oTx.slice(0, max) + '…';
+        if(nTx.length > max) nTx = nTx.slice(0, max) + '…';
+        if(oTx){
+          box.appendChild(makeEl('div','lb', t('printSrc')));
+          box.appendChild(makeEl('p','txt old', oTx));
+        }
+        if(nTx){
+          box.appendChild(makeEl('div','lb', t('printDst')));
+          box.appendChild(makeEl('p','txt new', nTx));
+        }
+        sec2.appendChild(box);
+      });
+      if(d.blocks.length > 40){
+        sec2.appendChild(makeEl('p','pr-empty', '… +' + (d.blocks.length - 40)));
+      }
+    }
+    root.appendChild(sec2);
+
+    var foot = makeEl('div','pr-foot');
+    foot.appendChild(makeEl('span', null, 'DocDiff'));
+    foot.appendChild(makeEl('span', null, t('printFooter', {date:nowStamp()})));
+    root.appendChild(foot);
+  }
+
+  function doPrint(){
+    if(!state.diff){ toast(t('needBoth')); return; }
+    buildPrint();
+    track('save_complete', {kind:'print'});
+    window.print();
+  }
+
+  /* ============================================================
+     10. language
+     ============================================================ */
+  function applyLang(){
+    document.documentElement.lang = state.lang;
+    $$('[data-i18n]').forEach(function(el){
+      var key = el.getAttribute('data-i18n');
+      if(I18N[state.lang][key] != null) el.textContent = I18N[state.lang][key];
+    });
+    $$('[data-i18n-html]').forEach(function(el){
+      var key = el.getAttribute('data-i18n-html');
+      if(I18N[state.lang][key] != null) el.innerHTML = I18N[state.lang][key];
+    });
+    $$('textarea').forEach(function(ta){ ta.placeholder = t('textPh'); });
+    $$('.mode-seg button[data-mode="pdf"]').forEach(function(b){ b.textContent = t('modePdf'); });
+    $$('.mode-seg button[data-mode="text"]').forEach(function(b){ b.textContent = t('modeText'); });
+    $$('[data-i18n="remove"]').forEach(function(b){ b.textContent = t('remove'); });
+    var printLabel = t('printBtn');
+    var pb = $('#btnPrint');
+    pb.setAttribute('aria-label', printLabel);
+    pb.setAttribute('title', printLabel);
+    document.title = state.lang === 'ko' ? 'DocDiff · 계약서·견적서 PDF 변경점 3초 비교'
+      : 'DocDiff · Contract & PDF change finder';
+    ['orig','mod'].forEach(function(side){ showFileCard(side); });
+    if(state.diff){ renderSummary(); renderNumbers(); renderDiff(); }
+    if(sideDoc('orig') && sideDoc('orig').scan) showBanner('orig','scan');
+    if(sideDoc('mod') && sideDoc('mod').scan) showBanner('mod','scan');
+    updateCompareState();
+  }
+
+  function setLang(lang){
+    state.lang = lang;
+    $$('#langSeg button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang)); });
+    applyLang();
+    var bar = document.querySelector('.topbar');
+    if(bar) document.documentElement.style.setProperty('--topH', Math.round(bar.getBoundingClientRect().height) + 'px');
+  }
+
+  /* ============================================================
+     11. events
+     ============================================================ */
+  function bindPanel(side){
+    var panel = panelOf(side);
+    var drop = $('.drop', panel);
+    var input = $('input[type=file]', panel);
+    var pick = $('.pick', panel);
+    var ta = $('textarea', panel);
+
+    $$('.mode-seg button', panel).forEach(function(b){
+      b.addEventListener('click', function(){ setMode(side, b.getAttribute('data-mode')); });
+    });
+
+    drop.addEventListener('click', function(e){
+      if(e.target === pick) return;
+      input.click();
+    });
+    drop.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); input.click(); }
+    });
+    pick.addEventListener('click', function(e){ e.stopPropagation(); input.click(); });
+    input.addEventListener('change', function(){ if(input.files && input.files[0]) handleFile(side, input.files[0]); });
+
+    ['dragenter','dragover'].forEach(function(ev){
+      panel.addEventListener(ev, function(e){ e.preventDefault(); panel.classList.add('dragover'); });
+    });
+    ['dragleave','dragend'].forEach(function(ev){
+      panel.addEventListener(ev, function(e){ e.preventDefault(); panel.classList.remove('dragover'); });
+    });
+    panel.addEventListener('drop', function(e){
+      e.preventDefault();
+      panel.classList.remove('dragover');
+      if(e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]){
+        handleFile(side, e.dataTransfer.files[0]);
+      }
+    });
+
+    ta.addEventListener('input', function(){
+      var txt = ta.value;
+      state.cache[side].text = txt.trim().length
+        ? {mode:'text', text:txt, name:'text', pages:null, scan:false}
+        : null;
+      showBanner(side, null);
+      updateCompareState();
+    });
+
+    $('.clear', panel).addEventListener('click', function(){ clearSide(side); });
+  }
+
+  function init(){
+    setLang('ko');
+
+    bindPanel('orig');
+    bindPanel('mod');
+
+    $('#btnCompare').addEventListener('click', function(){ runCompare(true); });
+
+    $('#langSeg').addEventListener('click', function(e){
+      var b = e.target.closest('button[data-lang]');
+      if(b) setLang(b.getAttribute('data-lang'));
+    });
+
+    $('#sampleContract').addEventListener('click', function(){ loadSample('contract'); });
+    $('#sampleQuote').addEventListener('click', function(){ loadSample('quote'); });
+
+    $('#viewSeg').addEventListener('click', function(e){
+      var b = e.target.closest('button[data-view]');
+      if(!b) return;
+      state.view = b.getAttribute('data-view');
+      $$('#viewSeg button').forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); });
+      renderDiff();
+    });
+
+    $('#chgOnly').addEventListener('change', function(e){
+      state.changesOnly = e.target.checked;
+      renderDiff();
+    });
+
+    $('#numMore').addEventListener('click', function(){
+      state.numExpanded = !state.numExpanded;
+      renderNumbers();
+    });
+
+    $('#numList').addEventListener('click', function(e){
+      var btn = e.target.closest('.num-item');
+      if(!btn) return;
+      var id = btn.getAttribute('data-row');
+      var target = id ? document.getElementById(id) : null;
+      if(!target) return;
+      state.changesOnly = false;
+      $('#chgOnly').checked = false;
+      renderDiff();
+      target = document.getElementById(id);
+      if(target){
+        target.scrollIntoView({behavior:'smooth', block:'center'});
+        target.classList.remove('flash');
+        void target.offsetWidth;
+        target.classList.add('flash');
+      }
+    });
+
+    $('#btnPrint').addEventListener('click', doPrint);
+    $('#btnPrint2').addEventListener('click', doPrint);
+
+    window.addEventListener('beforeprint', buildPrint);
+
+    function syncTopH(){
+      var bar = document.querySelector('.topbar');
+      if(!bar) return;
+      var h = Math.round(bar.getBoundingClientRect().height);
+      document.documentElement.style.setProperty('--topH', h + 'px');
+    }
+    syncTopH();
+    window.addEventListener('resize', syncTopH);
+    window.addEventListener('load', syncTopH);
+    if(window.ResizeObserver){
+      try{ new ResizeObserver(syncTopH).observe(document.querySelector('.topbar')); }catch(e){}
+    }
+
+    var lastW = window.innerWidth;
+    window.addEventListener('resize', function(){
+      var w = window.innerWidth;
+      if((w < 720) !== (lastW < 720)){ renderDiff(); }
+      lastW = w;
+    });
+
+    // init view default
+    state.view = window.innerWidth >= 720 ? 'side' : 'unified';
+    $$('#viewSeg button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-view') === state.view)); });
+
+    if(window.AITBridge) document.documentElement.classList.add('in-ait');
+    track('tool_open');
+
+    if(pdfReady()){
+      try{
+        var src = document.querySelector('script[src$="vendor/pdf.min.js"]');
+        var base = '';
+        if(src){
+          var href = src.getAttribute('src') || '';
+          base = href.replace(/pdf\.min\.js.*$/, '');
+        }
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc = base + 'pdf.worker.min.js';
+      }catch(e){}
+    }
+  }
+
+  window.DocDiff = {
+    state:state, sideDoc:sideDoc, buildDiff:buildDiff, runCompare:runCompare, buildPrint:buildPrint,
+    setLang:setLang, readPdf:readPdf, pdfReady:pdfReady, extractEntities:extractEntities,
+    applyLang:applyLang, track:track, myers:myers, diffWords:diffWords, normLine:normLine
+  };
+
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+</body>
+</html>
