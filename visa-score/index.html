@@ -1,0 +1,2178 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>외국인 비자 점수·소득 1분 자가진단 | F-2-7 · E-7-4 · F-6-1</title>
+<meta name="description" content="F-2-7 점수제 거주, E-7-4 숙련기능인력, F-6-1 결혼이민의 2026년 공식 기준을 입력값에 대입해 합격선까지 부족한 점수·소득을 확인하는 참고용 자가진단기(한국어·English·Tiếng Việt). 서버 전송 없음.">
+<style>
+  :root{
+    --bg:#f4f6fa; --bg-grad:#e9f0ff; --panel:#ffffff; --panel-2:#f8fafd;
+    --ink:#0f172a; --ink-2:#334155; --muted:#64748b; --muted-2:#94a3b8;
+    --line:#e3e8f0; --line-2:#cfd8e6;
+    --accent:#2563eb; --accent-2:#1d4ed8; --accent-weak:#eff4ff; --accent-line:#c7d7fe;
+    --green:#16a34a; --green-ink:#15803d; --green-bg:#eaf7ef; --green-line:#bbe6c9;
+    --red:#dc2626; --red-ink:#b91c1c; --red-bg:#fdeeee; --red-line:#f5c2c2;
+    --amber:#b45309; --amber-ink:#92400e; --amber-bg:#fff8e8; --amber-line:#f5d899;
+    --radius:20px; --radius-sm:14px; --radius-xs:10px;
+    --shadow:0 1px 2px rgba(15,23,42,.04), 0 10px 30px rgba(15,23,42,.055);
+    --shadow-soft:0 1px 2px rgba(15,23,42,.05);
+    --ease:cubic-bezier(.22,.61,.36,1);
+    --font:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono:ui-monospace, SFMono-Regular, "SF Mono", Menlo, "Roboto Mono", monospace;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink); font-family:var(--font);
+    font-size:16px; line-height:1.56; letter-spacing:-.01em; word-break:keep-all; overflow-wrap:break-word;
+    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  }
+  body::before{
+    content:""; position:fixed; inset:0 0 auto 0; height:360px; z-index:0; pointer-events:none;
+    background:linear-gradient(180deg,var(--bg-grad) 0%, rgba(244,246,250,0) 100%);
+  }
+  .app{position:relative; z-index:1; display:flex; flex-direction:column; min-height:100vh; min-height:100dvh}
+  .app>main{flex:1 0 auto}
+  .app>footer{margin-top:auto}
+  button{font-family:inherit; font-size:inherit; color:inherit; border:0; background:none; cursor:pointer}
+  a{color:var(--accent-2); text-decoration:none}
+  a:hover{text-decoration:underline}
+  :focus-visible{outline:2.5px solid var(--accent); outline-offset:2px}
+  .wrap{width:100%; max-width:1080px; margin:0 auto; padding:0 20px}
+
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:7px;
+    min-height:46px; padding:11px 18px; border-radius:12px; background:var(--panel); color:var(--ink-2);
+    border:1px solid var(--line-2); font-weight:700; font-size:14.5px; white-space:nowrap;
+    transition:transform .12s var(--ease), background-color .18s var(--ease), border-color .18s var(--ease), box-shadow .18s var(--ease), color .18s var(--ease);
+    touch-action:manipulation; -webkit-tap-highlight-color:transparent; text-decoration:none;
+  }
+  .btn:hover{background:#fafbfc; border-color:#bcc7d8; text-decoration:none}
+  .btn:active{transform:scale(.965); transition-duration:.06s}
+  .btn.primary{
+    background:linear-gradient(180deg,#3b7bf6,#2563eb); color:#fff; border-color:#2160e0;
+    box-shadow:0 6px 16px rgba(37,99,235,.24), inset 0 1px 0 rgba(255,255,255,.18);
+  }
+  .btn.primary:hover{background:linear-gradient(180deg,#4a86f7,#2b6bf0); color:#fff}
+  .btn.primary:active{transform:scale(.975); box-shadow:0 3px 10px rgba(37,99,235,.22)}
+  .btn.ghost{border-color:transparent; background:transparent; color:var(--muted)}
+  .btn.ghost:hover{background:#eef1f6; color:var(--ink-2)}
+  .btn[disabled]{opacity:.45; cursor:not-allowed; box-shadow:none; transform:none}
+  .btn.small{min-height:44px; padding:9px 13px; font-size:13.5px; border-radius:10px}
+  .icon{width:18px; height:18px; flex:none; stroke:currentColor; fill:none; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round}
+
+  /* top bar */
+  .topbar{
+    position:sticky; top:0; z-index:40;
+    backdrop-filter:saturate(180%) blur(16px); -webkit-backdrop-filter:saturate(180%) blur(16px);
+    background:rgba(255,255,255,.82); border-bottom:1px solid rgba(227,232,240,.95);
+  }
+  .topbar-in{max-width:1080px; margin:0 auto; padding:11px 20px; display:flex; align-items:center; gap:12px}
+  .brand{display:flex; align-items:center; gap:10px; min-width:0}
+  .brand-mark{
+    width:36px; height:36px; border-radius:11px; flex:none; display:grid; place-items:center;
+    background:linear-gradient(160deg,#2563eb,#4f46e5); color:#fff;
+    box-shadow:0 4px 12px rgba(37,99,235,.28), inset 0 1px 0 rgba(255,255,255,.25);
+  }
+  .brand-mark svg{width:20px; height:20px}
+  .brand-name{font-size:17px; font-weight:800; letter-spacing:-.02em; line-height:1.15}
+  .brand-sub{font-size:11.5px; color:var(--muted); line-height:1.2}
+  .topbar-spacer{flex:1}
+  .langs{display:flex; gap:4px; background:#e9edf5; padding:4px; border-radius:999px; flex:none}
+  .langs button{
+    min-height:44px; padding:8px 12px; border-radius:999px; font-size:12.5px; font-weight:800; color:#536078;
+    transition:background-color .18s var(--ease), color .18s var(--ease), transform .1s var(--ease);
+    touch-action:manipulation; -webkit-tap-highlight-color:transparent;
+  }
+  .langs button:active{transform:scale(.94)}
+  .langs button[aria-pressed="true"]{background:#fff; color:var(--accent-2); box-shadow:0 1px 3px rgba(16,24,40,.16)}
+
+  /* hero */
+  .hero{padding:34px 0 18px; text-align:center}
+  .kicker{
+    display:inline-flex; align-items:center; gap:7px; font-size:12px; font-weight:800; color:var(--accent-2);
+    background:var(--accent-weak); border:1px solid var(--accent-line); padding:5px 12px; border-radius:999px;
+  }
+  .hero h1{font-size:clamp(25px,4.6vw,38px); font-weight:850; line-height:1.22; margin:14px auto 10px; max-width:820px; letter-spacing:-.03em}
+  .hero p.lead{color:var(--ink-2); max-width:720px; margin:0 auto; font-size:15.5px; line-height:1.62}
+  .stats{display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:16px}
+  .stat{background:#fff; border:1px solid var(--line); border-radius:999px; padding:6px 12px; font-size:12px; font-weight:700; color:#44516a; box-shadow:var(--shadow-soft)}
+  .disclaimer{
+    margin:18px auto 0; max-width:820px; display:flex; gap:10px; text-align:left;
+    background:var(--amber-bg); border:1px solid var(--amber-line); color:var(--amber-ink);
+    border-radius:14px; padding:12px 14px; font-size:13px; line-height:1.55;
+  }
+  .disclaimer svg{width:19px; height:19px; flex:none; margin-top:1px}
+
+  /* cards & sections */
+  .card{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow)}
+  section{margin-top:16px}
+  .sec-title{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin:0 0 10px}
+  .sec-title h2{font-size:19px; font-weight:820; margin:0; letter-spacing:-.02em}
+  .sec-title p{margin:0; color:var(--muted); font-size:13px}
+
+  /* visa tabs */
+  .tabs{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-top:4px}
+  .tab{
+    display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:2px;
+    min-height:66px; padding:10px 13px; border-radius:16px; background:#fff; border:1.5px solid var(--line);
+    text-align:left; box-shadow:var(--shadow-soft);
+    transition:transform .12s var(--ease), border-color .18s var(--ease), background-color .18s var(--ease), box-shadow .18s var(--ease);
+    touch-action:manipulation; -webkit-tap-highlight-color:transparent;
+  }
+  .tab:hover{border-color:#b9c8de}
+  .tab:active{transform:scale(.975)}
+  .tab .code{font-size:15px; font-weight:850; color:var(--ink-2); letter-spacing:.02em; line-height:1.2}
+  .tab .nm{font-size:12px; font-weight:700; color:var(--muted); line-height:1.25}
+  .tab[aria-selected="true"]{background:var(--accent-weak); border-color:#9bbaf8; box-shadow:0 4px 14px rgba(37,99,235,.13)}
+  .tab[aria-selected="true"] .code{color:var(--accent-2)}
+  .tab[aria-selected="true"] .nm{color:#345b9e}
+
+  .visa-intro{padding:16px 18px; margin-top:10px; background:linear-gradient(135deg,#f7faff,#ffffff)}
+  .visa-intro h2{margin:0 0 5px; font-size:17px; font-weight:820; letter-spacing:-.02em}
+  .visa-intro .sum{font-size:14px; font-weight:700; color:var(--accent-2); margin:0 0 6px}
+  .visa-intro .desc{font-size:13.2px; color:var(--ink-2); margin:0}
+  .visa-intro .rule{margin-top:9px; display:flex; flex-wrap:wrap; gap:6px}
+  .visa-intro .rule span{font-size:11.5px; font-weight:700; color:#4b5a73; background:#eef3fb; border:1px solid #dbe5f5; padding:4px 9px; border-radius:999px}
+
+  /* wizard */
+  .wizard{padding:18px 20px 20px; margin-top:12px}
+  .wizard-head{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:8px}
+  .step-label{font-size:12.5px; font-weight:800; color:var(--accent-2); letter-spacing:.01em}
+  .step-dots{display:flex; gap:5px; align-items:center}
+  .dot{width:8px; height:8px; border-radius:50%; background:#d6deea; transition:background-color .2s var(--ease), width .25s var(--ease)}
+  .dot.on{background:var(--accent); width:20px; border-radius:999px}
+  .dot.done{background:#93b4f6}
+  .step-progress{height:5px; border-radius:999px; background:#e7ecf3; overflow:hidden; margin-bottom:16px}
+  .step-progress i{display:block; height:100%; width:0; border-radius:999px; background:linear-gradient(90deg,#2563eb,#60a5fa); transition:width .28s var(--ease)}
+  .step-body{min-height:180px}
+  .step-anim{animation:stepIn .24s var(--ease) both}
+  @keyframes stepIn{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:translateY(0)}}
+  .step-title{font-size:17.5px; font-weight:830; margin:0 0 4px; letter-spacing:-.02em}
+  .step-hint{font-size:13.2px; color:var(--muted); margin:0 0 14px}
+  .field{margin-bottom:14px}
+  .field:last-child{margin-bottom:0}
+  .field-label{display:block; font-size:13.5px; font-weight:800; color:var(--ink-2); margin-bottom:6px}
+  .field-hint{font-size:12.2px; color:var(--muted); margin:6px 0 0; line-height:1.5}
+  .select, .input{
+    width:100%; min-height:48px; padding:11px 13px; border-radius:12px; border:1.5px solid var(--line-2);
+    background:#fff; color:var(--ink); font-family:inherit; font-size:16px; line-height:1.4;
+    transition:border-color .18s var(--ease), box-shadow .18s var(--ease), background-color .18s var(--ease);
+    -webkit-appearance:none; appearance:none;
+  }
+  .select{
+    padding-right:38px;
+    background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat:no-repeat; background-position:right 13px center;
+  }
+  .input:focus, .select:focus{border-color:var(--accent); outline:none; box-shadow:0 0 0 4px rgba(37,99,235,.13)}
+  .input::placeholder{color:#a5afbe}
+  .check{
+    display:flex; gap:11px; align-items:flex-start; padding:12px 13px; min-height:52px; margin-bottom:9px;
+    border:1.5px solid var(--line); border-radius:14px; background:#fff; cursor:pointer;
+    transition:border-color .18s var(--ease), background-color .18s var(--ease), transform .12s var(--ease);
+    touch-action:manipulation; -webkit-tap-highlight-color:transparent;
+  }
+  .check:hover{border-color:#bdcbe0; background:#fbfdff}
+  .check:active{transform:scale(.993)}
+  .check input{width:22px; height:22px; margin:1px 0 0; flex:none; accent-color:var(--accent); cursor:pointer}
+  .check-body{flex:1; min-width:0}
+  .check-t{display:block; font-size:14px; font-weight:700; color:var(--ink-2); line-height:1.48}
+  .check-s{display:block; font-size:12.2px; color:var(--muted); margin-top:2px; line-height:1.45}
+  .check:has(input:checked){border-color:#a9c2f8; background:var(--accent-weak)}
+  .pill-note{
+    display:inline-flex; align-items:center; gap:6px; margin-top:8px; padding:6px 10px; border-radius:999px;
+    background:#f1f5fb; border:1px solid #dce6f5; font-size:12px; font-weight:750; color:#3b4e6e;
+  }
+  .pill-note.warn{background:var(--amber-bg); border-color:var(--amber-line); color:var(--amber-ink)}
+  .hint-box{margin-top:10px; padding:10px 12px; border-radius:11px; background:#f7f9fd; border:1px solid var(--line); font-size:12.2px; color:var(--muted); line-height:1.55}
+  .grid-2{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+  .wizard-nav{display:flex; align-items:center; gap:8px; margin-top:18px; padding-top:14px; border-top:1px solid #eef1f6; flex-wrap:wrap}
+  .wizard-nav .spacer{flex:1}
+  .wizard-nav .btn.primary{min-width:120px}
+
+  /* result */
+  .result{margin-top:16px; overflow:hidden; scroll-margin-top:74px}
+  .result[hidden]{display:none}
+  .result-top{padding:20px 22px 16px; border-bottom:1px solid var(--line)}
+  .result-top.s-pass{background:linear-gradient(135deg,#edfaf2,#ffffff 70%)}
+  .result-top.s-fail{background:linear-gradient(135deg,#fdf0f0,#ffffff 70%)}
+  .result-top.s-check{background:linear-gradient(135deg,#fff7e6,#ffffff 70%)}
+  .status-badge{display:inline-flex; align-items:center; gap:6px; padding:5px 10px; border-radius:999px; font-size:12px; font-weight:850; letter-spacing:.01em}
+  .s-pass .status-badge{background:var(--green-bg); color:var(--green-ink); border:1px solid var(--green-line)}
+  .s-fail .status-badge{background:var(--red-bg); color:var(--red-ink); border:1px solid var(--red-line)}
+  .s-check .status-badge{background:var(--amber-bg); color:var(--amber-ink); border:1px solid var(--amber-line)}
+  .result-headline{font-size:clamp(21px,3.4vw,27px); font-weight:850; margin:10px 0 4px; letter-spacing:-.025em; line-height:1.25}
+  .result-sub{font-size:14px; color:var(--ink-2); margin:0; font-weight:650}
+  .gap-callout{margin-top:12px; display:flex; flex-wrap:wrap; gap:6px 10px; align-items:baseline; padding:10px 12px; border-radius:12px; background:#fff; border:1px solid var(--line)}
+  .gap-callout b{font-size:15.5px; font-weight:850}
+  .gap-callout span{font-size:12.6px; color:var(--muted)}
+
+  .meter{padding:16px 22px 6px}
+  .meter-track{position:relative; height:16px; border-radius:999px; background:#e8edf5; overflow:visible; margin:8px 0 26px}
+  .meter-fill{position:absolute; left:0; top:0; bottom:0; border-radius:999px; min-width:4px; transition:width .35s var(--ease)}
+  .s-pass .meter-fill{background:linear-gradient(90deg,#16a34a,#4ade80)}
+  .s-fail .meter-fill{background:linear-gradient(90deg,#dc2626,#f87171)}
+  .s-check .meter-fill{background:linear-gradient(90deg,#d97706,#fbbf24)}
+  .meter-mark{position:absolute; top:-6px; bottom:-6px; width:2px; background:#0f172a; opacity:.65; transform:translateX(-50%)}
+  .meter-mark b{position:absolute; bottom:-24px; left:50%; transform:translateX(-50%); white-space:nowrap; font-size:11px; font-weight:850; color:var(--ink-2); background:#fff; padding:1px 4px; border-radius:4px}
+  .meter-ends{display:flex; justify-content:space-between; font-size:11.5px; color:var(--muted); font-weight:700}
+
+  .result-body{padding:6px 22px 22px}
+  .breakdown{list-style:none; margin:0; padding:0; border:1px solid var(--line); border-radius:14px; overflow:hidden}
+  .breakdown li{display:flex; align-items:flex-start; justify-content:space-between; gap:12px; padding:11px 14px; border-bottom:1px solid #eef1f6; font-size:13.6px}
+  .breakdown li:last-child{border-bottom:0}
+  .breakdown .bk-l{min-width:0}
+  .breakdown .bk-l b{display:block; font-weight:750; color:var(--ink-2)}
+  .breakdown .bk-l span{display:block; font-size:11.8px; color:var(--muted); margin-top:2px}
+  .breakdown .bk-v{font-weight:850; white-space:nowrap; color:var(--ink)}
+  .breakdown li.total{background:#f7f9fd}
+  .breakdown li.total .bk-v{font-size:15.5px; color:var(--accent-2)}
+  .breakdown li.neg .bk-v{color:var(--red-ink)}
+  .breakdown li.pos .bk-v{color:var(--green-ink)}
+
+  .notes{display:grid; gap:8px; margin-top:14px}
+  .note-item{display:flex; gap:9px; align-items:flex-start; padding:11px 12px; border-radius:12px; font-size:12.8px; line-height:1.55; border:1px solid var(--line); background:var(--panel-2); color:var(--ink-2)}
+  .note-item b{font-weight:800}
+  .note-item.warn{background:var(--amber-bg); border-color:var(--amber-line); color:var(--amber-ink)}
+  .note-item.bad{background:var(--red-bg); border-color:var(--red-line); color:var(--red-ink)}
+  .note-item.good{background:var(--green-bg); border-color:var(--green-line); color:var(--green-ink)}
+  .note-item .ico{flex:none; width:17px; height:17px; margin-top:2px}
+
+  .result-actions{display:flex; flex-wrap:wrap; gap:8px; margin-top:16px}
+  .summary-box{
+    margin:14px 0 0; padding:12px 13px; border-radius:12px; background:#f7f9fd; border:1px solid var(--line);
+    white-space:pre-wrap; font-family:var(--font); font-size:12.2px; line-height:1.6; color:#40506a; max-height:230px; overflow:auto;
+  }
+  .copy-status{font-size:12px; color:var(--green-ink); font-weight:750; min-height:18px; margin-top:6px}
+
+  .cta{margin-top:18px; padding:16px 16px 15px; border-radius:16px; background:linear-gradient(135deg,#f2f7ff,#f7f4ff 60%,#ffffff); border:1px solid #d5e2fb}
+  .cta h3{font-size:15.5px; font-weight:850; margin:0 0 4px; color:#142b55}
+  .cta p{font-size:12.8px; color:#45546c; margin:0 0 10px; line-height:1.55}
+  .cta-links{display:flex; flex-wrap:wrap; gap:8px}
+  .cta-links .btn{flex:1 1 220px; white-space:normal; line-height:1.3; text-align:center; font-size:13.2px}
+  .cta .fine{font-size:11.5px; color:var(--muted); margin:10px 0 0}
+
+  /* sources */
+  .sources{padding:18px 20px 20px}
+  .source-list{display:grid; gap:9px; margin-top:12px}
+  .source-card{display:block; padding:12px 13px; border-radius:13px; background:#fff; border:1px solid var(--line); text-decoration:none; color:inherit; transition:border-color .18s var(--ease), background-color .18s var(--ease), transform .12s var(--ease)}
+  .source-card:hover{border-color:#b9c9e2; background:#fbfdff; text-decoration:none}
+  .source-card:active{transform:scale(.995)}
+  .source-card b{display:block; font-size:13.6px; font-weight:820; color:var(--ink-2)}
+  .source-card span{display:block; font-size:12.3px; color:var(--muted); margin-top:2px; line-height:1.5}
+  .source-card em{display:inline-block; margin-top:5px; font-style:normal; font-size:11.2px; font-weight:750; color:var(--accent-2); background:var(--accent-weak); border-radius:6px; padding:2px 6px}
+  .source-card .url{display:block; font-size:11.4px; color:#7c8aa0; margin-top:4px; word-break:break-all}
+
+  footer{padding:22px 0 34px; margin-top:26px; border-top:1px solid var(--line); background:rgba(255,255,255,.6)}
+  footer p{margin:0; font-size:12px; color:var(--muted); text-align:center; line-height:1.6}
+  /* 비자 가이드로 돌아가는 링크 */
+  .backlink{
+    display:inline-flex; align-items:center; gap:6px; min-height:44px; padding:0 14px;
+    font-size:12.5px; font-weight:750; color:var(--ink-2); text-decoration:none;
+    background:rgba(255,255,255,.82); border:1px solid var(--line); border-radius:999px;
+    transition:border-color .18s var(--ease), color .18s var(--ease), background-color .18s var(--ease);
+    touch-action:manipulation; -webkit-tap-highlight-color:transparent;
+  }
+  .backlink:hover{color:var(--accent-2); border-color:var(--accent-line); background:#fff; text-decoration:none}
+  .backlink .arw{font-size:13px; line-height:1}
+  .hero .backlink{margin-bottom:14px}
+  footer p.footer-back{display:flex; justify-content:center; margin:0 0 12px}
+  footer .backlink{background:#fff}
+
+  .sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
+
+  @media (max-width:640px){
+    .wrap{padding:0 16px}
+    .topbar-in{padding:10px 16px; gap:8px}
+    .brand-sub{display:none}
+    .brand-name{font-size:15.5px}
+    .langs button{padding:6px 10px; font-size:11.5px; min-height:44px}
+    .hero{padding:24px 0 12px}
+    .hero p.lead{font-size:14.5px}
+    .tabs{gap:6px}
+    .tab{padding:9px 10px; min-height:62px}
+    .tab .code{font-size:14px}
+    .tab .nm{font-size:11.2px}
+    .visa-intro{padding:14px 15px}
+    .wizard{padding:15px 15px 17px}
+    .result-top,.meter,.result-body{padding-left:16px; padding-right:16px}
+    .grid-2{grid-template-columns:1fr}
+    .wizard-nav .btn{flex:1 1 auto}
+    .wizard-nav .btn.primary{flex:1 1 120px}
+    .breakdown li{padding:10px 12px; font-size:13.2px}
+    .sources{padding:16px 15px 18px}
+  }
+  @media (max-width:360px){
+    .wrap{padding:0 12px}
+    .tab .nm{font-size:10.5px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{
+      animation-duration:.001ms !important; animation-iteration-count:1 !important;
+      transition-duration:.001ms !important; scroll-behavior:auto !important;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="topbar-in">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.4-2.9 7.7-7 9-4.1-1.3-7-4.6-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-name" data-i18n="brand.title">비자 자가진단</div>
+          <div class="brand-sub" data-i18n="brand.sub">F-2-7 · E-7-4 · F-6-1 · 2026 기준</div>
+        </div>
+      </div>
+      <div class="topbar-spacer"></div>
+      <div class="langs" role="group" aria-label="Language">
+        <button type="button" data-lang="ko" aria-pressed="true">한국어</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" data-lang="vi" aria-pressed="false">VI</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <a class="backlink" href="../visa-guide/"><span class="arw" aria-hidden="true">←</span><span data-i18n="nav.back">비자 가이드</span></a>
+      <span class="kicker" data-i18n="hero.kicker">참고용 자가진단 · 기준일 2026-12-17</span>
+      <h1 data-i18n="hero.h1">외국인 비자 점수·소득 1분 자가진단</h1>
+      <p class="lead" data-i18n="hero.body">F-2-7 거주, E-7-4 숙련기능인력, F-6-1 결혼이민의 최신 공식 기준을 입력값에 대입해 합격선까지 남은 점수·소득 차이를 확인하세요. 입력값은 이 기기 안에서만 계산되며 서버로 전송되지 않습니다.</p>
+      <div class="stats">
+        <span class="stat" data-i18n="hero.stat1">공식 고시·매뉴얼 1차 대조</span>
+        <span class="stat" data-i18n="hero.stat2">3개 비자 · 3개 언어</span>
+        <span class="stat" data-i18n="hero.stat3">외부 전송 0건</span>
+        <span class="stat" data-i18n="hero.stat4">결과 이미지·요약 복사</span>
+      </div>
+      <div class="disclaimer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01M12 11v5"/></svg>
+        <p data-i18n="disclaimer.main">이 결과는 참고용 진단이며 법률·행정 자문이 아닙니다. 실제 심사 결과·허가 여부는 관할 출입국·외국인관서의 심사와 최신 법령·개별 서류에 따라 달라집니다.</p>
+      </div>
+    </section>
+
+    <nav class="tabs" role="tablist" id="visaTabs" aria-label="Visa type"></nav>
+
+    <section class="card visa-intro" id="visaIntro" aria-live="polite"></section>
+
+    <section class="card wizard" id="wizard" aria-live="polite">
+      <div class="wizard-head">
+        <span class="step-label" id="stepLabel"></span>
+        <div class="step-dots" id="stepDots" aria-hidden="true"></div>
+      </div>
+      <div class="step-progress"><i id="stepBar"></i></div>
+      <div class="step-body" id="stepBody"></div>
+      <div class="wizard-nav">
+        <button type="button" class="btn" id="btnPrev">←</button>
+        <button type="button" class="btn ghost" id="btnReset"></button>
+        <span class="spacer"></span>
+        <button type="button" class="btn primary" id="btnNext"></button>
+      </div>
+    </section>
+
+    <section class="card result" id="result" hidden>
+      <div class="result-top" id="resultTop">
+        <span class="status-badge" id="resultBadge"></span>
+        <h2 class="result-headline" id="resultHeadline"></h2>
+        <p class="result-sub" id="resultSub"></p>
+        <div id="gapCallout"></div>
+      </div>
+      <div class="meter" id="meter"></div>
+      <div class="result-body">
+        <h3 class="step-title" style="font-size:15.5px; margin:10px 0 8px;" data-i18n="result.breakdown">항목별 계산</h3>
+        <ul class="breakdown" id="breakdown"></ul>
+        <div class="notes" id="resultNotes"></div>
+        <div class="result-actions">
+          <button type="button" class="btn small" id="btnCopy" data-i18n="result.copy">요약 복사</button>
+          <button type="button" class="btn small" id="btnImage" data-i18n="result.image">결과 이미지 저장</button>
+          <button type="button" class="btn small ghost" id="btnEdit" data-i18n="wizard.edit">입력 수정</button>
+        </div>
+        <div class="copy-status" id="copyStatus" aria-live="polite"></div>
+        <h3 class="step-title" style="font-size:15.5px; margin:14px 0 0;" data-i18n="result.summary">결과 요약</h3>
+        <pre class="summary-box" id="summaryBox"></pre>
+        <div class="cta">
+          <h3 data-i18n="result.saveTitle">이어서 준비하기 — 자가접수 PDF</h3>
+          <p data-i18n="result.saveSub">점검 결과를 바탕으로 서류 준비를 이어가세요. 아래 링크는 외부 판매 페이지로 이동합니다.</p>
+          <div class="cta-links">
+            <a class="btn" id="ctaEn" href="https://koreavisaguide.gumroad.com/l/korea-visa-self-filing-guide" target="_blank" rel="noopener noreferrer" data-i18n="result.saveEn">English Self-Filing Guide · $9</a>
+            <a class="btn" id="ctaVi" href="https://koreavisaguide.gumroad.com/l/korea-visa-self-filing-guide-vi" target="_blank" rel="noopener noreferrer" data-i18n="result.saveVi">Hướng dẫn tự nộp hồ sơ (Tiếng Việt) · $5</a>
+          </div>
+          <p class="fine" data-i18n="result.saveNote">PDF는 일반 정보 제공용 자료이며 법률 자문이 아닙니다. 결제·환불은 판매 페이지 정책을 따릅니다.</p>
+        </div>
+        <p class="field-hint" style="margin-top:12px;" data-i18n="result.basis">기준 확인일 2026-12-17 · 참고용 진단(법률·행정 자문 아님)</p>
+      </div>
+    </section>
+
+    <section class="card sources" id="sources">
+      <div class="sec-title">
+        <h2 data-i18n="sources.title">공식 출처 · 기준일</h2>
+        <p data-i18n="sources.updated">확인일 2026-12-17</p>
+      </div>
+      <p class="field-hint" data-i18n="sources.intro">모든 수치는 아래 1차 자료 원문에서 확인했습니다. 제도는 바뀔 수 있으므로 신청 전에 원문을 다시 확인하세요.</p>
+      <div class="source-list" id="sourceList"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p class="footer-back"><a class="backlink" href="../visa-guide/"><span class="arw" aria-hidden="true">←</span><span data-i18n="nav.backFull">비자 셀프 작성 가이드로 돌아가기</span></a></p>
+      <p data-i18n="footer.text">참고용 자가진단 · 법률·행정 자문 아님 · 기준일 2026-12-17 · 서버 전송 없음</p>
+    </div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ============================================================
+     I18N — 한국어 / English / Tiếng Việt
+     ============================================================ */
+  var I18N = {
+    ko: {
+      "brand.title":"비자 자가진단",
+      "brand.sub":"F-2-7 · E-7-4 · F-6-1 · 2026 기준",
+      "nav.back":"비자 가이드",
+      "nav.backFull":"비자 셀프 작성 가이드로 돌아가기",
+      "hero.kicker":"참고용 자가진단 · 기준일 2026-12-17",
+      "hero.h1":"외국인 비자 점수·소득 1분 자가진단",
+      "hero.body":"F-2-7 거주, E-7-4 숙련기능인력, F-6-1 결혼이민의 최신 공식 기준을 입력값에 대입해 합격선까지 남은 점수·소득 차이를 확인하세요. 입력값은 이 기기 안에서만 계산되며 서버로 전송되지 않습니다.",
+      "hero.stat1":"공식 고시·매뉴얼 1차 대조",
+      "hero.stat2":"3개 비자 · 3개 언어",
+      "hero.stat3":"외부 전송 0건",
+      "hero.stat4":"결과 이미지·요약 복사",
+      "disclaimer.main":"이 결과는 참고용 진단이며 법률·행정 자문이 아닙니다. 실제 심사 결과·허가 여부는 관할 출입국·외국인관서의 심사와 최신 법령·개별 서류에 따라 달라집니다.",
+      "visa.f27.name":"점수제 거주",
+      "visa.f27.summary":"평가항목 합산 80점 이상 (공통 최대 130점 + 가점 최대 40점 − 감점 최대 70점, 최대 170점 인정)",
+      "visa.f27.criteria":"신청 대상 요건(상장법인 종사자·유망산업 종사자·전문직 3년 이상·국내 석사 이상 유학인재·잠재적 우수인재 등) 중 하나에 해당해야 하며, 이 진단은 점수표만 계산합니다.",
+      "visa.f27.rule1":"합격선 80점",
+      "visa.f27.rule2":"공통 130 + 가점 40 − 감점 70",
+      "visa.f27.rule3":"시행 2025.10.24 ~",
+      "visa.e74.name":"숙련기능인력",
+      "visa.e74.summary":"기본항목 300점 만점 중 가점 포함 200점 이상 + 평균소득·한국어 각 50점 이상",
+      "visa.e74.criteria":"최근 10년간 E-9·E-10·H-2로 4년 이상 체류, 현재 근무처 연봉 2,600만원(농축어업 2,589만원) 이상·향후 2년 계약, 현재 1년 이상 근무 기업의 추천이 모두 필요합니다.",
+      "visa.e74.rule1":"합격선 200점",
+      "visa.e74.rule2":"소득·한국어 각 50점 이상",
+      "visa.e74.rule3":"2026.11.2 지침 반영",
+      "visa.f61.name":"결혼이민",
+      "visa.f61.summary":"초청인(한국인 배우자)의 과거 1년 세전 연소득이 가구원 수별 기준액 이상",
+      "visa.f61.criteria":"가구원 수는 초청인+외국인 배우자 2인부터 시작하며, 주민등록표상 같은 세대를 이루는 직계가족(부모·자녀 등)이 있으면 포함합니다. 재산 5% 환산·가족 소득·재산 합산·면제 사유를 함께 확인합니다.",
+      "visa.f61.rule1":"2인 가구 25,195,752원",
+      "visa.f61.rule2":"재산 5% · 가족 합산 가능",
+      "visa.f61.rule3":"시행 2026.1.1 ~",
+      "wizard.stepOf":"{cur} / {total}단계",
+      "wizard.prev":"이전",
+      "wizard.next":"다음",
+      "wizard.viewResult":"결과 보기",
+      "wizard.reset":"입력 초기화",
+      "wizard.edit":"입력 수정",
+      "f27.s0.title":"대상 확인 · 나이 · 학력",
+      "f27.s0.hint":"신청일 기준 만 나이와 최종 학력을 선택하세요.",
+      "f27.s1.title":"한국어 · 연간소득",
+      "f27.s1.hint":"기본소양 점수와 최신 소득금액증명의 연간소득을 입력하세요.",
+      "f27.s2.title":"가점 (최대 40점)",
+      "f27.s2.hint":"해당 항목을 모두 선택하세요. 가점은 합쳐 최대 40점까지만 인정됩니다.",
+      "f27.s3.title":"감점 · 결격 확인",
+      "f27.s3.hint":"최근 위반·형사처벌 이력을 선택하세요. 감점은 최대 −70점까지 적용됩니다.",
+      "f27.target":"신청 대상 요건에 해당합니다 (상장법인·유망산업·전문직 3년 이상·국내 석사 이상 유학인재·잠재적 우수인재 등)",
+      "f27.age":"만 나이 (신청일 기준)",
+      "f27.edu":"최종 학력",
+      "f27.kor":"기본소양 (한국어 능력)",
+      "f27.income":"연간소득 (세전, 원)",
+      "f27.incomeHint":"세무서 발급 최신 소득금액증명의 최근 연도 과세대상 소득금액. 미취업·소득 소명 서류 미제출·최저임금(연 25,882,560원) 미만은 0점입니다.",
+      "f27.incomePreview":"연간소득 배점: {score}점 / 60점",
+      "f27.bonusNote":"가점 항목: 한국전 참전국 우수인재 20 · 중앙행정기관 추천서 20 · 사회통합프로그램 5단계 10 · 학위 가점(하나만) · 사회봉사. 합계 최대 40점. 우수대학은 신청일 기준 최근 5년 내 QS 500위 또는 THE 200위 이내이며, 국내대학 학·석·박사를 모두 취득하면 가장 높은 가점만 부여합니다.",
+      "f27.war":"한국전 참전국 우수인재 (20점)",
+      "f27.rec":"중앙행정기관 추천서 (20점)",
+      "f27.kiip5":"사회통합프로그램 5단계 이수 (10점)",
+      "f27.degreeBonus":"학위 가점 (해당 시 가장 높은 하나만)",
+      "f27.volunteer":"사회봉사 실적",
+      "f27.viol":"출입국관리법 위반 (통고처분·출국명령·강제퇴거)",
+      "f27.crim":"형사처벌 전력",
+      "f27.disq":"결격사유에 해당합니다 (5년 내 금고 이상의 형, 3년 내 300만원 이상 벌금형, 3년 내 출입국관리법 3회 이상 위반·통고처분 합계 500만원 이상, 최근 3년 허위서류 제출, 입국금지 등)",
+      "f27.disqNote":"결격사유에 해당하면 점수와 관계없이 자격변경이 불허될 수 있습니다.",
+      "f27.dedNote":"통고처분은 납부일 기준 3년 이내, 출국명령·강제퇴거는 신청일 5년 이내에 부과된 경우입니다. 형사처벌 벌금 300만원 이상·그 이상의 형은 확정 3년 이내면 자격변경 불허, 3년 경과면 −40점입니다.",
+      "e74.s0.title":"기본 요건 확인",
+      "e74.s0.hint":"아래 필수 요건을 모두 충족해야 신청할 수 있습니다. 해당 항목을 체크하세요.",
+      "e74.s1.title":"평균소득 · 한국어 · 나이",
+      "e74.s1.hint":"최근 2년 평균소득, 한국어 능력, 만 나이를 선택·입력하세요.",
+      "e74.s2.title":"가점",
+      "e74.s2.hint":"고용기업 추천(1단계) 50점 외의 가점을 선택하세요. 중앙부처·광역지자체 추천은 중복 시 하나만 인정됩니다.",
+      "e74.s3.title":"감점 · 제외 확인",
+      "e74.s3.hint":"최근 10년 이내 건만 적용됩니다. 감점은 최대 50점까지입니다.",
+      "e74.req1":"최근 10년간 E-9·E-10·H-2로 4년 이상 체류한 현재 등록외국인으로 현재 근무처에서 정상 근로 중 (또는 비수도권 3년 이상 + 광역지자체 추천 특례)",
+      "e74.sector":"업종",
+      "e74.req2":"현재 근무처에서 연봉 2,600만원 이상(농·축산업·어업·내항상선 2,589만원 이상)으로 향후 2년 이상 E-7-4 고용계약",
+      "e74.req3":"현재 1년 이상 근무 중인 기업의 추천을 받았습니다 (필수 · 가점 50점)",
+      "e74.income":"최근 2년 연간 평균소득 (세전, 원)",
+      "e74.incomeHint":"최근 2년 소득 합 ÷ 2, 국세청 소득금액증명원 기준. 농·축산업·어업·내항상선은 2,400만원부터 50점입니다.",
+      "e74.incomePreview":"평균소득 배점: {score}점 / 120점 (최소 50점 필요)",
+      "e74.kor":"한국어 능력",
+      "e74.korHint":"사회통합프로그램 사전평가는 결과일부터 2년간 유효하며, 41점 이상이어도 구술 3점 미만으로 0단계 배정되면 인정되지 않습니다.",
+      "e74.age":"나이 (만 나이)",
+      "e74.rec":"중앙부처·광역지자체 추천 (중복 시 하나만)",
+      "e74.tenure":"현 근무처 장기근속",
+      "e74.region":"인구감소지역·읍면지역 3년 이상 근무 (20점)",
+      "e74.cert":"국내 자격증 또는 국내대학 학위 (20점)",
+      "e74.license":"국내 운전면허증 (2종 보통 이상, 10점)",
+      "e74.fine":"벌금 300만원 미만의 형 (최근 10년)",
+      "e74.tax":"조세 체납으로 체류허가 제한 (최근 10년)",
+      "e74.imm":"출입국관리법 3회 이하 위반 행정처분 (과태료 제외, 최근 10년)",
+      "e74.excl":"제외 대상에 해당합니다 (벌금 300만원 이상의 형, 출입국관리법 4회 이상 위반, 불법체류 3개월 이상, 공익·공안·경제·사회질서 해칠 우려)",
+      "e74.taxDelinq":"현재 조세 체납 중입니다 (완납 시 신청 가능)",
+      "e74.bonusNote":"가점: 고용기업 추천 50(필수) · 중앙부처/광역지자체 추천 30(하나만) · 3~5년 미만 근속 20 · 5년 이상 근속 30 · 인구감소지역·읍면지역 20 · 자격증·국내 학위 20 · 국내 운전면허 10.",
+      "e74.dedNote":"감점: 벌금 300만원 미만의 형(1회 −5·2회 −10·3회 이상 −20), 체납 체류허가 제한(1회 −5·2회 −10·3회 이상 −15), 출입국관리법 3회 이하 위반 행정처분(과태료 제외, 1회 −5·2회 −10·3회 이상 −15). 합계 최대 −50점.",
+      "f61.s0.title":"가구원 수 · 면제 사유",
+      "f61.s0.hint":"초청인과 같은 주민등록표상 세대를 기준으로 가구원 수를 선택하세요.",
+      "f61.s1.title":"초청인 연간소득",
+      "f61.s1.hint":"사증발급 신청일 기준 과거 1년간의 세전 연소득을 입력하세요.",
+      "f61.s2.title":"재산·가족 소득으로 보완 (선택)",
+      "f61.s2.hint":"소득이 기준액보다 부족할 때만 입력하면 됩니다. 비어 있으면 0으로 계산합니다.",
+      "f61.household":"가구원 수",
+      "f61.householdHint":"초청인 + 외국인 배우자 = 2인 가구. 같은 주민등록표상 세대의 직계가족(과거 혼인 자녀·부모 등)은 1인씩 추가. 8인 이상은 1인당 5,755,188원씩 증가.",
+      "f61.exemptTitle":"소득 요건 심사 면제 사유 (해당 시 체크, 재량 판단)",
+      "f61.exemptChild":"초청인과 피초청인 사이에 출생한 자녀가 있음",
+      "f61.exemptAbroad":"혼인 후(사실혼 제외) 1년 이상 외국에서 함께 생활해 초청인의 최근 1년 국내 소득이 없음",
+      "f61.exemptPast":"과거 외국인 배우자가 결혼이민(F-6) 자격으로 국내 체류한 적 있음(배우자 변경·혼인 중단 없음)",
+      "f61.exemptOther":"그 밖에 법무부장관이 요건 면제를 인정하는 경우",
+      "f61.income":"초청인 연간소득 (세전, 과거 1년, 원)",
+      "f61.incomeHint":"근로소득 + 사업소득(농림수산업 포함) + 부동산 임대소득 + 이자소득 + 배당소득 + 연금소득의 합계. 비정기적 소득은 제외.",
+      "f61.incomeTypes":"인정 소득: 근로 · 사업(농림수산업 포함) · 부동산 임대 · 이자 · 배당 · 연금소득 합계 (비정기 소득 제외)",
+      "f61.thresholdPreview":"이 가구의 2026년 기준액: {amount}",
+      "f61.property":"초청인 순재산 (부채 제외, 6개월 이상 보유, 원)",
+      "f61.propertyHint":"재산(예금·보험·증권·채권·부동산 등)의 5%를 소득으로 인정합니다. 취득 후 6개월 이상 지속된 순재산만 인정.",
+      "f61.familyIncome":"같은 세대 직계가족 연간소득 (원)",
+      "f61.familyIncomeHint":"초청인과 주민등록표상 세대를 같이 하는 직계가족의 소득만 합산 가능(형제·자매 제외).",
+      "f61.familyProperty":"같은 세대 직계가족 순재산 (6개월 이상 보유, 원)",
+      "f61.familyPropertyHint":"가족 재산의 5%도 소득으로 합산할 수 있습니다.",
+      "f61.assetNote":"재산은 취득일로부터 6개월 이상 지속된 부채 제외 순재산만 인정합니다. 가족 합산은 주민등록표상 같은 세대 직계가족만 가능합니다.",
+      "opt.none":"해당 없음",
+      "opt.household":"{n}인 가구",
+      "opt.household8":"{n}인 가구 (8인 이상)",
+      "opt.under18":"18세 미만",
+      "opt.under19":"19세 미만",
+      "opt.noneSelected":"선택 안 함",
+      "result.pass":"기준 충족",
+      "result.fail":"기준 부족",
+      "result.check":"확인 필요",
+      "result.gapPoints":"합격선 {line}점까지 {gap}점 부족",
+      "result.gapIncome":"기준액까지 {gap} 부족",
+      "result.scoreLine":"{score}점 / 합격선 {line}점",
+      "result.incomeLine":"인정 소득 {rec} / 기준액 {line}",
+      "result.breakdown":"항목별 계산",
+      "result.summary":"결과 요약",
+      "result.copy":"요약 복사",
+      "result.copyDone":"요약을 복사했습니다.",
+      "result.copyFail":"복사에 실패했습니다. 요약을 길게 눌러 복사해 주세요.",
+      "result.image":"결과 이미지 저장",
+      "result.imageDone":"결과 이미지를 저장했습니다.",
+      "result.saveTitle":"이어서 준비하기 — 자가접수 PDF",
+      "result.saveSub":"점검 결과를 바탕으로 서류 준비를 이어가세요. 아래 링크는 외부 판매 페이지로 이동합니다.",
+      "result.saveEn":"English Self-Filing Guide · $9",
+      "result.saveVi":"Hướng dẫn tự nộp hồ sơ (Tiếng Việt) · $5",
+      "result.saveNote":"PDF는 일반 정보 제공용 자료이며 법률 자문이 아닙니다. 결제·환불은 판매 페이지 정책을 따릅니다.",
+      "result.basis":"기준 확인일 2026-12-17 · 참고용 진단(법률·행정 자문 아님)",
+      "result.targetMissing":"신청 대상 요건 중 하나에 해당하는지 확인하세요. 대상이 아니면 점수와 관계없이 신청할 수 없습니다.",
+      "result.f27.disq":"결격사유에 해당할 수 있어 점수와 관계없이 자격변경이 제한될 수 있습니다. 관할 관서에서 확인하세요.",
+      "result.f27.crimBar":"최근 3년 이내 300만원 이상 벌금형(또는 그 이상의 형)은 자격변경 불허 대상입니다.",
+      "result.f27.passNote":"점수 요건은 충족했습니다. 실제 심사는 서류·품행·취업 제한 분야 등 다른 요건도 함께 봅니다.",
+      "result.f27.failNote":"점수가 부족합니다. 연간소득·한국어·학력 등 배점이 큰 항목을 다시 확인하세요.",
+      "result.e74.reqMissing":"기본 요건 ①~③을 모두 충족해야 신청할 수 있습니다.",
+      "result.e74.excl":"제외 대상에 해당하면 점수와 관계없이 신청할 수 없습니다.",
+      "result.e74.taxDelinq":"조세 체납 중입니다. 완납하면 신청할 수 있습니다.",
+      "result.e74.incomeMin":"평균소득이 최소 50점(일반 2,500만원 / 농축어업 2,400만원 이상)에 미달합니다.",
+      "result.e74.korMin":"한국어 능력이 최소 50점(TOPIK 2급·KIIP 2단계·사전평가 41점 이상)에 미달합니다.",
+      "result.e74.korDefer":"한국어 요건 한시 유예 특례(2026-12-31까지) 대상일 수 있습니다. 평균소득 50점 이상·총점 150점 이상이면 최초 연장(2년) 때까지 한국어를 보완하는 조건으로 신청할 수 있습니다.",
+      "result.e74.passNote":"점수 요건을 충족했습니다. 실제 심사는 기본 요건 서류·고용기업·제출 서류를 함께 확인합니다.",
+      "result.e74.failNote":"합격선 200점까지 점수가 부족합니다.",
+      "result.e74.deferNote":"한국어 유예 특례는 2026-12-31까지 한시 운영됩니다. 이후 신청 시 최신 지침을 확인하세요.",
+      "result.f61.exempt":"소득 요건 심사 면제 사유에 해당할 수 있습니다. 면제 여부는 관할 관서의 재량 판단이므로 반드시 확인하세요.",
+      "result.f61.passNote":"입력한 소득·재산 기준으로 2026년 소득 요건을 충족합니다. 실제 심사는 소득 증빙 서류와 다른 요건을 함께 봅니다.",
+      "result.f61.failNote":"기준액보다 부족합니다. 부족분을 재산 5%로 보완하거나 같은 세대 직계가족 소득·재산 합산을 검토하세요.",
+      "result.f61.propertyNeed":"부족분을 재산 5%로 보완하려면 6개월 이상 보유한 순재산 약 {amount}이(가) 필요합니다.",
+      "result.f61.2027Note":"참고: 2027년 1월 1일 시행 예정 개정안(행정예고, 2026-12-11)은 2인 가구 26,883,870원 등으로 인상될 예정입니다. 확정 전이므로 2027년 신청 시 최신 고시를 확인하세요.",
+      "sources.title":"공식 출처 · 기준일",
+      "sources.intro":"모든 수치는 아래 1차 자료 원문에서 확인했습니다. 제도는 바뀔 수 있으므로 신청 전에 원문을 다시 확인하세요.",
+      "sources.updated":"확인일 2026-12-17",
+      "sources.f61.title":"법무부고시 제2025-534호 — 결혼동거 목적의 사증 발급에 필요한 요건 및 심사면제 기준 고시",
+      "sources.f61.desc":"2026년 F-6-1 가구원 수별 소득 기준액·인정 소득·재산 5% 환산·면제 사유 (시행 2026.1.1.)",
+      "sources.f27.title":"법무부고시 제2025-408호 — 거주(F-2) 자목 연령·학력·소득 등에 관한 기준 고시",
+      "sources.f27.desc":"F-2-7 점수표·가점·감점·결격사유 (시행 2025.10.24.)",
+      "sources.e74.title":"하이코리아 — 체류자격별 통합 안내 매뉴얼(최신, 2026.12.4. 개정)",
+      "sources.e74.desc":"숙련기능인력(E-7-4) 체류관리 안내 및 붙임1 K-point E74 점수표 (2026.11.2. 시행 지침·11.16. 개정 반영, 12.4. 개정)",
+      "sources.hikorea.title":"하이코리아 — 외국인 민원 포털",
+      "sources.hikorea.desc":"방문예약·전자민원·최신 공지사항 확인",
+      "sources.2027.title":"법무부 공고 제2026-485호 — 결혼동거 목적 사증 요건 고시 일부개정안 행정예고 (2026.12.11.)",
+      "sources.2027.desc":"2027년 1월 1일 시행 예정, 2027년 기준 중위소득 반영안 (확정 전)",
+      "footer.text":"참고용 자가진단 · 법률·행정 자문 아님 · 기준일 2026-12-17 · 서버 전송 없음"
+    },
+    en: {
+      "brand.title":"Visa Self-Check",
+      "brand.sub":"F-2-7 · E-7-4 · F-6-1 · 2026 rules",
+      "nav.back":"Visa guide",
+      "nav.backFull":"Back to the visa self-filing guide",
+      "hero.kicker":"Reference self-check · As of 2026-12-17",
+      "hero.h1":"1-minute self-check for Korean visa points & income",
+      "hero.body":"Plug your figures into the latest official rules for F-2-7 residence, E-7-4 skilled worker and F-6-1 marriage migrant visas and see the points or income gap to the pass line. Calculations run only on this device; nothing is sent to a server.",
+      "hero.stat1":"Primary official notices & manual",
+      "hero.stat2":"3 visas · 3 languages",
+      "hero.stat3":"Zero external requests",
+      "hero.stat4":"Result image & copyable summary",
+      "disclaimer.main":"This result is a reference self-check, not legal or administrative advice. The actual decision and grant depend on the competent immigration office's review, the latest laws and your individual documents.",
+      "visa.f27.name":"Points-based residence",
+      "visa.f27.summary":"80+ points (common max 130 + bonus max 40 − deduction max 70; up to 170 points recognized)",
+      "visa.f27.criteria":"You must fall under one eligibility category (listed company employee, promising industry, 3+ years professional, master's graduate talent, potential talent, etc.). This check only calculates the points table.",
+      "visa.f27.rule1":"Pass line 80",
+      "visa.f27.rule2":"Common 130 + bonus 40 − deduction 70",
+      "visa.f27.rule3":"In force since 2025-10-24",
+      "visa.e74.name":"Skilled worker",
+      "visa.e74.summary":"200+ of 300 base points including bonuses + at least 50 points each for average income and Korean",
+      "visa.e74.criteria":"You need all of: 4+ years in Korea on E-9/E-10/H-2 within the last 10 years, a 2+ year E-7-4 contract at KRW 26M+ (KRW 25.89M for agriculture/fisheries), and employer recommendation after 1+ year at the current workplace.",
+      "visa.e74.rule1":"Pass line 200",
+      "visa.e74.rule2":"Income & Korean each 50+",
+      "visa.e74.rule3":"2026-11-02 guidance",
+      "visa.f61.name":"Marriage migrant",
+      "visa.f61.summary":"The Korean sponsor's pre-tax income over the past year meets the household-size threshold",
+      "visa.f61.criteria":"Household size starts at 2 (sponsor + foreign spouse) and includes direct family members (parents, children, etc.) in the same resident-registration household. Property conversion (5%), family income/assets and exemptions are included.",
+      "visa.f61.rule1":"2-person: KRW 25,195,752",
+      "visa.f61.rule2":"5% of assets · family income allowed",
+      "visa.f61.rule3":"In force since 2026-01-01",
+      "wizard.stepOf":"Step {cur} of {total}",
+      "wizard.prev":"Back",
+      "wizard.next":"Next",
+      "wizard.viewResult":"View result",
+      "wizard.reset":"Reset inputs",
+      "wizard.edit":"Edit inputs",
+      "f27.s0.title":"Eligibility · Age · Education",
+      "f27.s0.hint":"Select your age and highest education as of the application date.",
+      "f27.s1.title":"Korean · Annual income",
+      "f27.s1.hint":"Choose your Korean ability score and enter the annual income on your latest income certificate.",
+      "f27.s2.title":"Bonus points (max 40)",
+      "f27.s2.hint":"Select all that apply. Total bonus points count up to 40.",
+      "f27.s3.title":"Deductions · Disqualification",
+      "f27.s3.hint":"Select any violation or criminal record. Deductions are capped at −70.",
+      "f27.target":"I fall under an eligibility category (listed company, promising industry, 3+ years professional, master's graduate talent, potential talent, etc.)",
+      "f27.age":"Age as of application date",
+      "f27.edu":"Highest education",
+      "f27.kor":"Basic Korean ability",
+      "f27.income":"Annual income (pre-tax, KRW)",
+      "f27.incomeHint":"Taxable income for the latest year on the most recent certificate of income amount from the tax office. Unemployed, no income proof, or below minimum wage (KRW 25,882,560/yr) = 0 points.",
+      "f27.incomePreview":"Income score: {score} / 60",
+      "f27.bonusNote":"Bonus: Korean War veteran talent 20 · central agency recommendation 20 · KIIP level 5 completion 10 · degree bonus (one only) · volunteering. Combined max 40. Top university means QS top 500 or THE top 200 within 5 years of application; if you hold multiple Korean degrees, only the highest bonus counts.",
+      "f27.war":"Korean War veteran country talent (20)",
+      "f27.rec":"Central government agency recommendation (20)",
+      "f27.kiip5":"Social Integration Program (KIIP) Level 5 completion (10)",
+      "f27.degreeBonus":"Degree bonus (choose the highest one only)",
+      "f27.volunteer":"Volunteering record",
+      "f27.viol":"Immigration Act violation (fine notice, departure order, deportation)",
+      "f27.crim":"Criminal record",
+      "f27.disq":"I have a disqualifying ground (imprisonment or heavier within 5 years, fine of KRW 3M+ within 3 years, 3+ Immigration Act violations with total fine notices of KRW 5M+ within 3 years, false documents within 3 years, entry ban, etc.)",
+      "f27.disqNote":"A disqualifying ground can lead to refusal regardless of your score.",
+      "f27.dedNote":"Fine notices count within 3 years of payment; departure orders/deportation within 5 years of the application date. A fine of KRW 3M+ or a heavier punishment is a refusal if finalized within 3 years, and −40 if more than 3 years have passed.",
+      "e74.s0.title":"Mandatory requirements",
+      "e74.s0.hint":"All mandatory requirements must be met to apply. Tick each that applies.",
+      "e74.s1.title":"Average income · Korean · Age",
+      "e74.s1.hint":"Enter your 2-year average income and select Korean ability and age.",
+      "e74.s2.title":"Bonus points",
+      "e74.s2.hint":"Select bonus items besides the employer recommendation (50, step 1). Central ministry and regional government recommendations count only once if both apply.",
+      "e74.s3.title":"Deductions · Exclusions",
+      "e74.s3.hint":"Only events within the last 10 years apply. Deductions are capped at 50.",
+      "e74.req1":"4+ years in Korea on E-9/E-10/H-2 within the last 10 years, currently registered and working normally at the current workplace (or 3+ years outside the capital area with regional government recommendation)",
+      "e74.sector":"Industry",
+      "e74.req2":"2+ year E-7-4 contract at the current workplace with annual salary of KRW 26M+ (KRW 25.89M+ for agriculture, livestock, fishing, coastal shipping)",
+      "e74.req3":"Recommended by my current employer where I have worked for 1+ year (mandatory · +50 bonus)",
+      "e74.income":"Average annual income over the last 2 years (pre-tax, KRW)",
+      "e74.incomeHint":"Sum of the last 2 years' income ÷ 2, based on the NTS certificate of income amount. Agriculture/livestock/fishing/coastal shipping scores 50 from KRW 24M.",
+      "e74.incomePreview":"Income score: {score} / 120 (minimum 50 required)",
+      "e74.kor":"Korean ability",
+      "e74.korHint":"The KIIP pre-test is valid for 2 years from the result date; even with 41+, it does not count if an oral score under 3 places you in level 0.",
+      "e74.age":"Age",
+      "e74.rec":"Central ministry / regional government recommendation (one only)",
+      "e74.tenure":"Long service at current workplace",
+      "e74.region":"3+ years in a depopulation area or eup/myeon area (20)",
+      "e74.cert":"Korean certificate or Korean university degree (20)",
+      "e74.license":"Korean driver's licence (Class 2 ordinary or higher, 10)",
+      "e74.fine":"Fine under KRW 3M (last 10 years)",
+      "e74.tax":"Stay permission restricted for tax delinquency (last 10 years)",
+      "e74.imm":"Immigration Act violation with administrative penalty, 3 or fewer (excluding fines, last 10 years)",
+      "e74.excl":"I fall under an exclusion (fine of KRW 3M+ / 4+ Immigration Act violations / 3+ months illegal stay / risk to public interest or order)",
+      "e74.taxDelinq":"I currently owe taxes (can apply after paying in full)",
+      "e74.bonusNote":"Bonus: employer recommendation 50 (mandatory) · central/regional recommendation 30 (one only) · 3–<5 years service 20 · 5+ years 30 · depopulation/eup-myeon area 20 · certificate or Korean degree 20 · Korean driver's licence 10.",
+      "e74.dedNote":"Deductions: fine under KRW 3M (1st −5, 2nd −10, 3rd+ −20), tax-delinquency stay restriction (1st −5, 2nd −10, 3rd+ −15), Immigration Act administrative penalty up to 3 times excluding fines (1st −5, 2nd −10, 3rd+ −15). Total max −50.",
+      "f61.s0.title":"Household size · Exemptions",
+      "f61.s0.hint":"Choose household size based on the same resident-registration household as the sponsor.",
+      "f61.s1.title":"Sponsor annual income",
+      "f61.s1.hint":"Enter pre-tax income for the past year as of the visa application date.",
+      "f61.s2.title":"Cover with property or family income (optional)",
+      "f61.s2.hint":"Only enter if income is below the threshold. Empty fields count as 0.",
+      "f61.household":"Household size",
+      "f61.householdHint":"Sponsor + foreign spouse = 2-person household. Add direct family members in the same resident-registration household (children from a previous marriage, parents, etc.). For 8+, add KRW 5,755,188 per person.",
+      "f61.exemptTitle":"Income requirement exemption grounds (tick if applicable; discretionary)",
+      "f61.exemptChild":"A child born between the sponsor and the foreign spouse",
+      "f61.exemptAbroad":"Lived abroad together for 1+ year after marriage (not de facto marriage) and no domestic income in the last year",
+      "f61.exemptPast":"The foreign spouse previously stayed in Korea on an F-6 marriage visa (no change of spouse or interruption)",
+      "f61.exemptOther":"Other cases where the Minister of Justice recognizes exemption",
+      "f61.income":"Sponsor annual income (pre-tax, past 1 year, KRW)",
+      "f61.incomeHint":"Employment + business (incl. agriculture/fisheries) + property rental + interest + dividends + pension income. Non-recurring income is excluded.",
+      "f61.incomeTypes":"Recognized income: employment · business (incl. agriculture/fisheries) · rental · interest · dividends · pension (non-recurring income excluded)",
+      "f61.thresholdPreview":"2026 threshold for this household: {amount}",
+      "f61.property":"Sponsor net assets (excluding debt, held 6+ months, KRW)",
+      "f61.propertyHint":"5% of property (deposits, insurance, securities, bonds, real estate, etc.) counts as income. Only net assets held 6+ months are recognized.",
+      "f61.familyIncome":"Annual income of direct family in the same household (KRW)",
+      "f61.familyIncomeHint":"Only direct family in the same resident-registration household as the sponsor can be combined (siblings excluded).",
+      "f61.familyProperty":"Net assets of direct family in the same household (held 6+ months, KRW)",
+      "f61.familyPropertyHint":"5% of family assets can also be added as income.",
+      "f61.assetNote":"Only net assets (after debt) held for 6+ months from acquisition count. Family combination is limited to direct family in the same resident-registration household.",
+      "opt.none":"None",
+      "opt.household":"{n}-person household",
+      "opt.household8":"{n}-person household (8+)",
+      "opt.under18":"Under 18",
+      "opt.under19":"Under 19",
+      "opt.noneSelected":"Not selected",
+      "result.pass":"Threshold met",
+      "result.fail":"Below threshold",
+      "result.check":"Check required",
+      "result.gapPoints":"{gap} points short of the {line}-point pass line",
+      "result.gapIncome":"{gap} short of the threshold",
+      "result.scoreLine":"{score} pts / pass line {line}",
+      "result.incomeLine":"Recognized income {rec} / threshold {line}",
+      "result.breakdown":"Breakdown",
+      "result.summary":"Result summary",
+      "result.copy":"Copy summary",
+      "result.copyDone":"Summary copied.",
+      "result.copyFail":"Copy failed. Long-press the summary to copy.",
+      "result.image":"Save result image",
+      "result.imageDone":"Result image saved.",
+      "result.saveTitle":"Next step — self-filing PDF",
+      "result.saveSub":"Use your check result to continue preparing documents. The links below open external sales pages.",
+      "result.saveEn":"English Self-Filing Guide · $9",
+      "result.saveVi":"Hướng dẫn tự nộp hồ sơ (Tiếng Việt) · $5",
+      "result.saveNote":"The PDF is general information, not legal advice. Payment and refunds follow the sales page policy.",
+      "result.basis":"Checked 2026-12-17 · Reference self-check (not legal/administrative advice)",
+      "result.targetMissing":"Check whether you fall under an eligibility category. If not, you cannot apply regardless of score.",
+      "result.f27.disq":"A disqualifying ground may apply; a change of status can be restricted regardless of score. Check with the competent office.",
+      "result.f27.crimBar":"A fine of KRW 3M+ (or a heavier punishment) finalized within 3 years is a ground for refusal.",
+      "result.f27.passNote":"You meet the points requirement. The actual review also considers documents, conduct and restricted employment fields.",
+      "result.f27.failNote":"Your score is short. Re-check high-weight items such as annual income, Korean and education.",
+      "result.e74.reqMissing":"All mandatory requirements ①–③ must be met to apply.",
+      "result.e74.excl":"If an exclusion applies, you cannot apply regardless of score.",
+      "result.e74.taxDelinq":"You currently owe taxes. You can apply after paying in full.",
+      "result.e74.incomeMin":"Average income is below the minimum 50 points (KRW 25M general / KRW 24M agriculture, fisheries).",
+      "result.e74.korMin":"Korean ability is below the minimum 50 points (TOPIK 2, KIIP level 2, pre-test 41+).",
+      "result.e74.korDefer":"A temporary Korean deferral (until 2026-12-31) may apply. With income 50+ and total 150+, you may apply on condition of completing Korean by the first extension (2 years).",
+      "result.e74.passNote":"You meet the points requirement. The actual review also checks mandatory documents, the employer and submitted evidence.",
+      "result.e74.failNote":"Your score is short of the 200-point pass line.",
+      "result.e74.deferNote":"The Korean deferral runs only until 2026-12-31. Check the latest guidance for later applications.",
+      "result.f61.exempt":"An income requirement exemption ground may apply. Whether to exempt is discretionary for the competent office; confirm with them.",
+      "result.f61.passNote":"Based on the entered income and assets, you meet the 2026 income requirement. The actual review also checks income evidence and other requirements.",
+      "result.f61.failNote":"Your income is below the threshold. Consider covering the gap with 5% of assets or combining direct family income/assets in the same household.",
+      "result.f61.propertyNeed":"To cover the gap with 5% of assets, you need about {amount} in net assets held for 6+ months.",
+      "result.f61.2027Note":"Note: A draft revision effective 2027-01-01 (pre-announced 2026-12-11) would raise the 2-person threshold to KRW 26,883,870, etc. It is not final; check the latest notice for 2027 applications.",
+      "sources.title":"Official sources · Reference date",
+      "sources.intro":"All figures were checked against the primary sources below. Rules change; re-check the originals before applying.",
+      "sources.updated":"Checked 2026-12-17",
+      "sources.f61.title":"MOJ Notice No. 2025-534 — Marriage/marriage-cohabitation visa requirements and exemption criteria",
+      "sources.f61.desc":"2026 F-6-1 household income thresholds, recognized income, 5% asset conversion and exemptions (in force 2026-01-01)",
+      "sources.f27.title":"MOJ Notice No. 2025-408 — Residence (F-2) item 24 age, education, income criteria",
+      "sources.f27.desc":"F-2-7 points table, bonuses, deductions and disqualifications (in force 2025-10-24)",
+      "sources.e74.title":"HiKorea — Consolidated Stay Manual by Status (latest, revised 2026-12-04)",
+      "sources.e74.desc":"Skilled Worker (E-7-4) stay guide and Annex 1 K-point E74 score table (2026-11-02 guidance / 11-16 revision, 12-04 revision)",
+      "sources.hikorea.title":"HiKorea — Foreigner civil service portal",
+      "sources.hikorea.desc":"Visit booking, e-civil service and latest notices",
+      "sources.2027.title":"MOJ Public Notice No. 2026-485 — Pre-announcement of draft amendment to marriage visa criteria (2026-12-11)",
+      "sources.2027.desc":"Scheduled to take effect 2027-01-01, reflecting 2027 median income (not final)",
+      "footer.text":"Reference self-check · Not legal or administrative advice · As of 2026-12-17 · No server transmission"
+    },
+    vi: {
+      "brand.title":"Tự chẩn đoán visa",
+      "brand.sub":"F-2-7 · E-7-4 · F-6-1 · chuẩn 2026",
+      "nav.back":"Hướng dẫn visa",
+      "nav.backFull":"Quay lại hướng dẫn tự nộp hồ sơ visa",
+      "hero.kicker":"Chẩn đoán tham khảo · Cập nhật 2026-12-17",
+      "hero.h1":"Tự chẩn đoán điểm & thu nhập visa Hàn Quốc trong 1 phút",
+      "hero.body":"Nhập số liệu của bạn vào quy định chính thức mới nhất cho visa cư trú F-2-7, lao động kỹ năng E-7-4 và kết hôn di trú F-6-1 để xem còn thiếu bao nhiêu điểm hoặc thu nhập so với ngưỡng đạt. Mọi tính toán chỉ diễn ra trên thiết bị này, không gửi lên máy chủ.",
+      "hero.stat1":"Đối chiếu văn bản gốc chính thức",
+      "hero.stat2":"3 loại visa · 3 ngôn ngữ",
+      "hero.stat3":"Không gửi dữ liệu ra ngoài",
+      "hero.stat4":"Lưu ảnh & sao chép tóm tắt",
+      "disclaimer.main":"Kết quả này chỉ là chẩn đoán tham khảo, không phải tư vấn pháp lý hay hành chính. Kết quả xét duyệt thực tế và việc được cấp phép phụ thuộc vào xét duyệt của cơ quan xuất nhập cảnh có thẩm quyền, pháp luật mới nhất và hồ sơ cụ thể.",
+      "visa.f27.name":"Cư trú theo điểm",
+      "visa.f27.summary":"Từ 80 điểm trở lên (mục chung tối đa 130 + điểm cộng tối đa 40 − điểm trừ tối đa 70; tối đa công nhận 170 điểm)",
+      "visa.f27.criteria":"Cần thuộc một trong các đối tượng (nhân viên công ty niêm yết, ngành tiềm năng, chuyên gia 3 năm trở lên, du học sinh thạc sĩ trở lên, nhân tài tiềm năng...). Công cụ này chỉ tính bảng điểm.",
+      "visa.f27.rule1":"Ngưỡng đạt 80 điểm",
+      "visa.f27.rule2":"Chung 130 + cộng 40 − trừ 70",
+      "visa.f27.rule3":"Áp dụng từ 2025-10-24",
+      "visa.e74.name":"Lao động kỹ năng",
+      "visa.e74.summary":"Từ 200/300 điểm cơ bản bao gồm điểm cộng + thu nhập bình quân và tiếng Hàn mỗi mục tối thiểu 50 điểm",
+      "visa.e74.criteria":"Cần đủ cả: cư trú 4 năm trở lên bằng E-9/E-10/H-2 trong 10 năm qua, hợp đồng E-7-4 2 năm trở lên với lương năm 26 triệu won trở lên (nông nghiệp/thủy sản 25,89 triệu), và được công ty làm việc 1 năm trở lên tiến cử.",
+      "visa.e74.rule1":"Ngưỡng đạt 200 điểm",
+      "visa.e74.rule2":"Thu nhập & tiếng Hàn mỗi mục 50+",
+      "visa.e74.rule3":"Hướng dẫn 2026-11-02",
+      "visa.f61.name":"Kết hôn di trú",
+      "visa.f61.summary":"Thu nhập trước thuế 1 năm gần nhất của người mời (vợ/chồng Hàn Quốc) đạt mức theo số người trong hộ",
+      "visa.f61.criteria":"Số người trong hộ bắt đầu từ 2 (người mời + vợ/chồng nước ngoài), gồm cả người thân trực hệ (cha mẹ, con...) trong cùng sổ cư trú. Có tính quy đổi 5% tài sản, cộng thu nhập/tài sản gia đình và trường hợp miễn.",
+      "visa.f61.rule1":"Hộ 2 người: 25.195.752 KRW",
+      "visa.f61.rule2":"5% tài sản · cộng được gia đình",
+      "visa.f61.rule3":"Áp dụng từ 2026-01-01",
+      "wizard.stepOf":"Bước {cur} / {total}",
+      "wizard.prev":"Trước",
+      "wizard.next":"Tiếp",
+      "wizard.viewResult":"Xem kết quả",
+      "wizard.reset":"Đặt lại",
+      "wizard.edit":"Sửa thông tin",
+      "f27.s0.title":"Đối tượng · Tuổi · Học vấn",
+      "f27.s0.hint":"Chọn tuổi và học vấn cao nhất tại ngày nộp đơn.",
+      "f27.s1.title":"Tiếng Hàn · Thu nhập năm",
+      "f27.s1.hint":"Chọn năng lực tiếng Hàn và nhập thu nhập năm trên giấy chứng nhận thu nhập mới nhất.",
+      "f27.s2.title":"Điểm cộng (tối đa 40)",
+      "f27.s2.hint":"Chọn tất cả mục phù hợp. Điểm cộng chỉ tính tối đa 40 điểm.",
+      "f27.s3.title":"Điểm trừ · Loại trừ",
+      "f27.s3.hint":"Chọn vi phạm hoặc tiền án (nếu có). Điểm trừ tối đa −70.",
+      "f27.target":"Tôi thuộc đối tượng áp dụng (công ty niêm yết, ngành tiềm năng, chuyên gia 3 năm trở lên, du học sinh thạc sĩ trở lên, nhân tài tiềm năng...)",
+      "f27.age":"Tuổi tại ngày nộp đơn",
+      "f27.edu":"Học vấn cao nhất",
+      "f27.kor":"Năng lực tiếng Hàn cơ bản",
+      "f27.income":"Thu nhập năm (trước thuế, KRW)",
+      "f27.incomeHint":"Thu nhập chịu thuế của năm gần nhất trên giấy chứng nhận thu nhập mới nhất do cơ quan thuế cấp. Thất nghiệp, không có chứng minh thu nhập hoặc dưới lương tối thiểu (25.882.560 KRW/năm) = 0 điểm.",
+      "f27.incomePreview":"Điểm thu nhập: {score} / 60",
+      "f27.bonusNote":"Điểm cộng: nhân tài quốc gia tham chiến Triều Tiên 20 · thư tiến cử cơ quan trung ương 20 · hoàn thành KIIP bậc 5 (10) · điểm học vấn (chỉ một mục cao nhất) · tình nguyện. Tổng tối đa 40. Đại học top là QS top 500 hoặc THE top 200 trong 5 năm gần nhất; có nhiều bằng đại học Hàn Quốc thì chỉ tính mức cao nhất.",
+      "f27.war":"Nhân tài quốc gia tham chiến Triều Tiên (20)",
+      "f27.rec":"Thư tiến cử của cơ quan trung ương (20)",
+      "f27.kiip5":"Hoàn thành chương trình hòa nhập xã hội (KIIP) bậc 5 (10)",
+      "f27.degreeBonus":"Điểm học vấn (chỉ chọn một mục cao nhất nếu có)",
+      "f27.volunteer":"Thành tích tình nguyện",
+      "f27.viol":"Vi phạm Luật Xuất nhập cảnh (phạt hành chính, lệnh xuất cảnh, trục xuất)",
+      "f27.crim":"Tiền án hình sự",
+      "f27.disq":"Tôi thuộc trường hợp loại trừ (án tù trở lên trong 5 năm, phạt tiền 3 triệu won trở lên trong 3 năm, vi phạm Luật Xuất nhập cảnh 3 lần trở lên với tổng phạt hành chính 5 triệu won trở lên trong 3 năm, nộp hồ sơ giả trong 3 năm, cấm nhập cảnh...)",
+      "f27.disqNote":"Trường hợp loại trừ có thể bị từ chối chuyển tư cách bất kể điểm.",
+      "f27.dedNote":"Phạt hành chính tính trong 3 năm từ ngày nộp; lệnh xuất cảnh/trục xuất tính trong 5 năm từ ngày nộp. Phạt tiền 3 triệu won trở lên hoặc hình phạt nặng hơn: trong 3 năm thì không cho chuyển tư cách, quá 3 năm thì −40 điểm.",
+      "e74.s0.title":"Điều kiện bắt buộc",
+      "e74.s0.hint":"Phải đáp ứng tất cả điều kiện bắt buộc dưới đây. Hãy tích mục phù hợp.",
+      "e74.s1.title":"Thu nhập bình quân · Tiếng Hàn · Tuổi",
+      "e74.s1.hint":"Nhập thu nhập bình quân 2 năm và chọn năng lực tiếng Hàn, tuổi.",
+      "e74.s2.title":"Điểm cộng",
+      "e74.s2.hint":"Chọn các mục điểm cộng ngoài tiến cử công ty (50, bước 1). Tiến cử cơ quan trung ương và địa phương chỉ tính một mục nếu trùng.",
+      "e74.s3.title":"Điểm trừ · Trường hợp loại trừ",
+      "e74.s3.hint":"Chỉ áp dụng cho sự việc trong 10 năm qua. Điểm trừ tối đa 50.",
+      "e74.req1":"Cư trú 4 năm trở lên bằng E-9/E-10/H-2 trong 10 năm qua, hiện đã đăng ký người nước ngoài và đang làm việc hợp pháp tại nơi làm hiện tại (hoặc cư trú 3 năm trở lên ngoài thủ đô + được địa phương tiến cử)",
+      "e74.sector":"Ngành nghề",
+      "e74.req2":"Hợp đồng E-7-4 từ 2 năm trở lên tại nơi làm hiện tại với lương năm 26 triệu won trở lên (nông nghiệp/chăn nuôi/thủy sản/ven biển 25,89 triệu won trở lên)",
+      "e74.req3":"Được công ty nơi đang làm việc từ 1 năm trở lên tiến cử (bắt buộc · +50 điểm)",
+      "e74.income":"Thu nhập năm bình quân 2 năm gần nhất (trước thuế, KRW)",
+      "e74.incomeHint":"Tổng thu nhập 2 năm ÷ 2, theo giấy chứng nhận thu nhập của cơ quan thuế. Nông nghiệp/chăn nuôi/thủy sản từ 24 triệu won được 50 điểm.",
+      "e74.incomePreview":"Điểm thu nhập: {score} / 120 (cần tối thiểu 50)",
+      "e74.kor":"Năng lực tiếng Hàn",
+      "e74.korHint":"Kết quả sơ đánh giá KIIP có hiệu lực 2 năm; dù từ 41 điểm, nếu điểm nói dưới 3 khiến xếp bậc 0 thì không được tính.",
+      "e74.age":"Tuổi",
+      "e74.rec":"Tiến cử cơ quan trung ương / địa phương (chỉ một)",
+      "e74.tenure":"Thâm niên tại nơi làm hiện tại",
+      "e74.region":"Làm việc 3 năm trở lên tại vùng giảm dân số / vùng eup-myeon (20)",
+      "e74.cert":"Chứng chỉ Hàn Quốc hoặc bằng đại học Hàn Quốc (20)",
+      "e74.license":"Bằng lái xe Hàn Quốc (hạng 2 thường trở lên, 10)",
+      "e74.fine":"Phạt tiền dưới 3 triệu won (10 năm qua)",
+      "e74.tax":"Bị hạn chế cư trú do nợ thuế (10 năm qua)",
+      "e74.imm":"Vi phạm Luật Xuất nhập cảnh bị xử phạt hành chính từ 3 lần trở xuống (không gồm phạt tiền, 10 năm qua)",
+      "e74.excl":"Tôi thuộc trường hợp loại trừ (phạt tiền 3 triệu won trở lên / vi phạm 4 lần trở lên / cư trú bất hợp pháp 3 tháng trở lên / gây nguy hại lợi ích công cộng, trật tự)",
+      "e74.taxDelinq":"Tôi đang nợ thuế (có thể nộp sau khi thanh toán đủ)",
+      "e74.bonusNote":"Điểm cộng: tiến cử công ty 50 (bắt buộc) · tiến cử trung ương/địa phương 30 (một mục) · thâm niên 3–dưới 5 năm 20 · 5 năm trở lên 30 · vùng giảm dân/eup-myeon 20 · chứng chỉ/bằng đại học Hàn 20 · bằng lái Hàn 10.",
+      "e74.dedNote":"Điểm trừ: phạt tiền dưới 3 triệu won (lần 1 −5, lần 2 −10, lần 3+ −20), hạn chế cư trú do nợ thuế (1 −5, 2 −10, 3+ −15), xử phạt hành chính vi phạm Luật Xuất nhập cảnh từ 3 lần trở xuống không gồm phạt tiền (1 −5, 2 −10, 3+ −15). Tổng tối đa −50.",
+      "f61.s0.title":"Số người trong hộ · Lý do miễn",
+      "f61.s0.hint":"Chọn số người trong hộ theo cùng sổ cư trú với người mời.",
+      "f61.s1.title":"Thu nhập năm của người mời",
+      "f61.s1.hint":"Nhập thu nhập trước thuế 1 năm gần nhất tại ngày nộp đơn visa.",
+      "f61.s2.title":"Bù bằng tài sản · thu nhập gia đình (tuỳ chọn)",
+      "f61.s2.hint":"Chỉ nhập khi thu nhập dưới mức chuẩn. Để trống sẽ tính là 0.",
+      "f61.household":"Số người trong hộ",
+      "f61.householdHint":"Người mời + vợ/chồng nước ngoài = hộ 2 người. Thêm người thân trực hệ trong cùng sổ cư trú (con từ hôn nhân trước, cha mẹ...). Từ 8 người trở lên, thêm 5.755.188 KRW/người.",
+      "f61.exemptTitle":"Lý do miễn xét điều kiện thu nhập (tích nếu có, cơ quan xét duyệt)",
+      "f61.exemptChild":"Có con chung giữa người mời và người được mời",
+      "f61.exemptAbroad":"Sau khi kết hôn (không gồm sống chung không đăng ký) sống cùng nhau ở nước ngoài 1 năm trở lên và không có thu nhập trong nước năm gần nhất",
+      "f61.exemptPast":"Vợ/chồng nước ngoài trước đây đã từng cư trú tại Hàn Quốc bằng visa kết hôn F-6 (không đổi bạn đời, không gián đoạn hôn nhân)",
+      "f61.exemptOther":"Trường hợp khác được Bộ trưởng Bộ Tư pháp công nhận miễn",
+      "f61.income":"Thu nhập năm của người mời (trước thuế, 1 năm qua, KRW)",
+      "f61.incomeHint":"Tổng thu nhập lương + kinh doanh (gồm nông/lâm/thủy sản) + cho thuê bất động sản + lãi + cổ tức + lương hưu. Loại thu nhập không định kỳ.",
+      "f61.incomeTypes":"Thu nhập được tính: lương · kinh doanh (gồm nông/lâm/thủy sản) · cho thuê · lãi · cổ tức · lương hưu (không gồm thu nhập không định kỳ)",
+      "f61.thresholdPreview":"Mức chuẩn năm 2026 cho hộ này: {amount}",
+      "f61.property":"Tài sản ròng của người mời (trừ nợ, giữ 6 tháng trở lên, KRW)",
+      "f61.propertyHint":"5% tài sản (tiền gửi, bảo hiểm, chứng khoán, trái phiếu, bất động sản...) được tính là thu nhập. Chỉ tính tài sản ròng duy trì từ 6 tháng trở lên.",
+      "f61.familyIncome":"Thu nhập năm của người thân trực hệ cùng hộ (KRW)",
+      "f61.familyIncomeHint":"Chỉ cộng được người thân trực hệ trong cùng sổ cư trú với người mời (không gồm anh chị em).",
+      "f61.familyProperty":"Tài sản ròng của người thân trực hệ cùng hộ (giữ 6 tháng trở lên, KRW)",
+      "f61.familyPropertyHint":"5% tài sản của gia đình cũng có thể cộng vào thu nhập.",
+      "f61.assetNote":"Chỉ tính tài sản ròng (sau khi trừ nợ) duy trì từ 6 tháng trở lên. Cộng gia đình chỉ áp dụng cho người thân trực hệ cùng sổ cư trú.",
+      "opt.none":"Không có",
+      "opt.household":"Hộ {n} người",
+      "opt.household8":"Hộ {n} người (8 người trở lên)",
+      "opt.under18":"Dưới 18 tuổi",
+      "opt.under19":"Dưới 19 tuổi",
+      "opt.noneSelected":"Không chọn",
+      "result.pass":"Đạt điều kiện",
+      "result.fail":"Chưa đủ điều kiện",
+      "result.check":"Cần kiểm tra",
+      "result.gapPoints":"Thiếu {gap} điểm so với ngưỡng đạt {line} điểm",
+      "result.gapIncome":"Thiếu {gap} so với mức chuẩn",
+      "result.scoreLine":"{score} điểm / ngưỡng đạt {line} điểm",
+      "result.incomeLine":"Thu nhập được tính {rec} / mức chuẩn {line}",
+      "result.breakdown":"Chi tiết tính điểm",
+      "result.summary":"Tóm tắt kết quả",
+      "result.copy":"Sao chép tóm tắt",
+      "result.copyDone":"Đã sao chép tóm tắt.",
+      "result.copyFail":"Sao chép thất bại. Nhấn giữ phần tóm tắt để sao chép.",
+      "result.image":"Lưu ảnh kết quả",
+      "result.imageDone":"Đã lưu ảnh kết quả.",
+      "result.saveTitle":"Bước tiếp theo — PDF tự nộp hồ sơ",
+      "result.saveSub":"Dùng kết quả kiểm tra để tiếp tục chuẩn bị hồ sơ. Các liên kết dưới đây mở trang bán hàng bên ngoài.",
+      "result.saveEn":"English Self-Filing Guide · $9",
+      "result.saveVi":"Hướng dẫn tự nộp hồ sơ (Tiếng Việt) · $5",
+      "result.saveNote":"PDF chỉ cung cấp thông tin chung, không phải tư vấn pháp lý. Thanh toán và hoàn tiền theo chính sách của trang bán.",
+      "result.basis":"Kiểm tra 2026-12-17 · Chẩn đoán tham khảo (không phải tư vấn pháp lý/hành chính)",
+      "result.targetMissing":"Hãy kiểm tra xem bạn có thuộc đối tượng áp dụng không. Nếu không, bạn không thể nộp đơn bất kể điểm.",
+      "result.f27.disq":"Có thể thuộc trường hợp loại trừ; việc chuyển tư cách có thể bị hạn chế bất kể điểm. Hãy hỏi cơ quan có thẩm quyền.",
+      "result.f27.crimBar":"Phạt tiền 3 triệu won trở lên (hoặc hình phạt nặng hơn) được xác định trong 3 năm là trường hợp không cho chuyển tư cách.",
+      "result.f27.passNote":"Bạn đã đạt điều kiện điểm. Xét duyệt thực tế còn xem xét hồ sơ, tư cách đạo đức và ngành nghề bị hạn chế.",
+      "result.f27.failNote":"Điểm chưa đủ. Hãy kiểm tra lại các mục trọng số cao như thu nhập năm, tiếng Hàn, học vấn.",
+      "result.e74.reqMissing":"Phải đáp ứng đủ điều kiện bắt buộc ①–③ mới có thể nộp.",
+      "result.e74.excl":"Nếu thuộc trường hợp loại trừ, không thể nộp bất kể điểm.",
+      "result.e74.taxDelinq":"Đang nợ thuế. Có thể nộp sau khi thanh toán đủ.",
+      "result.e74.incomeMin":"Thu nhập bình quân chưa đạt tối thiểu 50 điểm (25 triệu won trở lên; nông/thủy sản 24 triệu won).",
+      "result.e74.korMin":"Tiếng Hàn chưa đạt tối thiểu 50 điểm (TOPIK 2, KIIP bậc 2, sơ đánh giá 41 điểm trở lên).",
+      "result.e74.korDefer":"Có thể thuộc diện tạm hoãn điều kiện tiếng Hàn (đến 2026-12-31). Nếu thu nhập từ 50 điểm và tổng từ 150 điểm, có thể nộp với điều kiện bổ sung tiếng Hàn trước lần gia hạn đầu tiên (2 năm).",
+      "result.e74.passNote":"Bạn đã đạt điều kiện điểm. Xét duyệt thực tế còn kiểm tra hồ sơ bắt buộc, công ty và giấy tờ chứng minh.",
+      "result.e74.failNote":"Điểm chưa đạt ngưỡng 200 điểm.",
+      "result.e74.deferNote":"Tạm hoãn tiếng Hàn chỉ áp dụng đến 2026-12-31. Kiểm tra hướng dẫn mới nhất nếu nộp sau.",
+      "result.f61.exempt":"Có thể thuộc lý do miễn xét thu nhập. Việc miễn do cơ quan có thẩm quyền quyết định theo từng trường hợp, hãy xác nhận.",
+      "result.f61.passNote":"Theo thu nhập và tài sản đã nhập, bạn đạt yêu cầu thu nhập năm 2026. Xét duyệt thực tế còn xem giấy tờ chứng minh và các điều kiện khác.",
+      "result.f61.failNote":"Chưa đạt mức chuẩn. Hãy xem xét bù bằng 5% tài sản hoặc cộng thu nhập/tài sản của người thân trực hệ cùng hộ.",
+      "result.f61.propertyNeed":"Để bù phần thiếu bằng 5% tài sản, cần khoảng {amount} tài sản ròng giữ từ 6 tháng trở lên.",
+      "result.f61.2027Note":"Lưu ý: Dự thảo sửa đổi áp dụng từ 2027-01-01 (công bố trước 2026-12-11) dự kiến nâng hộ 2 người lên 26.883.870 KRW... Chưa chính thức; hãy kiểm tra thông báo mới nhất khi nộp năm 2027.",
+      "sources.title":"Nguồn chính thức · Ngày kiểm tra",
+      "sources.intro":"Tất cả số liệu được đối chiếu với văn bản gốc bên dưới. Quy định có thể thay đổi, hãy kiểm tra lại trước khi nộp.",
+      "sources.updated":"Kiểm tra 2026-12-17",
+      "sources.f61.title":"Thông báo Bộ Tư pháp số 2025-534 — Điều kiện và tiêu chí miễn xét visa kết hôn/chung sống",
+      "sources.f61.desc":"Mức thu nhập F-6-1 năm 2026 theo số người trong hộ, thu nhập được tính, quy đổi 5% tài sản và lý do miễn (hiệu lực 2026-01-01)",
+      "sources.f27.title":"Thông báo Bộ Tư pháp số 2025-408 — Tiêu chí tuổi, học vấn, thu nhập cư trú (F-2) mục 24",
+      "sources.f27.desc":"Bảng điểm F-2-7, điểm cộng, điểm trừ và trường hợp loại trừ (hiệu lực 2025-10-24)",
+      "sources.e74.title":"HiKorea — Sổ tay hướng dẫn theo tư cách cư trú (mới nhất, sửa đổi 2026-12-04)",
+      "sources.e74.desc":"Hướng dẫn cư trú lao động kỹ năng (E-7-4) và Phụ lục 1 bảng điểm K-point E74 (hướng dẫn 2026-11-02 / sửa 11-16, sửa 12-04)",
+      "sources.hikorea.title":"HiKorea — Cổng dịch vụ công cho người nước ngoài",
+      "sources.hikorea.desc":"Đặt lịch đến, dịch vụ điện tử và thông báo mới nhất",
+      "sources.2027.title":"Công báo Bộ Tư pháp số 2026-485 — Công bố trước dự thảo sửa đổi điều kiện visa kết hôn (2026-12-11)",
+      "sources.2027.desc":"Dự kiến áp dụng 2027-01-01, phản ánh thu nhập trung vị năm 2027 (chưa chính thức)",
+      "footer.text":"Chẩn đoán tham khảo · Không phải tư vấn pháp lý/hành chính · Cập nhật 2026-12-17 · Không gửi lên máy chủ"
+    }
+  };
+
+  /* ============================================================
+     Data — official thresholds (verified 2026-12-17)
+     ============================================================ */
+  var SOURCES = [
+    { key:"f61", url:"https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000271652" },
+    { key:"f27", url:"https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000266296" },
+    { key:"e74", url:"https://www.hikorea.go.kr/board/BoardNtcDetailR.pt?BBS_SEQ=1&BBS_GB_CD=BS10&NTCCTT_SEQ=1062&page=1" },
+    { key:"hikorea", url:"https://www.hikorea.go.kr" },
+    { key:"2027", url:"https://www.nhis.or.kr/lm/lmxsrv/data/ptcpadmppView.do?seqn=47950" }
+  ];
+
+  var F61_THRESHOLDS = { 2:25195752, 3:32154216, 4:38968428, 5:45340314, 6:51335712, 7:57090900, extra:5755188 };
+  var MIN_WAGE_2026 = 25882560; /* 월 2,156,880 × 12개월 */
+
+  var F27_AGE = [
+    { v:"u18", pts:0, label:{ko:"18세 미만", en:"Under 18", vi:"Dưới 18 tuổi"} },
+    { v:"18-24", pts:23, label:{ko:"18~24세", en:"18–24", vi:"18–24 tuổi"} },
+    { v:"25-29", pts:25, label:{ko:"25~29세", en:"25–29", vi:"25–29 tuổi"} },
+    { v:"30-34", pts:23, label:{ko:"30~34세", en:"30–34", vi:"30–34 tuổi"} },
+    { v:"35-39", pts:20, label:{ko:"35~39세", en:"35–39", vi:"35–39 tuổi"} },
+    { v:"40-44", pts:12, label:{ko:"40~44세", en:"40–44", vi:"40–44 tuổi"} },
+    { v:"45-50", pts:8, label:{ko:"45~50세", en:"45–50", vi:"45–50 tuổi"} },
+    { v:"51+", pts:3, label:{ko:"51세 이상", en:"51+", vi:"Từ 51 tuổi"} }
+  ];
+  var F27_EDU = [
+    { v:"phd_stem", pts:25, label:{ko:"박사 · 이공계 또는 학위 2개 이상", en:"PhD · STEM or 2+ degrees", vi:"Tiến sĩ · STEM hoặc từ 2 bằng"} },
+    { v:"phd_other", pts:20, label:{ko:"박사 · 그 외", en:"PhD · other", vi:"Tiến sĩ · khác"} },
+    { v:"ms_stem", pts:20, label:{ko:"석사 · 이공계 또는 학위 2개 이상", en:"Master's · STEM or 2+ degrees", vi:"Thạc sĩ · STEM hoặc từ 2 bằng"} },
+    { v:"ms_other", pts:17, label:{ko:"석사 · 그 외", en:"Master's · other", vi:"Thạc sĩ · khác"} },
+    { v:"ba_stem", pts:17, label:{ko:"학사 · 이공계 또는 학위 2개 이상", en:"Bachelor's · STEM or 2+ degrees", vi:"Cử nhân · STEM hoặc từ 2 bằng"} },
+    { v:"ba_other", pts:15, label:{ko:"학사 · 그 외", en:"Bachelor's · other", vi:"Cử nhân · khác"} },
+    { v:"assoc_stem", pts:15, label:{ko:"전문학사 · 이공계", en:"Associate · STEM", vi:"Cao đẳng · STEM"} },
+    { v:"assoc_other", pts:10, label:{ko:"전문학사 · 그 외", en:"Associate · other", vi:"Cao đẳng · khác"} },
+    { v:"none", pts:0, label:{ko:"해당 없음 (고졸 이하)", en:"None (high school or below)", vi:"Không có (THPT trở xuống)"} }
+  ];
+  var F27_KOR = [
+    { v:"20", pts:20, label:{ko:"TOPIK 5급 이상 / 사회통합프로그램 5단계", en:"TOPIK 5+ / KIIP level 5", vi:"TOPIK 5 trở lên / KIIP bậc 5"} },
+    { v:"15", pts:15, label:{ko:"TOPIK 4급 / 4단계", en:"TOPIK 4 / Level 4", vi:"TOPIK 4 / Bậc 4"} },
+    { v:"10", pts:10, label:{ko:"TOPIK 3급 / 3단계", en:"TOPIK 3 / Level 3", vi:"TOPIK 3 / Bậc 3"} },
+    { v:"5", pts:5, label:{ko:"TOPIK 2급 / 2단계", en:"TOPIK 2 / Level 2", vi:"TOPIK 2 / Bậc 2"} },
+    { v:"3", pts:3, label:{ko:"TOPIK 1급 / 1단계", en:"TOPIK 1 / Level 1", vi:"TOPIK 1 / Bậc 1"} },
+    { v:"0", pts:0, label:{ko:"없음 / 증빙 없음", en:"None / no proof", vi:"Không có / không chứng minh"} }
+  ];
+  var F27_DEGREE = [
+    { v:"none", pts:0, label:{ko:"해당 없음", en:"None", vi:"Không có"} },
+    { v:"top_phd", pts:30, label:{ko:"우수대학 박사 (30점)", en:"Top university PhD (30)", vi:"Tiến sĩ đại học top (30)"} },
+    { v:"top_ms", pts:20, label:{ko:"우수대학 석사 (20점)", en:"Top university Master's (20)", vi:"Thạc sĩ đại học top (20)"} },
+    { v:"top_ba", pts:15, label:{ko:"우수대학 학사 (15점)", en:"Top university Bachelor's (15)", vi:"Cử nhân đại học top (15)"} },
+    { v:"dom_phd", pts:10, label:{ko:"국내대학 박사 (10점)", en:"Korean university PhD (10)", vi:"Tiến sĩ đại học Hàn Quốc (10)"} },
+    { v:"dom_ms", pts:7, label:{ko:"국내대학 석사 (7점)", en:"Korean university Master's (7)", vi:"Thạc sĩ đại học Hàn Quốc (7)"} },
+    { v:"dom_ba", pts:5, label:{ko:"국내대학 학사 (5점)", en:"Korean university Bachelor's (5)", vi:"Cử nhân đại học Hàn Quốc (5)"} }
+  ];
+  var F27_VOL = [
+    { v:"none", pts:0, label:{ko:"해당 없음", en:"None", vi:"Không có"} },
+    { v:"y3", pts:7, label:{ko:"3년 이상 (18회·150시간 이상) · 7점", en:"3+ years (18 times·150h+) · 7", vi:"3 năm trở lên (18 lần·150 giờ+) · 7"} },
+    { v:"y2", pts:5, label:{ko:"2년 이상 3년 미만 (12회·100시간 이상) · 5점", en:"2–<3 years (12 times·100h+) · 5", vi:"2 đến dưới 3 năm (12 lần·100 giờ+) · 5"} },
+    { v:"y1", pts:1, label:{ko:"1년 이상 2년 미만 (6회·50시간 이상) · 1점", en:"1–<2 years (6 times·50h+) · 1", vi:"1 đến dưới 2 năm (6 lần·50 giờ+) · 1"} }
+  ];
+  var F27_VIOL = [
+    { v:"none", pts:0, label:{ko:"해당 없음", en:"None", vi:"Không có"} },
+    { v:"v10", pts:-10, label:{ko:"통고처분 50만원 이상 ~ 100만원 미만 · −10점", en:"Fine notice KRW 0.5M–<1M · −10", vi:"Phạt hành chính 0,5–dưới 1 triệu won · −10"} },
+    { v:"v20", pts:-20, label:{ko:"통고처분 100만원 이상 ~ 300만원 미만 · −20점", en:"Fine notice KRW 1M–<3M · −20", vi:"Phạt hành chính 1–dưới 3 triệu won · −20"} },
+    { v:"v30", pts:-30, label:{ko:"통고처분 300만원 이상 또는 출국명령·강제퇴거 · −30점", en:"Fine notice KRW 3M+ or departure order/deportation · −30", vi:"Phạt hành chính từ 3 triệu won hoặc lệnh xuất cảnh/trục xuất · −30"} }
+  ];
+  var F27_CRIM = [
+    { v:"none", pts:0, label:{ko:"해당 없음", en:"None", vi:"Không có"} },
+    { v:"c20", pts:-20, label:{ko:"벌금 200만원 미만 · −20점", en:"Fine under KRW 2M · −20", vi:"Phạt tiền dưới 2 triệu won · −20"} },
+    { v:"c30", pts:-30, label:{ko:"벌금 200만원 이상 ~ 300만원 미만 · −30점", en:"Fine KRW 2M–<3M · −30", vi:"Phạt tiền 2–dưới 3 triệu won · −30"} },
+    { v:"c40", pts:-40, label:{ko:"벌금 300만원 이상 또는 그 이상의 형 (확정 3년 경과) · −40점", en:"Fine KRW 3M+ or heavier punishment (finalized 3+ years ago) · −40", vi:"Phạt tiền từ 3 triệu won hoặc hình phạt nặng hơn (đã chung thẩm quá 3 năm) · −40"} },
+    { v:"cbar", pts:0, label:{ko:"벌금 300만원 이상 또는 그 이상의 형 (확정 3년 이내) — 자격변경 불허", en:"Fine KRW 3M+ or heavier punishment (finalized within 3 years) — refusal", vi:"Phạt tiền từ 3 triệu won hoặc hình phạt nặng hơn (đã chung thẩm trong 3 năm) — không cho chuyển tư cách"} }
+  ];
+
+  var E74_KOR = [
+    { v:"120", pts:120, label:{ko:"TOPIK 4급 이상 / KIIP 4단계 이상 / 사전평가 81점 이상", en:"TOPIK 4+ / KIIP level 4+ / pre-test 81+", vi:"TOPIK 4 trở lên / KIIP bậc 4 trở lên / sơ đánh giá 81 điểm trở lên"} },
+    { v:"80", pts:80, label:{ko:"TOPIK 3급 / KIIP 3단계 / 사전평가 61~80점", en:"TOPIK 3 / KIIP level 3 / pre-test 61–80", vi:"TOPIK 3 / KIIP bậc 3 / sơ đánh giá 61–80 điểm"} },
+    { v:"50", pts:50, label:{ko:"TOPIK 2급 / KIIP 2단계 / 사전평가 41~60점", en:"TOPIK 2 / KIIP level 2 / pre-test 41–60", vi:"TOPIK 2 / KIIP bậc 2 / sơ đánh giá 41–60 điểm"} },
+    { v:"0", pts:0, label:{ko:"없음 / 미달 (최소 50점 미달)", en:"None / below minimum 50", vi:"Không có / dưới mức tối thiểu 50"} }
+  ];
+  var E74_AGE = [
+    { v:"u19", pts:0, label:{ko:"19세 미만", en:"Under 19", vi:"Dưới 19 tuổi"} },
+    { v:"19-26", pts:40, label:{ko:"19~26세 · 40점", en:"19–26 · 40", vi:"19–26 tuổi · 40"} },
+    { v:"27-33", pts:60, label:{ko:"27~33세 · 60점", en:"27–33 · 60", vi:"27–33 tuổi · 60"} },
+    { v:"34-40", pts:30, label:{ko:"34~40세 · 30점", en:"34–40 · 30", vi:"34–40 tuổi · 30"} },
+    { v:"41+", pts:10, label:{ko:"41세 이상 · 10점", en:"41+ · 10", vi:"Từ 41 tuổi · 10"} }
+  ];
+  var E74_REC = [
+    { v:"none", pts:0, label:{ko:"해당 없음", en:"None", vi:"Không có"} },
+    { v:"central", pts:30, label:{ko:"중앙부처 추천 · 30점", en:"Central ministry recommendation · 30", vi:"Tiến cử cơ quan trung ương · 30"} },
+    { v:"regional", pts:30, label:{ko:"광역지자체 추천 · 30점", en:"Regional government recommendation · 30", vi:"Tiến cử chính quyền địa phương · 30"} }
+  ];
+  var E74_TENURE = [
+    { v:"none", pts:0, label:{ko:"3년 미만 / 해당 없음", en:"Under 3 years / none", vi:"Dưới 3 năm / không có"} },
+    { v:"3to5", pts:20, label:{ko:"3년 이상 ~ 5년 미만 · 20점", en:"3–<5 years · 20", vi:"3 đến dưới 5 năm · 20"} },
+    { v:"5plus", pts:30, label:{ko:"5년 이상 · 30점", en:"5+ years · 30", vi:"Từ 5 năm trở lên · 30"} }
+  ];
+  var E74_SECTOR = [
+    { v:"general", label:{ko:"일반 (평균소득 2,500만원부터 50점)", en:"General (income score from KRW 25M)", vi:"Thông thường (tính điểm từ 25 triệu won)"} },
+    { v:"agri", label:{ko:"농·축산업·어업·내항상선 (2,400만원부터 50점)", en:"Agriculture/livestock/fishing/coastal shipping (from KRW 24M)", vi:"Nông nghiệp/chăn nuôi/thủy sản/ven biển (từ 24 triệu won)"} }
+  ];
+  var COUNT_OPTS = [
+    { v:"0", pts:0, label:{ko:"해당 없음 (0회)", en:"None (0)", vi:"Không có (0 lần)"} },
+    { v:"1", pts:5, label:{ko:"1회", en:"1 time", vi:"1 lần"} },
+    { v:"2", pts:10, label:{ko:"2회", en:"2 times", vi:"2 lần"} },
+    { v:"3", pts:15, label:{ko:"3회 이상", en:"3+ times", vi:"3 lần trở lên"} }
+  ];
+  var FINE_OPTS = [
+    { v:"0", pts:0, label:{ko:"해당 없음 (0회)", en:"None (0)", vi:"Không có (0 lần)"} },
+    { v:"1", pts:5, label:{ko:"1회 (−5점)", en:"1 time (−5)", vi:"1 lần (−5)"} },
+    { v:"2", pts:10, label:{ko:"2회 (−10점)", en:"2 times (−10)", vi:"2 lần (−10)"} },
+    { v:"3", pts:20, label:{ko:"3회 이상 (−20점)", en:"3+ times (−20)", vi:"3 lần trở lên (−20)"} }
+  ];
+
+  var state = {
+    lang: "ko",
+    visa: "f27",
+    step: 0,
+    done: false,
+    f27: { target:false, age:"25-29", edu:"ba_other", kor:"10", income:0, war:false, rec:false, kiip5:false, degreeBonus:"none", volunteer:"none", viol:"none", crim:"none", disq:false },
+    e74: { req1:false, sector:"general", req2:false, req3:false, income:0, kor:"50", age:"27-33", rec:"none", tenure:"none", region:false, cert:false, license:false, fine:"0", tax:"0", imm:"0", excl:false, taxDelinq:false },
+    f61: { household:2, exemptChild:false, exemptAbroad:false, exemptPast:false, exemptOther:false, income:0, property:0, familyIncome:0, familyProperty:0 }
+  };
+
+  try {
+    /* 비자 가이드에서 언어를 넘겨받는 링크(?lang=en|vi)를 우선 적용한다 */
+    var qLang = null;
+    try {
+      var m = /[?&]lang=(ko|en|vi)(?:&|$)/.exec(location.search);
+      if (m) qLang = m[1];
+    } catch (e2) {}
+    if (qLang) {
+      state.lang = qLang;
+    } else {
+      var savedLang = localStorage.getItem("visaSelfCheck2026.lang");
+      if (savedLang === "ko" || savedLang === "en" || savedLang === "vi") state.lang = savedLang;
+    }
+  } catch (e) {}
+
+  /* ============================================================
+     Helpers
+     ============================================================ */
+  function t(key, vars){
+    var dict = I18N[state.lang] || I18N.ko;
+    var s = dict[key];
+    if (s == null) s = I18N.ko[key];
+    if (s == null) return key;
+    if (vars) {
+      for (var k in vars) {
+        if (Object.prototype.hasOwnProperty.call(vars, k)) {
+          s = s.split("{" + k + "}").join(String(vars[k]));
+        }
+      }
+    }
+    return s;
+  }
+  function pick(o){
+    if (!o) return "";
+    return o[state.lang] || o.ko || "";
+  }
+  function esc(s){
+    return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+  function formatNum(n){
+    var num = Math.round(Number(n) || 0);
+    if (num < 0) num = 0;
+    var s = String(num);
+    var out = "";
+    for (var i = 0; i < s.length; i++){
+      if (i > 0 && (s.length - i) % 3 === 0) out += ",";
+      out += s.charAt(i);
+    }
+    return out;
+  }
+  function won(n){
+    return formatNum(n) + (state.lang === "ko" ? "원" : " KRW");
+  }
+  function pts(n){
+    var num = Number(n) || 0;
+    var neg = num < 0;
+    var abs = Math.abs(num);
+    var sign = neg ? "−" : "";
+    if (state.lang === "ko") return sign + abs + "점";
+    if (state.lang === "en") return sign + abs + (abs === 1 ? " pt" : " pts");
+    return sign + abs + " điểm";
+  }
+  function find(arr, v){
+    for (var i = 0; i < arr.length; i++) if (arr[i].v === v) return arr[i];
+    return null;
+  }
+  function getPath(obj, path){
+    var parts = path.split(".");
+    var cur = obj;
+    for (var i = 0; i < parts.length; i++){
+      if (cur == null) return undefined;
+      cur = cur[parts[i]];
+    }
+    return cur;
+  }
+  function setPath(obj, path, val){
+    var parts = path.split(".");
+    var cur = obj;
+    for (var i = 0; i < parts.length - 1; i++){
+      cur = cur[parts[i]];
+    }
+    cur[parts[parts.length - 1]] = val;
+  }
+  function isDeferActive(){
+    var now = new Date();
+    var end = new Date(2026, 11, 31, 23, 59, 59);
+    return now.getTime() <= end.getTime();
+  }
+
+  /* ============================================================
+     Calculation — pure functions
+     ============================================================ */
+  function f61Threshold(n){
+    n = Math.max(2, Math.min(20, Math.floor(Number(n) || 2)));
+    if (n <= 7) return F61_THRESHOLDS[n];
+    return F61_THRESHOLDS[7] + (n - 7) * F61_THRESHOLDS.extra;
+  }
+  function f27IncomeScore(v){
+    v = Math.max(0, Number(v) || 0);
+    if (v >= 100000000) return 60;
+    if (v >= 90000000) return 58;
+    if (v >= 80000000) return 56;
+    if (v >= 70000000) return 53;
+    if (v >= 60000000) return 50;
+    if (v >= 50000000) return 45;
+    if (v >= 40000000) return 40;
+    if (v >= 30000000) return 30;
+    if (v >= MIN_WAGE_2026) return 10;
+    return 0;
+  }
+  function e74IncomeScore(v, sector){
+    v = Math.max(0, Number(v) || 0);
+    var min = sector === "agri" ? 24000000 : 25000000;
+    if (v < min) return 0;
+    if (v < 30000000) return 50;
+    if (v < 35000000) return 65;
+    if (v < 40000000) return 80;
+    if (v < 45000000) return 95;
+    if (v < 50000000) return 110;
+    return 120;
+  }
+
+  function calcF27(f){
+    var age = find(F27_AGE, f.age) || { pts:0 };
+    var edu = find(F27_EDU, f.edu) || { pts:0 };
+    var kor = find(F27_KOR, f.kor) || { pts:0 };
+    var incPts = f27IncomeScore(f.income);
+    var common = age.pts + edu.pts + kor.pts + incPts;
+    var bonusRaw = 0;
+    if (f.war) bonusRaw += 20;
+    if (f.rec) bonusRaw += 20;
+    if (f.kiip5) bonusRaw += 10;
+    var deg = find(F27_DEGREE, f.degreeBonus) || { pts:0 };
+    bonusRaw += deg.pts;
+    var vol = find(F27_VOL, f.volunteer) || { pts:0 };
+    bonusRaw += vol.pts;
+    var bonus = Math.min(40, bonusRaw);
+    var viol = find(F27_VIOL, f.viol) || { pts:0 };
+    var crim = find(F27_CRIM, f.crim) || { pts:0 };
+    var dedRaw = viol.pts + crim.pts;
+    var deduction = Math.max(-70, dedRaw);
+    var total = common + bonus + deduction;
+    var crimBar = (f.crim === "cbar");
+    var disq = !!(f.disq || crimBar);
+    var targetOk = !!f.target;
+    var status;
+    if (disq) status = "fail";
+    else if (!targetOk) status = "check";
+    else if (total >= 80) status = "pass";
+    else status = "fail";
+    return {
+      visa:"f27", agePts:age.pts, eduPts:edu.pts, korPts:kor.pts, incomePts:incPts,
+      common:common, bonusRaw:bonusRaw, bonus:bonus, deductionRaw:dedRaw, deduction:deduction,
+      total:total, gap:Math.max(0, 80 - total), status:status, disq:disq, crimBar:crimBar,
+      targetOk:targetOk, line:80
+    };
+  }
+
+  function calcE74(e){
+    var inc = e74IncomeScore(e.income, e.sector);
+    var kor = find(E74_KOR, e.kor) || { pts:0 };
+    var age = find(E74_AGE, e.age) || { pts:0 };
+    var base = inc + kor.pts + age.pts;
+    var bonus = 0;
+    if (e.req3) bonus += 50;
+    var rec = find(E74_REC, e.rec) || { pts:0 };
+    bonus += rec.pts;
+    var ten = find(E74_TENURE, e.tenure) || { pts:0 };
+    bonus += ten.pts;
+    if (e.region) bonus += 20;
+    if (e.cert) bonus += 20;
+    if (e.license) bonus += 10;
+    var fine = find(FINE_OPTS, e.fine) || { pts:0 };
+    var tax = find(COUNT_OPTS, e.tax) || { pts:0 };
+    var imm = find(COUNT_OPTS, e.imm) || { pts:0 };
+    var dedRaw = fine.pts + tax.pts + imm.pts;
+    var deduction = Math.min(50, dedRaw);
+    var total = base + bonus - deduction;
+    var incomeMin = inc >= 50;
+    var korMin = kor.pts >= 50;
+    var reqOk = !!(e.req1 && e.req2 && e.req3);
+    var excl = !!e.excl;
+    var taxDelinq = !!e.taxDelinq;
+    var deferActive = isDeferActive();
+    var canDefer = deferActive && !korMin && incomeMin && total >= 150;
+    var status;
+    if (excl) status = "fail";
+    else if (taxDelinq) status = "check";
+    else if (!reqOk) status = "fail";
+    else if (!incomeMin) status = "fail";
+    else if (!korMin) status = canDefer ? "check" : "fail";
+    else if (total >= 200) status = "pass";
+    else status = "fail";
+    return {
+      visa:"e74", incomePts:inc, korPts:kor.pts, agePts:age.pts, base:base,
+      bonus:bonus, deduction:deduction, total:total, gap:Math.max(0, 200 - total),
+      status:status, reqOk:reqOk, req1:!!e.req1, req2:!!e.req2, req3:!!e.req3,
+      excl:excl, taxDelinq:taxDelinq, incomeMin:incomeMin, korMin:korMin,
+      canDefer:canDefer, deferActive:deferActive, line:200
+    };
+  }
+
+  function calcF61(f){
+    var n = Math.max(2, Math.min(20, Math.floor(Number(f.household) || 2)));
+    var threshold = f61Threshold(n);
+    var income = Math.max(0, Number(f.income) || 0);
+    var property = Math.max(0, Number(f.property) || 0);
+    var familyIncome = Math.max(0, Number(f.familyIncome) || 0);
+    var familyProperty = Math.max(0, Number(f.familyProperty) || 0);
+    var propVal = Math.floor(property * 0.05);
+    var famPropVal = Math.floor(familyProperty * 0.05);
+    var recognized = income + propVal + familyIncome + famPropVal;
+    var gap = Math.max(0, threshold - recognized);
+    var exemptAny = !!(f.exemptChild || f.exemptAbroad || f.exemptPast || f.exemptOther);
+    var status;
+    if (exemptAny) status = "check";
+    else if (recognized >= threshold) status = "pass";
+    else status = "fail";
+    return {
+      visa:"f61", household:n, threshold:threshold, income:income, property:property,
+      propVal:propVal, familyIncome:familyIncome, familyProperty:familyProperty, famPropVal:famPropVal,
+      recognized:recognized, gap:gap, exemptAny:exemptAny, status:status,
+      propertyNeeded: gap > 0 ? gap * 20 : 0, line:threshold
+    };
+  }
+
+  function calcCurrent(){
+    if (state.visa === "f27") return calcF27(state.f27);
+    if (state.visa === "e74") return calcE74(state.e74);
+    return calcF61(state.f61);
+  }
+
+  /* ============================================================
+     DOM helpers & input formatting
+     ============================================================ */
+  function el(id){ return document.getElementById(id); }
+
+  /* 입력 중 칸 값 다시 쓰기 — 커서 위치를 숫자 개수 기준으로 보존 */
+  function setFieldText(input, text){
+    if (!input || input.value === text) return;
+    var focused = (document.activeElement === input);
+    var pos = focused ? input.selectionStart : null;
+    var before = (pos == null) ? null : String(input.value).slice(0, pos).replace(/[^0-9]/g, "").length;
+    input.value = text;
+    if (before == null) return;
+    var idx = 0, seen = 0;
+    while (idx < text.length && seen < before){
+      if (/[0-9]/.test(text.charAt(idx))) seen++;
+      idx++;
+    }
+    try { input.setSelectionRange(idx, idx); } catch (e) {}
+  }
+  function parseDigits(input){
+    if (!input) return 0;
+    var v = String(input.value).replace(/[^0-9]/g, "");
+    return v ? parseInt(v, 10) : 0;
+  }
+  function comma(n){
+    return formatNum(Math.max(0, Number(n) || 0));
+  }
+  function bindNumericInput(input, statePath){
+    if (!input) return;
+    input.addEventListener("input", function(){
+      var raw = String(input.value);
+      var negative = /^\s*-/.test(raw);
+      var digits = raw.replace(/[^0-9]/g, "");
+      if (negative) digits = ""; /* 음수 입력은 0(빈값)으로 방어 */
+      if (digits.length > 1) digits = digits.replace(/^0+/, "");
+      var num = digits ? parseInt(digits, 10) : 0;
+      if (!isFinite(num) || num < 0) num = 0;
+      var formatted = digits ? comma(num) : "";
+      setFieldText(input, formatted);
+      setPath(state, statePath, num);
+      updateLive();
+    });
+    input.addEventListener("blur", function(){
+      var num = parseDigits(input);
+      setPath(state, statePath, Math.max(0, num));
+      if (num > 0) setFieldText(input, comma(num));
+      updateLive();
+    });
+  }
+
+  /* ============================================================
+     Step definitions
+     ============================================================ */
+  var STEPS = {
+    f27: [
+      { title:"f27.s0.title", hint:"f27.s0.hint" },
+      { title:"f27.s1.title", hint:"f27.s1.hint" },
+      { title:"f27.s2.title", hint:"f27.s2.hint" },
+      { title:"f27.s3.title", hint:"f27.s3.hint" }
+    ],
+    e74: [
+      { title:"e74.s0.title", hint:"e74.s0.hint" },
+      { title:"e74.s1.title", hint:"e74.s1.hint" },
+      { title:"e74.s2.title", hint:"e74.s2.hint" },
+      { title:"e74.s3.title", hint:"e74.s3.hint" }
+    ],
+    f61: [
+      { title:"f61.s0.title", hint:"f61.s0.hint" },
+      { title:"f61.s1.title", hint:"f61.s1.hint" },
+      { title:"f61.s2.title", hint:"f61.s2.hint" }
+    ]
+  };
+
+  function optionsHtml(arr, selected){
+    var html = "";
+    for (var i = 0; i < arr.length; i++){
+      html += '<option value="' + esc(arr[i].v) + '"' + (arr[i].v === selected ? " selected" : "") + ">" + esc(pick(arr[i].label)) + "</option>";
+    }
+    return html;
+  }
+  function selectField(id, labelKey, bindPath, optsHtml, hintKey){
+    return '<div class="field">' +
+      '<label class="field-label" for="' + id + '">' + esc(t(labelKey)) + "</label>" +
+      '<select class="select" id="' + id + '" data-bind="' + esc(bindPath) + '">' + optsHtml + "</select>" +
+      (hintKey ? '<p class="field-hint">' + esc(t(hintKey)) + "</p>" : "") +
+      "</div>";
+  }
+  function checkField(id, labelKey, bindPath, checked, hintKey){
+    return '<label class="check" for="' + id + '">' +
+      '<input type="checkbox" id="' + id + '" data-check="' + esc(bindPath) + '"' + (checked ? " checked" : "") + ">" +
+      '<span class="check-body"><span class="check-t">' + esc(t(labelKey)) + "</span>" +
+      (hintKey ? '<span class="check-s">' + esc(t(hintKey)) + "</span>" : "") +
+      "</span></label>";
+  }
+  function numField(id, labelKey, bindPath, value, hintKey, placeholder){
+    return '<div class="field">' +
+      '<label class="field-label" for="' + id + '">' + esc(t(labelKey)) + "</label>" +
+      '<input class="input" id="' + id + '" type="text" inputmode="numeric" autocomplete="off" data-num="' + esc(bindPath) + '" value="' + esc(value > 0 ? comma(value) : "") + '" placeholder="' + esc(placeholder || "0") + '">' +
+      (hintKey ? '<p class="field-hint">' + esc(t(hintKey)) + "</p>" : "") +
+      "</div>";
+  }
+
+  function renderF27Step(i){
+    var f = state.f27;
+    if (i === 0){
+      return checkField("f27-target","f27.target","f27.target",f.target) +
+        selectField("f27-age","f27.age","f27.age", optionsHtml(F27_AGE, f.age)) +
+        selectField("f27-edu","f27.edu","f27.edu", optionsHtml(F27_EDU, f.edu));
+    }
+    if (i === 1){
+      return selectField("f27-kor","f27.kor","f27.kor", optionsHtml(F27_KOR, f.kor)) +
+        numField("f27-income","f27.income","f27.income", f.income, "f27.incomeHint", state.lang === "ko" ? "예: 35,000,000" : "e.g. 35,000,000") +
+        '<span class="pill-note" id="f27-income-preview">' + esc(t("f27.incomePreview", {score:f27IncomeScore(f.income)})) + "</span>";
+    }
+    if (i === 2){
+      return checkField("f27-war","f27.war","f27.war",f.war) +
+        checkField("f27-rec","f27.rec","f27.rec",f.rec) +
+        checkField("f27-kiip5","f27.kiip5","f27.kiip5",f.kiip5) +
+        selectField("f27-degree","f27.degreeBonus","f27.degreeBonus", optionsHtml(F27_DEGREE, f.degreeBonus)) +
+        selectField("f27-vol","f27.volunteer","f27.volunteer", optionsHtml(F27_VOL, f.volunteer)) +
+        '<div class="hint-box">' + esc(t("f27.bonusNote")) + "</div>";
+    }
+    return selectField("f27-viol","f27.viol","f27.viol", optionsHtml(F27_VIOL, f.viol)) +
+      selectField("f27-crim","f27.crim","f27.crim", optionsHtml(F27_CRIM, f.crim)) +
+      checkField("f27-disq","f27.disq","f27.disq", f.disq, "f27.disqNote") +
+      '<div class="hint-box">' + esc(t("f27.dedNote")) + "</div>";
+  }
+
+  function renderE74Step(i){
+    var e = state.e74;
+    if (i === 0){
+      return checkField("e74-req1","e74.req1","e74.req1", e.req1) +
+        selectField("e74-sector","e74.sector","e74.sector", optionsHtml(E74_SECTOR, e.sector)) +
+        checkField("e74-req2","e74.req2","e74.req2", e.req2) +
+        checkField("e74-req3","e74.req3","e74.req3", e.req3);
+    }
+    if (i === 1){
+      return numField("e74-income","e74.income","e74.income", e.income, "e74.incomeHint", state.lang === "ko" ? "예: 28,000,000" : "e.g. 28,000,000") +
+        '<span class="pill-note" id="e74-income-preview">' + esc(t("e74.incomePreview", {score:e74IncomeScore(e.income, e.sector)})) + "</span>" +
+        selectField("e74-kor","e74.kor","e74.kor", optionsHtml(E74_KOR, e.kor), "e74.korHint") +
+        selectField("e74-age","e74.age","e74.age", optionsHtml(E74_AGE, e.age));
+    }
+    if (i === 2){
+      return selectField("e74-rec","e74.rec","e74.rec", optionsHtml(E74_REC, e.rec)) +
+        selectField("e74-tenure","e74.tenure","e74.tenure", optionsHtml(E74_TENURE, e.tenure)) +
+        checkField("e74-region","e74.region","e74.region", e.region) +
+        checkField("e74-cert","e74.cert","e74.cert", e.cert) +
+        checkField("e74-license","e74.license","e74.license", e.license) +
+        '<div class="hint-box">' + esc(t("e74.bonusNote")) + "</div>";
+    }
+    return selectField("e74-fine","e74.fine","e74.fine", optionsHtml(FINE_OPTS, e.fine)) +
+      selectField("e74-tax","e74.tax","e74.tax", optionsHtml(COUNT_OPTS, e.tax)) +
+      selectField("e74-imm","e74.imm","e74.imm", optionsHtml(COUNT_OPTS, e.imm)) +
+      checkField("e74-excl","e74.excl","e74.excl", e.excl) +
+      checkField("e74-taxdelinq","e74.taxDelinq","e74.taxDelinq", e.taxDelinq) +
+      '<div class="hint-box">' + esc(t("e74.dedNote")) + "</div>";
+  }
+
+  function renderF61Step(i){
+    var f = state.f61;
+    if (i === 0){
+      var hh = "";
+      for (var n = 2; n <= 10; n++){
+        var label = (n >= 8 ? t("opt.household8", {n:n}) : t("opt.household", {n:n}));
+        hh += '<option value="' + n + '"' + (Number(f.household) === n ? " selected" : "") + ">" + esc(label) + "</option>";
+      }
+      return '<div class="field">' +
+          '<label class="field-label" for="f61-household">' + esc(t("f61.household")) + "</label>" +
+          '<select class="select" id="f61-household" data-bind="f61.household" data-int="1">' + hh + "</select>" +
+          '<p class="field-hint">' + esc(t("f61.householdHint")) + "</p>" +
+          '<span class="pill-note" id="f61-threshold-preview">' + esc(t("f61.thresholdPreview", {amount:won(f61Threshold(f.household))})) + "</span>" +
+        "</div>" +
+        '<div class="field">' +
+          '<span class="field-label">' + esc(t("f61.exemptTitle")) + "</span>" +
+          checkField("f61-exchild","f61.exemptChild","f61.exemptChild", f.exemptChild) +
+          checkField("f61-exabroad","f61.exemptAbroad","f61.exemptAbroad", f.exemptAbroad) +
+          checkField("f61-expast","f61.exemptPast","f61.exemptPast", f.exemptPast) +
+          checkField("f61-exother","f61.exemptOther","f61.exemptOther", f.exemptOther) +
+        "</div>";
+    }
+    if (i === 1){
+      return numField("f61-income","f61.income","f61.income", f.income, "f61.incomeHint", state.lang === "ko" ? "예: 25,195,752" : "e.g. 25,195,752") +
+        '<div class="hint-box">' + esc(t("f61.incomeTypes")) + "</div>" +
+        '<span class="pill-note" id="f61-threshold-preview2">' + esc(t("f61.thresholdPreview", {amount:won(f61Threshold(f.household))})) + "</span>";
+    }
+    return numField("f61-property","f61.property","f61.property", f.property, "f61.propertyHint", state.lang === "ko" ? "예: 100,000,000" : "e.g. 100,000,000") +
+      numField("f61-familyincome","f61.familyIncome","f61.familyIncome", f.familyIncome, "f61.familyIncomeHint", state.lang === "ko" ? "예: 5,000,000" : "e.g. 5,000,000") +
+      numField("f61-familyproperty","f61.familyProperty","f61.familyProperty", f.familyProperty, "f61.familyPropertyHint", state.lang === "ko" ? "예: 50,000,000" : "e.g. 50,000,000") +
+      '<div class="hint-box">' + esc(t("f61.assetNote")) + "</div>";
+  }
+
+  function renderStepBody(){
+    var steps = STEPS[state.visa];
+    var i = Math.max(0, Math.min(steps.length - 1, state.step));
+    state.step = i;
+    var html = '<h3 class="step-title">' + esc(t(steps[i].title)) + "</h3>" +
+      '<p class="step-hint">' + esc(t(steps[i].hint)) + "</p>";
+    if (state.visa === "f27") html += renderF27Step(i);
+    else if (state.visa === "e74") html += renderE74Step(i);
+    else html += renderF61Step(i);
+    var body = el("stepBody");
+    body.innerHTML = '<div class="step-anim">' + html + "</div>";
+    bindStepInputs();
+    renderWizardChrome();
+    updateLive();
+  }
+
+  function bindStepInputs(){
+    var nums = document.querySelectorAll('#stepBody input[data-num]');
+    for (var i = 0; i < nums.length; i++){
+      bindNumericInput(nums[i], nums[i].getAttribute("data-num"));
+    }
+  }
+
+  function renderWizardChrome(){
+    var steps = STEPS[state.visa];
+    var i = state.step;
+    el("stepLabel").textContent = t("wizard.stepOf", {cur:i+1, total:steps.length});
+    var dots = "";
+    for (var k = 0; k < steps.length; k++){
+      dots += '<span class="dot' + (k === i ? " on" : (k < i ? " done" : "")) + '"></span>';
+    }
+    el("stepDots").innerHTML = dots;
+    el("stepBar").style.width = Math.round(((i + 1) / steps.length) * 100) + "%";
+    el("btnPrev").textContent = "← " + t("wizard.prev");
+    el("btnPrev").style.display = (i === 0 ? "none" : "inline-flex");
+    el("btnReset").textContent = t("wizard.reset");
+    var last = (i === steps.length - 1);
+    el("btnNext").textContent = last ? t("wizard.viewResult") : (t("wizard.next") + " →");
+  }
+
+  /* ============================================================
+     Render tabs / intro / sources
+     ============================================================ */
+  var VISA_TABS = [
+    { id:"f27", code:"F-2-7", key:"visa.f27" },
+    { id:"e74", code:"E-7-4", key:"visa.e74" },
+    { id:"f61", code:"F-6-1", key:"visa.f61" }
+  ];
+  function renderTabs(){
+    var html = "";
+    for (var i = 0; i < VISA_TABS.length; i++){
+      var v = VISA_TABS[i];
+      var sel = state.visa === v.id;
+      html += '<button type="button" class="tab" role="tab" id="tab-' + v.id + '" data-visa="' + v.id + '" aria-selected="' + sel + '" aria-controls="visaIntro">' +
+        '<span class="code">' + esc(v.code) + '</span><span class="nm">' + esc(t(v.key + ".name")) + "</span></button>";
+    }
+    el("visaTabs").innerHTML = html;
+  }
+  function renderVisaIntro(){
+    var key = "visa." + state.visa;
+    var html = '<h2>' + esc(t(key + ".name")) + "</h2>" +
+      '<p class="sum">' + esc(t(key + ".summary")) + "</p>" +
+      '<p class="desc">' + esc(t(key + ".criteria")) + "</p>" +
+      '<div class="rule">' +
+        "<span>" + esc(t(key + ".rule1")) + "</span>" +
+        "<span>" + esc(t(key + ".rule2")) + "</span>" +
+        "<span>" + esc(t(key + ".rule3")) + "</span>" +
+      "</div>";
+    el("visaIntro").innerHTML = html;
+  }
+  function renderSources(){
+    var html = "";
+    for (var i = 0; i < SOURCES.length; i++){
+      var s = SOURCES[i];
+      html += '<a class="source-card" href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">' +
+        "<b>" + esc(t("sources." + s.key + ".title")) + "</b>" +
+        "<span>" + esc(t("sources." + s.key + ".desc")) + "</span>" +
+        "<em>" + esc(t("sources.updated")) + "</em>" +
+        '<span class="url">' + esc(s.url) + "</span>" +
+      "</a>";
+    }
+    el("sourceList").innerHTML = html;
+  }
+  function applyStaticI18n(){
+    document.documentElement.lang = state.lang;
+    document.title = state.lang === "ko" ? "외국인 비자 점수·소득 1분 자가진단 | F-2-7 · E-7-4 · F-6-1"
+      : state.lang === "en" ? "1-minute self-check for Korean visa points & income | F-2-7 · E-7-4 · F-6-1"
+      : "Tự chẩn đoán điểm & thu nhập visa Hàn Quốc trong 1 phút | F-2-7 · E-7-4 · F-6-1";
+    var nodes = document.querySelectorAll("[data-i18n]");
+    for (var i = 0; i < nodes.length; i++){
+      nodes[i].textContent = t(nodes[i].getAttribute("data-i18n"));
+    }
+    var lbs = document.querySelectorAll(".langs button");
+    for (var j = 0; j < lbs.length; j++){
+      lbs[j].setAttribute("aria-pressed", lbs[j].getAttribute("data-lang") === state.lang ? "true" : "false");
+    }
+  }
+
+  /* ============================================================
+     Live preview updates
+     ============================================================ */
+  function updateLive(){
+    if (state.visa === "f27"){
+      var p = el("f27-income-preview");
+      if (p) p.textContent = t("f27.incomePreview", {score:f27IncomeScore(state.f27.income)});
+    } else if (state.visa === "e74"){
+      var p2 = el("e74-income-preview");
+      if (p2) p2.textContent = t("e74.incomePreview", {score:e74IncomeScore(state.e74.income, state.e74.sector)});
+    } else {
+      var a = el("f61-threshold-preview");
+      if (a) a.textContent = t("f61.thresholdPreview", {amount:won(f61Threshold(state.f61.household))});
+      var b = el("f61-threshold-preview2");
+      if (b) b.textContent = t("f61.thresholdPreview", {amount:won(f61Threshold(state.f61.household))});
+    }
+    if (state.done) renderResult();
+  }
+
+  /* ============================================================
+     Result rendering
+     ============================================================ */
+  function statusLabel(status){
+    if (status === "pass") return t("result.pass");
+    if (status === "check") return t("result.check");
+    return t("result.fail");
+  }
+  function iconSvg(kind){
+    if (kind === "warn") return '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 16H3z"/><path d="M12 9v4M12 16v.01"/></svg>';
+    if (kind === "bad") return '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6"/></svg>';
+    if (kind === "good") return '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5 5.5-6"/></svg>';
+    return '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01M12 11v5"/></svg>';
+  }
+  function noteItem(kind, html){
+    return '<div class="note-item ' + kind + '">' + iconSvg(kind) + "<div>" + html + "</div></div>";
+  }
+  function bkRow(label, value, sub, cls){
+    return "<li" + (cls ? ' class="' + cls + '"' : "") + '><div class="bk-l"><b>' + esc(label) + "</b>" +
+      (sub ? "<span>" + esc(sub) + "</span>" : "") + '</div><div class="bk-v">' + esc(value) + "</div></li>";
+  }
+  function meterHtml(ratio, markRatio, leftLabel, markLabel, rightLabel, status){
+    var w = Math.max(0, Math.min(100, ratio * 100));
+    var m = Math.max(0, Math.min(100, markRatio * 100));
+    return '<div class="meter-track">' +
+        '<div class="meter-fill" style="width:' + w.toFixed(2) + '%"></div>' +
+        '<span class="meter-mark" style="left:' + m.toFixed(2) + '%"><b>' + esc(markLabel) + "</b></span>" +
+      "</div>" +
+      '<div class="meter-ends"><span>' + esc(leftLabel) + "</span><span>" + esc(rightLabel) + "</span></div>";
+  }
+
+  var lastResult = null;
+
+  function renderResult(){
+    var r = calcCurrent();
+    lastResult = r;
+    var resultEl = el("result");
+    resultEl.hidden = false;
+    var top = el("resultTop");
+    top.className = "result-top s-" + r.status;
+    el("resultBadge").textContent = statusLabel(r.status);
+
+    var notes = [];
+    var breakdown = [];
+    var headline = "", sub = "", gapHtml = "", meter = "";
+
+    if (r.visa === "f27"){
+      headline = t("visa.f27.name") + " · " + pts(r.total);
+      sub = t("result.scoreLine", {score:r.total, line:80});
+      if (r.status !== "pass"){
+        var f27Bold = r.gap > 0 ? t("result.gapPoints", {gap:r.gap, line:80}) : statusLabel(r.status);
+        var f27Sub = r.disq ? (r.crimBar ? t("result.f27.crimBar") : t("result.f27.disq")) : (!r.targetOk ? t("result.targetMissing") : t("result.f27.failNote"));
+        gapHtml = '<div class="gap-callout"><b>' + esc(f27Bold) + "</b><span>" + esc(f27Sub) + "</span></div>";
+      }
+      meter = meterHtml(r.total / 170, 80 / 170, "0", "80", "170", r.status);
+      breakdown.push(bkRow(t("f27.age"), pts(r.agePts)));
+      breakdown.push(bkRow(t("f27.edu"), pts(r.eduPts)));
+      breakdown.push(bkRow(t("f27.kor"), pts(r.korPts)));
+      breakdown.push(bkRow(t("f27.income"), pts(r.incomePts), f27IncomeSub(state.f27.income)));
+      breakdown.push(bkRow(t("result.breakdown") + " · " + (state.lang==="ko"?"공통 항목 소계":state.lang==="en"?"Common subtotal":"Tạm tính mục chung"), pts(r.common) + " / 130", null, "total"));
+      breakdown.push(bkRow(state.lang==="ko"?"가점":state.lang==="en"?"Bonus":"Điểm cộng", "+" + pts(r.bonus), r.bonusRaw > 40 ? (state.lang==="ko"?"상한 40점 적용 (선택 합계 "+r.bonusRaw+"점)":state.lang==="en"?"Capped at 40 (selected "+r.bonusRaw+")":"Giới hạn 40 (đã chọn "+r.bonusRaw+")") : null, "pos"));
+      breakdown.push(bkRow(state.lang==="ko"?"감점":state.lang==="en"?"Deduction":"Điểm trừ", pts(r.deduction), r.deductionRaw < -70 ? (state.lang==="ko"?"상한 −70점 적용":state.lang==="en"?"Capped at −70":"Giới hạn −70") : null, "neg"));
+      breakdown.push(bkRow(state.lang==="ko"?"최종 점수":state.lang==="en"?"Final score":"Tổng điểm", pts(r.total), t("result.scoreLine", {score:r.total, line:80}), "total"));
+
+      if (r.disq) notes.push(["bad", r.crimBar ? t("result.f27.crimBar") : t("result.f27.disq")]);
+      if (!r.targetOk) notes.push(["warn", t("result.targetMissing")]);
+      if (r.status === "pass") notes.push(["good", t("result.f27.passNote")]);
+      if (r.status === "fail" && !r.disq && r.targetOk) notes.push(["info", t("result.f27.failNote")]);
+      notes.push(["info", t("f27.dedNote")]);
+    } else if (r.visa === "e74"){
+      headline = t("visa.e74.name") + " · " + pts(r.total);
+      sub = t("result.scoreLine", {score:r.total, line:200});
+      if (r.status !== "pass"){
+        var gapMsg = "";
+        if (r.excl) gapMsg = t("result.e74.excl");
+        else if (r.taxDelinq) gapMsg = t("result.e74.taxDelinq");
+        else if (!r.reqOk) gapMsg = t("result.e74.reqMissing");
+        else if (!r.incomeMin) gapMsg = t("result.e74.incomeMin");
+        else if (!r.korMin) gapMsg = r.canDefer ? t("result.e74.korDefer") : t("result.e74.korMin");
+        else gapMsg = t("result.e74.failNote");
+        gapHtml = '<div class="gap-callout"><b>' +
+          (r.gap > 0 ? esc(t("result.gapPoints", {gap:r.gap, line:200})) : esc(statusLabel(r.status))) +
+          "</b><span>" + esc(gapMsg) + "</span></div>";
+      }
+      meter = meterHtml(Math.min(1, r.total / 300), 200 / 300, "0", "200", "300", r.status);
+      breakdown.push(bkRow(t("e74.income"), pts(r.incomePts) + " / 120", e74IncomeSub(state.e74.income, state.e74.sector)));
+      breakdown.push(bkRow(t("e74.kor"), pts(r.korPts) + " / 120", r.korMin ? null : (state.lang==="ko"?"최소 50점 미달":state.lang==="en"?"Below minimum 50":"Dưới tối thiểu 50")));
+      breakdown.push(bkRow(t("e74.age"), pts(r.agePts) + " / 60"));
+      breakdown.push(bkRow(state.lang==="ko"?"기본항목 소계":state.lang==="en"?"Base subtotal":"Tạm tính cơ bản", pts(r.base) + " / 300", null, "total"));
+      breakdown.push(bkRow(state.lang==="ko"?"가점":state.lang==="en"?"Bonus":"Điểm cộng", "+" + pts(r.bonus), e74BonusSub(), "pos"));
+      breakdown.push(bkRow(state.lang==="ko"?"감점":state.lang==="en"?"Deduction":"Điểm trừ", pts(-r.deduction), r.deduction >= 50 ? (state.lang==="ko"?"상한 −50점 적용":state.lang==="en"?"Capped at −50":"Giới hạn −50") : null, "neg"));
+      breakdown.push(bkRow(state.lang==="ko"?"총점":state.lang==="en"?"Total":"Tổng điểm", pts(r.total), t("result.scoreLine", {score:r.total, line:200}), "total"));
+
+      if (r.excl) notes.push(["bad", t("result.e74.excl")]);
+      if (r.taxDelinq) notes.push(["warn", t("result.e74.taxDelinq")]);
+      if (!r.reqOk) notes.push(["warn", t("result.e74.reqMissing")]);
+      if (!r.incomeMin) notes.push(["bad", t("result.e74.incomeMin")]);
+      if (!r.korMin){
+        if (r.canDefer) notes.push(["warn", t("result.e74.korDefer")]);
+        else notes.push(["bad", t("result.e74.korMin")]);
+      }
+      if (r.canDefer) notes.push(["info", t("result.e74.deferNote")]);
+      if (r.status === "pass") notes.push(["good", t("result.e74.passNote")]);
+      notes.push(["info", t("e74.dedNote")]);
+    } else {
+      headline = t("visa.f61.name") + " · " + won(r.recognized);
+      sub = t("result.incomeLine", {rec:won(r.recognized), line:won(r.threshold)});
+      if (r.status === "fail"){
+        gapHtml = '<div class="gap-callout"><b>' + esc(t("result.gapIncome", {gap:won(r.gap)})) + "</b><span>" +
+          esc(t("result.f61.failNote")) + "</span></div>";
+      } else if (r.status === "check"){
+        gapHtml = '<div class="gap-callout"><b>' + esc(t("result.check")) + "</b><span>" + esc(t("result.f61.exempt")) + "</span></div>";
+      }
+      var maxScale = Math.max(r.threshold, r.recognized) || r.threshold;
+      meter = meterHtml(r.recognized / maxScale, r.threshold / maxScale, "0", formatNum(r.threshold), formatNum(Math.max(r.threshold, r.recognized)), r.status);
+      breakdown.push(bkRow(t("f61.household"), (state.lang==="ko"?r.household+"인":state.lang==="en"?r.household+" persons":"Hộ "+r.household+" người")));
+      breakdown.push(bkRow(state.lang==="ko"?"2026년 기준액":state.lang==="en"?"2026 threshold":"Mức chuẩn 2026", won(r.threshold)));
+      breakdown.push(bkRow(t("f61.income"), won(r.income)));
+      if (r.propVal > 0) breakdown.push(bkRow(state.lang==="ko"?"초청인 재산 5% 환산":state.lang==="en"?"5% of sponsor assets":"5% tài sản người mời", "+" + won(r.propVal), null, "pos"));
+      if (r.familyIncome > 0) breakdown.push(bkRow(t("f61.familyIncome"), "+" + won(r.familyIncome), null, "pos"));
+      if (r.famPropVal > 0) breakdown.push(bkRow(state.lang==="ko"?"가족 재산 5% 환산":state.lang==="en"?"5% of family assets":"5% tài sản gia đình", "+" + won(r.famPropVal), null, "pos"));
+      breakdown.push(bkRow(state.lang==="ko"?"인정 소득 합계":state.lang==="en"?"Total recognized income":"Tổng thu nhập được tính", won(r.recognized), t("result.incomeLine", {rec:won(r.recognized), line:won(r.threshold)}), "total"));
+      if (r.gap > 0){
+        breakdown.push(bkRow(state.lang==="ko"?"부족액":state.lang==="en"?"Shortfall":"Còn thiếu", won(r.gap), t("result.f61.propertyNeed", {amount:won(r.propertyNeeded)}), "neg"));
+      }
+
+      if (r.exemptAny) notes.push(["warn", t("result.f61.exempt")]);
+      if (r.status === "pass") notes.push(["good", t("result.f61.passNote")]);
+      if (r.status === "fail") notes.push(["bad", t("result.f61.failNote")]);
+      if (r.status === "fail") notes.push(["info", t("result.f61.propertyNeed", {amount:won(r.propertyNeeded)})]);
+      notes.push(["info", t("result.f61.2027Note")]);
+    }
+
+    el("resultHeadline").textContent = headline;
+    el("resultSub").textContent = sub;
+    el("gapCallout").innerHTML = gapHtml;
+    el("meter").innerHTML = meter;
+    el("breakdown").innerHTML = breakdown.join("");
+    var noteHtml = "";
+    for (var i = 0; i < notes.length; i++){
+      noteHtml += noteItem(notes[i][0], esc(notes[i][1]));
+    }
+    el("resultNotes").innerHTML = noteHtml;
+    var summary = buildSummary(r);
+    el("summaryBox").textContent = summary;
+    el("copyStatus").textContent = "";
+    return r;
+  }
+
+  function f27IncomeSub(v){
+    v = Math.max(0, Number(v) || 0);
+    if (v < MIN_WAGE_2026) return state.lang === "ko" ? "최저임금(연 25,882,560원) 미만 또는 미제출 → 0점" : state.lang === "en" ? "Below minimum wage (KRW 25,882,560/yr) or no proof → 0" : "Dưới lương tối thiểu (25.882.560 KRW/năm) hoặc không chứng minh → 0";
+    if (v < 30000000) return state.lang === "ko" ? "최저임금 ~ 3천만원 미만 · 10점" : state.lang === "en" ? "Minimum wage–<KRW 30M · 10" : "Tối thiểu–dưới 30 triệu · 10";
+    if (v < 40000000) return state.lang === "ko" ? "3천만 ~ 4천만원 미만 · 30점" : state.lang === "en" ? "KRW 30M–<40M · 30" : "30–dưới 40 triệu · 30";
+    if (v < 50000000) return state.lang === "ko" ? "4천만 ~ 5천만원 미만 · 40점" : state.lang === "en" ? "KRW 40M–<50M · 40" : "40–dưới 50 triệu · 40";
+    if (v < 60000000) return state.lang === "ko" ? "5천만 ~ 6천만원 미만 · 45점" : state.lang === "en" ? "KRW 50M–<60M · 45" : "50–dưới 60 triệu · 45";
+    if (v < 70000000) return state.lang === "ko" ? "6천만 ~ 7천만원 미만 · 50점" : state.lang === "en" ? "KRW 60M–<70M · 50" : "60–dưới 70 triệu · 50";
+    if (v < 80000000) return state.lang === "ko" ? "7천만 ~ 8천만원 미만 · 53점" : state.lang === "en" ? "KRW 70M–<80M · 53" : "70–dưới 80 triệu · 53";
+    if (v < 90000000) return state.lang === "ko" ? "8천만 ~ 9천만원 미만 · 56점" : state.lang === "en" ? "KRW 80M–<90M · 56" : "80–dưới 90 triệu · 56";
+    if (v < 100000000) return state.lang === "ko" ? "9천만 ~ 1억원 미만 · 58점" : state.lang === "en" ? "KRW 90M–<100M · 58" : "90–dưới 100 triệu · 58";
+    return state.lang === "ko" ? "1억원 이상 · 60점" : state.lang === "en" ? "KRW 100M+ · 60" : "Từ 100 triệu · 60";
+  }
+  function e74IncomeSub(v, sector){
+    v = Math.max(0, Number(v) || 0);
+    var min = sector === "agri" ? 24000000 : 25000000;
+    if (v < min) return state.lang === "ko" ? "최소 기준 미달 → 0점" : state.lang === "en" ? "Below minimum → 0" : "Dưới mức tối thiểu → 0";
+    if (v < 30000000) return state.lang === "ko" ? "최소 ~ 3천만원 미만 · 50점" : state.lang === "en" ? "Min–<KRW 30M · 50" : "Tối thiểu–dưới 30 triệu · 50";
+    if (v < 35000000) return state.lang === "ko" ? "3천만 ~ 3.5천만원 미만 · 65점" : state.lang === "en" ? "KRW 30M–<35M · 65" : "30–dưới 35 triệu · 65";
+    if (v < 40000000) return state.lang === "ko" ? "3.5천만 ~ 4천만원 미만 · 80점" : state.lang === "en" ? "KRW 35M–<40M · 80" : "35–dưới 40 triệu · 80";
+    if (v < 45000000) return state.lang === "ko" ? "4천만 ~ 4.5천만원 미만 · 95점" : state.lang === "en" ? "KRW 40M–<45M · 95" : "40–dưới 45 triệu · 95";
+    if (v < 50000000) return state.lang === "ko" ? "4.5천만 ~ 5천만원 미만 · 110점" : state.lang === "en" ? "KRW 45M–<50M · 110" : "45–dưới 50 triệu · 110";
+    return state.lang === "ko" ? "5천만원 이상 · 120점" : state.lang === "en" ? "KRW 50M+ · 120" : "Từ 50 triệu · 120";
+  }
+  function e74BonusSub(){
+    var e = state.e74, parts = [];
+    if (e.req3) parts.push(state.lang==="ko"?"고용기업 추천 50":state.lang==="en"?"Employer 50":"Tiến cử công ty 50");
+    if (e.rec === "central") parts.push(state.lang==="ko"?"중앙부처 30":state.lang==="en"?"Central 30":"Trung ương 30");
+    if (e.rec === "regional") parts.push(state.lang==="ko"?"광역지자체 30":state.lang==="en"?"Regional 30":"Địa phương 30");
+    if (e.tenure === "3to5") parts.push(state.lang==="ko"?"근속 20":state.lang==="en"?"Service 20":"Thâm niên 20");
+    if (e.tenure === "5plus") parts.push(state.lang==="ko"?"근속 30":state.lang==="en"?"Service 30":"Thâm niên 30");
+    if (e.region) parts.push(state.lang==="ko"?"지역 20":state.lang==="en"?"Region 20":"Vùng 20");
+    if (e.cert) parts.push(state.lang==="ko"?"자격·학위 20":state.lang==="en"?"Cert/degree 20":"Chứng chỉ/bằng 20");
+    if (e.license) parts.push(state.lang==="ko"?"운전면허 10":state.lang==="en"?"Licence 10":"Bằng lái 10");
+    return parts.join(" · ");
+  }
+
+  function buildSummary(r){
+    var lines = [];
+    var lang = state.lang;
+    lines.push("[" + (lang==="ko"?"참고용 비자 자가진단":lang==="en"?"Visa self-check (reference)":"Tự chẩn đoán visa (tham khảo)") + "] " + statusLabel(r.status));
+    lines.push((lang==="ko"?"유형":lang==="en"?"Type":"Loại") + ": " + t("visa." + r.visa + ".name") + " (" + r.visa.toUpperCase().replace("F27","F-2-7").replace("E74","E-7-4").replace("F61","F-6-1") + ")");
+    if (r.visa === "f27"){
+      lines.push(t("result.scoreLine", {score:r.total, line:80}) + (r.gap > 0 ? " · " + t("result.gapPoints", {gap:r.gap, line:80}) : ""));
+      lines.push((lang==="ko"?"나이 ":"Age ") + r.agePts + " · " + (lang==="ko"?"학력 ":"Edu ") + r.eduPts + " · " + (lang==="ko"?"한국어 ":"Korean ") + r.korPts + " · " + (lang==="ko"?"소득 ":"Income ") + r.incomePts + " · " + (lang==="ko"?"가점 ":"Bonus ") + r.bonus + " · " + (lang==="ko"?"감점 ":"Deduct ") + r.deduction);
+    } else if (r.visa === "e74"){
+      lines.push(t("result.scoreLine", {score:r.total, line:200}) + (r.gap > 0 ? " · " + t("result.gapPoints", {gap:r.gap, line:200}) : ""));
+      lines.push((lang==="ko"?"평균소득 ":"Income ") + r.incomePts + " · " + (lang==="ko"?"한국어 ":"Korean ") + r.korPts + " · " + (lang==="ko"?"나이 ":"Age ") + r.agePts + " · " + (lang==="ko"?"가점 ":"Bonus ") + r.bonus + " · " + (lang==="ko"?"감점 ":"Deduct ") + r.deduction);
+      if (r.canDefer) lines.push(lang==="ko"?"한국어 유예 특례 가능(2026-12-31까지)":lang==="en"?"Korean deferral possible (until 2026-12-31)":"Có thể tạm hoãn tiếng Hàn (đến 2026-12-31)");
+    } else {
+      lines.push(t("result.incomeLine", {rec:won(r.recognized), line:won(r.threshold)}) + (r.gap > 0 ? " · " + t("result.gapIncome", {gap:won(r.gap)}) : ""));
+      lines.push((lang==="ko"?"가구 ":"Household ") + r.household + " · " + (lang==="ko"?"인정 소득 ":"Recognized ") + won(r.recognized));
+    }
+    lines.push(t("disclaimer.main"));
+    lines.push(t("result.basis"));
+    return lines.join("\n");
+  }
+
+  /* ============================================================
+     Result image (canvas, offline, no external assets)
+     ============================================================ */
+  var drawing = false;
+  function wrapText(ctx, text, x, y, maxWidth, lineHeight, maxLines){
+    var words = String(text).split(/\s+/);
+    var line = "";
+    var lines = [];
+    for (var n = 0; n < words.length; n++){
+      var test = line ? line + " " + words[n] : words[n];
+      if (ctx.measureText(test).width > maxWidth && line){
+        lines.push(line);
+        line = words[n];
+      } else {
+        line = test;
+      }
+    }
+    if (line) lines.push(line);
+    if (maxLines && lines.length > maxLines){
+      lines = lines.slice(0, maxLines);
+      lines[maxLines - 1] = lines[maxLines - 1].replace(/.{1,2}$/, "") + "…";
+    }
+    for (var i = 0; i < lines.length; i++){
+      ctx.fillText(lines[i], x, y + i * lineHeight);
+    }
+    return lines.length;
+  }
+  function resultImageDataUrl(r){
+    if (drawing) return null;
+    drawing = true;
+    try {
+      var W = 1080, H = 1350;
+      var c = document.createElement("canvas");
+      c.width = W; c.height = H;
+      var ctx = c.getContext("2d");
+      var font = '"Noto Sans KR","Noto Sans","Apple SD Gothic Neo","Malgun Gothic","Segoe UI",Arial,sans-serif';
+      var bg = ctx.createLinearGradient(0, 0, W, H);
+      bg.addColorStop(0, "#edf3ff"); bg.addColorStop(0.55, "#f6f8fc"); bg.addColorStop(1, "#ffffff");
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+
+      // card
+      ctx.fillStyle = "#ffffff";
+      roundRect(ctx, 50, 60, W - 100, H - 120, 40);
+      ctx.fill();
+      ctx.strokeStyle = "#e1e8f2"; ctx.lineWidth = 2; ctx.stroke();
+
+      // header
+      ctx.fillStyle = "#2563eb";
+      roundRect(ctx, 100, 110, 92, 92, 26); ctx.fill();
+      ctx.fillStyle = "#ffffff"; ctx.font = "800 46px " + font; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText("✓", 146, 158);
+      ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+      ctx.fillStyle = "#64748b"; ctx.font = "700 28px " + font;
+      ctx.fillText(t("brand.title") + " · " + t("brand.sub"), 214, 146);
+      ctx.fillStyle = "#0f172a"; ctx.font = "800 38px " + font;
+      ctx.fillText(t("visa." + r.visa + ".name"), 214, 190);
+
+      // status pill
+      var stColor = r.status === "pass" ? ["#eaf7ef", "#15803d"] : r.status === "check" ? ["#fff8e8", "#92400e"] : ["#fdeeee", "#b91c1c"];
+      ctx.fillStyle = stColor[0];
+      roundRect(ctx, 100, 246, 260, 64, 32); ctx.fill();
+      ctx.fillStyle = stColor[1]; ctx.font = "800 30px " + font;
+      ctx.fillText(statusLabel(r.status), 124, 288);
+
+      // headline big
+      var big = r.visa === "f61" ? won(r.recognized) : pts(r.total);
+      ctx.fillStyle = "#0f172a"; ctx.font = "850 84px " + font;
+      ctx.fillText(big, 100, 410);
+      var bigW = ctx.measureText(big).width;
+      ctx.fillStyle = "#64748b"; ctx.font = "700 34px " + font;
+      var lineTxt = r.visa === "f61" ? "/ " + won(r.threshold) : "/ " + r.line + (state.lang === "ko" ? "점" : state.lang === "en" ? " pts" : " điểm");
+      ctx.fillText(lineTxt, 100 + bigW + 22, 410);
+
+      // meter
+      var trackX = 100, trackY = 460, trackW = W - 200, trackH = 26;
+      ctx.fillStyle = "#e8edf5"; roundRect(ctx, trackX, trackY, trackW, trackH, 13); ctx.fill();
+      var ratio, mark;
+      if (r.visa === "f61"){
+        var ms = Math.max(r.threshold, r.recognized) || 1;
+        ratio = Math.min(1, r.recognized / ms); mark = Math.min(1, r.threshold / ms);
+      } else if (r.visa === "f27"){
+        ratio = Math.min(1, r.total / 170); mark = 80 / 170;
+      } else {
+        ratio = Math.min(1, r.total / 300); mark = 200 / 300;
+      }
+      var fillCol = r.status === "pass" ? "#16a34a" : r.status === "check" ? "#d97706" : "#dc2626";
+      ctx.fillStyle = fillCol; roundRect(ctx, trackX, trackY, Math.max(26, trackW * ratio), trackH, 13); ctx.fill();
+      ctx.fillStyle = "#0f172a"; ctx.fillRect(trackX + trackW * mark - 2, trackY - 12, 4, trackH + 24);
+      ctx.fillStyle = "#475569"; ctx.font = "700 24px " + font;
+      ctx.fillText("0", trackX, trackY + 62);
+      ctx.textAlign = "center"; ctx.font = "800 22px " + font; ctx.fillStyle = "#0f172a";
+      ctx.fillText(r.visa === "f61" ? won(r.threshold) : String(r.line), trackX + trackW * mark, trackY - 18);
+      ctx.textAlign = "right"; ctx.font = "700 24px " + font; ctx.fillStyle = "#475569";
+      var maxLbl = r.visa === "f61" ? won(Math.max(r.threshold, r.recognized)) : (r.visa === "f27" ? "170" : "300");
+      ctx.fillText(maxLbl, trackX + trackW, trackY + 62);
+      ctx.textAlign = "left";
+
+      // gap / sub
+      ctx.fillStyle = r.status === "pass" ? "#15803d" : r.status === "check" ? "#92400e" : "#b91c1c";
+      ctx.font = "800 36px " + font;
+      var gapLine;
+      if (r.visa === "f61"){
+        gapLine = r.gap > 0 ? t("result.gapIncome", {gap:won(r.gap)}) : (r.status === "check" ? t("result.check") : t("result.incomeLine", {rec:won(r.recognized), line:won(r.threshold)}));
+      } else {
+        gapLine = r.gap > 0 ? t("result.gapPoints", {gap:r.gap, line:r.line}) : (r.status === "check" ? t("result.check") : (r.status === "pass" ? t("result.scoreLine", {score:r.total, line:r.line}) : t("result.fail")));
+      }
+      wrapText(ctx, gapLine, 100, 590, W - 200, 46, 2);
+
+      // breakdown lines
+      var rows = [];
+      if (r.visa === "f27"){
+        rows.push([t("f27.age"), pts(r.agePts)]);
+        rows.push([t("f27.edu"), pts(r.eduPts)]);
+        rows.push([t("f27.kor"), pts(r.korPts)]);
+        rows.push([t("f27.income"), pts(r.incomePts)]);
+        rows.push([state.lang==="ko"?"가점":state.lang==="en"?"Bonus":"Điểm cộng", "+" + pts(r.bonus)]);
+        rows.push([state.lang==="ko"?"감점":state.lang==="en"?"Deduction":"Điểm trừ", pts(r.deduction)]);
+      } else if (r.visa === "e74"){
+        rows.push([t("e74.income"), pts(r.incomePts)]);
+        rows.push([t("e74.kor"), pts(r.korPts)]);
+        rows.push([t("e74.age"), pts(r.agePts)]);
+        rows.push([state.lang==="ko"?"가점":state.lang==="en"?"Bonus":"Điểm cộng", "+" + pts(r.bonus)]);
+        rows.push([state.lang==="ko"?"감점":state.lang==="en"?"Deduction":"Điểm trừ", pts(-r.deduction)]);
+      } else {
+        rows.push([t("f61.household"), String(r.household)]);
+        rows.push([t("f61.income"), won(r.income)]);
+        if (r.propVal > 0) rows.push([state.lang==="ko"?"재산 5%":state.lang==="en"?"5% assets":"5% tài sản", "+" + won(r.propVal)]);
+        if (r.familyIncome > 0) rows.push([t("f61.familyIncome"), "+" + won(r.familyIncome)]);
+        if (r.famPropVal > 0) rows.push([state.lang==="ko"?"가족 재산 5%":state.lang==="en"?"5% family assets":"5% tài sản GĐ", "+" + won(r.famPropVal)]);
+        rows.push([state.lang==="ko"?"인정 소득":state.lang==="en"?"Recognized":"Được tính", won(r.recognized)]);
+      }
+      var y = 700;
+      ctx.font = "700 30px " + font;
+      for (var i = 0; i < rows.length; i++){
+        ctx.fillStyle = "#334155"; ctx.textAlign = "left";
+        ctx.fillText(rows[i][0], 100, y);
+        ctx.fillStyle = "#0f172a"; ctx.textAlign = "right"; ctx.font = "800 30px " + font;
+        ctx.fillText(rows[i][1], W - 100, y);
+        ctx.strokeStyle = "#eef1f6"; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(100, y + 18); ctx.lineTo(W - 100, y + 18); ctx.stroke();
+        ctx.font = "700 30px " + font;
+        y += 66;
+      }
+
+      // disclaimer
+      y = Math.max(y + 14, H - 300);
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#fff8e8"; roundRect(ctx, 100, y, W - 200, 150, 20); ctx.fill();
+      ctx.strokeStyle = "#f5d899"; ctx.lineWidth = 2; ctx.stroke();
+      ctx.fillStyle = "#92400e"; ctx.font = "600 23px " + font;
+      wrapText(ctx, t("disclaimer.main"), 126, y + 40, W - 252, 32, 3);
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#64748b"; ctx.font = "600 22px " + font;
+      ctx.fillText(t("result.basis"), 100, H - 76);
+
+      return c.toDataURL("image/png");
+    } finally {
+      drawing = false;
+    }
+  }
+  function roundRect(ctx, x, y, w, h, r){
+    r = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+  function saveResultImage(){
+    var r = lastResult || calcCurrent();
+    var dataUrl;
+    try { dataUrl = resultImageDataUrl(r); } catch (e) { dataUrl = null; }
+    if (!dataUrl) return;
+    var now = new Date();
+    var mm = String(now.getMonth() + 1); if (mm.length < 2) mm = "0" + mm;
+    var dd = String(now.getDate()); if (dd.length < 2) dd = "0" + dd;
+    var filename = "visa-self-check-" + state.visa + "-" + now.getFullYear() + "-" + mm + "-" + dd + ".png";
+    if (window.AndroidSave && typeof window.AndroidSave.savePng === "function"){
+      try { window.AndroidSave.savePng(dataUrl, filename); return; } catch (e) {}
+    }
+    var a = document.createElement("a");
+    a.href = dataUrl; a.download = filename; a.style.display = "none";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){ if (a.parentNode) a.parentNode.removeChild(a); }, 400);
+    el("copyStatus").textContent = t("result.imageDone");
+  }
+
+  /* ============================================================
+     Events
+     ============================================================ */
+  function selectVisa(id){
+    if (state.visa === id) return;
+    state.visa = id;
+    state.step = 0;
+    state.done = false;
+    el("result").hidden = true;
+    renderTabs();
+    renderVisaIntro();
+    renderStepBody();
+  }
+  function setLang(lang){
+    if (I18N[lang] == null) return;
+    state.lang = lang;
+    try { localStorage.setItem("visaSelfCheck2026.lang", lang); } catch (e) {}
+    applyStaticI18n();
+    renderTabs();
+    renderVisaIntro();
+    renderStepBody();
+    renderSources();
+    if (state.done) renderResult();
+  }
+  function resetCurrent(){
+    if (!window.confirm(state.lang === "ko" ? "현재 비자의 입력값을 초기화할까요?"
+      : state.lang === "en" ? "Reset the inputs for this visa?"
+      : "Đặt lại các giá trị đã nhập cho visa này?")) return;
+    if (state.visa === "f27"){
+      state.f27 = { target:false, age:"25-29", edu:"ba_other", kor:"10", income:0, war:false, rec:false, kiip5:false, degreeBonus:"none", volunteer:"none", viol:"none", crim:"none", disq:false };
+    } else if (state.visa === "e74"){
+      state.e74 = { req1:false, sector:"general", req2:false, req3:false, income:0, kor:"50", age:"27-33", rec:"none", tenure:"none", region:false, cert:false, license:false, fine:"0", tax:"0", imm:"0", excl:false, taxDelinq:false };
+    } else {
+      state.f61 = { household:2, exemptChild:false, exemptAbroad:false, exemptPast:false, exemptOther:false, income:0, property:0, familyIncome:0, familyProperty:0 };
+    }
+    state.step = 0;
+    state.done = false;
+    el("result").hidden = true;
+    renderStepBody();
+  }
+  function nextStep(){
+    var steps = STEPS[state.visa];
+    if (state.step < steps.length - 1){
+      state.step++;
+      renderStepBody();
+      var w = el("wizard");
+      if (w && w.scrollIntoView){
+        try { w.scrollIntoView({behavior: window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"}); } catch (e) {}
+      }
+    } else {
+      state.done = true;
+      renderResult();
+      var res = el("result");
+      try { res.scrollIntoView({behavior: window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"}); } catch (e) {}
+    }
+  }
+  function prevStep(){
+    if (state.step > 0){
+      state.step--;
+      renderStepBody();
+    }
+  }
+  function copySummary(){
+    var text = el("summaryBox").textContent || "";
+    var done = function(){ el("copyStatus").textContent = t("result.copyDone"); };
+    var fail = function(){ el("copyStatus").textContent = t("result.copyFail"); };
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){
+        if (fallbackCopy(text)) done(); else fail();
+      });
+    } else {
+      if (fallbackCopy(text)) done(); else fail();
+    }
+  }
+  function fallbackCopy(text){
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", "readonly");
+      ta.style.position = "fixed"; ta.style.left = "-9999px"; ta.style.top = "0";
+      document.body.appendChild(ta);
+      ta.select(); ta.setSelectionRange(0, ta.value.length);
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+
+  document.addEventListener("click", function(e){
+    var langBtn = e.target.closest ? e.target.closest(".langs button") : null;
+    if (langBtn){ setLang(langBtn.getAttribute("data-lang")); return; }
+    var tab = e.target.closest ? e.target.closest(".tab[data-visa]") : null;
+    if (tab){ selectVisa(tab.getAttribute("data-visa")); return; }
+    if (e.target.id === "btnPrev" || (e.target.closest && e.target.closest("#btnPrev"))){ prevStep(); return; }
+    if (e.target.id === "btnNext" || (e.target.closest && e.target.closest("#btnNext"))){ nextStep(); return; }
+    if (e.target.id === "btnReset" || (e.target.closest && e.target.closest("#btnReset"))){ resetCurrent(); return; }
+    if (e.target.id === "btnCopy" || (e.target.closest && e.target.closest("#btnCopy"))){ copySummary(); return; }
+    if (e.target.id === "btnImage" || (e.target.closest && e.target.closest("#btnImage"))){ saveResultImage(); return; }
+    if (e.target.id === "btnEdit" || (e.target.closest && e.target.closest("#btnEdit"))){
+      var w = el("wizard");
+      try { w.scrollIntoView({behavior:"smooth", block:"start"}); } catch (err) { w.scrollIntoView(); }
+      return;
+    }
+  });
+  document.addEventListener("change", function(e){
+    var target = e.target;
+    if (!target) return;
+    if (target.hasAttribute && target.hasAttribute("data-bind")){
+      var path = target.getAttribute("data-bind");
+      var val = target.value;
+      if (target.getAttribute("data-int") === "1") val = Math.max(2, Math.min(20, parseInt(val, 10) || 2));
+      setPath(state, path, val);
+      updateLive();
+    } else if (target.hasAttribute && target.hasAttribute("data-check")){
+      var cp = target.getAttribute("data-check");
+      setPath(state, cp, !!target.checked);
+      updateLive();
+    }
+  });
+
+  /* ============================================================
+     Init
+     ============================================================ */
+  function init(){
+    applyStaticI18n();
+    renderTabs();
+    renderVisaIntro();
+    renderStepBody();
+    renderSources();
+  }
+
+  /* test hooks (no side effects) */
+  window.__visaCheck = {
+    calcF27: calcF27, calcE74: calcE74, calcF61: calcF61, calcCurrent: calcCurrent,
+    f27IncomeScore: f27IncomeScore, e74IncomeScore: e74IncomeScore, f61Threshold: f61Threshold,
+    setState: function(path, val){ setPath(state, path, val); if (state.done) renderResult(); },
+    getState: function(){ return state; },
+    t: t, setLang: setLang, selectVisa: selectVisa,
+    renderStepBody: renderStepBody, renderResult: renderResult,
+    formatNum: formatNum, won: won,
+    MIN_WAGE_2026: MIN_WAGE_2026
+  };
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+</body>
+</html>

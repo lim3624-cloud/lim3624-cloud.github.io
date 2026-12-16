@@ -221,6 +221,14 @@
   .pdf-strip-meta{display:block; font-size:11.8px; color:var(--muted); margin-top:6px}
   .pdf-strip .btn{flex:0 0 auto}
   .pdf-strip[hidden]{display:none}
+  /* 점수·소득 자가진단기 연결 */
+  .check-strip{margin-top:18px; display:flex; gap:16px; align-items:center; flex-wrap:wrap; background:linear-gradient(135deg,#eef4ff,#ffffff 68%); border:1px solid #cfdffd; border-radius:var(--radius); box-shadow:var(--shadow); padding:16px 18px}
+  .check-strip-txt{flex:1 1 320px; min-width:0}
+  .check-strip-kicker{display:inline-block; font-size:11px; font-weight:850; letter-spacing:.04em; color:var(--brand-dark); background:#e4eeff; border:1px solid #cfdffd; padding:3px 9px; border-radius:999px}
+  .check-strip h3{font-size:15px; font-weight:830; margin:8px 0 4px; color:#12284f}
+  .check-strip p{font-size:13px; color:#41506a; line-height:1.6}
+  .check-strip-meta{display:block; font-size:11.8px; color:var(--muted); margin-top:6px}
+  .check-strip .btn{flex:0 0 auto}
   .linkish{border:0; background:transparent; color:var(--brand); border-bottom:1px solid rgba(26,95,208,.28); padding:0; font-size:12.5px; font-weight:750}
   .footer-offer{margin-top:6px}
   .footer-chan{display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-top:6px}
@@ -257,7 +265,7 @@
   .modal-legal p + p{margin-top:6px}
 
   @media print{
-    .site-head,.visa-picker,.visa-actions,.langs,.offer-slot,.pdf-strip,.modal,.footer-offer,.footer-chan{display:none}
+    .site-head,.visa-picker,.visa-actions,.langs,.offer-slot,.pdf-strip,.check-strip,.modal,.footer-offer,.footer-chan{display:none}
     body{background:#fff}
     .card,.acc{box-shadow:none; break-inside:avoid}
     .panel[hidden]{display:block}
@@ -311,6 +319,16 @@
       <span class="pdf-strip-meta" id="pdfStripMeta"></span>
     </div>
     <a class="btn btn-primary" id="pdfStripCta" href="https://koreavisaguide.gumroad.com/l/korea-visa-self-filing-guide" target="_blank" rel="noopener"></a>
+  </section>
+
+  <section class="check-strip" id="checkStrip" aria-labelledby="checkStripTitle">
+    <div class="check-strip-txt">
+      <span class="check-strip-kicker" id="checkStripKicker"></span>
+      <h3 id="checkStripTitle"></h3>
+      <p id="checkStripBody"></p>
+      <span class="check-strip-meta" id="checkStripMeta"></span>
+    </div>
+    <a class="btn btn-primary" id="checkStripCta" href="../visa-score/?lang=ko"></a>
   </section>
 
   <section class="panel" id="panel-visas" role="tabpanel">
@@ -486,6 +504,11 @@ var UI = {
     statVisas: "체류자격 <b>6종</b>",
     statLangs: "<b>4개 언어</b> 지원",
     statOffline: "인터넷 없이 <b>단독 실행</b>",
+    checkKicker: "무료 자가진단 · 1분",
+    checkTitle: "내 점수·소득으로 합격선까지 확인하기",
+    checkBody: "F-2-7 점수제 거주, E-7-4 숙련기능인력, F-6-1 결혼이민의 2026년 공식 기준에 내 점수와 소득을 대입해, 합격선까지 남은 점수·소득 차이를 바로 확인할 수 있습니다.",
+    checkMeta: "3개 비자 · 한국어·English·Tiếng Việt · 입력값 서버 전송 없음",
+    checkCta: "자가진단 열기",
     disclaimer: "<strong>본 가이드는 하이코리아 공개 안내를 바탕으로 한 일반 정보 제공용 자료이며, 법률 자문이 아닙니다.</strong> 신청과 제출은 신청인 본인이 직접 합니다. 최종 요건과 서류는 관할 출입국·외국인관서 또는 외국인종합안내센터(1345)에서 확인하세요.",
     hVisas: "서류 체크리스트",
     hVisasSub: "체류기간 연장허가 기준 · 체류자격을 선택하세요",
@@ -563,6 +586,11 @@ var UI = {
     statVisas: "<b>6</b> statuses",
     statLangs: "<b>4</b> languages",
     statOffline: "Runs <b>offline</b>",
+    checkKicker: "Free self-check · 1 minute",
+    checkTitle: "See how far you are from the pass mark",
+    checkBody: "Enter your points and income against the 2026 official criteria for F-2-7 points-based residence, E-7-4 skilled workers and F-6-1 marriage visas, and see at once how many points or how much income is still needed.",
+    checkMeta: "3 visas · Korean·English·Tiếng Việt · nothing sent to a server",
+    checkCta: "Open self-check",
     disclaimer: "<strong>This guide is for general information only, based on publicly available guidance from HiKorea. It is not legal advice.</strong> You file and submit the application yourself. Confirm final requirements and documents with your local immigration office or the Foreigner Information Center (1345).",
     hVisas: "Document checklist",
     hVisasSub: "For extension of stay · Choose your status",
@@ -640,6 +668,11 @@ var UI = {
     statVisas: "<b>6</b> tư cách lưu trú",
     statLangs: "<b>4</b> ngôn ngữ",
     statOffline: "Chạy <b>không cần internet</b>",
+    checkKicker: "Tự kiểm tra miễn phí · 1 phút",
+    checkTitle: "Xem bạn còn cách mức đạt bao xa",
+    checkBody: "Nhập điểm và thu nhập của bạn để so với tiêu chuẩn chính thức năm 2026 của F-2-7 (cư trú theo điểm), E-7-4 (lao động có kỹ năng) và F-6-1 (kết hôn), và biết ngay còn thiếu bao nhiêu điểm hoặc thu nhập.",
+    checkMeta: "3 loại visa · Hàn·Anh·Tiếng Việt · không gửi dữ liệu lên máy chủ",
+    checkCta: "Mở tự kiểm tra",
     disclaimer: "<strong>Hướng dẫn này chỉ nhằm cung cấp thông tin chung dựa trên hướng dẫn công khai của HiKorea, không phải tư vấn pháp lý.</strong> Bạn tự nộp và tự gửi hồ sơ. Hãy xác nhận yêu cầu và giấy tờ cuối cùng với cơ quan xuất nhập cảnh nơi bạn cư trú hoặc Trung tâm thông tin người nước ngoài (1345).",
     hVisas: "Danh mục giấy tờ",
     hVisasSub: "Theo trường hợp gia hạn thời gian lưu trú · Chọn tư cách lưu trú",
@@ -717,6 +750,11 @@ var UI = {
     statVisas: "<b>6种</b>停留资格",
     statLangs: "<b>4种</b>语言",
     statOffline: "<b>离线</b>运行",
+    checkKicker: "免费自测 · 1分钟",
+    checkTitle: "用我的分数和收入，看看离合格线还差多少",
+    checkBody: "输入您的分数和收入，与2026年官方标准（F-2-7 积分制居住、E-7-4 熟练技能人员、F-6-1 结婚移民）对比，立即查看还差多少分或多少收入。",
+    checkMeta: "3种签证 · 韩语·English·Tiếng Việt · 不上传服务器",
+    checkCta: "打开自测",
     disclaimer: "<strong>本指南基于HiKorea公开指南编写，仅供一般信息参考，不构成法律咨询。</strong>申请与提交由申请人本人办理。最终要求和材料请向管辖出入境机关或外国人综合咨询中心（1345）确认。",
     hVisas: "材料清单",
     hVisasSub: "以停留期限延长许可为准 · 请选择停留资格",
@@ -1713,6 +1751,14 @@ function renderChrome() {
     : "https://koreavisaguide.gumroad.com/l/korea-visa-self-filing-guide");
   /* 유료 PDF 안내는 한국어 화면에서는 숨긴다(한국어는 포스타입 배너 사용) */
   document.getElementById("pdfStrip").hidden = state.lang === "ko";
+  /* 점수·소득 자가진단기 연결: 화면 언어를 그대로 넘긴다(중국어는 영어판으로) */
+  document.getElementById("checkStripKicker").textContent = t("checkKicker");
+  document.getElementById("checkStripTitle").textContent = t("checkTitle");
+  document.getElementById("checkStripBody").textContent = t("checkBody");
+  document.getElementById("checkStripMeta").textContent = t("checkMeta");
+  document.getElementById("checkStripCta").textContent = t("checkCta");
+  document.getElementById("checkStripCta").setAttribute("href", "../visa-score/?lang="
+    + (state.lang === "ko" ? "ko" : state.lang === "vi" ? "vi" : "en"));
 
   var tabs = document.getElementById("tabs");
   var html = "";
