@@ -1,0 +1,1413 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#1d4ed8">
+<title>건축물 용도변경 가능 여부 · 위반건축물 이행강제금 1분 계산기</title>
+<meta name="description" content="건축법 제19조의 9개 시설군과 시행령 별표 1로 용도변경 허가·신고·건축물대장 기재내용 변경 여부를 진단하고, 건축법 제80조·시행령 별표 15로 위반건축물 이행강제금 예상액을 계산하는 참고용 계산기. 서버 전송 없음.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4ed8'/%3E%3Cpath d='M14 46h36M19 46V27l9-6 9 6v19M37 46V30h9v16M23 34h4v4h-4zM23 41h4v4h-4zM31 34h4v4h-4zM31 41h4v4h-4z' stroke='%23dbeafe' stroke-width='2.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#f4f6fa; --bg-grad:#e9f0ff; --panel:#ffffff; --panel-2:#f8fafd;
+    --ink:#0f172a; --ink-2:#334155; --muted:#64748b; --muted-2:#94a3b8;
+    --line:#e3e8f0; --line-2:#cfd8e6;
+    --accent:#2563eb; --accent-2:#1d4ed8; --accent-weak:#eff4ff; --accent-line:#c7d7fe;
+    --green:#16a34a; --green-ink:#15803d; --green-bg:#eaf7ef; --green-line:#bbe6c9;
+    --red:#dc2626; --red-ink:#b91c1c; --red-bg:#fdeeee; --red-line:#f5c2c2;
+    --amber:#b45309; --amber-ink:#92400e; --amber-bg:#fff8e8; --amber-line:#f5d899;
+    --slate-ink:#334155; --slate-bg:#eef2f7; --slate-line:#cbd5e1;
+    --radius:20px; --radius-sm:14px; --radius-xs:10px;
+    --shadow:0 1px 2px rgba(15,23,42,.04), 0 10px 30px rgba(15,23,42,.055);
+    --shadow-soft:0 1px 2px rgba(15,23,42,.05);
+    --ease:cubic-bezier(.22,.61,.36,1);
+    --font:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono:ui-monospace, SFMono-Regular, "SF Mono", Menlo, "Roboto Mono", monospace;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink); font-family:var(--font);
+    font-size:16px; line-height:1.56; letter-spacing:-.01em; word-break:keep-all; overflow-wrap:break-word;
+    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:""; position:fixed; inset:0 0 auto 0; height:360px; z-index:0; pointer-events:none;
+    background:linear-gradient(180deg,var(--bg-grad) 0%, rgba(244,246,250,0) 100%);
+  }
+  .app{position:relative; z-index:1; display:flex; flex-direction:column; min-height:100vh; min-height:100dvh}
+  .app>main{flex:1 0 auto}
+  .app>footer{margin-top:auto}
+  button{font-family:inherit; font-size:inherit; color:inherit; border:0; background:none; cursor:pointer}
+  a{color:var(--accent-2); text-decoration:none}
+  a:hover{text-decoration:underline}
+  :focus-visible{outline:2.5px solid var(--accent); outline-offset:2px}
+  .wrap{width:100%; max-width:1080px; margin:0 auto; padding:0 20px}
+  .num{font-variant-numeric:tabular-nums; font-feature-settings:"tnum" 1}
+
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:7px;
+    min-height:46px; padding:11px 18px; border-radius:12px; background:var(--panel); color:var(--ink-2);
+    border:1px solid var(--line-2); font-weight:700; font-size:14.5px; white-space:nowrap;
+    transition:transform .12s var(--ease), background-color .18s var(--ease), border-color .18s var(--ease), box-shadow .18s var(--ease), color .18s var(--ease);
+    touch-action:manipulation; -webkit-tap-highlight-color:transparent; text-decoration:none;
+  }
+  .btn:hover{background:#fafbfc; border-color:#bcc7d8; text-decoration:none}
+  .btn:active{transform:scale(.965); transition-duration:.06s}
+  .btn.small{min-height:44px; padding:9px 13px; font-size:13.5px; border-radius:10px}
+  .btn.ghost{border-color:transparent; background:transparent; color:var(--muted)}
+  .btn.ghost:hover{background:#eef1f6; color:var(--ink-2)}
+
+  /* top bar */
+  .topbar{
+    position:sticky; top:0; z-index:40;
+    backdrop-filter:saturate(180%) blur(16px); -webkit-backdrop-filter:saturate(180%) blur(16px);
+    background:rgba(255,255,255,.82); border-bottom:1px solid rgba(227,232,240,.95);
+  }
+  .topbar-in{max-width:1080px; margin:0 auto; padding:11px 20px; display:flex; align-items:center; gap:12px}
+  .brand{display:flex; align-items:center; gap:10px; min-width:0}
+  .brand-mark{
+    width:36px; height:36px; border-radius:11px; flex:none; display:grid; place-items:center;
+    background:linear-gradient(160deg,#2563eb,#4f46e5); color:#fff;
+    box-shadow:0 4px 12px rgba(37,99,235,.28), inset 0 1px 0 rgba(255,255,255,.25);
+  }
+  .brand-mark svg{width:20px; height:20px}
+  .brand-name{font-size:17px; font-weight:800; letter-spacing:-.02em; line-height:1.15}
+  .brand-sub{font-size:11.5px; color:var(--muted); line-height:1.2}
+  .topbar-spacer{flex:1}
+  .topbar-note{
+    flex:none; font-size:11.5px; font-weight:800; color:#42526b; background:#eef2f8;
+    border:1px solid var(--line); border-radius:999px; padding:5px 10px; white-space:nowrap;
+  }
+
+  /* hero */
+  .hero{padding:34px 0 18px; text-align:center}
+  .kicker{
+    display:inline-flex; align-items:center; gap:7px; font-size:12px; font-weight:800; color:var(--accent-2);
+    background:var(--accent-weak); border:1px solid var(--accent-line); padding:5px 12px; border-radius:999px;
+  }
+  .hero h1{font-size:clamp(25px,4.6vw,38px); font-weight:850; line-height:1.22; margin:14px auto 10px; max-width:860px; letter-spacing:-.03em}
+  .hero p.lead{color:var(--ink-2); max-width:760px; margin:0 auto; font-size:15.5px; line-height:1.62}
+  .stats{display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:16px}
+  .stat{background:#fff; border:1px solid var(--line); border-radius:999px; padding:6px 12px; font-size:12px; font-weight:700; color:#44516a; box-shadow:var(--shadow-soft)}
+  .disclaimer{
+    margin:18px auto 0; max-width:860px; display:flex; gap:10px; text-align:left;
+    background:var(--amber-bg); border:1px solid var(--amber-line); color:var(--amber-ink);
+    border-radius:14px; padding:12px 14px; font-size:13px; line-height:1.55;
+  }
+  .disclaimer svg{width:19px; height:19px; flex:none; margin-top:1px}
+  .disclaimer b{font-weight:850}
+
+  /* cards & sections */
+  .card{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow)}
+  section{margin-top:16px}
+  .sec-title{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin:0 0 12px}
+  .sec-title h2{font-size:19px; font-weight:820; margin:0; letter-spacing:-.02em}
+  .sec-title p{margin:0; color:var(--muted); font-size:13px}
+
+  /* tabs */
+  .tabs{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:4px}
+  .tab{
+    display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:2px;
+    min-height:66px; padding:10px 14px; border-radius:16px; background:#fff; border:1.5px solid var(--line);
+    text-align:left; box-shadow:var(--shadow-soft);
+    transition:transform .12s var(--ease), border-color .18s var(--ease), background-color .18s var(--ease), box-shadow .18s var(--ease);
+    touch-action:manipulation; -webkit-tap-highlight-color:transparent;
+  }
+  .tab:hover{border-color:#b9c8de}
+  .tab:active{transform:scale(.975)}
+  .tab .code{font-size:15.5px; font-weight:850; color:var(--ink-2); letter-spacing:-.01em; line-height:1.25}
+  .tab .nm{font-size:12px; font-weight:700; color:var(--muted); line-height:1.25}
+  .tab[aria-selected="true"]{background:var(--accent-weak); border-color:#9bbaf8; box-shadow:0 4px 14px rgba(37,99,235,.13)}
+  .tab[aria-selected="true"] .code{color:var(--accent-2)}
+  .tab[aria-selected="true"] .nm{color:#345b9e}
+  .tabpanel[hidden]{display:none}
+  .tabpanel{animation:panelIn .24s var(--ease) both}
+  @keyframes panelIn{from{opacity:0; transform:translateY(5px)} to{opacity:1; transform:translateY(0)}}
+
+  /* form */
+  .form-card{padding:18px 20px 20px}
+  .field{margin-bottom:14px}
+  .field:last-child{margin-bottom:0}
+  .field-label{display:block; font-size:13.5px; font-weight:800; color:var(--ink-2); margin-bottom:6px}
+  .field-hint{font-size:12.2px; color:var(--muted); margin:6px 0 0; line-height:1.5}
+  .select, .input{
+    width:100%; min-height:48px; padding:11px 13px; border-radius:12px; border:1.5px solid var(--line-2);
+    background:#fff; color:var(--ink); font-family:inherit; font-size:16px; line-height:1.4;
+    transition:border-color .18s var(--ease), box-shadow .18s var(--ease), background-color .18s var(--ease);
+    -webkit-appearance:none; appearance:none;
+  }
+  .select{
+    padding-right:38px;
+    background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat:no-repeat; background-position:right 13px center;
+  }
+  .input:focus, .select:focus{border-color:var(--accent); outline:none; box-shadow:0 0 0 4px rgba(37,99,235,.13)}
+  .input::placeholder{color:#a5afbe}
+  .inputwrap{position:relative; display:flex; align-items:center}
+  .inputwrap .input{padding-right:48px}
+  .unit{position:absolute; right:13px; top:50%; transform:translateY(-50%); font-size:12.5px; font-weight:800; color:var(--muted); pointer-events:none}
+  .swap-row{display:flex; justify-content:center; margin:-4px 0 10px}
+  .grid-2{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+  .grid-3{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}
+  .hint-box{margin-top:12px; padding:10px 12px; border-radius:12px; background:#f7f9fd; border:1px solid var(--line); font-size:12.2px; color:var(--muted); line-height:1.55}
+  .hint-box b{color:var(--ink-2); font-weight:800}
+  .subhead{font-size:13px; font-weight:850; color:var(--accent-2); margin:20px 0 8px; padding-top:16px; border-top:1px solid #eef1f6}
+  .subhead:first-child{margin-top:0; padding-top:0; border-top:0}
+
+  .check{
+    display:flex; gap:11px; align-items:flex-start; padding:12px 13px; min-height:52px; margin-bottom:9px;
+    border:1.5px solid var(--line); border-radius:14px; background:#fff; cursor:pointer;
+    transition:border-color .18s var(--ease), background-color .18s var(--ease), transform .12s var(--ease);
+    touch-action:manipulation; -webkit-tap-highlight-color:transparent;
+  }
+  .check:hover{border-color:#bdcbe0; background:#fbfdff}
+  .check:active{transform:scale(.993)}
+  .check input{width:22px; height:22px; margin:1px 0 0; flex:none; accent-color:var(--accent); cursor:pointer}
+  .check-body{flex:1; min-width:0}
+  .check-t{display:block; font-size:14px; font-weight:700; color:var(--ink-2); line-height:1.48}
+  .check-s{display:block; font-size:12.2px; color:var(--muted); margin-top:2px; line-height:1.45}
+  .check:has(input:checked){border-color:#a9c2f8; background:var(--accent-weak)}
+  .chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:6px}
+  .chip{
+    min-height:44px; padding:6px 12px; border-radius:999px; border:1.5px solid var(--line-2);
+    background:#fff; font-size:13px; font-weight:800; color:#42526b;
+    transition:transform .1s var(--ease), border-color .18s var(--ease), background-color .18s var(--ease);
+    touch-action:manipulation; -webkit-tap-highlight-color:transparent;
+  }
+  .chip:active{transform:scale(.94)}
+  .chip[aria-pressed="true"]{background:var(--accent-weak); border-color:#9bbaf8; color:var(--accent-2)}
+
+  /* result */
+  .result{margin-top:14px; overflow:hidden; scroll-margin-top:74px}
+  .result-top{padding:20px 22px 16px; border-bottom:1px solid var(--line); background:linear-gradient(135deg,#f5f8ff,#ffffff 70%)}
+  .result-top.s-blue{background:linear-gradient(135deg,#e8f0ff,#ffffff 70%)}
+  .result-top.s-amber{background:linear-gradient(135deg,#fff4e0,#ffffff 70%)}
+  .result-top.s-green{background:linear-gradient(135deg,#e9f8ef,#ffffff 70%)}
+  .result-top.s-slate{background:linear-gradient(135deg,#eef2f8,#ffffff 70%)}
+  .status-badge{display:inline-flex; align-items:center; gap:6px; padding:5px 10px; border-radius:999px; font-size:12px; font-weight:850; letter-spacing:.01em; background:var(--slate-bg); color:var(--slate-ink); border:1px solid var(--slate-line)}
+  .s-blue .status-badge{background:var(--accent-weak); color:var(--accent-2); border-color:var(--accent-line)}
+  .s-amber .status-badge{background:var(--amber-bg); color:var(--amber-ink); border-color:var(--amber-line)}
+  .s-green .status-badge{background:var(--green-bg); color:var(--green-ink); border-color:var(--green-line)}
+  .result-headline{font-size:clamp(21px,3.4vw,27px); font-weight:850; margin:10px 0 4px; letter-spacing:-.025em; line-height:1.25}
+  .result-sub{font-size:14px; color:var(--ink-2); margin:0; font-weight:650}
+  .result-body{padding:16px 22px 22px}
+  .h3{font-size:13px; font-weight:850; color:var(--accent-2); margin:18px 0 8px; letter-spacing:.01em}
+  .h3:first-child{margin-top:0}
+
+  .breakdown{list-style:none; margin:0; padding:0; border:1px solid var(--line); border-radius:14px; overflow:hidden; background:#fff}
+  .breakdown li{display:flex; align-items:flex-start; justify-content:space-between; gap:12px; padding:11px 14px; border-bottom:1px solid #eef1f6; font-size:13.6px}
+  .breakdown li:last-child{border-bottom:0}
+  .breakdown .bk-l{min-width:0; flex:1}
+  .breakdown .bk-l b{display:block; font-weight:750; color:var(--ink-2)}
+  .breakdown .bk-l span{display:block; font-size:11.8px; color:var(--muted); margin-top:2px; line-height:1.45}
+  .breakdown .bk-v{font-weight:850; white-space:nowrap; color:var(--ink); text-align:right}
+  .breakdown li.total{background:#f7f9fd}
+  .breakdown li.total .bk-v{font-size:15.5px; color:var(--accent-2)}
+  .breakdown li.big .bk-v{font-size:18px; color:var(--ink)}
+  .breakdown li.pos .bk-v{color:var(--red-ink)}
+  .breakdown li.neg .bk-v{color:var(--green-ink)}
+
+  .tiles{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  .tile{border:1px solid var(--line); border-radius:14px; padding:12px 13px; background:var(--panel-2)}
+  .tile.on{border-color:#a9c2f8; background:var(--accent-weak)}
+  .tile.warn{border-color:var(--amber-line); background:var(--amber-bg)}
+  .tile .tl{display:block; font-size:11.8px; font-weight:850; color:var(--accent-2); letter-spacing:.02em}
+  .tile.warn .tl{color:var(--amber-ink)}
+  .tile b{display:block; font-size:14.3px; font-weight:820; margin-top:4px; line-height:1.35; color:var(--ink)}
+  .tile p{font-size:12.2px; color:var(--muted); margin-top:4px; line-height:1.5}
+
+  .checklist{list-style:none; margin:0; padding:0; border:1px solid var(--line); border-radius:14px; overflow:hidden; background:#fff}
+  .checklist li{display:flex; gap:9px; align-items:flex-start; padding:10px 13px; border-bottom:1px solid #eef1f6; font-size:13.3px; color:var(--ink-2); line-height:1.5}
+  .checklist li:last-child{border-bottom:0}
+  .checklist .cb{flex:none; width:19px; height:19px; border-radius:6px; margin-top:1px; display:grid; place-items:center; background:var(--accent-weak); border:1px solid var(--accent-line); color:var(--accent-2); font-size:11px; font-weight:900; line-height:1}
+
+  .notes{display:grid; gap:8px; margin-top:14px}
+  .note-item{display:flex; gap:9px; align-items:flex-start; padding:11px 12px; border-radius:12px; font-size:12.8px; line-height:1.55; border:1px solid var(--line); background:var(--panel-2); color:var(--ink-2)}
+  .note-item b{font-weight:800}
+  .note-item.warn{background:var(--amber-bg); border-color:var(--amber-line); color:var(--amber-ink)}
+  .note-item.bad{background:var(--red-bg); border-color:var(--red-line); color:var(--red-ink)}
+  .note-item.good{background:var(--green-bg); border-color:var(--green-line); color:var(--green-ink)}
+  .note-item .ico{flex:none; width:17px; height:17px; margin-top:2px}
+
+  /* CTA */
+  .cta{margin-top:16px; padding:18px 18px 16px; border-radius:18px; background:linear-gradient(135deg,#f2f7ff,#f7f4ff 60%,#ffffff); border:1px solid #d5e2fb; box-shadow:var(--shadow-soft)}
+  .cta h2{font-size:17px; font-weight:850; margin:0 0 4px; color:#142b55; letter-spacing:-.02em}
+  .cta .lead{font-size:13px; color:#45546c; margin:0 0 12px; line-height:1.55}
+  .cta-cards{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  .cta-card{
+    display:block; padding:14px 14px 13px; border-radius:14px; background:#fff; border:1.5px solid #cfdcf5;
+    color:inherit; text-decoration:none; min-height:44px;
+    transition:transform .12s var(--ease), border-color .18s var(--ease), box-shadow .18s var(--ease);
+    touch-action:manipulation; -webkit-tap-highlight-color:transparent;
+  }
+  .cta-card:hover{text-decoration:none; border-color:#9bbaf8; box-shadow:0 4px 14px rgba(37,99,235,.10)}
+  .cta-card:active{transform:scale(.99)}
+  .cta-card .k{display:inline-block; font-size:11.2px; font-weight:850; color:var(--accent-2); background:var(--accent-weak); border:1px solid var(--accent-line); border-radius:999px; padding:2px 8px}
+  .cta-card b{display:block; font-size:14.6px; font-weight:850; color:#142b55; margin-top:7px; line-height:1.35}
+  .cta-card span.d{display:block; font-size:12.4px; color:#45546c; margin-top:4px; line-height:1.5}
+  .cta-card em{display:inline-block; font-style:normal; font-weight:800; color:var(--accent-2); font-size:12.8px; margin-top:8px}
+  .cta .fine{font-size:11.5px; color:var(--muted); margin:11px 0 0; line-height:1.5}
+
+  /* sources */
+  .sources{padding:18px 20px 20px}
+  .source-list{display:grid; gap:9px; margin-top:12px}
+  .source-card{display:block; padding:12px 13px; border-radius:13px; background:#fff; border:1px solid var(--line); text-decoration:none; color:inherit; transition:border-color .18s var(--ease), background-color .18s var(--ease), transform .12s var(--ease)}
+  .source-card:hover{border-color:#b9c9e2; background:#fbfdff; text-decoration:none}
+  .source-card:active{transform:scale(.995)}
+  .source-card b{display:block; font-size:13.6px; font-weight:820; color:var(--ink-2)}
+  .source-card span{display:block; font-size:12.3px; color:var(--muted); margin-top:2px; line-height:1.5}
+  .source-card em{display:inline-block; margin-top:5px; font-style:normal; font-size:11.2px; font-weight:750; color:var(--accent-2); background:var(--accent-weak); border-radius:6px; padding:2px 6px}
+  .source-card .url{display:block; font-size:11.4px; color:#7c8aa0; margin-top:4px; word-break:break-all}
+
+  footer{padding:22px 0 34px; margin-top:26px; border-top:1px solid var(--line); background:rgba(255,255,255,.6)}
+  footer p{margin:0; font-size:12px; color:var(--muted); text-align:center; line-height:1.6}
+
+  .sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
+
+  @media (max-width:640px){
+    .wrap{padding:0 16px}
+    .topbar-in{padding:10px 16px; gap:8px}
+    .brand-sub{display:none}
+    .brand-name{font-size:15.5px}
+    .topbar-note{font-size:10.5px; padding:4px 8px}
+    .hero{padding:24px 0 12px}
+    .hero p.lead{font-size:14.5px}
+    .tabs{gap:6px}
+    .tab{padding:9px 11px; min-height:62px}
+    .tab .code{font-size:14px}
+    .tab .nm{font-size:11.2px}
+    .form-card{padding:15px 15px 17px}
+    .result-top,.result-body{padding-left:16px; padding-right:16px}
+    .grid-2, .grid-3, .tiles, .cta-cards{grid-template-columns:1fr}
+    .breakdown li{padding:10px 12px; font-size:13.2px}
+    .sources{padding:16px 15px 18px}
+    .cta{padding:16px 15px 15px}
+  }
+  @media (max-width:360px){
+    .wrap{padding:0 12px}
+    .tab .nm{font-size:10.5px}
+    .tab .code{font-size:13px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{
+      animation-duration:.001ms !important; animation-iteration-count:1 !important;
+      transition-duration:.001ms !important; scroll-behavior:auto !important;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="topbar-in">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M6 20V9l6-4 6 4v11"/><path d="M10 12h4v3h-4z"/><path d="M10 17h4"/></svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-name">용도변경 · 이행강제금 진단</div>
+          <div class="brand-sub">건축법 제19조 · 제80조 · 기준일 2026-12-18</div>
+        </div>
+      </div>
+      <div class="topbar-spacer"></div>
+      <span class="topbar-note">참고용 · 무설치</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="kicker">참고용 자가진단 · 기준일 2026-12-18 · 원문 대조</span>
+      <h1>건축물 용도변경 가능 여부 ·<br>위반건축물 이행강제금 1분 계산기</h1>
+      <p class="lead">현재 용도와 바꿀 용도, 면적을 고르면 건축법 제19조 시설군 기준으로 <b>허가 · 신고 · 건축물대장 기재내용 변경</b> 여부를 알려 드립니다. 위반 내용을 고르면 건축법 제80조와 시행령 별표 15 기준의 <b>예상 이행강제금</b>을 계산합니다. 입력값은 이 기기 안에서만 계산하며 서버로 전송하지 않습니다.</p>
+      <div class="stats">
+        <span class="stat">건축법 제19조 · 시행령 제14조</span>
+        <span class="stat">건축법 제80조 · 시행령 별표 15</span>
+        <span class="stat">9개 시설군 · 주요 업종 포함</span>
+        <span class="stat">외부 전송 0건</span>
+      </div>
+      <div class="disclaimer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01M12 11v5"/></svg>
+        <p><b>참고용 예상치 안내</b> — 이 계산기는 국가법령정보센터의 <b>건축법 제19조·제80조, 같은 법 시행령 제14조·제115조의2~제115조의4·별표 1·별표 15</b>(2026-12-18 확인, 현행 2026-11-12 시행 기준)를 바탕으로 한 참고용 안내이며 법률·행정 자문이 아닙니다. <b>지자체 조례(가중률·감경률·반복 부과 횟수), 실제 건물분 시가표준액, 영리 목적 가중·감경 해당 여부</b>에 따라 실제 부과액·처리 결과와 다를 수 있습니다.</p>
+      </div>
+    </section>
+
+    <nav class="tabs" role="tablist" aria-label="계산기 선택" id="mainTabs">
+      <button type="button" role="tab" class="tab" id="tab-use" aria-selected="true" aria-controls="panel-use" data-panel="use">
+        <span class="code">① 용도변경 가능 여부 진단</span>
+        <span class="nm">허가 · 신고 · 건축물대장 기재변경</span>
+      </button>
+      <button type="button" role="tab" class="tab" id="tab-penalty" aria-selected="false" aria-controls="panel-penalty" data-panel="penalty" tabindex="-1">
+        <span class="code">② 이행강제금 1분 계산기</span>
+        <span class="nm">위반 유형별 예상 부과액 · 가중·감경</span>
+      </button>
+    </nav>
+
+    <!-- ============ TAB 1 : 용도변경 ============ -->
+    <section class="tabpanel" id="panel-use" role="tabpanel" aria-labelledby="tab-use">
+      <div class="card form-card">
+        <div class="sec-title">
+          <h2>용도와 면적을 고르세요</h2>
+          <p>면적에 따라 시설군이 달라지는 업종이 있습니다</p>
+        </div>
+        <div class="field">
+          <label class="field-label" for="curUse">현재 용도 (건축물대장 기준)</label>
+          <select id="curUse" class="select" aria-describedby="curUseHint"></select>
+        </div>
+        <div class="swap-row">
+          <button type="button" class="btn small" id="btnSwap">⇅ 현재 ↔ 변경 바꾸기</button>
+        </div>
+        <div class="field">
+          <label class="field-label" for="nextUse">변경할 용도</label>
+          <select id="nextUse" class="select"></select>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label class="field-label" for="areaUse">변경 부분 바닥면적 합계 (㎡)</label>
+            <div class="inputwrap">
+              <input id="areaUse" class="input num" type="text" inputmode="decimal" value="150" autocomplete="off" placeholder="예: 150">
+              <span class="unit">㎡</span>
+            </div>
+            <p class="field-hint">용도변경하려는 부분이 여러 곳이면 합산한 면적을 입력하세요.</p>
+          </div>
+          <div class="field">
+            <label class="field-label" for="majorRepair">대수선에 해당하는 공사 수반</label>
+            <select id="majorRepair" class="select">
+              <option value="no" selected>수반하지 않음 (도배·바닥 등 마감)</option>
+              <option value="yes">수반함 (구조·피난·설비 변경 등)</option>
+              <option value="unknown">잘 모름</option>
+            </select>
+            <p class="field-hint">500㎡ 미만에서 사용승인 절차 제외 여부를 판단합니다.</p>
+          </div>
+        </div>
+        <p class="hint-box" id="curUseHint"><b>면적 기준 예시</b> — 휴게음식점·제과점: 300㎡ 미만은 제1종 근생, 300㎡ 이상은 제2종 근생 / 학원·교습소: 500㎡ 미만은 제2종 근생, 500㎡ 이상은 교육연구시설 / 소매점: 1,000㎡ 미만은 제1종 근생, 1,000㎡ 이상은 판매시설 / 사무소: 30㎡ 미만은 제1종 근생, 500㎡ 이상은 업무시설.</p>
+      </div>
+
+      <section class="card result" id="useResult" aria-live="polite">
+        <div class="result-top s-blue" id="useResultTop">
+          <span class="status-badge" id="useBadge"></span>
+          <h2 class="result-headline" id="useHeadline"></h2>
+          <p class="result-sub" id="useSub"></p>
+        </div>
+        <div class="result-body">
+          <h3 class="h3">판정 근거</h3>
+          <ul class="breakdown" id="useBreakdown"></ul>
+          <h3 class="h3">설계 · 사용승인 기준</h3>
+          <div class="tiles" id="useTiles"></div>
+          <h3 class="h3">기본 체크사항</h3>
+          <ul class="checklist" id="useChecklist"></ul>
+          <div class="notes" id="useNotes"></div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ============ TAB 2 : 이행강제금 ============ -->
+    <section class="tabpanel" id="panel-penalty" role="tabpanel" aria-labelledby="tab-penalty" hidden>
+      <div class="card form-card">
+        <div class="sec-title">
+          <h2>위반 내용과 시가표준액을 입력하세요</h2>
+          <p>입력 즉시 자동 계산됩니다</p>
+        </div>
+        <div class="field">
+          <label class="field-label" for="violType">위반 유형</label>
+          <select id="violType" class="select"></select>
+          <p class="field-hint" id="violTypeHint"></p>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label class="field-label" for="stdValue">건물분 시가표준액 (1㎡당, 원)</label>
+            <div class="inputwrap">
+              <input id="stdValue" class="input num" type="text" inputmode="numeric" value="1,200,000" autocomplete="off" placeholder="예: 1,200,000">
+              <span class="unit">원/㎡</span>
+            </div>
+            <p class="field-hint">건물 시가표준액 ÷ 연면적으로 ㎡당 금액을 구해 입력하세요(위택스·이택스 또는 시·군·구청 조회).</p>
+          </div>
+          <div class="field">
+            <label class="field-label" for="violArea"><span id="violAreaLabel">위반 면적</span> (㎡)</label>
+            <div class="inputwrap">
+              <input id="violArea" class="input num" type="text" inputmode="decimal" value="80" autocomplete="off" placeholder="예: 80">
+              <span class="unit">㎡</span>
+            </div>
+            <p class="field-hint" id="violAreaHint">용도변경·증축 등 위반에 해당하는 부분의 바닥면적입니다.</p>
+          </div>
+        </div>
+        <div class="field" id="customRateField" hidden>
+          <label class="field-label" for="customRate">건축조례가 정한 비율 (%)</label>
+          <div class="inputwrap">
+            <input id="customRate" class="input num" type="text" inputmode="decimal" value="3" autocomplete="off">
+            <span class="unit">%</span>
+          </div>
+          <p class="field-hint">별표 15 제13호는 시가표준액의 3% 이하로 조례가 정하고, 조례가 없으면 3%를 적용합니다(최대 3%).</p>
+        </div>
+
+        <h3 class="subhead">② 가중 여부 (건축법 제80조제2항 · 시행령 제115조의3제2항)</h3>
+        <label class="check" for="ckProfit">
+          <input type="checkbox" id="ckProfit">
+          <span class="check-body">
+            <span class="check-t">임대 등 영리를 목적으로 한 위반입니다</span>
+            <span class="check-s">용도변경, 무허가·무신고 신축·증축으로서 위반면적이 50㎡를 초과하는 경우에만 가중 대상입니다(시행령 제115조의3제2항제1·2호).</span>
+          </span>
+        </label>
+        <label class="check" for="ckHabit">
+          <input type="checkbox" id="ckHabit">
+          <span class="check-body">
+            <span class="check-t">동일인이 최근 3년 내 2회 이상 위반했습니다 (상습)</span>
+            <span class="check-s">시행령 제115조의3제2항제4호. 위반 후 소유권이 변경되면 가중에서 제외됩니다(같은 항 단서).</span>
+          </span>
+        </label>
+        <div class="field">
+          <label class="field-label" for="aggRate">지자체 조례 가중률 (%) — 최대 100</label>
+          <div class="inputwrap">
+            <input id="aggRate" class="input num" type="text" inputmode="numeric" value="0" autocomplete="off">
+            <span class="unit">%</span>
+          </div>
+          <div class="chips" role="group" aria-label="가중률 빠른 선택">
+            <button type="button" class="chip" data-rate="0">0%</button>
+            <button type="button" class="chip" data-rate="50">50%</button>
+            <button type="button" class="chip" data-rate="100">100%</button>
+          </div>
+          <p class="field-hint">현행 법은 가중 대상이면 "100분의 100의 범위에서" 조례로 정하는 바에 따라 가중하도록 합니다. 조례 가중률을 모르면 0%로 두세요(가중 미반영).</p>
+        </div>
+
+        <h3 class="subhead">③ 감경 해당 여부 (건축법 제80조제1항 단서 · 제80조의2 · 시행령 제115조의4)</h3>
+        <label class="check" for="ckAgri">
+          <input type="checkbox" id="ckAgri">
+          <span class="check-body">
+            <span class="check-t">농업·어업용 시설(축사 등)입니다 — 500㎡ 이하(수도권 외 1,000㎡)</span>
+            <span class="check-s">건축법 제80조의2제1항제1호: 5분의 1 감경(20% 감경).</span>
+          </span>
+        </label>
+        <div class="field">
+          <label class="field-label" for="mitReason">그 밖의 감경 사유 (시행령 제115조의4제1항)</label>
+          <select id="mitReason" class="select">
+            <option value="none">해당 없음</option>
+            <option value="own_change">위반행위 후 소유권이 변경됨 — 75% 감경</option>
+            <option value="tenant">임차인이 있어 임대기간 중 시정이 어려운 경우 등 특수성 — 75% 감경</option>
+            <option value="area30">위반면적 30㎡ 이하 (별표 1 제1~4호 건축물, 집합건물 제외) — 75% 감경</option>
+            <option value="unit5">집합건물 구분소유자 위반면적 5㎡ 이하 (별표 1 제2~4호) — 75% 감경</option>
+            <option value="at_approval">사용승인 당시 존재하던 위반사항이 사용승인 후 확인됨 — 75% 감경</option>
+            <option value="livestock">가축분뇨법 부칙에 따른 배출시설 허가·신고 진행 — 75% 감경</option>
+            <option value="ordinance">건축조례로 정하는 그 밖의 감경 사유 — 조례 비율</option>
+          </select>
+          <p class="field-hint">이 감경은 영리목적·상습 가중 대상(제80조제2항)에는 적용되지 않습니다(제80조의2제1항제2호 괄호).</p>
+        </div>
+        <div class="field" id="mitRateField" hidden>
+          <label class="field-label" for="mitRate">조례 감경 비율 (%) — 최대 75</label>
+          <div class="inputwrap">
+            <input id="mitRate" class="input num" type="text" inputmode="numeric" value="75" autocomplete="off">
+            <span class="unit">%</span>
+          </div>
+        </div>
+        <label class="check" for="ckOld1992">
+          <input type="checkbox" id="ckOld1992">
+          <span class="check-body">
+            <span class="check-t">1992년 6월 1일 이전에 위반한 주거용 건축물입니다</span>
+            <span class="check-s">건축법 제80조의2제2항 · 시행령 제115조의4제3항: 연면적 85㎡ 이하 80% 감경, 85㎡ 초과 60% 감경.</span>
+          </span>
+        </label>
+        <div class="field" id="oldSizeField" hidden>
+          <label class="field-label" for="oldSize">주거용 건축물 연면적</label>
+          <select id="oldSize" class="select">
+            <option value="le85">85㎡ 이하 — 80% 감경</option>
+            <option value="gt85">85㎡ 초과 — 60% 감경</option>
+          </select>
+        </div>
+        <label class="check" for="ckSmallHouse">
+          <input type="checkbox" id="ckSmallHouse">
+          <span class="check-body">
+            <span class="check-t">연면적 60㎡ 이하 주거용 건축물입니다 (제80조제1항 단서)</span>
+            <span class="check-s">해당 금액의 2분의 1 범위에서 조례로 정하는 금액을 부과합니다(50% 감경으로 계산, 공동주택은 세대 면적 기준).</span>
+          </span>
+        </label>
+      </div>
+
+      <section class="card result" id="penResult" aria-live="polite">
+        <div class="result-top s-blue" id="penResultTop">
+          <span class="status-badge" id="penBadge">예상 부과액</span>
+          <h2 class="result-headline" id="penHeadline"></h2>
+          <p class="result-sub" id="penSub"></p>
+        </div>
+        <div class="result-body">
+          <h3 class="h3">산출 근거</h3>
+          <ul class="breakdown" id="penBreakdown"></ul>
+          <div class="notes" id="penNotes"></div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ============ CTA (하단 한정) ============ -->
+    <section class="cta" id="cta" aria-labelledby="ctaTitle">
+      <h2 id="ctaTitle">도움이 필요할 때</h2>
+      <p class="lead">이 계산기는 참고용입니다. 시정명령 대응이나 용도변경 절차는 아래 두 곳에서 확인하세요.</p>
+      <div class="cta-cards">
+        <a class="cta-card" id="ctaExpert" href="https://m.expert.naver.com/mobile/expert/product/detail?productId=100194445&amp;storeId=100062088" target="_blank" rel="noopener noreferrer">
+          <span class="k">상담 연결</span>
+          <b>위반건축물 시정명령 의견제출 · 행정심판 상담</b>
+          <span class="d">임채호 행정사 사무소 · 인천광역시 계양구 아나지로 199</span>
+          <em>네이버 eXpert 상담 연결 →</em>
+        </a>
+        <a class="cta-card" id="ctaKmong" href="https://kmong.com/gig/898258" target="_blank" rel="noopener noreferrer">
+          <span class="k">자가접수 가이드 · 15,000원</span>
+          <b>건축물 용도변경+가설건축물 신고 자가접수 가이드</b>
+          <span class="d">크몽 12권 전자책</span>
+          <em>크몽에서 내용 보기 →</em>
+        </a>
+      </div>
+      <p class="fine">외부 링크는 클릭할 때만 이동하며, 상담·구매 여부는 이용자가 직접 결정합니다. 이 계산기는 참고용 안내 도구이며, 용도변경 인허가나 설계를 수행하지 않습니다.</p>
+    </section>
+
+    <section class="card sources" id="sources">
+      <div class="sec-title">
+        <h2>공식 출처 · 기준일</h2>
+        <p>확인일 2026-12-18 · 현행 시행 2026-11-12</p>
+      </div>
+      <p class="field-hint">모든 기준은 아래 1차 자료 원문에서 직접 확인했습니다. 제도·조례는 바뀔 수 있으므로 처리 전에 원문과 관할 지자체를 다시 확인하세요.</p>
+      <div class="source-list">
+        <a class="source-card" href="https://www.law.go.kr/법령/건축법" target="_blank" rel="noopener noreferrer">
+          <b>건축법 제19조(용도변경) · 제80조(이행강제금) · 제80조의2(이행강제금 부과에 관한 특례)</b>
+          <span>9개 시설군, 상위군 허가 · 하위군 신고 · 같은 시설군 내 건축물대장 기재내용 변경 신청, 100㎡·500㎡ 기준. [시행 2026. 11. 12.] 법률 제21880호</span>
+          <em>국가법령정보센터</em>
+          <span class="url">https://www.law.go.kr/법령/건축법</span>
+        </a>
+        <a class="source-card" href="https://www.law.go.kr/법령/건축법시행령" target="_blank" rel="noopener noreferrer">
+          <b>건축법 시행령 제14조(용도변경) · 별표 1(용도별 건축물의 종류) · 제115조의2~제115조의4 · 별표 15(이행강제금의 산정기준)</b>
+          <span>시설군별 세부 용도, 같은 호·1종↔2종 근생 간 변경 면제와 예외 용도, 위반 유형별 요율, 영리·상습 가중, 감경 사유. [시행 2026. 11. 12.] 대통령령 제36817호</span>
+          <em>국가법령정보센터</em>
+          <span class="url">https://www.law.go.kr/법령/건축법시행령</span>
+        </a>
+        <a class="source-card" href="https://www.law.go.kr/법령/건축법" target="_blank" rel="noopener noreferrer">
+          <b>2027년 2월 12일 시행 예정 개정 (법률 제21880호)</b>
+          <span>제80조제2항 가중 범위를 100분의 50 이상 100분의 100 이하로, 제80조제5항 반복 부과를 의무화하고 최초 부과 연도의 다음 연도부터 가중 의무화, 제80조의3 신설. 시행 전 시정명령에는 종전 규정 적용(부칙 제5조). 용도변경(제19조) 조항은 변동 없음.</span>
+          <em>시행 예정 · 별도 안내</em>
+          <span class="url">https://www.law.go.kr/법령/건축법</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap"><p>참고용 자가진단 · 법률·행정 자문 아님 · 기준일 2026-12-18 · 국가법령정보센터 건축법 제19조·제80조·시행령 별표 1·별표 15 · 서버 전송 없음</p></div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ============================================================
+     1. 시설군 · 업종 분류 데이터 (건축법 제19조제4항, 시행령 제14조⑤, 별표 1)
+     ============================================================ */
+  var GUN_NAMES = {
+    1: '자동차 관련 시설군',
+    2: '산업 등의 시설군',
+    3: '전기통신시설군',
+    4: '문화 및 집회시설군',
+    5: '영업시설군',
+    6: '교육 및 복지시설군',
+    7: '근린생활시설군',
+    8: '주거업무시설군',
+    9: '그 밖의 시설군'
+  };
+
+  var USE_GROUPS = [
+    { label: '주거', ids: ['house_single', 'house_multi'] },
+    { label: '근린생활 · 상업 (면적에 따라 분류가 달라질 수 있음)', ids: [
+      'retail', 'food_small', 'food_general', 'beauty', 'bath', 'clinic',
+      'tabletennis', 'gym', 'golfplay', 'academy', 'religion', 'game', 'karaoke',
+      'danran', 'office', 'gosiwon', 'jong1_other', 'jong2_other'
+    ] },
+    { label: '영업 · 문화 · 숙박', ids: [
+      'sales_big', 'lodging', 'lifestyle', 'culture', 'theater_small', 'liquor', 'tour_rest', 'training'
+    ] },
+    { label: '산업 · 의료 · 기타', ids: [
+      'warehouse', 'factory', 'hazard', 'transport', 'auto', 'telecom',
+      'hospital', 'school', 'childcare', 'funeral', 'animal'
+    ] }
+  ];
+
+  var USES = [
+    { id: 'house_single', label: '단독주택 (다중주택·다가구주택 포함)' },
+    { id: 'house_multi', label: '공동주택 (아파트·연립·다세대·기숙사)' },
+    { id: 'retail', label: '소매점 · 편의점 (일용품 판매)' },
+    { id: 'food_small', label: '휴게음식점 · 제과점 · 카페' },
+    { id: 'food_general', label: '일반음식점' },
+    { id: 'beauty', label: '미용원 · 이용원 · 세탁소' },
+    { id: 'bath', label: '목욕장 · 사우나' },
+    { id: 'clinic', label: '의원 · 치과의원 · 한의원' },
+    { id: 'tabletennis', label: '탁구장 · 체육도장' },
+    { id: 'gym', label: '헬스장 · 요가 · 당구장 · 볼링장 · 테니스장' },
+    { id: 'golfplay', label: '골프연습장 · 놀이형시설 (실내)' },
+    { id: 'academy', label: '학원 · 교습소 · 직업훈련소' },
+    { id: 'religion', label: '종교시설 (교회 · 성당 · 사찰)' },
+    { id: 'game', label: 'PC방 · 게임제공업 · VR체험' },
+    { id: 'karaoke', label: '노래연습장 · 안마시술소' },
+    { id: 'danran', label: '단란주점' },
+    { id: 'office', label: '사무소 · 금융업소' },
+    { id: 'gosiwon', label: '고시원 (다중생활시설)' },
+    { id: 'jong1_other', label: '제1종 근린생활시설 (기타 — 마을회관·공공도서관 등)' },
+    { id: 'jong2_other', label: '제2종 근린생활시설 (기타 — 독서실·기원·사진관 등)' },
+    { id: 'sales_big', label: '판매시설 (대형마트 · 백화점 · 쇼핑몰)' },
+    { id: 'lodging', label: '숙박시설 (호텔 · 모텔 · 펜션)' },
+    { id: 'lifestyle', label: '생활숙박시설' },
+    { id: 'culture', label: '문화 및 집회시설 (공연장 500㎡ 이상 · 전시장 · 관람장)' },
+    { id: 'theater_small', label: '공연장 · 영화관' },
+    { id: 'liquor', label: '유흥주점 · 카지노 등 위락시설' },
+    { id: 'tour_rest', label: '관광휴게시설 (휴게소 · 야외음악당)' },
+    { id: 'training', label: '수련시설 (청소년수련관 · 유스호스텔)' },
+    { id: 'warehouse', label: '창고시설 (창고 · 하역장 · 물류터미널)' },
+    { id: 'factory', label: '공장' },
+    { id: 'hazard', label: '위험물 저장 · 처리 시설 (주유소 등)' },
+    { id: 'transport', label: '운수시설 (여객터미널 · 철도 · 공항 · 항만)' },
+    { id: 'auto', label: '자동차 관련 시설 (주차장 · 세차장 · 정비공장)' },
+    { id: 'telecom', label: '방송통신시설 · 데이터센터' },
+    { id: 'hospital', label: '병원 · 의료시설' },
+    { id: 'school', label: '학교 · 교육연구시설 (연수원 · 연구소 · 도서관)' },
+    { id: 'childcare', label: '어린이집 · 노유자시설' },
+    { id: 'funeral', label: '장례시설 (장례식장)' },
+    { id: 'animal', label: '동물 · 식물 관련 시설 (축사 · 온실 등)' }
+  ];
+
+  var USE_LABEL = {};
+  USES.forEach(function(u){ USE_LABEL[u.id] = u.label; });
+
+  /*
+    classifyUse(id, area) →
+      gun      : 시설군 번호(1~9)
+      cls      : 별표 1 호 명칭 (제1종 근린생활시설 등)
+      detail   : 세부 용도와 면적 기준
+      article  : 별표 1 근거 (제N호X목)
+      ho       : 별표 1의 호 번호 (같은 호 여부 판단용)
+      jong     : 1 = 제1종 근린생활시설, 2 = 제2종 근린생활시설, 그 밖은 null
+      blocked  : 시행령 제14조④ 단서의 '면제 제외' 대상 용도 여부 (변경 후 용도 기준)
+      tags     : 체크리스트 태그
+  */
+  function classifyUse(id, area){
+    var a = isFinite(area) ? area : 0;
+    switch(id){
+      case 'house_single': return { gun: 8, cls: '단독주택', detail: '단독주택 · 다중주택 · 다가구주택(공관 포함)', article: '별표 1 제1호', ho: 1, jong: null, blocked: false, tags: ['housing'] };
+      case 'house_multi': return { gun: 8, cls: '공동주택', detail: '아파트 · 연립주택 · 다세대주택 · 기숙사', article: '별표 1 제2호', ho: 2, jong: null, blocked: false, tags: ['housing'] };
+      case 'retail':
+        if (a < 1000) return { gun: 7, cls: '제1종 근린생활시설', detail: '소매점 (같은 건축물 해당 용도 바닥면적 1,000㎡ 미만)', article: '별표 1 제3호가목', ho: 3, jong: 1, blocked: false, tags: ['retail'] };
+        return { gun: 5, cls: '판매시설', detail: '상점 · 소매시장 (1,000㎡ 이상)', article: '별표 1 제7호나목·다목', ho: 7, jong: null, blocked: false, tags: ['retail'] };
+      case 'food_small':
+        if (a < 300) return { gun: 7, cls: '제1종 근린생활시설', detail: '휴게음식점 · 제과점 (300㎡ 미만)', article: '별표 1 제3호나목', ho: 3, jong: 1, blocked: false, tags: ['food'] };
+        return { gun: 7, cls: '제2종 근린생활시설', detail: '휴게음식점 · 제과점 (300㎡ 이상)', article: '별표 1 제4호아목', ho: 4, jong: 2, blocked: false, tags: ['food'] };
+      case 'food_general': return { gun: 7, cls: '제2종 근린생활시설', detail: '일반음식점', article: '별표 1 제4호자목', ho: 4, jong: 2, blocked: false, tags: ['food'] };
+      case 'beauty': return { gun: 7, cls: '제1종 근린생활시설', detail: '이용원 · 미용원 · 세탁소 등 (목욕장 제외)', article: '별표 1 제3호다목', ho: 3, jong: 1, blocked: false, tags: ['beauty'] };
+      case 'bath': return { gun: 7, cls: '제1종 근린생활시설', detail: '목욕장', article: '별표 1 제3호다목', ho: 3, jong: 1, blocked: true, tags: ['beauty'] };
+      case 'clinic': return { gun: 7, cls: '제1종 근린생활시설', detail: '의원 · 치과의원 · 한의원 · 침술원 · 조산원 · 안마원 · 산후조리원', article: '별표 1 제3호라목', ho: 3, jong: 1, blocked: true, tags: ['medical'] };
+      case 'tabletennis':
+        if (a < 500) return { gun: 7, cls: '제1종 근린생활시설', detail: '탁구장 · 체육도장 (500㎡ 미만)', article: '별표 1 제3호마목', ho: 3, jong: 1, blocked: false, tags: ['fitness'] };
+        return { gun: 5, cls: '운동시설', detail: '운동시설 (500㎡ 이상)', article: '별표 1 제13호가목', ho: 13, jong: null, blocked: false, tags: ['fitness'] };
+      case 'gym':
+        if (a < 500) return { gun: 7, cls: '제2종 근린생활시설', detail: '체력단련장 · 요가 · 당구장 · 볼링장 · 테니스장 등 (500㎡ 미만)', article: '별표 1 제4호파목', ho: 4, jong: 2, blocked: false, tags: ['fitness'] };
+        return { gun: 5, cls: '운동시설', detail: '운동시설 (500㎡ 이상)', article: '별표 1 제13호가목', ho: 13, jong: null, blocked: false, tags: ['fitness'] };
+      case 'golfplay':
+        if (a < 500) return { gun: 7, cls: '제2종 근린생활시설', detail: '골프연습장 · 놀이형시설 (500㎡ 미만)', article: '별표 1 제4호파목', ho: 4, jong: 2, blocked: true, tags: ['fitness'] };
+        return { gun: 5, cls: '운동시설', detail: '운동시설 (500㎡ 이상)', article: '별표 1 제13호가목', ho: 13, jong: null, blocked: false, tags: ['fitness'] };
+      case 'academy':
+        if (a < 500) return { gun: 7, cls: '제2종 근린생활시설', detail: '학원 · 교습소 · 직업훈련소 (500㎡ 미만)', article: '별표 1 제4호카목', ho: 4, jong: 2, blocked: true, tags: ['academy'] };
+        return { gun: 6, cls: '교육연구시설', detail: '학원 · 교습소 · 직업훈련소 (500㎡ 이상)', article: '별표 1 제10호라목', ho: 10, jong: null, blocked: false, tags: ['academy'] };
+      case 'religion':
+        if (a < 500) return { gun: 7, cls: '제2종 근린생활시설', detail: '종교집회장 (500㎡ 미만)', article: '별표 1 제4호나목', ho: 4, jong: 2, blocked: false, tags: ['religion'] };
+        return { gun: 4, cls: '종교시설', detail: '종교집회장 (500㎡ 이상)', article: '별표 1 제6호가목', ho: 6, jong: null, blocked: false, tags: ['religion'] };
+      case 'game':
+        if (a < 500) return { gun: 7, cls: '제2종 근린생활시설', detail: '청소년게임제공업 · PC방 · VR체험 (500㎡ 미만)', article: '별표 1 제4호사목', ho: 4, jong: 2, blocked: true, tags: ['entertainment'] };
+        return { gun: 5, cls: '판매시설', detail: '상점(게임제공업 시설) (500㎡ 이상)', article: '별표 1 제7호다목2)', ho: 7, jong: null, blocked: true, tags: ['entertainment'] };
+      case 'karaoke': return { gun: 7, cls: '제2종 근린생활시설', detail: '노래연습장 · 안마시술소', article: '별표 1 제4호러목', ho: 4, jong: 2, blocked: true, tags: ['entertainment'] };
+      case 'danran':
+        if (a < 150) return { gun: 7, cls: '제2종 근린생활시설', detail: '단란주점 (150㎡ 미만)', article: '별표 1 제4호더목', ho: 4, jong: 2, blocked: true, tags: ['entertainment'] };
+        return { gun: 4, cls: '위락시설', detail: '단란주점 (150㎡ 이상)', article: '별표 1 제16호가목', ho: 16, jong: null, blocked: true, tags: ['entertainment'] };
+      case 'liquor': return { gun: 4, cls: '위락시설', detail: '유흥주점 · 카지노 · 무도장 등', article: '별표 1 제16호나목', ho: 16, jong: null, blocked: true, tags: ['entertainment'] };
+      case 'office':
+        if (a < 30) return { gun: 7, cls: '제1종 근린생활시설', detail: '사무소 · 금융업소 (30㎡ 미만)', article: '별표 1 제3호자목', ho: 3, jong: 1, blocked: false, tags: ['office'] };
+        if (a < 500) return { gun: 7, cls: '제2종 근린생활시설', detail: '사무소 · 금융업소 (30㎡ 이상 500㎡ 미만)', article: '별표 1 제4호하목', ho: 4, jong: 2, blocked: false, tags: ['office'] };
+        return { gun: 8, cls: '업무시설', detail: '일반업무시설 · 오피스텔 (500㎡ 이상)', article: '별표 1 제14호나목', ho: 14, jong: null, blocked: false, tags: ['office'] };
+      case 'gosiwon':
+        if (a < 500) return { gun: 5, cls: '제2종 근린생활시설 중 다중생활시설', detail: '고시원(다중생활시설) (500㎡ 미만)', article: '별표 1 제4호거목', ho: 4, jong: 2, blocked: false, tags: ['gosiwon'] };
+        return { gun: 5, cls: '숙박시설', detail: '다중생활시설 (500㎡ 이상)', article: '별표 1 제15호다목', ho: 15, jong: null, blocked: false, tags: ['gosiwon'] };
+      case 'jong1_other': return { gun: 7, cls: '제1종 근린생활시설', detail: '그 밖의 제1종 근린생활시설 (마을회관·공공도서관 등)', article: '별표 1 제3호', ho: 3, jong: 1, blocked: false, tags: ['other'] };
+      case 'jong2_other': return { gun: 7, cls: '제2종 근린생활시설', detail: '그 밖의 제2종 근린생활시설 (독서실·기원·사진관 등)', article: '별표 1 제4호', ho: 4, jong: 2, blocked: false, tags: ['other'] };
+      case 'sales_big': return { gun: 5, cls: '판매시설', detail: '소매시장 · 대규모점포 · 상점', article: '별표 1 제7호나목', ho: 7, jong: null, blocked: false, tags: ['retail'] };
+      case 'lodging': return { gun: 5, cls: '숙박시설', detail: '일반숙박시설 · 관광숙박시설(호텔 · 모텔 · 펜션 등)', article: '별표 1 제15호가목·나목', ho: 15, jong: null, blocked: false, tags: ['lodging'] };
+      case 'lifestyle': return { gun: 5, cls: '숙박시설', detail: '생활숙박시설', article: '별표 1 제15호가목', ho: 15, jong: null, blocked: true, tags: ['lodging'] };
+      case 'culture': return { gun: 4, cls: '문화 및 집회시설', detail: '공연장(500㎡ 이상) · 집회장 · 관람장 · 전시장 · 동식물원', article: '별표 1 제5호', ho: 5, jong: null, blocked: false, tags: ['culture'] };
+      case 'theater_small':
+        if (a < 500) return { gun: 7, cls: '제2종 근린생활시설', detail: '공연장 · 영화관 (500㎡ 미만)', article: '별표 1 제4호가목', ho: 4, jong: 2, blocked: true, tags: ['culture'] };
+        return { gun: 4, cls: '문화 및 집회시설', detail: '공연장 (500㎡ 이상)', article: '별표 1 제5호가목', ho: 5, jong: null, blocked: false, tags: ['culture'] };
+      case 'tour_rest': return { gun: 4, cls: '관광휴게시설', detail: '야외음악당 · 야외극장 · 휴게소 등', article: '별표 1 제27호', ho: 27, jong: null, blocked: false, tags: ['other'] };
+      case 'training': return { gun: 6, cls: '수련시설', detail: '청소년수련관 · 수련원 · 유스호스텔', article: '별표 1 제12호', ho: 12, jong: null, blocked: false, tags: ['other'] };
+      case 'hospital': return { gun: 6, cls: '의료시설', detail: '병원 · 치과병원 · 한방병원 · 요양병원', article: '별표 1 제9호가목', ho: 9, jong: null, blocked: false, tags: ['medical'] };
+      case 'school': return { gun: 6, cls: '교육연구시설', detail: '학교 · 연수원 · 연구소 · 도서관', article: '별표 1 제10호', ho: 10, jong: null, blocked: false, tags: ['academy'] };
+      case 'childcare': return { gun: 6, cls: '노유자시설', detail: '어린이집 · 아동복지시설 · 노인복지시설', article: '별표 1 제11호', ho: 11, jong: null, blocked: false, tags: ['care'] };
+      case 'warehouse': return { gun: 2, cls: '창고시설', detail: '창고 · 하역장 · 물류터미널 · 집배송 시설', article: '별표 1 제18호', ho: 18, jong: null, blocked: false, tags: ['warehouse'] };
+      case 'factory': return { gun: 2, cls: '공장', detail: '공장', article: '별표 1 제17호', ho: 17, jong: null, blocked: false, tags: ['factory'] };
+      case 'hazard': return { gun: 2, cls: '위험물저장 및 처리시설', detail: '주유소 · 저장소 · 취급소 등', article: '별표 1 제19호', ho: 19, jong: null, blocked: false, tags: ['factory'] };
+      case 'transport': return { gun: 2, cls: '운수시설', detail: '여객자동차터미널 · 철도 · 공항 · 항만', article: '별표 1 제8호', ho: 8, jong: null, blocked: false, tags: ['other'] };
+      case 'auto': return { gun: 1, cls: '자동차 관련 시설', detail: '주차장 · 세차장 · 정비공장 · 운전학원', article: '별표 1 제20호', ho: 20, jong: null, blocked: false, tags: ['other'] };
+      case 'telecom': return { gun: 3, cls: '방송통신시설', detail: '방송국 · 전신전화국 · 데이터센터', article: '별표 1 제24호', ho: 24, jong: null, blocked: false, tags: ['other'] };
+      case 'funeral': return { gun: 2, cls: '장례시설', detail: '장례식장', article: '별표 1 제28호', ho: 28, jong: null, blocked: false, tags: ['other'] };
+      case 'animal': return { gun: 9, cls: '동물 및 식물 관련 시설', detail: '축사 · 가축시설 · 작물재배사 · 온실', article: '별표 1 제21호', ho: 21, jong: null, blocked: false, tags: ['other'] };
+    }
+    return { gun: 9, cls: '그 밖의 시설', detail: '', article: '별표 1', ho: 0, jong: null, blocked: false, tags: ['other'] };
+  }
+
+  function gunLabel(g){ return g + '. ' + GUN_NAMES[g]; }
+
+  /* ============================================================
+     2. 용도변경 진단 로직 (건축법 제19조 · 시행령 제14조)
+     ============================================================ */
+  function diagnose(input){
+    var cur = input.cur, next = input.next;
+    var area = isFinite(input.area) ? input.area : 0;
+    var major = input.major || 'unknown';
+    var c = classifyUse(cur, area);
+    var t = classifyUse(next, area);
+    var kind, exceptReason = null, baseExempt = false;
+
+    if (cur === next) {
+      kind = 'same';
+    } else if (c.gun === t.gun) {
+      var sameHo = (c.ho === t.ho);
+      var crossJong = (c.jong !== null && t.jong !== null && c.jong !== t.jong);
+      if (sameHo) { baseExempt = true; exceptReason = 'sameHo'; }
+      else if (crossJong) { baseExempt = true; exceptReason = 'crossJong'; }
+      if (baseExempt && !t.blocked) kind = 'exempt';
+      else kind = 'register';
+    } else if (t.gun < c.gun) {
+      kind = 'permit';
+    } else {
+      kind = 'report';
+    }
+
+    // 제19조⑤ 사용승인 준용 (허가·신고 대상 + 변경 부분 바닥면적 합계 100㎡ 이상)
+    var usage = { state: 'na' };
+    if (kind === 'permit' || kind === 'report') {
+      if (area < 100) {
+        usage = { state: 'none', text: '대상 아님', desc: '변경 부분 100㎡ 미만 — 제22조 사용승인 절차를 준용하지 않습니다.' };
+      } else if (area >= 500) {
+        usage = { state: 'yes', text: '사용승인 절차 준용', desc: '100㎡ 이상(500㎡ 이상) — 대수선 수반 여부와 관계없이 제22조 사용승인 절차를 준용합니다.' };
+      } else if (major === 'no') {
+        usage = { state: 'exempt', text: '준용 제외 가능', desc: '100㎡ 이상이지만 500㎡ 미만이고 대수선에 해당하는 공사를 수반하지 않아 제22조 사용승인 준용에서 제외됩니다(제19조⑤ 단서).' };
+      } else if (major === 'yes') {
+        usage = { state: 'yes', text: '사용승인 절차 준용', desc: '100㎡ 이상 + 대수선에 해당하는 공사 수반 — 제22조 사용승인 절차를 준용합니다.' };
+      } else {
+        usage = { state: 'check', text: '대수선 여부 확인 필요', desc: '100㎡ 이상 — 원칙적으로 사용승인을 준용하며, 500㎡ 미만이면서 대수선 공사를 수반하지 않으면 제외됩니다. 대수선 해당 여부를 확인하세요.' };
+      }
+    } else {
+      usage = { state: 'na', text: '해당 없음', desc: '사용승인 준용(제19조⑤)은 허가·신고 대상 용도변경에만 적용됩니다.' };
+    }
+
+    // 제19조⑥ 건축사 설계 (허가 대상 + 변경 부분 바닥면적 합계 500㎡ 이상)
+    var design = { state: 'na' };
+    if (kind === 'permit') {
+      if (area >= 500) {
+        design = { state: 'yes', text: '건축사 설계 대상', desc: '허가 대상 + 500㎡ 이상 — 제19조⑥에서 제23조 설계를 준용하므로 건축사 설계가 필요합니다(시행령 제14조⑦의 1층 축사→공장 예외 등 제외).' };
+      } else {
+        design = { state: 'none', text: '법정 설계 대상 아님', desc: '허가 대상이지만 500㎡ 미만 — 제19조⑥의 건축사 설계 대상은 아닙니다. 구조 안전 확인·지자체 심의 등 별도 검토는 가능합니다.' };
+      }
+    } else if (kind === 'report') {
+      design = { state: 'none', text: '법정 설계 대상 아님', desc: '신고 대상 — 제19조⑥은 허가 대상에만 적용됩니다. 다만 변경 100㎡ 이상·대수선 시 구조안전 확인서 등이 필요할 수 있습니다.' };
+    } else {
+      design = { state: 'na', text: '해당 없음', desc: '허가·신고 대상이 아니므로 제19조⑥(건축사 설계) 대상이 아닙니다.' };
+    }
+
+    return {
+      cur: c, tgt: t, area: area, major: major,
+      kind: kind, baseExempt: baseExempt, exceptReason: exceptReason,
+      blocked: t.blocked, usage: usage, design: design,
+      checklist: buildChecklist(t.tags)
+    };
+  }
+
+  var CHECK_BASE = [
+    '용도지역·지구·구역 등 입지 규제(국토의 계획 및 이용에 관한 법률·조례) 적합 여부',
+    '건축물대장 기재내용 · 위반건축물(특기사항) 표기 여부',
+    '부설주차장 설치 기준(주차장법·지자체 주차장 조례)',
+    '방화구획 · 내화구조 · 피난시설 기준(건축법 제49조·제50조)',
+    '소방시설 설치 · 소방안전(화재예방·소방시설 설치법)',
+    '정화조 · 개인하수처리시설 · 배수설비 용량(하수도법)',
+    '장애인·노인·임산부 등 편의증진 시설 기준',
+    '대수선 해당 여부 → 구조안전 확인 · 설계도서'
+  ];
+  var CHECK_BY_TAG = {
+    food: ['식품접객업 영업신고 · 위생교육(보건소)', '주방 배기덕트 · 기름집 · 오수 처리'],
+    retail: ['유통산업발전법 대규모점포 등록 · 의무휴업(1,000㎡ 이상)', '판매시설 부설주차장 기준'],
+    academy: ['학원 설립 · 운영 등록(교육지원청)', '피난 · 비상구 · 층별 정원 기준', '방음 · 소음 기준'],
+    office: ['업무시설 주차대수 기준', '오피스텔은 주택법 · 건축법 기준 별도 확인'],
+    medical: ['의료기관 개설 허가 · 신고(보건소)', '의료폐기물 · 감염관리 시설'],
+    fitness: ['체육시설업 신고(체육시설법)', '소음 · 진동 · 층간소음', '샤워실 · 탈의실 · 환기'],
+    lodging: ['숙박업 신고(공중위생법)', '객실 면적 · 방화 · 피난 · 승강기', '숙박시설 안전성 검사'],
+    culture: ['공연 · 전시 시설 기준 및 안전관리', '관람석 · 피난 · 무대 설비'],
+    religion: ['종교집회장 피난 · 정원 기준', '주차 · 소음 민원'],
+    entertainment: ['식품위생 · 영업 허가(단란 · 유흥주점)', '게임제공업 · 노래연습장 등록(게임산업법·음악산업법)', '다중이용업소 소방안전'],
+    gosiwon: ['다중이용업소 소방안전(고시원업)', '실별 최소면적 · 창문 기준(건축조례)'],
+    warehouse: ['물류시설 · 창고업 등록, 소방 · 하역 기준'],
+    factory: ['공장설립 승인(산업집적법), 배출시설 허가(환경부)'],
+    housing: ['주택법 · 세대수 기준', '정화조 · 주차 · 어린이놀이시설'],
+    care: ['어린이집 · 노인복지시설 인허가(보건복지부)', '피난 · 안전 기준'],
+    beauty: ['공중위생업 신고(미용업 · 이용업 · 목욕업)', '정화조 · 환기']
+  };
+  function buildChecklist(tags){
+    var out = CHECK_BASE.slice();
+    (tags || []).forEach(function(tg){
+      (CHECK_BY_TAG[tg] || []).forEach(function(x){ if (out.indexOf(x) < 0) out.push(x); });
+    });
+    return out;
+  }
+
+  /* ============================================================
+     3. 이행강제금 데이터 (건축법 제80조·제80조의2, 시행령 제115조의2~4, 별표 15)
+     ============================================================ */
+  var VIOL_TYPES = [
+    { id: 'unpermitted_build', label: '무허가 건축 (허가 없이 신축·증축 등)', mode: 'area', rate: 100,
+      law: '건축법 제80조제1항제1호 · 시행령 제115조의3제1항제3호',
+      hint: '1㎡당 시가표준액 × 50% × 위반면적 × 100%(허가를 받지 아니하고 건축한 경우)의 이하 범위에서 부과됩니다.' },
+    { id: 'unreported_build', label: '무신고 건축 (신고 없이 신축·증축 등)', mode: 'area', rate: 70,
+      law: '건축법 제80조제1항제1호 · 시행령 제115조의3제1항제4호',
+      hint: '1㎡당 시가표준액 × 50% × 위반면적 × 70%(신고를 하지 아니하고 건축한 경우)의 이하 범위에서 부과됩니다.' },
+    { id: 'far_over', label: '용적률 초과 건축', mode: 'area', rate: 90,
+      law: '건축법 제80조제1항제1호 · 시행령 제115조의3제1항제2호',
+      hint: '1㎡당 시가표준액 × 50% × 위반면적 × 90%(용적률을 초과하여 건축한 경우)의 이하 범위에서 부과됩니다.' },
+    { id: 'bcr_over', label: '건폐율 초과 건축', mode: 'area', rate: 80,
+      law: '건축법 제80조제1항제1호 · 시행령 제115조의3제1항제1호',
+      hint: '1㎡당 시가표준액 × 50% × 위반면적 × 80%(건폐율을 초과하여 건축한 경우)의 이하 범위에서 부과됩니다.' },
+    { id: 'zoning_change', label: '무단 용도변경 (허가·신고 없이)', mode: 'value', rate: 10,
+      law: '건축법 제80조제1항제2호 · 시행령 별표 15 제1호의2',
+      hint: '허가를 받지 아니하거나 신고를 하지 아니하고 용도변경을 한 부분의 시가표준액 × 10%.' },
+    { id: 'major_repair', label: '무허가·무신고 대수선 (증설·해체에 의한 대수선)', mode: 'value', rate: 10,
+      law: '건축법 제80조제1항제2호 · 시행령 별표 15 제1호',
+      hint: '허가를 받지 않거나 신고를 하지 않고 증설 또는 해체로 대수선을 한 건축물: 시가표준액 × 10%.' },
+    { id: 'no_use_approval', label: '사용승인 없이 사용', mode: 'value', rate: 2,
+      law: '건축법 제80조제1항제2호 · 시행령 별표 15 제2호',
+      hint: '사용승인을 받지 아니하고 사용 중인 건축물: 시가표준액 × 2%.' },
+    { id: 'other10', label: '그 밖의 위반 (구조·피난·방화·높이·조경 등)', mode: 'value', rate: 10,
+      law: '건축법 제80조제1항제2호 · 시행령 별표 15 제3호~제12호',
+      hint: '조경 · 건축선 · 구조내력 · 피난·방화 · 마감재료 · 높이 제한 등: 시가표준액(위반 부분) × 10%.' },
+    { id: 'other3', label: '그 밖의 위반 (건축조례가 정하는 위반)', mode: 'value', rate: 3, wholeBuilding: true,
+      law: '건축법 제80조제1항제2호 · 시행령 별표 15 제13호',
+      hint: '시가표준액의 3% 이하로서 건축조례로 정하는 금액(조례에 규정이 없으면 3%). 법제처 해석상 기준이 되는 시가표준액은 건축물 전체의 시가표준액입니다.' }
+  ];
+  var VIOL_BY_ID = {};
+  VIOL_TYPES.forEach(function(v){ VIOL_BY_ID[v.id] = v; });
+
+  function applyPct(x, pct){
+    // pct: 퍼센트 숫자(예: 10 → 10%). 소수 첫째 자리까지 정수 연산으로 처리 후 원 미만 버림.
+    var scaled = Math.round(pct * 100);
+    return Math.floor(x * scaled / 10000);
+  }
+
+  function calcPenalty(inp){
+    var t = VIOL_BY_ID[inp.type] || VIOL_TYPES[0];
+    var std = Math.max(0, Math.floor(inp.std || 0));
+    var areaH = Math.max(0, Math.round((inp.area || 0) * 100));
+    var partValue = Math.floor(std * areaH / 100);
+    var rate = (inp.type === 'other3') ? Math.max(0, Math.min(3, Number((inp.customRate === undefined || inp.customRate === null || inp.customRate === '') ? 3 : inp.customRate) || 0)) : t.rate;
+    var steps = [];
+    var basic;
+
+    steps.push({ key: 'part', label: '위반 부분 시가표준액', sub: fmtNum(std) + '원/㎡ × ' + fmtArea(areaH / 100) + '㎡', value: partValue });
+
+    if (t.mode === 'area') {
+      var cap = applyPct(partValue, 50);
+      basic = applyPct(cap, rate);
+      steps.push({ key: 'cap', label: '제80조제1항제1호 기준액 (시가표준액 × 50%)', sub: fmtNum(partValue) + '원 × 50%', value: cap });
+      steps.push({ key: 'basic', label: '위반유형 요율 적용 (' + fmtRate(rate) + ')', sub: t.law, value: basic });
+    } else {
+      basic = applyPct(partValue, rate);
+      steps.push({ key: 'basic', label: '별표 15 비율 적용 (' + fmtRate(rate) + ')', sub: t.law, value: basic });
+    }
+
+    // 가중 판단 (시행령 제115조의3제2항)
+    var ownChanged = (inp.mitReason === 'own_change');
+    var profitWanted = !!inp.profit;
+    var habitWanted = !!inp.habit;
+    var profitEligibleType = (inp.type === 'zoning_change' || inp.type === 'unpermitted_build' || inp.type === 'unreported_build');
+    var areaOver50 = (areaH / 100) > 50;
+    var profitEligible = profitEligibleType && areaOver50;
+    var aggEligible = !ownChanged && ((profitWanted && profitEligible) || habitWanted);
+    var aggRate = Math.max(0, Math.min(100, Math.floor(Number(inp.aggRate) || 0)));
+    var aggAmount = 0, afterAgg = basic;
+    if (aggEligible && aggRate > 0) {
+      aggAmount = applyPct(basic, aggRate);
+      afterAgg = basic + aggAmount;
+      steps.push({ key: 'agg', label: '영리목적 · 상습 가중 (+' + fmtRate(aggRate) + ')', sub: '건축법 제80조제2항 · 시행령 제115조의3제2항 · 조례 가중률', value: aggAmount, sign: 'pos' });
+    }
+
+    // 감경 (제80조의2, 시행령 제115조의4)
+    var amt = afterAgg;
+    var mitSteps = [];
+    var agri = !!inp.agri;
+    var old1992 = !!inp.old1992;
+    var oldSize = inp.oldSize === 'gt85' ? 'gt85' : 'le85';
+    var smallHouse = !!inp.smallHouse;
+    var mitReason = inp.mitReason || 'none';
+    var mitRate = Math.max(0, Math.min(75, Math.floor(Number(inp.mitRate) || 0)));
+
+    if (agri) {
+      var d1 = applyPct(amt, 20);
+      amt -= d1;
+      mitSteps.push({ key: 'mit_agri', label: '농업·어업용 시설 감경 (−20%)', sub: '건축법 제80조의2제1항제1호 (500㎡ 이하, 수도권 외 1,000㎡)', value: d1 });
+    }
+    var mitApplied = false, mitSkippedByAgg = false;
+    if (mitReason !== 'none') {
+      if (aggEligible) {
+        mitSkippedByAgg = true;
+      } else {
+        var pct = 0;
+        if (mitReason === 'ordinance') pct = mitRate;
+        else pct = 75;
+        if (pct > 0) {
+          var d2 = applyPct(amt, pct);
+          amt -= d2;
+          mitApplied = true;
+          mitSteps.push({ key: 'mit_reason', label: '시행령 제115조의4 감경 (−' + fmtRate(pct) + ')', sub: '시행령 제115조의4제1항 · 제2항', value: d2 });
+        }
+      }
+    }
+    if (old1992) {
+      var oldPct = (oldSize === 'gt85') ? 60 : 80;
+      var d3 = applyPct(amt, oldPct);
+      amt -= d3;
+      mitSteps.push({ key: 'mit_old', label: '1992.6.1. 이전 위반 주거용 건축물 감경 (−' + fmtRate(oldPct) + ')', sub: '건축법 제80조의2제2항 · 시행령 제115조의4제3항 (' + (oldSize === 'gt85' ? '85㎡ 초과' : '85㎡ 이하') + ')', value: d3 });
+    }
+    if (smallHouse) {
+      var d4 = applyPct(amt, 50);
+      amt -= d4;
+      mitSteps.push({ key: 'mit_small', label: '연면적 60㎡ 이하 주거용 건축물 감경 (−50%)', sub: '건축법 제80조제1항 단서 (2분의 1 범위, 조례 정하는 금액)', value: d4 });
+    }
+    mitSteps.forEach(function(s){ steps.push({ key: s.key, label: s.label, sub: s.sub, value: s.value, sign: 'neg' }); });
+
+    return {
+      type: t.id, std: std, area: areaH / 100, areaH: areaH,
+      partValue: partValue, rate: rate, basic: basic,
+      aggEligible: aggEligible, profitEligible: profitEligible, profitEligibleType: profitEligibleType,
+      profitWanted: profitWanted, habitWanted: habitWanted, ownChanged: ownChanged,
+      aggRate: aggRate, aggAmount: aggAmount, afterAgg: afterAgg,
+      mitApplied: mitApplied, mitSkippedByAgg: mitSkippedByAgg,
+      agri: agri, old1992: old1992, oldSize: oldSize, smallHouse: smallHouse,
+      mitReason: mitReason, mitRate: mitRate,
+      total: amt, annual: amt * 2, steps: steps
+    };
+  }
+
+  /* ============================================================
+     4. 숫자 포맷 · 입력 헬퍼
+     ============================================================ */
+  function fmtNum(n){ return Math.round(n || 0).toLocaleString('ko-KR'); }
+  function fmtWon(n){ return fmtNum(n) + '원'; }
+  function fmtArea(a){
+    if (!isFinite(a)) a = 0;
+    var s = (Math.round(a * 100) / 100).toString();
+    return s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+  function fmtRate(r){ return (Math.round(r * 10) / 10).toString() + '%'; }
+  function $(id){ return document.getElementById(id); }
+
+  function parseNumberText(v){
+    var s = String(v == null ? '' : v).replace(/,/g, '').trim();
+    if (s.indexOf('-') >= 0) return 0;
+    var m = s.match(/\d+(\.\d+)?/);
+    return m ? parseFloat(m[0]) : 0;
+  }
+  function sanitizeMoney(el){
+    var raw = el.value || '';
+    if (raw.indexOf('-') >= 0) { el.value = ''; return; }
+    var digits = raw.replace(/[^\d]/g, '');
+    if (digits.length > 12) digits = digits.slice(0, 12);
+    el.value = digits ? Number(digits).toLocaleString('ko-KR') : '';
+  }
+  function sanitizeArea(el){
+    var raw = el.value || '';
+    if (raw.indexOf('-') >= 0) { el.value = ''; return; }
+    var s = raw.replace(/[^\d.]/g, '');
+    var dot = s.indexOf('.');
+    if (dot >= 0) {
+      s = s.slice(0, dot + 1) + s.slice(dot + 1).replace(/\./g, '');
+      var parts = s.split('.');
+      s = parts[0].slice(0, 6) + '.' + (parts[1] || '').slice(0, 2);
+    } else {
+      s = s.slice(0, 6);
+    }
+    el.value = s;
+  }
+  function sanitizePct(el, max, allowDecimal){
+    var raw = (el.value || '').replace(/[^\d.]/g, '');
+    if (!allowDecimal) raw = raw.replace(/\./g, '');
+    var dot = raw.indexOf('.');
+    if (dot >= 0) raw = raw.slice(0, dot + 1) + raw.slice(dot + 1).replace(/\./g, '').slice(0, 1);
+    var n = parseFloat(raw);
+    if (!isFinite(n)) { el.value = ''; return; }
+    if (n > max) { el.value = String(max); return; }
+    el.value = raw;
+  }
+
+  /* ============================================================
+     5. DOM 초기화
+     ============================================================ */
+  function fillUseSelect(sel){
+    var frag = document.createDocumentFragment();
+    USE_GROUPS.forEach(function(g){
+      var og = document.createElement('optgroup');
+      og.label = g.label;
+      g.ids.forEach(function(id){
+        var o = document.createElement('option');
+        o.value = id;
+        o.textContent = USE_LABEL[id] || id;
+        og.appendChild(o);
+      });
+      frag.appendChild(og);
+    });
+    sel.appendChild(frag);
+  }
+  function fillViolSelect(sel){
+    VIOL_TYPES.forEach(function(v){
+      var o = document.createElement('option');
+      o.value = v.id;
+      o.textContent = v.label;
+      sel.appendChild(o);
+    });
+  }
+
+  function tabs(){
+    var tabEls = Array.prototype.slice.call(document.querySelectorAll('.tab[data-panel]'));
+    function activate(name, focus){
+      tabEls.forEach(function(tb){
+        var on = tb.getAttribute('data-panel') === name;
+        tb.setAttribute('aria-selected', on ? 'true' : 'false');
+        tb.tabIndex = on ? 0 : -1;
+        if (on && focus) tb.focus();
+      });
+      ['use', 'penalty'].forEach(function(n){
+        var p = $('panel-' + n);
+        if (!p) return;
+        if (n === name) { p.hidden = false; p.classList.remove('tabpanel'); void p.offsetWidth; p.classList.add('tabpanel'); }
+        else p.hidden = true;
+      });
+    }
+    tabEls.forEach(function(tb, idx){
+      tb.addEventListener('click', function(){ activate(tb.getAttribute('data-panel'), false); });
+      tb.addEventListener('keydown', function(e){
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          var next = tabEls[(idx + (e.key === 'ArrowRight' ? 1 : tabEls.length - 1)) % tabEls.length];
+          activate(next.getAttribute('data-panel'), true);
+        }
+      });
+    });
+    return activate;
+  }
+
+  /* ---------- Tab 1 렌더 ---------- */
+  function renderUse(){
+    var cur = $('curUse').value;
+    var next = $('nextUse').value;
+    var area = parseNumberText($('areaUse').value);
+    var major = $('majorRepair').value;
+    var r = diagnose({ cur: cur, next: next, area: area, major: major });
+
+    var kindMap = {
+      permit:   { cls: 's-blue',  badge: '허가 대상', headline: '허가를 받아야 하는 용도변경입니다' },
+      report:   { cls: 's-amber', badge: '신고 대상', headline: '신고를 하면 되는 용도변경입니다' },
+      register: { cls: 's-slate', badge: '기재변경 신청', headline: '건축물대장 기재내용 변경 신청 대상입니다' },
+      exempt:   { cls: 's-green', badge: '기재변경 면제', headline: '허가·신고·기재내용 변경 신청 없이 가능합니다' },
+      same:     { cls: 's-slate', badge: '용도변경 아님', headline: '현재 용도와 같아 용도변경이 아닙니다' }
+    };
+    var km = kindMap[r.kind];
+    var top = $('useResultTop');
+    top.className = 'result-top ' + km.cls;
+    $('useBadge').textContent = km.badge;
+    $('useHeadline').textContent = km.headline;
+    $('useSub').textContent = USE_LABEL[cur] + ' → ' + USE_LABEL[next] + ' · ' + fmtArea(r.area) + '㎡';
+
+    var rows = [];
+    rows.push({ label: '현재 용도', sub: r.cur.cls + ' · ' + r.cur.detail + ' (' + r.cur.article + ')', value: gunLabel(r.cur.gun) });
+    rows.push({ label: '변경할 용도', sub: r.tgt.cls + ' · ' + r.tgt.detail + ' (' + r.tgt.article + ')', value: gunLabel(r.tgt.gun) });
+
+    if (r.kind === 'same') {
+      rows.push({ label: '판정', sub: '현재 용도와 변경할 용도가 같습니다.', value: '변경 없음' });
+    } else if (r.kind === 'permit') {
+      rows.push({ label: '시설군 비교', sub: gunLabel(r.cur.gun) + '(' + r.cur.gun + ') → ' + gunLabel(r.tgt.gun) + '(' + r.tgt.gun + ') · 번호가 작은 상위군으로 변경', value: '상위군' });
+      rows.push({ label: '처리 구분', sub: '건축법 제19조제2항제1호 — 상위군에 해당하는 용도로 변경하는 경우', value: '허가' });
+    } else if (r.kind === 'report') {
+      rows.push({ label: '시설군 비교', sub: gunLabel(r.cur.gun) + '(' + r.cur.gun + ') → ' + gunLabel(r.tgt.gun) + '(' + r.tgt.gun + ') · 번호가 큰 하위군으로 변경', value: '하위군' });
+      rows.push({ label: '처리 구분', sub: '건축법 제19조제2항제2호 — 하위군에 해당하는 용도로 변경하는 경우', value: '신고' });
+    } else if (r.kind === 'register') {
+      rows.push({ label: '시설군 비교', sub: gunLabel(r.cur.gun) + '(' + r.cur.gun + ') — 같은 시설군 안에서의 용도변경', value: '같은 시설군' });
+      if (r.baseExempt && r.blocked) {
+        rows.push({ label: '면제 제외 사유', sub: '시행령 제14조제4항 단서 — 변경 후 용도가 같은 호·1종↔2종 근생 간 변경 면제에서 제외되는 예외 용도(목욕장·의원, 공연장 500㎡ 미만·게임제공업·학원 500㎡ 미만·골프연습장·놀이형시설·단란주점 150㎡ 미만·안마시술소·노래연습장·생활숙박시설·위락시설 등)에 해당', value: '예외 해당' });
+      } else {
+        rows.push({ label: '면제 해당 여부', sub: '별표 1의 같은 호가 아니고 제1종·제2종 근린생활시설 상호 간도 아니어서 면제 대상이 아닙니다.', value: '면제 아님' });
+      }
+      rows.push({ label: '처리 구분', sub: '건축법 제19조제3항 — 같은 시설군 안에서 용도를 변경하려는 경우 건축물대장 기재내용 변경 신청', value: '기재변경 신청' });
+    } else if (r.kind === 'exempt') {
+      rows.push({ label: '시설군 비교', sub: gunLabel(r.cur.gun) + '(' + r.cur.gun + ') — 같은 시설군 안에서의 용도변경', value: '같은 시설군' });
+      rows.push({ label: '면제 근거', sub: (r.exceptReason === 'sameHo' ? '시행령 제14조제4항제1호 — 별표 1의 같은 호에 속하는 건축물 상호 간 용도변경' : '시행령 제14조제4항제2호 — 국토계획법 등 용도제한에 적합한 범위에서 제1종·제2종 근린생활시설 상호 간 용도변경') + ' (제19조제3항 단서)', value: '기재변경 면제' });
+      rows.push({ label: '처리 구분', sub: '건축물대장 기재내용 변경 신청 없이 용도변경이 가능합니다. 다만 용도지역 등 입지 규제는 별도로 확인해야 합니다.', value: '신청 불필요' });
+    }
+
+    var bd = $('useBreakdown');
+    bd.innerHTML = '';
+    rows.forEach(function(rw){
+      var li = document.createElement('li');
+      var l = document.createElement('div'); l.className = 'bk-l';
+      var b = document.createElement('b'); b.textContent = rw.label;
+      var s = document.createElement('span'); s.textContent = rw.sub;
+      l.appendChild(b); l.appendChild(s);
+      var v = document.createElement('div'); v.className = 'bk-v'; v.textContent = rw.value;
+      li.appendChild(l); li.appendChild(v);
+      bd.appendChild(li);
+    });
+
+    // 설계 · 사용승인 타일
+    var tiles = $('useTiles');
+    tiles.innerHTML = '';
+    function tile(tl, state, text, desc){
+      var d = document.createElement('div');
+      d.className = 'tile' + (state === 'yes' ? ' on' : (state === 'check' ? ' warn' : ''));
+      var a = document.createElement('span'); a.className = 'tl'; a.textContent = tl;
+      var b = document.createElement('b'); b.textContent = text;
+      var p = document.createElement('p'); p.textContent = desc;
+      d.appendChild(a); d.appendChild(b); d.appendChild(p);
+      return d;
+    }
+    tiles.appendChild(tile('사용승인 절차 — 제19조⑤', r.usage.state, r.usage.text, r.usage.desc));
+    tiles.appendChild(tile('건축사 설계 — 제19조⑥', r.design.state, r.design.text, r.design.desc));
+
+    // 체크리스트
+    var cl = $('useChecklist');
+    cl.innerHTML = '';
+    r.checklist.forEach(function(text){
+      var li = document.createElement('li');
+      var cb = document.createElement('span'); cb.className = 'cb'; cb.setAttribute('aria-hidden', 'true'); cb.textContent = '✓';
+      var sp = document.createElement('span'); sp.textContent = text;
+      li.appendChild(cb); li.appendChild(sp);
+      cl.appendChild(li);
+    });
+
+    // 참고 문구
+    var notes = $('useNotes');
+    notes.innerHTML = '';
+    addNote(notes, 'info', '이 진단은 건축법 제19조·시행령 제14조·별표 1(현행 2026-11-12 시행) 기준의 참고용 안내입니다. 최종 처리 구분은 관할 시·군·구청 건축과에서 확인하세요.');
+    if (r.kind === 'exempt' && r.exceptReason === 'crossJong') {
+      addNote(notes, 'warn', '제1종·제2종 근린생활시설 상호 간 면제는 국토의 계획 및 이용에 관한 법률 등 관계 법령의 용도제한에 적합한 범위에서만 적용됩니다(시행령 제14조제4항제2호).');
+    }
+    if (r.blocked && (r.kind === 'register' || r.kind === 'exempt')) {
+      addNote(notes, 'warn', '변경 후 용도가 시행령 제14조제4항 단서의 예외 용도에 해당합니다. 같은 호·1종↔2종 근생 간 변경이라도 기재변경 신청 면제가 적용되지 않습니다.');
+    }
+    if (r.design.state === 'yes') {
+      addNote(notes, 'warn', '허가 대상 + 변경 부분 500㎡ 이상이면 건축법 제19조제6항에서 제23조(건축물의 설계)를 준용하므로 건축사 설계가 필요합니다. 다만 1층 축사를 공장으로 바꾸는 경우 등 시행령 제14조제7항의 예외 경우는 제외됩니다.');
+    }
+    if (r.usage.state === 'yes' || r.usage.state === 'check' || r.usage.state === 'exempt') {
+      addNote(notes, 'info', '사용승인 준용(제19조⑤)은 허가·신고 대상이면서 용도변경하려는 부분의 바닥면적 합계가 100㎡ 이상인 경우에 적용되고, 500㎡ 미만이면서 대수선에 해당하는 공사를 수반하지 않으면 제외됩니다.');
+    }
+    addNote(notes, 'info', '면적 기준은 같은 건축물에 해당 용도로 쓰는 바닥면적의 합계(부설주차장 제외, 공용부분 비례 배분)로 판단합니다(별표 1 비고).');
+  }
+
+  function addNote(container, type, text){
+    var d = document.createElement('div');
+    d.className = 'note-item' + (type === 'warn' ? ' warn' : (type === 'bad' ? ' bad' : (type === 'good' ? ' good' : '')));
+    d.textContent = text;
+    container.appendChild(d);
+  }
+
+  /* ---------- Tab 2 렌더 ---------- */
+  function renderPenalty(){
+    var type = $('violType').value;
+    var t = VIOL_BY_ID[type];
+    var std = parseNumberText($('stdValue').value);
+    var area = parseNumberText($('violArea').value);
+    var profit = $('ckProfit').checked;
+    var habit = $('ckHabit').checked;
+    var aggRate = parseNumberText($('aggRate').value);
+    var agri = $('ckAgri').checked;
+    var mitReason = $('mitReason').value;
+    var mitRate = parseNumberText($('mitRate').value);
+    var old1992 = $('ckOld1992').checked;
+    var oldSize = $('oldSize').value;
+    var smallHouse = $('ckSmallHouse').checked;
+    var customRate = parseNumberText($('customRate').value);
+    if (($('customRate').value || '').trim() === '') customRate = 3;
+
+    $('violTypeHint').textContent = t.hint;
+    $('violAreaLabel').textContent = t.wholeBuilding ? '건축물 전체 연면적' : '위반 면적';
+    $('violAreaHint').textContent = t.wholeBuilding ? '별표 15 제13호는 건축물 전체 시가표준액이 기준이므로 건축물 전체 연면적을 입력하세요.' : (type === 'zoning_change' ? '허가·신고 없이 용도변경을 한 부분의 바닥면적입니다.' : '위반에 해당하는 부분의 바닥면적입니다.');
+
+    // 조건부 필드
+    $('customRateField').hidden = (type !== 'other3');
+    $('mitRateField').hidden = (mitReason !== 'ordinance');
+    $('oldSizeField').hidden = !old1992;
+
+    // 가중률 칩 상태
+    Array.prototype.forEach.call(document.querySelectorAll('.chip[data-rate]'), function(ch){
+      ch.setAttribute('aria-pressed', String(parseInt(ch.getAttribute('data-rate'), 10) === Math.floor(aggRate)));
+    });
+
+    var r = calcPenalty({
+      type: type, std: std, area: area, profit: profit, habit: habit,
+      aggRate: aggRate, agri: agri, mitReason: mitReason, mitRate: mitRate,
+      old1992: old1992, oldSize: oldSize, smallHouse: smallHouse, customRate: customRate
+    });
+
+    var top = $('penResultTop');
+    var badge = $('penBadge');
+    var headline = $('penHeadline');
+    var sub = $('penSub');
+    var bd = $('penBreakdown');
+    var notes = $('penNotes');
+    bd.innerHTML = '';
+    notes.innerHTML = '';
+
+    if (std <= 0 || area <= 0) {
+      top.className = 'result-top s-slate';
+      badge.textContent = '예상 부과액';
+      headline.textContent = '금액을 입력하면 자동 계산됩니다';
+      sub.textContent = '1㎡당 건물분 시가표준액과 위반 면적을 입력하세요.';
+      addPenaltyNotes(notes, r, t, false);
+      return;
+    }
+
+    top.className = 'result-top ' + (r.aggEligible && r.aggAmount > 0 ? 's-amber' : 's-blue');
+    badge.textContent = '1회 예상 부과액';
+    headline.textContent = fmtWon(r.total);
+    sub.textContent = '1회 기본 부과액 ' + fmtWon(r.basic) + ' · 연 최대 2회 부과 시(단순 합계) ' + fmtWon(r.annual);
+
+    // 산출 근거 행
+    function row(label, subText, val, cls){
+      var li = document.createElement('li');
+      if (cls) li.className = cls;
+      var l = document.createElement('div'); l.className = 'bk-l';
+      var b = document.createElement('b'); b.textContent = label;
+      if (subText) { var s = document.createElement('span'); s.textContent = subText; l.appendChild(b); l.appendChild(s); }
+      else l.appendChild(b);
+      var v = document.createElement('div'); v.className = 'bk-v'; v.textContent = val;
+      li.appendChild(l); li.appendChild(v);
+      return li;
+    }
+
+    r.steps.forEach(function(st){
+      if (st.key === 'part') {
+        bd.appendChild(row(st.label, st.sub, fmtWon(st.value)));
+      } else if (st.key === 'cap') {
+        bd.appendChild(row(st.label, st.sub, fmtWon(st.value)));
+      } else if (st.key === 'basic') {
+        bd.appendChild(row('1회 기본 부과액 · ' + st.label, st.sub, fmtWon(st.value), 'big'));
+      } else if (st.key === 'agg') {
+        bd.appendChild(row(st.label, st.sub, '+' + fmtWon(st.value), 'pos'));
+      } else {
+        bd.appendChild(row(st.label, st.sub, '−' + fmtWon(st.value), 'neg'));
+      }
+    });
+    if (r.aggEligible && r.aggRate <= 0) {
+      bd.appendChild(row('가중 대상이나 조례 가중률 0%', '가중률을 입력하면 위 금액에 가중이 반영됩니다.', '0원'));
+    }
+    bd.appendChild(row('1회 예상 부과액', '가중·감경 반영 후 금액 (원 단위 미만 절사)', fmtWon(r.total), 'total'));
+    bd.appendChild(row('연 최대 2회 부과 시 (단순 합계)', '최초 시정명령일 기준 1년에 2회 이내 · 조례가 정하는 횟수 (제80조제5항)', fmtWon(r.annual), 'total'));
+
+    addPenaltyNotes(notes, r, t, true);
+  }
+
+  function addPenaltyNotes(notes, r, t, hasValue){
+    var list = [];
+    if (hasValue) {
+      if (r.profitWanted) {
+        if (r.ownChanged) {
+          list.push(['warn', '위반 후 소유권이 변경된 경우에는 영리목적·상습 가중에서 제외되고, 시행령 제115조의4제1항제1호의 감경(75%) 사유가 됩니다.']);
+        } else if (!r.profitEligibleType) {
+          list.push(['warn', '시행령 제115조의3제2항의 영리목적 가중은 용도변경, 무허가·무신고 신축·증축 등에 대한 규정입니다. 이 위반 유형에는 영리목적 가중을 적용하지 않았습니다.']);
+        } else if (!r.profitEligible) {
+          list.push(['warn', '영리목적 가중은 위반면적이 50㎡를 초과하는 경우에만 해당합니다(현재 ' + fmtArea(r.area) + '㎡ → 가중 제외).']);
+        }
+      }
+      if (r.aggEligible && r.aggRate <= 0) {
+        list.push(['info', '가중 대상(영리목적·상습)에 해당하지만 조례 가중률이 0%로 입력되어 가중을 반영하지 않았습니다. 관할 지자체 건축조례의 가중률을 입력하세요(현행 최대 100%).']);
+      }
+      if (r.mitSkippedByAgg) {
+        list.push(['warn', '영리목적·상습 가중 대상(제80조제2항)에는 시행령 제115조의4의 감경을 적용하지 않았습니다(제80조의2제1항제2호 괄호).']);
+      }
+      if (r.aggEligible && r.aggAmount > 0 && (r.agri || r.old1992 || r.smallHouse)) {
+        list.push(['info', '농업·어업용 감경, 1992년 이전 주거용 감경, 60㎡ 이하 주거용 단서는 가중과 별개 조항이므로 순차 반영했습니다. 실제 적용은 허가권자 재량·조례에 따릅니다.']);
+      }
+      if (r.area > 50 && (r.type === 'zoning_change' || r.type === 'unpermitted_build' || r.type === 'unreported_build') && !r.profitWanted) {
+        list.push(['info', '위반면적이 50㎡를 초과합니다. 임대 등 영리목적 위반이면 영리목적 가중 대상이 될 수 있습니다(시행령 제115조의3제2항제1·2호).']);
+      }
+    }
+    list.push(['info', '참고용 예상치입니다. 실제 부과액은 지자체 조례(가중률·감경률·반복 부과 횟수), 실제 건물분 시가표준액(과세표준), 위반 유형 판정, 시정명령 이행 여부에 따라 달라집니다.']);
+    list.push(['info', '이행강제금은 시정명령을 받은 후 시정기간 내에 이행하지 아니한 경우 계고(戒告)를 거쳐 부과됩니다(건축법 제80조제1항·제3항). 시정명령을 이행하면 새로운 부과는 즉시 중지되고, 이미 부과된 금액은 징수됩니다(같은 조 제6항).']);
+    list.push(['warn', '2027. 2. 12. 시행 예정 개정(법률 제21880호): 제80조제2항 가중 범위가 "100분의 50 이상 100분의 100 이하"로 바뀌고, 제80조제5항 반복 부과가 의무화되며 최초 부과 연도의 다음 연도부터는 대통령령으로 정하는 바에 따라 가중해야 합니다. 제80조의3(위반건축물관리지침)도 신설됩니다. 시행 전에 시정명령을 받은 위반내용에는 종전 규정이 적용됩니다(부칙 제5조).']);
+    list.forEach(function(x){ addNote(notes, x[0], x[1]); });
+  }
+
+  /* ============================================================
+     6. 초기화 · 이벤트
+     ============================================================ */
+  function init(){
+    fillUseSelect($('curUse'));
+    fillUseSelect($('nextUse'));
+    fillViolSelect($('violType'));
+
+    $('curUse').value = 'office';
+    $('nextUse').value = 'food_small';
+    $('areaUse').value = '150';
+    $('majorRepair').value = 'no';
+
+    $('violType').value = 'zoning_change';
+    $('stdValue').value = '1,200,000';
+    $('violArea').value = '80';
+
+    var activateTab = tabs();
+
+    // Tab 1 이벤트
+    ['curUse', 'nextUse', 'majorRepair'].forEach(function(id){
+      $(id).addEventListener('change', renderUse);
+    });
+    $('areaUse').addEventListener('input', function(){ sanitizeArea($('areaUse')); renderUse(); });
+    $('btnSwap').addEventListener('click', function(){
+      var a = $('curUse').value; $('curUse').value = $('nextUse').value; $('nextUse').value = a;
+      renderUse();
+    });
+
+    // Tab 2 이벤트
+    $('violType').addEventListener('change', renderPenalty);
+    $('stdValue').addEventListener('input', function(){ sanitizeMoney($('stdValue')); renderPenalty(); });
+    $('violArea').addEventListener('input', function(){ sanitizeArea($('violArea')); renderPenalty(); });
+    $('customRate').addEventListener('input', function(){ sanitizePct($('customRate'), 3, true); renderPenalty(); });
+    $('aggRate').addEventListener('input', function(){ sanitizePct($('aggRate'), 100, false); renderPenalty(); });
+    $('mitRate').addEventListener('input', function(){ sanitizePct($('mitRate'), 75, false); renderPenalty(); });
+    ['ckProfit', 'ckHabit', 'ckAgri', 'ckOld1992', 'ckSmallHouse'].forEach(function(id){
+      $(id).addEventListener('change', renderPenalty);
+    });
+    ['mitReason', 'oldSize'].forEach(function(id){ $(id).addEventListener('change', renderPenalty); });
+    Array.prototype.forEach.call(document.querySelectorAll('.chip[data-rate]'), function(ch){
+      ch.addEventListener('click', function(){
+        $('aggRate').value = ch.getAttribute('data-rate');
+        renderPenalty();
+      });
+    });
+
+    renderUse();
+    renderPenalty();
+
+    // 해시로 탭 열기 (#penalty 등)
+    if (location.hash === '#penalty') activateTab('penalty', false);
+    else if (location.hash === '#use') activateTab('use', false);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+
+  // 테스트·검증용 API
+  window.APP = {
+    classifyUse: classifyUse,
+    diagnose: diagnose,
+    calcPenalty: calcPenalty,
+    VIOL_TYPES: VIOL_TYPES,
+    USES: USES,
+    GUN_NAMES: GUN_NAMES
+  };
+})();
+</script>
+</body>
+</html>
