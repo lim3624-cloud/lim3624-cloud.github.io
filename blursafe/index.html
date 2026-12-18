@@ -239,6 +239,9 @@ img,canvas{max-width:100%}
   align-items:center;font-size:11.5px;color:var(--muted)}
 .footer .fbrand{font-weight:800;color:var(--ink2);display:inline-flex;align-items:center;gap:6px}
 .footer .fsep{margin-left:auto}
+.footer .foot-links{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;font-size:12px;font-weight:700}
+.footer .foot-links a{color:var(--ink2);text-decoration:underline;text-underline-offset:2px;text-decoration-color:#D5D0E6}
+.footer .foot-links a:hover{color:var(--violet);text-decoration-color:currentColor}
 
 #toTop{position:fixed;right:16px;bottom:16px;z-index:70;width:44px;height:44px;border-radius:50%;
   border:1px solid var(--line2);background:#fff;color:var(--ink2);display:grid;place-items:center;
@@ -534,6 +537,11 @@ img,canvas{max-width:100%}
     </span>
     <span data-i18n="foot.tag">브라우저에서만 동작하는 개인정보 가리기 도구</span>
     <span class="fsep" data-i18n="foot.privacy">사진은 이 브라우저 밖으로 나가지 않습니다.</span>
+    <nav class="foot-links" aria-label="사이트 안내" data-i18n-aria="foot.aria">
+      <a href="../" data-i18n="foot.linkHome">생활도구허브 홈</a>
+      <a href="../about.html" data-i18n="foot.linkAbout">사이트 소개</a>
+      <a href="../privacy.html" data-i18n="foot.linkPrivacy">개인정보처리방침</a>
+    </nav>
   </footer>
 </main>
 
@@ -594,6 +602,10 @@ var I18N = {
     'ad.label':'광고 영역','toTop':'맨 위로',
     'foot.tag':'브라우저에서만 동작하는 개인정보 가리기 도구',
     'foot.privacy':'사진은 이 브라우저 밖으로 나가지 않습니다.',
+    'foot.linkHome':'생활도구허브 홈',
+    'foot.linkAbout':'사이트 소개',
+    'foot.linkPrivacy':'개인정보처리방침',
+    'foot.aria':'사이트 안내',
     'toast.saved':'저장했습니다. 파일에 EXIF·GPS 정보가 없습니다.',
     'toast.reset':'편집 내용을 지웠습니다.','toast.undo':'마지막 작업을 되돌렸습니다.',
     'toast.noImage':'먼저 사진을 올려 주세요.','toast.err':'사진을 열지 못했습니다. JPG나 PNG로 다시 시도해 주세요.',
@@ -645,6 +657,10 @@ var I18N = {
     'ad.label':'Ad space','toTop':'Back to top',
     'foot.tag':'A privacy tool that runs entirely in your browser',
     'foot.privacy':'Your photo never leaves this browser.',
+    'foot.linkHome':'Everyday Tools Hub home',
+    'foot.linkAbout':'About this site',
+    'foot.linkPrivacy':'Privacy policy',
+    'foot.aria':'Site links',
     'toast.saved':'Saved. The file carries no EXIF or GPS data.',
     'toast.reset':'All edits cleared.','toast.undo':'Undid the last edit.',
     'toast.noImage':'Add a photo first.','toast.err':'Could not open that photo. Try a JPG or PNG.',

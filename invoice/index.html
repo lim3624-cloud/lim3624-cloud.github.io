@@ -254,6 +254,12 @@ svg{display:block}
 .confirm-btns{display:flex;gap:8px}
 .confirm-btns .btn{flex:1}
 
+/* ============ 사이트 공통 푸터 ============ */
+.site-foot{max-width:1560px;margin:0 auto;padding:2px 20px 34px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;font-size:12px;color:var(--muted)}
+.site-foot .foot-links{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;font-weight:700}
+.site-foot .foot-links a{color:var(--ink2);text-decoration:underline;text-underline-offset:2px;text-decoration-color:#c9d0da}
+.site-foot .foot-links a:hover{color:var(--navy2);text-decoration-color:currentColor}
+
 /* ============ 반응형 ============ */
 @media (max-width:1279px){
   .layout{grid-template-columns:minmax(400px,44%) minmax(0,1fr)}
@@ -292,6 +298,7 @@ svg{display:block}
   body[data-view="preview"] .editor{display:none}
   .editor-foot{display:none}
   .paper{padding:12mm 10mm 12mm}
+  .site-foot{padding:4px 16px 34px}
 }
 @media (max-width:560px){
   .item-grid{grid-template-columns:1fr 1fr}
@@ -569,6 +576,15 @@ svg{display:block}
   </aside>
 </main>
 
+<footer class="site-foot no-print">
+  <span data-i18n="foot.line">바로견적 · 무료 인보이스·견적서 작성기 · 브라우저에서만 동작</span>
+  <nav class="foot-links" aria-label="사이트 안내">
+    <a href="../" data-i18n="foot.linkHome">생활도구허브 홈</a>
+    <a href="../about.html" data-i18n="foot.linkAbout">사이트 소개</a>
+    <a href="../privacy.html" data-i18n="foot.linkPrivacy">개인정보처리방침</a>
+  </nav>
+</footer>
+
 <div class="toast no-print" id="toast" role="status" aria-live="polite"></div>
 
 <div class="confirm no-print" id="confirmBar" hidden>
@@ -681,7 +697,9 @@ var I18N = {
     'aria.add':'품목 행 추가', 'aria.dup':'품목 복사', 'aria.up':'품목 위로 이동',
     'aria.down':'품목 아래로 이동', 'aria.del':'품목 삭제', 'aria.currency':'통화 선택',
     'aria.lang':'언어 선택', 'aria.docType':'문서 종류 선택', 'aria.vat':'부가세 방식',
-    'aria.zoomIn':'확대', 'aria.zoomOut':'축소', 'aria.zoomFit':'화면 폭에 맞추기'
+    'aria.zoomIn':'확대', 'aria.zoomOut':'축소', 'aria.zoomFit':'화면 폭에 맞추기',
+    'foot.line':'바로견적 · 무료 인보이스·견적서 작성기 · 브라우저에서만 동작',
+    'foot.linkHome':'생활도구허브 홈', 'foot.linkAbout':'사이트 소개', 'foot.linkPrivacy':'개인정보처리방침'
   },
   en:{
     'meta.title':'Instant Invoice & Quote — free invoice and quote builder',
@@ -743,7 +761,9 @@ var I18N = {
     'aria.add':'Add item row', 'aria.dup':'Duplicate item', 'aria.up':'Move item up',
     'aria.down':'Move item down', 'aria.del':'Delete item', 'aria.currency':'Select currency',
     'aria.lang':'Select language', 'aria.docType':'Select document type', 'aria.vat':'VAT mode',
-    'aria.zoomIn':'Zoom in', 'aria.zoomOut':'Zoom out', 'aria.zoomFit':'Fit to width'
+    'aria.zoomIn':'Zoom in', 'aria.zoomOut':'Zoom out', 'aria.zoomFit':'Fit to width',
+    'foot.line':'Instant Invoice · free invoice and quote builder · runs in your browser',
+    'foot.linkHome':'Everyday Tools Hub home', 'foot.linkAbout':'About this site', 'foot.linkPrivacy':'Privacy policy'
   }
 };
 

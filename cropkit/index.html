@@ -241,6 +241,9 @@ input[type=range]{width:100%;accent-color:var(--accent);margin:2px 0 0}
 footer{margin-top:22px;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 14px;
   font-size:11px;color:var(--muted)}
 footer strong{font-weight:800;color:var(--ink2)}
+footer .foot-links{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin-top:2px;font-size:11.5px;font-weight:700}
+footer .foot-links a{color:var(--ink2);text-decoration:underline;text-underline-offset:2px;text-decoration-color:#c9cfdc}
+footer .foot-links a:hover{color:var(--accent);text-decoration-color:currentColor}
 
 #toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,14px);z-index:90;background:var(--dark);color:#fff;
   font-size:12.5px;font-weight:700;padding:10px 16px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.3);
@@ -523,6 +526,11 @@ footer strong{font-weight:800;color:var(--ink2)}
     <span data-i18n="foot.line">규격별 이미지 변환기 · 브라우저에서만 동작</span>
     <span class="spacer"></span>
     <span id="year">2026</span>
+    <nav class="foot-links" aria-label="사이트 안내" data-i18n-aria="foot.aria">
+      <a href="../" data-i18n="foot.linkHome">생활도구허브 홈</a>
+      <a href="../about.html" data-i18n="foot.linkAbout">사이트 소개</a>
+      <a href="../privacy.html" data-i18n="foot.linkPrivacy">개인정보처리방침</a>
+    </nav>
   </footer>
 </main>
 
@@ -636,6 +644,10 @@ footer strong{font-weight:800;color:var(--ink2)}
       'ad.text': '광고 영역',
       'ad.note': '광고를 넣어도 사진은 전송되지 않습니다.',
       'foot.line': '규격별 이미지 변환기 · 브라우저에서만 동작',
+      'foot.linkHome': '생활도구허브 홈',
+      'foot.linkAbout': '사이트 소개',
+      'foot.linkPrivacy': '개인정보처리방침',
+      'foot.aria': '사이트 안내',
       'msg.limit': '이미지는 최대 20장까지 넣을 수 있습니다',
       'msg.decode': '열 수 없는 파일이 있습니다',
       'msg.busy': '지금 만들고 있습니다',
@@ -720,6 +732,10 @@ footer strong{font-weight:800;color:var(--ink2)}
       'ad.text': 'Ad space',
       'ad.note': 'Ads never receive your photos.',
       'foot.line': 'Multi-ratio image converter · runs entirely in the browser',
+      'foot.linkHome': 'Everyday Tools Hub home',
+      'foot.linkAbout': 'About this site',
+      'foot.linkPrivacy': 'Privacy policy',
+      'foot.aria': 'Site links',
       'msg.limit': 'Up to 20 images at a time',
       'msg.decode': 'Some files could not be opened',
       'msg.busy': 'Still building the last one',

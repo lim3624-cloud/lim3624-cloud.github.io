@@ -341,6 +341,9 @@ footer{margin-top:34px;background:linear-gradient(180deg,#101C24,#0B1419);color:
 .foot-brand .brand-mark{width:28px;height:28px;border-radius:8px}
 .foot-lines{margin-left:auto;text-align:right;font-size:11px;line-height:1.7;color:#78909A}
 .foot-lines b{color:#9FE0D3;font-weight:700}
+.foot-links{flex-basis:100%;display:flex;flex-wrap:wrap;gap:4px 14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.1);font-size:11.5px;font-weight:700}
+.foot-links a{color:#C7DAD5;text-decoration:underline;text-underline-offset:2px;text-decoration-color:rgba(199,218,213,.45)}
+.foot-links a:hover{color:#fff;text-decoration-color:currentColor}
 @media(max-width:640px){.foot-lines{margin-left:0;text-align:left}}
 
 /* ---------------- 토스트 ---------------- */
@@ -749,6 +752,11 @@ html.ait footer .foot-lines{font-size:10.5px}
       <div data-i18n="foot.line">무서버 서류 스캔 보정기 · 4꼭짓점 펴기 · 그림자 제거 · A4 PNG/PDF</div>
       <div><b data-i18n="foot.b1">서버 전송 0건</b> · <span data-i18n="foot.b2">가입 없음</span> · <span data-i18n="foot.b3">무료</span></div>
     </div>
+    <nav class="foot-links" aria-label="사이트 안내">
+      <a href="../" data-i18n="foot.linkHome">생활도구허브 홈</a>
+      <a href="../about.html" data-i18n="foot.linkAbout">사이트 소개</a>
+      <a href="../privacy.html" data-i18n="foot.linkPrivacy">개인정보처리방침</a>
+    </nav>
   </div>
 </footer>
 
@@ -858,6 +866,7 @@ html.ait footer .foot-lines{font-size:10.5px}
       'faq.a6': '지금은 한 장씩 보정합니다. 여러 장을 한 PDF로 묶으려면 저장한 파일을 PDF 묶기 도구(DocPack)에 모아 순서대로 합치면 됩니다.',
       'foot.line': '무서버 서류 스캔 보정기 · 4꼭짓점 펴기 · 그림자 제거 · A4 PNG/PDF',
       'foot.b1': '서버 전송 0건', 'foot.b2': '가입 없음', 'foot.b3': '무료',
+      'foot.linkHome': '생활도구허브 홈', 'foot.linkAbout': '사이트 소개', 'foot.linkPrivacy': '개인정보처리방침',
       'status.file': '원본 {w}×{h}',
       'msg.need': '먼저 서류 사진을 넣어 주세요.',
       'msg.saved': '저장 완료 · {name}',
@@ -937,6 +946,7 @@ html.ait footer .foot-lines{font-size:10.5px}
       'faq.a6': 'One page at a time for now. To combine several into a single PDF, save each one and merge them in order with the PDF merge tool (DocPack).',
       'foot.line': 'Serverless document scanner · 4-corner flatten · shadow removal · A4 PNG/PDF',
       'foot.b1': '0 bytes uploaded', 'foot.b2': 'No sign-up', 'foot.b3': 'Free',
+      'foot.linkHome': 'Everyday Tools Hub home', 'foot.linkAbout': 'About this site', 'foot.linkPrivacy': 'Privacy policy',
       'status.file': 'Source {w}×{h}',
       'msg.need': 'Add a document photo first.',
       'msg.saved': 'Saved · {name}',

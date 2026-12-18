@@ -221,6 +221,9 @@ textarea.input{resize:vertical;min-height:44px;line-height:1.45}
 footer.foot{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 16px;
   align-items:center;font-size:11.5px;color:var(--muted)}
 footer.foot .brand-mini{font-weight:800;color:var(--ink2)}
+footer.foot .foot-links{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin-top:2px;font-size:11.5px;font-weight:700}
+footer.foot .foot-links a{color:var(--ink2);text-decoration:underline;text-underline-offset:2px;text-decoration-color:#c8cddb}
+footer.foot .foot-links a:hover{color:var(--pri);text-decoration-color:currentColor}
 
 /* ================= 모달 · 토스트 ================= */
 .modal-veil{position:fixed;inset:0;z-index:90;background:rgba(10,12,24,.55);display:grid;place-items:center;padding:18px;backdrop-filter:blur(2px)}
@@ -431,6 +434,11 @@ footer.foot .brand-mini{font-weight:800;color:var(--ink2)}
     <span data-i18n="foot.line">설명서 이미지는 브라우저 안에서만 처리됩니다.</span>
     <span class="spacer"></span>
     <span data-i18n="foot.ver">v1.0 · 2026</span>
+    <nav class="foot-links" aria-label="사이트 안내">
+      <a href="../" data-i18n="foot.linkHome">생활도구허브 홈</a>
+      <a href="../about.html" data-i18n="foot.linkAbout">사이트 소개</a>
+      <a href="../privacy.html" data-i18n="foot.linkPrivacy">개인정보처리방침</a>
+    </nav>
   </footer>
 </main>
 
@@ -476,6 +484,7 @@ var STR = {
     'faq.3.q':'영상이 만들어지지 않습니다.','faq.3.a':'최신 Chrome·Edge·Safari에서 동작합니다. 저장 중에는 탭을 닫거나 다른 탭으로 오래 두면 녹화가 끊길 수 있으니, 15초 동안만 이 화면을 보고 계세요.',
     'faq.4.q':'올린 사진은 어디로 가나요?','faq.4.a':'어디로도 가지 않습니다. 사진은 메모리에만 올라가고, 영상 인코딩도 브라우저 안에서 끝납니다. 새로고침하면 사진과 단계는 모두 사라집니다.',
     'ad.label':'광고 영역','foot.line':'설명서 이미지는 브라우저 안에서만 처리됩니다.','foot.ver':'v1.0 · 2026',
+    'foot.linkHome':'생활도구허브 홈','foot.linkAbout':'사이트 소개','foot.linkPrivacy':'개인정보처리방침',
 
     'status.empty':'설명서를 올리면 시작됩니다',
     'status.ready':'화면을 눌러 단계를 찍으세요',
@@ -548,6 +557,7 @@ var STR = {
     'faq.3.q':'The video will not render.','faq.3.a':'Use a current Chrome, Edge or Safari. Keep this tab in front for the 15 seconds of recording; a background tab can pause it.',
     'faq.4.q':'Where do my photos go?','faq.4.a':'Nowhere. The image stays in memory and the encoding happens in your browser. Reloading clears both the image and the steps.',
     'ad.label':'Ad space','foot.line':'Manual images are processed only in your browser.','foot.ver':'v1.0 · 2026',
+    'foot.linkHome':'Everyday Tools Hub home','foot.linkAbout':'About this site','foot.linkPrivacy':'Privacy policy',
 
     'status.empty':'Add a manual to start',
     'status.ready':'Tap the preview to mark steps',

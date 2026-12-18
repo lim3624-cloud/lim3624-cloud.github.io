@@ -250,6 +250,9 @@ footer{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
 .disclaimer{font-size:12.5px;color:#5b6570;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;line-height:1.6}
 .disclaimer strong{color:#2b363f}
 .disclaimer .priv{margin-top:8px;color:var(--muted);font-size:12px}
+.footlinks{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin:0 0 12px;font-size:12.5px;font-weight:700}
+.footlinks a{color:var(--accent-2);text-decoration:underline;text-underline-offset:2px;text-decoration-color:var(--accent-line)}
+.footlinks a:hover{color:var(--accent);text-decoration-color:currentColor}
 .save-note{font-size:11.5px;color:var(--muted);text-align:center}
 
 /* ---------- reset bar ---------- */
@@ -544,6 +547,11 @@ footer{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
       <a class="fbtn" href="living.html"><span aria-hidden="true">🏠</span><span data-i18n="nav.living">생활가이드 · Living Guide</span><span class="arw" aria-hidden="true">→</span></a>
       <a class="fbtn" href="index.html" aria-current="page"><span aria-hidden="true">₩</span><span data-i18n="nav.calc">계산기 · Calculator</span></a>
     </nav>
+    <nav class="footlinks no-print" aria-label="사이트 안내">
+      <a href="../" data-i18n="foot.linkHome">Hub home</a>
+      <a href="../about.html" data-i18n="foot.linkAbout">About this site</a>
+      <a href="../privacy.html" data-i18n="foot.linkPrivacy">Privacy policy</a>
+    </nav>
     <div class="disclaimer">
       <strong data-i18n="foot.disclaimerTitle">For reference only.</strong>
       <span data-i18n="foot.disclaimer">This is a simulation for reference. It does not replace an official payslip, tax advice or labour advice.</span>
@@ -658,6 +666,7 @@ var I18N = {
     'foot.disclaimer':'This is a simulation for reference. It does not replace an official payslip, tax advice or labour advice.',
     'foot.privacy':'Everything is calculated in your browser. No data is sent to a server; your inputs and rates are stored only in this browser.',
     'foot.saved':'Saved automatically in this browser.',
+    'foot.linkHome':'Everyday Tools Hub home','foot.linkAbout':'About this site','foot.linkPrivacy':'Privacy policy',
     'copy.title':'K-Paycheck — Korea salary estimate',
     'copy.gross':'Gross','copy.ded':'Deductions','copy.net':'Net pay','copy.week':'Per week',
     'copy.eff':'Effective hourly','copy.rates':'Rates','copy.foot':'Reference simulation only, not an official payslip.'
@@ -723,6 +732,7 @@ var I18N = {
     'foot.disclaimer':'본 계산기는 참고용 시뮬레이션이며 실제 급여명세서·세무·노무 자문을 대신하지 않습니다.',
     'foot.privacy':'모든 계산은 브라우저 안에서 이루어집니다. 서버로 전송되는 정보는 없고, 입력값과 환율은 이 브라우저에만 저장됩니다.',
     'foot.saved':'이 브라우저에 자동 저장됩니다.',
+    'foot.linkHome':'생활도구허브 홈','foot.linkAbout':'사이트 소개','foot.linkPrivacy':'개인정보처리방침',
     'copy.title':'K-Paycheck — 한국 급여 추정',
     'copy.gross':'세전 총액','copy.ded':'공제 합계','copy.net':'실수령액','copy.week':'주당',
     'copy.eff':'실질 시급','copy.rates':'환율','copy.foot':'참고용 시뮬레이션이며 공식 급여명세서가 아닙니다.'
@@ -788,6 +798,7 @@ var I18N = {
     'foot.disclaimer':'Đây là công cụ mô phỏng tham khảo, không thay thế bảng lương chính thức hay tư vấn thuế, lao động.',
     'foot.privacy':'Mọi tính toán diễn ra trong trình duyệt của bạn. Không dữ liệu nào được gửi đi; dữ liệu chỉ lưu trong trình duyệt này.',
     'foot.saved':'Tự động lưu trong trình duyệt này.',
+    'foot.linkHome':'Trang chủ công cụ','foot.linkAbout':'Giới thiệu','foot.linkPrivacy':'Chính sách quyền riêng tư',
     'copy.title':'K-Paycheck — Ước tính lương Hàn Quốc',
     'copy.gross':'Lương gộp','copy.ded':'Khấu trừ','copy.net':'Thực nhận','copy.week':'Mỗi tuần',
     'copy.eff':'Lương giờ thực tế','copy.rates':'Tỷ giá','copy.foot':'Chỉ là mô phỏng tham khảo, không phải bảng lương chính thức.'
@@ -853,6 +864,7 @@ var I18N = {
     'foot.disclaimer':'本计算器仅供参考模拟，不能替代正式工资单、税务或劳动咨询。',
     'foot.privacy':'所有计算都在浏览器中完成，不会向服务器发送任何信息；输入和汇率仅保存在此浏览器中。',
     'foot.saved':'自动保存在此浏览器中。',
+    'foot.linkHome':'工具中心首页','foot.linkAbout':'关于本站','foot.linkPrivacy':'隐私政策',
     'copy.title':'K-Paycheck — 韩国工资估算',
     'copy.gross':'税前总额','copy.ded':'扣除','copy.net':'实发工资','copy.week':'每周',
     'copy.eff':'实际时薪','copy.rates':'汇率','copy.foot':'仅供参考模拟，并非正式工资单。'

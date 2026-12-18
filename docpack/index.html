@@ -262,6 +262,8 @@ footer{margin:26px 0 34px;padding-top:16px;border-top:1px solid var(--line);disp
 footer strong{font-weight:850;color:var(--ink2);font-size:12px}
 footer .spacer{flex:1 1 auto}
 footer a{color:var(--ink2);font-weight:750;text-decoration:underline;text-underline-offset:2px;text-decoration-color:#c9d5e8}
+footer .foot-links{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
+footer .foot-links a:hover{color:var(--blue);text-decoration-color:currentColor}
 footer .f-note{flex-basis:100%;font-size:10.5px;color:var(--faint);line-height:1.6}
 
 /* ---------- toast ---------- */
@@ -573,7 +575,11 @@ footer .f-note{flex-basis:100%;font-size:10.5px;color:var(--faint);line-height:1
       <strong>DocPack</strong>
       <span data-i18n="foot.line">PDF 합치기 · 페이지 추출 · 사진 PDF</span>
       <span class="spacer"></span>
-      <a href="https://lim3624-cloud.github.io/" target="_blank" rel="noopener" data-i18n="foot.hub">생활도구허브에서 다른 무료 도구 보기</a>
+      <nav class="foot-links" aria-label="사이트 안내" data-i18n-aria="foot.aria">
+        <a href="../" data-i18n="foot.linkHome">생활도구허브 홈</a>
+        <a href="../about.html" data-i18n="foot.linkAbout">사이트 소개</a>
+        <a href="../privacy.html" data-i18n="foot.linkPrivacy">개인정보처리방침</a>
+      </nav>
       <span id="year">2026</span>
       <span class="f-note" data-i18n="foot.note">모든 처리는 이 브라우저 안에서만 이루어지며, 파일은 어디에도 저장·전송되지 않습니다. 탭을 닫으면 메모리에서 사라집니다.</span>
     </footer>
@@ -672,7 +678,10 @@ footer .f-note{flex-basis:100%;font-size:10.5px;color:var(--faint);line-height:1
       'faq.q5': '상업적으로 써도 되나요?',
       'faq.a5': '도구는 자유롭게 쓰셔도 됩니다. 다만 합치거나 변환하는 문서의 저작권·초상권은 사용자가 확인해야 합니다.',
       'foot.line': 'PDF 합치기 · 페이지 추출 · 사진 PDF',
-      'foot.hub': '생활도구허브에서 다른 무료 도구 보기',
+      'foot.linkHome': '생활도구허브 홈',
+      'foot.linkAbout': '사이트 소개',
+      'foot.linkPrivacy': '개인정보처리방침',
+      'foot.aria': '사이트 안내',
       'foot.note': '모든 처리는 이 브라우저 안에서만 이루어지며, 파일은 어디에도 저장·전송되지 않습니다. 탭을 닫으면 메모리에서 사라집니다.',
       'meta.page': '{n}페이지', 'meta.pages': '{n}페이지',
       'sum.merge': '{n}개 파일 · {p}페이지 · {s}',
@@ -763,7 +772,10 @@ footer .f-note{flex-basis:100%;font-size:10.5px;color:var(--faint);line-height:1
       'faq.q5': 'Can I use it commercially?',
       'faq.a5': 'The tool is free to use however you like. You are responsible for the copyright and portrait rights of the documents you process.',
       'foot.line': 'Merge · extract pages · photos to PDF',
-      'foot.hub': 'More free tools on the Everyday Tools Hub',
+      'foot.linkHome': 'Everyday Tools Hub home',
+      'foot.linkAbout': 'About this site',
+      'foot.linkPrivacy': 'Privacy policy',
+      'foot.aria': 'Site links',
       'foot.note': 'Everything runs inside this browser; files are never stored or sent anywhere. Close the tab and they are gone from memory.',
       'meta.page': '{n} page', 'meta.pages': '{n} pages',
       'sum.merge': '{n} files · {p} pages · {s}',
