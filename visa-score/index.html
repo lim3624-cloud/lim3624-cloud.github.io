@@ -255,6 +255,22 @@
   .cta-links .btn{flex:1 1 220px; white-space:normal; line-height:1.3; text-align:center; font-size:13.2px}
   .cta .fine{font-size:11.5px; color:var(--muted); margin:10px 0 0}
 
+  /* consultation */
+  .consult{padding:18px 20px 18px}
+  .consult h2{font-size:17px; font-weight:850; margin:0 0 4px; letter-spacing:-.02em; color:#142b55}
+  .consult .lead{font-size:13px; color:var(--ink-2); margin:0 0 12px; line-height:1.55}
+  .consult-ch{display:grid; gap:8px}
+  .consult-ch a{display:flex; flex-direction:column; justify-content:center; min-height:48px; padding:10px 13px; border-radius:12px; border:1.5px solid var(--line-2); background:#fff; color:var(--ink-2); text-decoration:none; transition:transform .12s var(--ease), border-color .18s var(--ease), background-color .18s var(--ease); touch-action:manipulation; -webkit-tap-highlight-color:transparent}
+  .consult-ch a:hover{text-decoration:none; border-color:#9bbaf8; background:#fbfdff}
+  .consult-ch a:active{transform:scale(.985)}
+  .consult-ch a.primary{background:var(--accent-2); border-color:var(--accent-2); color:#fff}
+  .consult-ch a b{display:block; font-size:14px; font-weight:850; line-height:1.3}
+  .consult-ch a span{display:block; font-size:12px; opacity:.88; font-weight:650; margin-top:1px; word-break:break-all}
+  .consult .office{font-size:12px; color:var(--muted); margin:12px 0 0; line-height:1.5}
+  .consult .hub{display:inline-flex; align-items:center; min-height:44px; margin-top:4px; font-size:12.8px; font-weight:800; color:var(--accent-2)}
+  .consult .fine{font-size:11.5px; color:var(--muted); margin:4px 0 0; line-height:1.5}
+  footer .hubfoot{display:inline-flex; align-items:center; min-height:44px; font-size:12px; font-weight:800; color:var(--accent-2)}
+
   /* sources */
   .sources{padding:18px 20px 20px}
   .source-list{display:grid; gap:9px; margin-top:12px}
@@ -268,26 +284,12 @@
 
   footer{padding:22px 0 34px; margin-top:26px; border-top:1px solid var(--line); background:rgba(255,255,255,.6)}
   footer p{margin:0; font-size:12px; color:var(--muted); text-align:center; line-height:1.6}
-  /* 비자 가이드로 돌아가는 링크 */
-  .backlink{
-    display:inline-flex; align-items:center; gap:6px; min-height:44px; padding:0 14px;
-    font-size:12.5px; font-weight:750; color:var(--ink-2); text-decoration:none;
-    background:rgba(255,255,255,.82); border:1px solid var(--line); border-radius:999px;
-    transition:border-color .18s var(--ease), color .18s var(--ease), background-color .18s var(--ease);
-    touch-action:manipulation; -webkit-tap-highlight-color:transparent;
-  }
-  .backlink:hover{color:var(--accent-2); border-color:var(--accent-line); background:#fff; text-decoration:none}
-  .backlink .arw{font-size:13px; line-height:1}
-  .hero .backlink{margin-bottom:14px}
-  footer p.footer-back{display:flex; justify-content:center; margin:0 0 12px}
-  footer .backlink{background:#fff}
-  /* 사이트 공통 푸터 링크 */
-  footer p.footer-links{display:flex; flex-wrap:wrap; justify-content:center; gap:4px 12px; margin:0 0 8px; font-size:12px; font-weight:700}
-  footer p.footer-links a{color:var(--ink-2); text-decoration:underline; text-underline-offset:2px; text-decoration-color:#c7d1e0}
-  footer p.footer-links a:hover{color:var(--accent-2); text-decoration-color:currentColor}
 
   .sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
 
+  @media (min-width:720px){
+    .consult-ch{grid-template-columns:repeat(3,minmax(0,1fr))}
+  }
   @media (max-width:640px){
     .wrap{padding:0 16px}
     .topbar-in{padding:10px 16px; gap:8px}
@@ -345,7 +347,6 @@
 
   <main class="wrap">
     <section class="hero">
-      <a class="backlink" href="../visa-guide/"><span class="arw" aria-hidden="true">←</span><span data-i18n="nav.back">비자 가이드</span></a>
       <span class="kicker" data-i18n="hero.kicker">참고용 자가진단 · 기준일 2026-12-17</span>
       <h1 data-i18n="hero.h1">외국인 비자 점수·소득 1분 자가진단</h1>
       <p class="lead" data-i18n="hero.body">F-2-7 거주, E-7-4 숙련기능인력, F-6-1 결혼이민의 최신 공식 기준을 입력값에 대입해 합격선까지 남은 점수·소득 차이를 확인하세요. 입력값은 이 기기 안에서만 계산되며 서버로 전송되지 않습니다.</p>
@@ -413,6 +414,28 @@
       </div>
     </section>
 
+    <section class="card consult" id="consult" aria-labelledby="consultTitle">
+      <h2 id="consultTitle" data-i18n="consult.title">도움이 필요할 때 — 상담 채널</h2>
+      <p class="lead" data-i18n="consult.lead">진단 결과 해석이나 신청 준비가 어려우면 아래 채널로 문의하세요. 결과 요약을 그대로 보내주시면 확인이 빠릅니다.</p>
+      <div class="consult-ch">
+        <a class="primary" id="consultTalk" href="https://talk.naver.com/WOWSLVB" target="_blank" rel="noopener noreferrer">
+          <b data-i18n="consult.talk">네이버 톡톡 상담</b>
+          <span data-i18n="consult.talkSub">질문 남기면 답변드립니다</span>
+        </a>
+        <a id="consultSms" href="sms:010-3358-5668">
+          <b data-i18n="consult.sms">문자 상담</b>
+          <span>010-3358-5668</span>
+        </a>
+        <a id="consultMail" href="mailto:lim3624@naver.com">
+          <b data-i18n="consult.email">이메일 상담</b>
+          <span>lim3624@naver.com</span>
+        </a>
+      </div>
+      <p class="office" data-i18n="consult.office">임채호 행정사 사무소 · 인천광역시 계양구 아나지로 199</p>
+      <a class="hub" id="consultHub" href="https://lim3624-cloud.github.io/inhuga-hub/" target="_blank" rel="noopener noreferrer" data-i18n="consult.hub">인허가 허브 — 인허가·행정 도구 모음 →</a>
+      <p class="fine" data-i18n="consult.fine">상담은 일반 안내이며 법률·행정 자문을 대신하지 않습니다. 체류 자격 심사는 관할 출입국·외국인관서가 합니다.</p>
+    </section>
+
     <section class="card sources" id="sources">
       <div class="sec-title">
         <h2 data-i18n="sources.title">공식 출처 · 기준일</h2>
@@ -425,13 +448,8 @@
 
   <footer>
     <div class="wrap">
-      <p class="footer-back"><a class="backlink" href="../visa-guide/"><span class="arw" aria-hidden="true">←</span><span data-i18n="nav.backFull">비자 셀프 작성 가이드로 돌아가기</span></a></p>
-      <p class="footer-links">
-        <a href="../" data-i18n="footer.home">생활도구허브 홈</a>
-        <a href="../about.html" data-i18n="footer.about">사이트 소개</a>
-        <a href="../privacy.html" data-i18n="footer.privacy">개인정보처리방침</a>
-      </p>
       <p data-i18n="footer.text">참고용 자가진단 · 법률·행정 자문 아님 · 기준일 2026-12-17 · 서버 전송 없음</p>
+      <p><a class="hubfoot" href="https://lim3624-cloud.github.io/inhuga-hub/" target="_blank" rel="noopener noreferrer" data-i18n="footer.hub">인허가 허브 — 인허가·행정 도구 모음</a></p>
     </div>
   </footer>
 </div>
@@ -447,8 +465,6 @@
     ko: {
       "brand.title":"비자 자가진단",
       "brand.sub":"F-2-7 · E-7-4 · F-6-1 · 2026 기준",
-      "nav.back":"비자 가이드",
-      "nav.backFull":"비자 셀프 작성 가이드로 돌아가기",
       "hero.kicker":"참고용 자가진단 · 기준일 2026-12-17",
       "hero.h1":"외국인 비자 점수·소득 1분 자가진단",
       "hero.body":"F-2-7 거주, E-7-4 숙련기능인력, F-6-1 결혼이민의 최신 공식 기준을 입력값에 대입해 합격선까지 남은 점수·소득 차이를 확인하세요. 입력값은 이 기기 안에서만 계산되며 서버로 전송되지 않습니다.",
@@ -619,16 +635,21 @@
       "sources.hikorea.desc":"방문예약·전자민원·최신 공지사항 확인",
       "sources.2027.title":"법무부 공고 제2026-485호 — 결혼동거 목적 사증 요건 고시 일부개정안 행정예고 (2026.12.11.)",
       "sources.2027.desc":"2027년 1월 1일 시행 예정, 2027년 기준 중위소득 반영안 (확정 전)",
-      "footer.text":"참고용 자가진단 · 법률·행정 자문 아님 · 기준일 2026-12-17 · 서버 전송 없음",
-      "footer.home":"생활도구허브 홈",
-      "footer.about":"사이트 소개",
-      "footer.privacy":"개인정보처리방침"
+      "consult.title":"도움이 필요할 때 — 상담 채널",
+      "consult.lead":"진단 결과 해석이나 신청 준비가 어려우면 아래 채널로 문의하세요. 결과 요약을 그대로 보내주시면 확인이 빠릅니다.",
+      "consult.talk":"네이버 톡톡 상담",
+      "consult.talkSub":"질문 남기면 답변드립니다",
+      "consult.sms":"문자 상담",
+      "consult.email":"이메일 상담",
+      "consult.office":"임채호 행정사 사무소 · 인천광역시 계양구 아나지로 199",
+      "consult.hub":"인허가 허브 — 인허가·행정 도구 모음 →",
+      "consult.fine":"상담은 일반 안내이며 법률·행정 자문을 대신하지 않습니다. 체류 자격 심사는 관할 출입국·외국인관서가 합니다.",
+      "footer.hub":"인허가 허브 — 인허가·행정 도구 모음",
+      "footer.text":"참고용 자가진단 · 법률·행정 자문 아님 · 기준일 2026-12-17 · 서버 전송 없음"
     },
     en: {
       "brand.title":"Visa Self-Check",
       "brand.sub":"F-2-7 · E-7-4 · F-6-1 · 2026 rules",
-      "nav.back":"Visa guide",
-      "nav.backFull":"Back to the visa self-filing guide",
       "hero.kicker":"Reference self-check · As of 2026-12-17",
       "hero.h1":"1-minute self-check for Korean visa points & income",
       "hero.body":"Plug your figures into the latest official rules for F-2-7 residence, E-7-4 skilled worker and F-6-1 marriage migrant visas and see the points or income gap to the pass line. Calculations run only on this device; nothing is sent to a server.",
@@ -799,16 +820,21 @@
       "sources.hikorea.desc":"Visit booking, e-civil service and latest notices",
       "sources.2027.title":"MOJ Public Notice No. 2026-485 — Pre-announcement of draft amendment to marriage visa criteria (2026-12-11)",
       "sources.2027.desc":"Scheduled to take effect 2027-01-01, reflecting 2027 median income (not final)",
-      "footer.text":"Reference self-check · Not legal or administrative advice · As of 2026-12-17 · No server transmission",
-      "footer.home":"Hub home",
-      "footer.about":"About this site",
-      "footer.privacy":"Privacy policy"
+      "consult.title":"Need help? — Consultation channels",
+      "consult.lead":"If the result is unclear or you need help preparing your application, contact us through the channels below. Sending your result summary helps us check it faster.",
+      "consult.talk":"Naver TalkTalk",
+      "consult.talkSub":"Leave a question and we will reply",
+      "consult.sms":"SMS",
+      "consult.email":"Email",
+      "consult.office":"Lim Chae-ho Administrative Office · 199 Anaji-ro, Gyeyang-gu, Incheon",
+      "consult.hub":"Inhuga Hub — licensing & administrative tools →",
+      "consult.fine":"Replies are general guidance, not legal or administrative advice. Your stay application is decided by the competent immigration office.",
+      "footer.hub":"Inhuga Hub — licensing & administrative tools",
+      "footer.text":"Reference self-check · Not legal or administrative advice · As of 2026-12-17 · No server transmission"
     },
     vi: {
       "brand.title":"Tự chẩn đoán visa",
       "brand.sub":"F-2-7 · E-7-4 · F-6-1 · chuẩn 2026",
-      "nav.back":"Hướng dẫn visa",
-      "nav.backFull":"Quay lại hướng dẫn tự nộp hồ sơ visa",
       "hero.kicker":"Chẩn đoán tham khảo · Cập nhật 2026-12-17",
       "hero.h1":"Tự chẩn đoán điểm & thu nhập visa Hàn Quốc trong 1 phút",
       "hero.body":"Nhập số liệu của bạn vào quy định chính thức mới nhất cho visa cư trú F-2-7, lao động kỹ năng E-7-4 và kết hôn di trú F-6-1 để xem còn thiếu bao nhiêu điểm hoặc thu nhập so với ngưỡng đạt. Mọi tính toán chỉ diễn ra trên thiết bị này, không gửi lên máy chủ.",
@@ -979,10 +1005,17 @@
       "sources.hikorea.desc":"Đặt lịch đến, dịch vụ điện tử và thông báo mới nhất",
       "sources.2027.title":"Công báo Bộ Tư pháp số 2026-485 — Công bố trước dự thảo sửa đổi điều kiện visa kết hôn (2026-12-11)",
       "sources.2027.desc":"Dự kiến áp dụng 2027-01-01, phản ánh thu nhập trung vị năm 2027 (chưa chính thức)",
-      "footer.text":"Chẩn đoán tham khảo · Không phải tư vấn pháp lý/hành chính · Cập nhật 2026-12-17 · Không gửi lên máy chủ",
-      "footer.home":"Trang chủ",
-      "footer.about":"Giới thiệu",
-      "footer.privacy":"Chính sách quyền riêng tư"
+            "consult.title":"Cần hỗ trợ? — Kênh tư vấn",
+      "consult.lead":"Nếu kết quả khó hiểu hoặc cần hỗ trợ chuẩn bị hồ sơ, hãy liên hệ qua các kênh bên dưới. Gửi kèm tóm tắt kết quả sẽ giúp kiểm tra nhanh hơn.",
+      "consult.talk":"Naver TalkTalk",
+      "consult.talkSub":"Để lại câu hỏi, chúng tôi sẽ trả lời",
+      "consult.sms":"SMS",
+      "consult.email":"Email",
+      "consult.office":"Văn phòng hành chính Lim Chae-ho · 199 Anaji-ro, Gyeyang-gu, Incheon",
+      "consult.hub":"Inhuga Hub — công cụ giấy tờ hành chính →",
+      "consult.fine":"Nội dung tư vấn chỉ mang tính hướng dẫn chung, không phải tư vấn pháp lý hay hành chính. Việc xét duyệt visa do cơ quan xuất nhập cảnh có thẩm quyền quyết định.",
+      "footer.hub":"Inhuga Hub — công cụ giấy tờ hành chính",
+"footer.text":"Chẩn đoán tham khảo · Không phải tư vấn pháp lý/hành chính · Cập nhật 2026-12-17 · Không gửi lên máy chủ"
     }
   };
 
@@ -1109,18 +1142,8 @@
   };
 
   try {
-    /* 비자 가이드에서 언어를 넘겨받는 링크(?lang=en|vi)를 우선 적용한다 */
-    var qLang = null;
-    try {
-      var m = /[?&]lang=(ko|en|vi)(?:&|$)/.exec(location.search);
-      if (m) qLang = m[1];
-    } catch (e2) {}
-    if (qLang) {
-      state.lang = qLang;
-    } else {
-      var savedLang = localStorage.getItem("visaSelfCheck2026.lang");
-      if (savedLang === "ko" || savedLang === "en" || savedLang === "vi") state.lang = savedLang;
-    }
+    var savedLang = localStorage.getItem("visaSelfCheck2026.lang");
+    if (savedLang === "ko" || savedLang === "en" || savedLang === "vi") state.lang = savedLang;
   } catch (e) {}
 
   /* ============================================================
