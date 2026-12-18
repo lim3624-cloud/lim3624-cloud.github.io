@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ScanClean · 무서버 서류 스캔 보정기 (4꼭짓점 펴기 · A4 PDF)</title>
+<title>서류 스캔 보정 — 삐뚤어진 서류를 반듯한 A4 스캔으로 (4꼭짓점 펴기 · A4 PDF)</title>
 <meta name="description" content="삐뚤게 찍힌 계약서·영수증 사진을 네 꼭짓점으로 펴고, 그림자를 걷어 A4 PNG·PDF 스캔으로 저장하는 무료 웹 도구. 사진은 서버로 전송되지 않고 브라우저 안에서만 처리합니다. 한국어·English.">
 <meta name="theme-color" content="#0F1A21">
 <meta name="robots" content="index,follow">
 <meta name="format-detection" content="telephone=no">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="ScanClean · 삐뚤어진 서류를 반듯한 A4 스캔으로">
+<meta property="og:title" content="서류 스캔 보정 · 삐뚤어진 서류를 반듯한 A4 스캔으로">
 <meta property="og:description" content="네 꼭짓점만 맞추면 원근이 펴지고 그림자가 걷힙니다. A4 PNG·PDF로 바로 저장. 서버 전송 0건.">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F1A21'/%3E%3Cpath d='M8 12V9.4A1.4 1.4 0 0 1 9.4 8H12M24 20v2.6a1.4 1.4 0 0 1-1.4 1.4H20M8 20v2.6A1.4 1.4 0 0 0 9.4 24H12M24 12V9.4A1.4 1.4 0 0 0 22.6 8H20' fill='none' stroke='%234FDDC0' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M8.5 16h15' stroke='%23DE9A33' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
 /* ============================================================
-   ScanClean — 무서버 서류 스캔 보정기
+   서류 스캔 보정 — 무서버 서류 스캔 보정기
    Design tokens: warm paper + deep ink + scan teal + amber corner
    ============================================================ */
 :root{
@@ -386,7 +386,7 @@ html.ait footer .foot-lines{font-size:10.5px}
         </svg>
       </span>
       <span class="brand-txt">
-        <strong data-i18n="brand.name">ScanClean</strong>
+        <strong data-i18n="brand.name">서류 스캔 보정</strong>
         <span data-i18n="brand.sub">DOCUMENT SCANNER</span>
       </span>
     </a>
@@ -615,7 +615,7 @@ html.ait footer .foot-lines{font-size:10.5px}
         </div>
         <div class="fname">
           <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 4h8l4 4v12H6z" stroke-linejoin="round"/><path d="M14 4v4h4" stroke-linejoin="round"/></svg>
-          <code id="fnamePreview">20261212-102400_ScanClean.png</code>
+          <code id="fnamePreview">20261212-102400_서류스캔보정.png</code>
         </div>
         <div class="save-btns">
           <button type="button" class="btn btn-primary btn-lg btn-block" id="saveBtn" disabled>
@@ -698,10 +698,10 @@ html.ait footer .foot-lines{font-size:10.5px}
           <span class="sub" data-i18n="set.sub">이어서 쓰면 편한 도구</span>
         </div>
         <div class="set-grid">
-          <div class="set-item"><span class="n">01</span><span class="nm">BlurSafe</span></div>
-          <div class="set-item"><span class="n">02</span><span class="nm">StampSign</span></div>
-          <div class="set-item"><span class="n">03</span><span class="nm">DocPack</span></div>
-          <div class="set-item is-now"><span class="n">04</span><span class="nm">ScanClean</span></div>
+          <div class="set-item"><span class="n">01</span><span class="nm">블러세이프</span></div>
+          <div class="set-item"><span class="n">02</span><span class="nm">도장서명</span></div>
+          <div class="set-item"><span class="n">03</span><span class="nm">PDF 합치기 변환</span></div>
+          <div class="set-item is-now"><span class="n">04</span><span class="nm">서류 스캔 보정</span></div>
         </div>
         <p class="card-note" style="margin-top:10px" data-i18n="set.note">가리기 → 도장·서명 → PDF 묶기 → 스캔 보정. 순서대로 쓰면 서류 한 벌이 완성됩니다.</p>
       </section>
@@ -734,7 +734,7 @@ html.ait footer .foot-lines{font-size:10.5px}
       </details>
       <details>
         <summary data-i18n="faq.q6">여러 장을 한 번에 할 수 있나요?</summary>
-        <div class="ans" data-i18n="faq.a6">지금은 한 장씩 보정합니다. 여러 장을 한 PDF로 묶으려면 저장한 파일을 PDF 묶기 도구(DocPack)에 모아 순서대로 합치면 됩니다.</div>
+        <div class="ans" data-i18n="faq.a6">지금은 한 장씩 보정합니다. 여러 장을 한 PDF로 묶으려면 저장한 파일을 PDF 합치기 변환 도구에 모아 순서대로 합치면 됩니다.</div>
       </details>
     </div>
   </section>
@@ -746,7 +746,7 @@ html.ait footer .foot-lines{font-size:10.5px}
       <span class="brand-mark" aria-hidden="true">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M4 8.5V5.6A1.6 1.6 0 0 1 5.6 4h2.9"/><path d="M20 15.5v2.9a1.6 1.6 0 0 1-1.6 1.6h-2.9"/><path d="M4.5 12h15"/></svg>
       </span>
-      <span>ScanClean</span>
+      <span>서류 스캔 보정</span>
     </div>
     <div class="foot-lines">
       <div data-i18n="foot.line">무서버 서류 스캔 보정기 · 4꼭짓점 펴기 · 그림자 제거 · A4 PNG/PDF</div>
@@ -803,7 +803,7 @@ html.ait footer .foot-lines{font-size:10.5px}
      ============================================================ */
   var I18N = {
     ko: {
-      'brand.name': 'ScanClean', 'brand.sub': 'DOCUMENT SCANNER', 'top.privacy': '서버 전송 0건',
+      'brand.name': '서류 스캔 보정', 'brand.sub': 'DOCUMENT SCANNER', 'top.privacy': '서버 전송 0건',
       'hero.badge': '100% 브라우저 안에서 처리',
       'hero.h1': '삐뚤게 찍힌 서류를,<br><em>반듯한 스캔본으로.</em>',
       'hero.lead': '책상 위에 눕혀 대충 찍은 계약서·영수증도 괜찮습니다. 네 꼭짓점만 맞추면 원근이 펴지고, 그림자와 어두운 조명은 걷어내 <b>인쇄물 같은 A4 스캔</b>으로 저장합니다. 사진은 서버로 보내지 않습니다.',
@@ -863,7 +863,7 @@ html.ait footer .foot-lines{font-size:10.5px}
       'faq.q5': '화질은 얼마나 되나요?',
       'faq.a5': '긴 변 기준 최대 2400px(약 200dpi)로 처리하고, A4로 낼 때는 최소 150dpi까지 맞춥니다. 원본이 아주 작으면 2배까지만 늘려 뭉개지지 않게 합니다. 저장 카드에 실제 픽셀과 해상도가 표시됩니다.',
       'faq.q6': '여러 장을 한 번에 할 수 있나요?',
-      'faq.a6': '지금은 한 장씩 보정합니다. 여러 장을 한 PDF로 묶으려면 저장한 파일을 PDF 묶기 도구(DocPack)에 모아 순서대로 합치면 됩니다.',
+      'faq.a6': '지금은 한 장씩 보정합니다. 여러 장을 한 PDF로 묶으려면 저장한 파일을 PDF 합치기 변환 도구에 모아 순서대로 합치면 됩니다.',
       'foot.line': '무서버 서류 스캔 보정기 · 4꼭짓점 펴기 · 그림자 제거 · A4 PNG/PDF',
       'foot.b1': '서버 전송 0건', 'foot.b2': '가입 없음', 'foot.b3': '무료',
       'foot.linkHome': '생활도구허브 홈', 'foot.linkAbout': '사이트 소개', 'foot.linkPrivacy': '개인정보처리방침',
@@ -880,10 +880,10 @@ html.ait footer .foot-lines{font-size:10.5px}
       'msg.busy': '저장할 이미지를 만드는 중입니다…',
       'msg.reset': '꼭짓점을 처음 위치로 되돌렸습니다.',
       'msg.unsupported': '이 토스 앱 버전에서는 파일 저장이 지원되지 않습니다. 앱을 업데이트해 주세요.',
-      'title': 'ScanClean · 무서버 서류 스캔 보정기 (4꼭짓점 펴기 · A4 PDF)'
+      'title': '서류 스캔 보정 — 삐뚤어진 서류를 반듯한 A4 스캔으로 (4꼭짓점 펴기 · A4 PDF)'
     },
     en: {
-      'brand.name': 'ScanClean', 'brand.sub': 'DOCUMENT SCANNER', 'top.privacy': '0 bytes uploaded',
+      'brand.name': '서류 스캔 보정', 'brand.sub': 'DOCUMENT SCANNER', 'top.privacy': '0 bytes uploaded',
       'hero.badge': 'Runs 100% in your browser',
       'hero.h1': 'Turn a tilted snapshot<br><em>into a flat A4 scan.</em>',
       'hero.lead': 'A contract or receipt shot casually on a desk is fine. Line up four corners and the perspective flattens; shadows and dim light are cleaned away into a <b>print-like A4 scan</b>. Your photo never leaves the device.',
@@ -943,7 +943,7 @@ html.ait footer .foot-lines{font-size:10.5px}
       'faq.q5': 'How much resolution?',
       'faq.a5': 'Up to 2400px on the long edge (about 200dpi on A4), with a 150dpi floor for A4 output. Very small sources are enlarged at most 2x so they do not turn to mush. The save card shows the actual pixels and dpi.',
       'faq.q6': 'Can I do several pages at once?',
-      'faq.a6': 'One page at a time for now. To combine several into a single PDF, save each one and merge them in order with the PDF merge tool (DocPack).',
+      'faq.a6': 'One page at a time for now. To combine several into a single PDF, save each one and merge them in order with the PDF merge tool (PDF Merge Pack).',
       'foot.line': 'Serverless document scanner · 4-corner flatten · shadow removal · A4 PNG/PDF',
       'foot.b1': '0 bytes uploaded', 'foot.b2': 'No sign-up', 'foot.b3': 'Free',
       'foot.linkHome': 'Everyday Tools Hub home', 'foot.linkAbout': 'About this site', 'foot.linkPrivacy': 'Privacy policy',
@@ -960,7 +960,7 @@ html.ait footer .foot-lines{font-size:10.5px}
       'msg.busy': 'Building the image to save…',
       'msg.reset': 'Corners returned to their starting position.',
       'msg.unsupported': 'This version of the Toss app cannot save files. Please update it.',
-      'title': 'ScanClean — serverless document scanner (4-corner flatten · A4 PDF)'
+      'title': '서류 스캔 보정 — serverless document scanner (4-corner flatten · A4 PDF)'
     }
   };
 
@@ -1062,7 +1062,7 @@ html.ait footer .foot-lines{font-size:10.5px}
       el.metaSize.textContent = '—';
       el.pvDims.textContent = '—';
       el.metaPaper.textContent = t('save.paper.' + state.aspect);
-      el.fnamePreview.textContent = stamp() + '_ScanClean.' + (state.fmt === 'pdf' ? 'pdf' : 'png');
+      el.fnamePreview.textContent = stamp() + '_서류스캔보정.' + (state.fmt === 'pdf' ? 'pdf' : 'png');
       return;
     }
     var s = outputSize(false);
@@ -1080,7 +1080,7 @@ html.ait footer .foot-lines{font-size:10.5px}
     }
     el.metaSize.textContent = '≈ ' + estimateSize(s);
     el.pvMode.textContent = t('mode.' + state.mode);
-    el.fnamePreview.textContent = stamp() + '_ScanClean.' + (state.fmt === 'pdf' ? 'pdf' : 'png');
+    el.fnamePreview.textContent = stamp() + '_서류스캔보정.' + (state.fmt === 'pdf' ? 'pdf' : 'png');
   }
 
   function estimateSize(s) {
@@ -1506,7 +1506,7 @@ html.ait footer .foot-lines{font-size:10.5px}
     setImage(photo, 'sample-' + kind + '.png', 0, quad, true);
     setAspect(aspect, true);
     schedulePreview(0);
-    console.info('[ScanClean] sample ' + kind + ' built in ' + Math.round(performance.now() - t0) + 'ms');
+    console.info('[서류 스캔 보정] sample ' + kind + ' built in ' + Math.round(performance.now() - t0) + 'ms');
     toast(t('msg.sampleMade'));
   }
 
@@ -2177,7 +2177,7 @@ html.ait footer .foot-lines{font-size:10.5px}
         var p;
         try { p = buildExport(kind); } catch (e) { p = Promise.reject(e); }
         p.then(function (blob) {
-          var name = uniqueName(stamp() + '_ScanClean.' + (kind === 'pdf' ? 'pdf' : 'png'));
+          var name = uniqueName(stamp() + '_서류스캔보정.' + (kind === 'pdf' ? 'pdf' : 'png'));
           return saveBlob(blob, name, blob.type, kind).then(function (ok) {
             state.lastExport = {
               kind: kind, name: name, bytes: blob.size, ok: !!ok,
@@ -2187,7 +2187,7 @@ html.ait footer .foot-lines{font-size:10.5px}
             return ok;
           });
         }).catch(function (err) {
-          console.error('[ScanClean] export failed', err && err.message);
+          console.error('[서류 스캔 보정] export failed', err && err.message);
           toast(t('msg.savefail'), true);
           return false;
         }).then(function (ok) {

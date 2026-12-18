@@ -498,12 +498,12 @@ input,select,textarea{font-family:inherit;font-size:1rem}
   .footer-cols{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media (max-width:719px){
-  html{scroll-padding-top:108px}
+  html{scroll-padding-top:140px}
   .header-inner{gap:8px;padding-top:9px;padding-bottom:9px}
   .brand-text span{display:none}
   .brand-text strong{font-size:.95rem}
-  .header-nav{width:100%;margin-left:0;justify-content:flex-start;gap:2px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
-  .header-nav::-webkit-scrollbar{display:none}
+  /* 모바일에서도 가이드·소개까지 모든 메뉴가 화면 안에 들어오도록 줄바꿈 허용(가로 스크롤·잘림 없음) */
+  .header-nav{width:100%;margin-left:0;justify-content:flex-start;gap:2px;flex-wrap:wrap;overflow:visible}
   .header-nav .nav-full{display:none}
   .header-nav .nav-mini{display:inline}
   .header-nav a{font-size:.84rem;padding:6px 8px}
@@ -520,7 +520,7 @@ input,select,textarea{font-family:inherit;font-size:1rem}
   .meta-row dd{padding-top:2px}
 }
 @media (max-width:365px){
-  html{scroll-padding-top:142px}
+  html{scroll-padding-top:166px}
 }
 @media (max-width:400px){
   .brand-text strong{font-size:.9rem}
