@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#1565c0">
-<meta name="description" content="인천·서울·경기(수도권) 건설현장 일용직 구인·구직 정보판 — 인천건설일당 (무료직업정보제공사업 신고번호 J1501020260014, 한서솔루션)">
+<meta name="description" content="인천·서울·경기(수도권) 건설현장 일용직 구인·구직 정보판 — 인천건설일당 (무료직업정보제공사업 신고번호 J1501020260014, 한서솔루션) · 2026-12-10 시행 개정 직업안정법(체불사업주·산재공표 사업장 게재, 게재 전 검증·게재 후 모니터링) 반영">
 <title>인천건설일당 — 인천·서울·경기(수도권) 건설현장 일용직 구인·구직 정보판 (신고번호 J1501020260014)</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -53,6 +53,7 @@
     display:flex; background:#fff; border-bottom:2px solid var(--line);
     position:sticky; top:0; z-index:19;
     padding:0 max(0px, calc(50% - 320px));
+    overflow-x:auto;
   }
   nav.tabs button{
     flex:1; border:0; background:none; padding:13px 2px;
@@ -61,6 +62,10 @@
     white-space:nowrap;
   }
   nav.tabs button.active{color:var(--blue); border-bottom-color:var(--blue); background:var(--blue-light);}
+  /* 좁은 화면에서 탭 3개가 한 줄에 들어가도록 */
+  @media (max-width: 440px){
+    nav.tabs button{font-size:13.5px; padding:13px 1px; letter-spacing:-0.6px;}
+  }
   main{padding:12px 12px 24px; max-width:640px; margin:0 auto;}
   section.tab{display:none;}
   section.tab.active{display:block;}
@@ -166,6 +171,54 @@
   .legal.rrn b{color:var(--danger);}
   .legal.wage{background:#e8f5e9; border-color:#81c784;}
   .legal.wage b{color:#1b5e20;}
+  .legal.law25{background:#eef4ff; border-color:#7f9ed6;}
+  .legal.law25 b{color:#12345c;}
+  /* ── 공지(개정법) 배너 ── */
+  .notice{
+    margin-top:12px; background:#fff; border:2px solid var(--blue);
+    border-left:7px solid var(--blue); border-radius:12px; padding:13px 14px;
+    box-shadow:0 1px 3px rgba(0,0,0,.05);
+  }
+  .notice .n-tag{
+    display:inline-block; font-size:12px; font-weight:800; color:#fff;
+    background:var(--blue); border-radius:6px; padding:2px 8px; letter-spacing:-0.2px;
+  }
+  .notice h2{font-size:17px; margin:8px 0 6px; letter-spacing:-0.4px; line-height:1.42;}
+  .notice p{margin:0 0 6px; font-size:14.5px; line-height:1.6;}
+  .notice .n-meta{font-size:12.5px; color:var(--text-sub); margin-top:9px; line-height:1.55;}
+  .notice .n-actions{display:flex; flex-wrap:wrap; gap:7px; margin-top:11px;}
+  .notice .n-actions button{
+    flex:1 1 100%; padding:11px 12px; font-size:14.5px; font-weight:700;
+    border-radius:9px; border:0; cursor:pointer; font-family:inherit;
+  }
+  .notice .n-primary{background:var(--blue); color:#fff;}
+  .notice .n-ghost{background:var(--blue-light); color:var(--blue-dark);}
+  /* ── 행정사 사무소 안내 (게시판과 분리) ── */
+  .office{
+    margin-top:18px; background:#12345c; color:#e8eef7; border-radius:14px;
+    padding:16px 15px; border:1px solid #0d2846; scroll-margin-top:64px;
+  }
+  .office .o-head{display:flex; align-items:center; gap:7px; flex-wrap:wrap;}
+  .office .o-name{font-size:17px; font-weight:800; color:#fff; letter-spacing:-0.3px;}
+  .office .o-role{
+    font-size:12px; font-weight:800; background:rgba(245,166,35,.18); color:#f5b942;
+    border:1px solid rgba(245,166,35,.5); border-radius:999px; padding:2px 9px;
+  }
+  .office .o-sep{height:1px; background:rgba(255,255,255,.16); margin:11px 0;}
+  .office p{margin:0 0 7px; font-size:14px; line-height:1.62; color:#dbe6f3;}
+  .office b{color:#fff;}
+  .office ul{margin:6px 0 0; padding-left:19px; font-size:14px; color:#dbe6f3;}
+  .office li{margin-bottom:4px;}
+  .office .o-price{font-size:15px; font-weight:800; color:#f5b942;}
+  .office .o-links{display:flex; flex-wrap:wrap; gap:7px; margin-top:12px;}
+  .office .o-links a{
+    flex:1 1 46%; min-width:140px; text-align:center; text-decoration:none;
+    padding:10px 12px; font-size:14.5px; font-weight:700; border-radius:9px;
+    background:#fff; color:#12345c;
+  }
+  .office .o-links a.ghost{background:rgba(255,255,255,.14); color:#fff; border:1px solid rgba(255,255,255,.35);}
+  .office .o-note{margin-top:11px; font-size:12.5px; color:#a9bcd3; line-height:1.55;}
+  .office .o-note b{color:#dfe8f4;}
   /* ── PWA 배너 ── */
   .pwa-banner{
     margin:18px 0 8px; background:#e3f2fd; border:1.5px dashed var(--blue);
@@ -216,7 +269,7 @@
   <span class="badge">구인·구직 정보 게시 전용 · 채용 중개·수수료 없음</span>
 </header>
 
-<!-- 무료직업정보제공사업 신고번호 — 직업안정법 제23조 신고, 시행령 제28조 제7호에 따라 상단에 상시 표시 -->
+<!-- 무료직업정보제공사업 신고번호 — 직업안정법 제23조 신고, 시행령 제28조제5호에 따라 상단에 상시 표시 -->
 <div class="regbar" role="note" aria-label="직업정보제공사업 신고 정보">
   <div class="reg-title">무료직업정보제공사업 신고번호 <span class="reg-no">J1501020260014</span></div>
   <span class="reg-sub">신고관청: 중부지방고용노동청 인천북부지청 · 사업체: 한서솔루션 · 사업자등록번호 122-32-89965 · 제공지역: 수도권</span>
@@ -231,14 +284,28 @@
 <main>
   <!-- ══════════ 탭 1: 구인 정보 보기 ══════════ -->
   <section class="tab active" id="sec-jobs">
-    <input class="searchbox" id="q" type="search" placeholder="🔍 현장명·지역·공종 검색" oninput="render()">
+    <!-- ── 공지: 2026-12-10 시행 개정 직업안정법 (임채호 행정사 사무소 안내) ── -->
+    <div class="notice" role="note" aria-label="개정 직업안정법 공지">
+      <span class="n-tag">공지</span>
+      <h2>12월 10일부터 바뀐 직업소개소 고지 의무, 점검해 드립니다</h2>
+      <p>12월 10일부터 유료직업소개사업자는 체불사업주뿐 아니라 최근 3년 이내 산업재해 발생 건수 등이 공표된 사업장도 구직자에게 고지해야 합니다.</p>
+      <p>장부·고지 서식·변경등록까지 한 번에 점검하는 패키지를 준비했습니다. 비용은 점검 범위에 따라 20만~30만 원(부가세 별도)입니다.</p>
+      <p>상담 전 체크리스트를 먼저 보내 주시면, 필요한 서류와 비용을 정리해 회신드립니다.</p>
+      <div class="n-actions">
+        <button class="n-primary" onclick="goOffice()">점검 패키지·상담 안내 보기</button>
+        <button class="n-ghost" onclick="openModal('modal-law')">개정법 게재 기준 보기</button>
+      </div>
+      <div class="n-meta">개정 「직업안정법」(법률 제21787호) 제19조제6항·제25조 · 2026. 12. 10. 시행 — 이 공지는 구인·구직 정보 게시와 별개인 <b>임채호 행정사 사무소</b>의 안내입니다.</div>
+    </div>
+
+    <input class="searchbox" id="q" type="search" placeholder="🔍 현장명·지역·공종 검색" oninput="render()" style="margin-top:12px;">
     <p class="scope-note">인천에서 시작해 <b>서울·경기(수도권) 전역</b>의 건설현장 일용직 공고까지 게시합니다. 권역을 고르면 세부 지역이 나옵니다.</p>
 
     <div class="legal wage">
       <b>💰 2026년 최저임금 안내</b>
       <ul>
         <li>시간급 <b>10,320원</b> · 1일 8시간 <b>82,560원</b> · 월 209시간 2,156,880원</li>
-        <li>최저임금에 미달하는 구인 정보는 게시하지 않습니다. (최저임금법 제10조 · 직업안정법 시행령 제28조 제2호)</li>
+        <li>최저임금에 미달하는 구인 정보는 게시하지 않습니다. (최저임금법 제10조 · 직업안정법 제25조제1항제2호)</li>
       </ul>
     </div>
 
@@ -272,6 +339,32 @@
       스마트폰 브라우저 메뉴(⋮)에서 <b>「홈 화면에 추가」</b>를 누르면
       앱처럼 바로 열 수 있습니다.
     </div>
+
+    <!-- ── 임채호 행정사 사무소 안내 — 한서솔루션 구인·구직 게시 업무와 분리된 섬션 ── -->
+    <section class="office" id="office" aria-labelledby="office-name">
+      <div class="o-head">
+        <span class="o-name" id="office-name">임채호 행정사 사무소</span>
+        <span class="o-role">일반행정사</span>
+      </div>
+      <p style="margin-top:7px;">유료직업소개사업 등록·변경등록과 직업정보제공사업 신고 서류를 다룹니다. <b>2026-12-10 시행 개정 직업안정법</b>에 맞춘 점검 패키지도 이 사무소에서 진행합니다.</p>
+      <div class="o-sep"></div>
+      <p><b>점검 패키지 구성</b> — 필요한 것만 골라 진행합니다.</p>
+      <ul>
+        <li>구인·구직 접수대장 등 <b>장부</b> 서식과 기재 방법</li>
+        <li>체불사업주·최근 3년 산재공표 사업장 <b>고지 서식</b>과 고지 시점</li>
+        <li>유료직업소개사업 <b>변경등록</b> 신청서 검토·작성</li>
+        <li>게시 전 검증·게재 후 모니터링 <b>체크리스트와 기록 서식</b></li>
+      </ul>
+      <p style="margin-top:9px;"><span class="o-price">20만~30만 원 (부가세 별도)</span><br>점검 범위에 따라 정해집니다.</p>
+      <p>상담 전 체크리스트를 먼저 보내 주시면, 필요한 서류와 비용을 정리해 회신드립니다.</p>
+      <div class="o-links">
+        <a href="tel:01033585668">☎ 010-3358-5668</a>
+        <a href="mailto:lim3624@naver.com?subject=%EC%A7%81%EC%97%85%EC%86%8C%EA%B0%9C%EC%86%8C%20%EA%B0%9C%EC%A0%95%EB%B2%95%20%EC%A0%90%EA%B2%80%20%EC%83%81%EB%8B%B4">✉️ 이메일 상담</a>
+        <a class="ghost" href="https://m.expert.naver.com/mobile/expert/product/detail?productId=100194445&amp;storeId=100062088" target="_blank" rel="noopener">네이버 엑스퍼트 1:1 서면 검토</a>
+      </div>
+      <p class="o-note">주소: 인천광역시 계양구 아나지로 199 · 일반행정사 자경 제16101051273호 · 행정사 업무신고 제3550000201761호</p>
+      <p class="o-note">이 안내는 <b>한서솔루션의 구인·구직 정보 게시 업무(무료직업정보제공사업 J1501020260014)와 분리된</b> 행정사 업무 안내입니다. 한서솔루션은 이 업무의 알선·중개를 하지 않으며 어떤 대가도 받지 않습니다.</p>
+    </section>
   </section>
 
   <!-- ══════════ 탭 2: 구직(인력) 등록 ══════════ -->
@@ -282,7 +375,7 @@
       <ul>
         <li>이 앱은 구인·구직 <b>정보를 게시하는 정보판</b>입니다. 등록 정보는 게시판에 그대로 올라가는 용도이며, 채용 중개·채용 확약·일당 중개·수수료 수취는 일절 이루어지지 않습니다.</li>
         <li>연락은 게시된 정보를 본 구인자와 <b>직접</b> 하시게 되며, 계약·임금 등은 당사자 간에 결정됩니다.</li>
-        <li>게시되는 구직 정보에는 <b>연락 가능한 전화번호</b>가 표시됩니다(시행령 제28조 제4호). 상세 주소는 입력하지 마시고 희망 지역만 동 단위로 적어 주세요.</li>
+        <li>게시되는 구직 정보에는 <b>연락 가능한 전화번호</b>가 표시됩니다(시행령 제28조제2호). 상세 주소는 입력하지 마시고 희망 지역만 동 단위로 적어 주세요.</li>
       </ul>
     </div>
     <div class="legal rrn">
@@ -297,7 +390,7 @@
       <input type="text" id="w-name" placeholder="예: 김OO" required>
       <label>연락 가능한 전화번호 (게시됨)<span class="req">*</span></label>
       <input type="tel" id="w-tel" placeholder="예: 010-XXXX-XXXX" required>
-      <div class="small">· 게시되는 연락처입니다. 사서함·이메일만으로는 등록할 수 없습니다(구인자 신원 확인, 시행령 제28조 제3호).</div>
+      <div class="small">· 게시되는 연락처입니다. 사서함·이메일만으로는 등록할 수 없습니다(구인자 신원 확인, 법 제25조제1항제4호).</div>
 
       <label>가능 공종</label>
       <select>
@@ -332,14 +425,25 @@
       <button class="go" onclick="showTab('jobs')">공고 작성 예시 보기</button>
     </div>
     <div class="legal">
-      <b>⚖️ 구인 공고 기재 기준 — 직업안정법 시행령 제34조·제28조</b>
+      <b>⚖️ 구인 공고 기재 기준 — 「직업안정법」 제25조·제34조, 시행령 제28조·제34조</b>
       <ul>
-        <li><b>구인자(사업주)의 상호·대표자 성명·사업장 주소·전화번호</b>가 모두 있어야 게시됩니다. 사서함 등으로만 연락되는 공고는 신원이 확인되지 않아 게시하지 않습니다.</li>
+        <li><b>구인자(사업주)의 상호·대표자 성명·사업장 주소·전화번호</b>가 모두 있어야 게시됩니다. 사서함 등으로만 연락되는 공고는 신원이 확인되지 않아 게시하지 않습니다. (법 제25조제1항제4호)</li>
         <li><b>모집 직종·모집 인원·고용형태(일용)·임금과 지급방법·근무지</b>를 반드시 적어 주세요. 내용이 사실과 다르면 게시가 거부되거나 삭제됩니다.</li>
-        <li><b>최저임금 미만</b>의 임금을 적은 공고는 게시하지 않습니다(2026년 시간급 10,320원).</li>
-        <li>고용노동부가 공개 중인 <b>체불사업주</b>에 해당하는 경우 그 사실이 함께 게시되며, 확인되지 않은 공고는 게시되지 않습니다.</li>
+        <li><b>최저임금 미만</b>의 임금을 적은 공고는 게시하지 않습니다(2026년 시간급 10,320원). (법 제25조제1항제2호)</li>
+        <li>고용노동부가 명단을 공개 중인 <b>체불사업주</b>, 최근 3년 이내 <b>산업재해발생건수등이 공표된 사업장</b>에 해당하면 그 사실이 공고에 함께 게시되며, 확인되지 않은 공고는 게시되지 않습니다. (법 제25조제1항제1호)</li>
         <li>성매매처벌법 등 <b>불법 업소·불법 행위</b>의 게시는 금지되며, 발견 시 즉시 삭제·신고합니다.</li>
-        <li>허위·과장 공고, 물품 판매·수강생 모집 등 구인 목적이 아닌 공고는 게시할 수 없습니다(시행령 제34조).</li>
+        <li>허위·과장 공고, 물품 판매·수강생 모집 등 구인 목적이 아닌 공고는 게시할 수 없습니다(법 제34조·시행령 제34조).</li>
+      </ul>
+    </div>
+    <div class="legal law25">
+      <b>⚖️ 2026-12-10 시행 개정 직업안정법 — 게재 의무와 검증 의무</b>
+      <ul>
+        <li><b>게재 의무</b>: 구인신청 당시 ① 「근로기준법」 제43조의2에 따라 명단이 공개 중인 <b>체불사업주</b> ② 최근 3년 이내 「산업안전보건법」 제10조제1항에 따라 <b>산업재해발생건수등이 공표된 사업장</b>이면, 그 사실을 구직자가 알 수 있도록 <b>공고에 함께 게재</b>합니다. (법 제25조제1항제1호)</li>
+        <li><b>게재 전 검증·게재 후 모니터링</b>: 구인자의 신원·기업정보와 직업정보의 <b>사실일치</b>, <b>객관적 근거 없는 현혹 표현</b>, <b>동일·유사직종보다 현저히 높은 임금의 진위</b>를 확인합니다. (법 제25조제1항제3호·시행규칙 제32조)</li>
+        <li><b>사후조치</b>: 허위·과장이라고 판단할 상당한 사유가 있으면 <b>정보 수정 요청·게시 중단</b>을 하고 그 기록을 남깁니다. (시행규칙 제32조제4항)</li>
+        <li><b>행정관청 명령</b>: 거짓 구인광고에 대해 고용노동부장관의 <b>수정·게시중지·삭제 명령</b>이 있을 수 있고, 이행기한 안에 조치합니다. (법 제34조의3 신설)</li>
+        <li><b>신고번호</b> <b>J1501020260014</b>를 사이트 상단·하단에 상시 표시합니다. (시행령 제28조제5호)</li>
+        <li>이 게시판은 <b>정보 게시 전용</b>이며, "취업상담"·"취업추천"·"취업지원" 등 알선·상담으로 오인되는 표현을 쓰지 않습니다. (시행령 제28조제3호)</li>
       </ul>
     </div>
     <div class="legal rrn">
@@ -414,6 +518,14 @@
       </select>
       <div class="small">· 고용노동부 공개 명단(wonil.moel.go.kr) 확인 결과를 적어 주세요. 명단 공개 중이면 그 사실이 구직자에게 보이도록 함께 게시됩니다.</div>
 
+      <label>최근 3년 이내 산업재해발생건수등 공표 사업장 해당 여부<span class="req">*</span></label>
+      <select id="p-safety">
+        <option value="none">해당 없음 (확인 완료)</option>
+        <option value="yes">공표 사업장 — 사실을 공고에 함께 게시</option>
+        <option value="unknown">확인 불가 — 게시 보류</option>
+      </select>
+      <div class="small">· 고용노동부 사전정보공표 「산업재해 발생건수 등 공표」 명단(연 1회, 최근 3년분)에서 확인한 결과를 적어 주세요. (법 제25조제1항제1호나목)</div>
+
       <label>모집 기간·채용 방법</label>
       <input type="text" id="p-period" placeholder="예: 2026-12-10 ~ 12-12, 전화 접수">
 
@@ -435,10 +547,12 @@
   <div>사업자등록번호 : 122-32-89965</div>
   <div>직업정보 제공지역 : 수도권 · 제공수단 : 인터넷 홈페이지(본 사이트)</div>
   <div style="margin-top:6px;">본 사이트는 「직업안정법」 제23조에 따라 신고한 무료직업정보제공사업의 정보 제공 매체입니다. 구인·구직 정보를 게시할 뿐 채용 중개·수수료 수취는 하지 않습니다.</div>
-  <div style="margin-top:4px;">구인·구직 광고에 표시된 주소·전화번호는 해당 구인자·구직자의 것이며, 사업자(한서솔루션)의 주소·전화번호는 광고에 기재하지 않습니다. (시행령 제28조 제4호)</div>
+  <div style="margin-top:4px;">구인·구직 광고에 표시된 주소·전화번호는 해당 구인자·구직자의 것이며, 사업자(한서솔루션)의 주소·전화번호는 광고에 기재하지 않습니다. (시행령 제28조제2호)</div>
+  <div style="margin-top:6px; color:#90a4ae;">개정 「직업안정법」(법률 제21787호) 반영 : 2026. 12. 18. — 게재 의무(제25조제1항제1호) · 검증·모니터링(같은 항 제3호, 시행규칙 제32조)</div>
   <div class="links">
     <button onclick="openModal('modal-law')">직업안정법 준수 안내</button>
     <button onclick="openModal('modal-privacy')">개인정보 처리방침</button>
+    <button onclick="goOffice()">임채호 행정사 사무소 안내</button>
   </div>
 </footer>
 
@@ -446,27 +560,42 @@
 <div class="modal-back" id="modal-law" onclick="backClick(event,'modal-law')">
   <div class="modal">
     <h3>⚖️ 직업정보제공사업자 준수사항</h3>
-    <p>인천건설일당은 「직업안정법」 제23조에 따라 <b>무료직업정보제공사업 신고(신고번호 J1501020260014, 중부지방고용노동청 인천북부지청)</b>를 마쳤으며, 같은 법 제25조와 같은 법 시행령 제28조의 준수사항을 지켜 운영합니다.</p>
-    <h4>1. 체불사업주 사실 게시</h4>
-    <p>구인자가 「근로기준법」 제43조의2에 따라 고용노동부가 공개 중인 체불사업주에 해당하면, 그 사실을 구직자가 알 수 있도록 공고에 함께 게시합니다.</p>
+    <p>인천건설일당은 「직업안정법」 제23조에 따라 <b>무료직업정보제공사업 신고(신고번호 J1501020260014, 중부지방고용노동청 인천북부지청)</b>를 마쳤으며, 같은 법 제25조·시행령 제28조·시행규칙 제32조의 준수사항을 지켜 운영합니다.</p>
+    <p style="background:#eef4ff; border:1px solid #7f9ed6; border-radius:9px; padding:9px 11px; font-size:14px;">
+      <b style="color:#12345c;">2026. 12. 10. 시행 개정 반영</b> — 「직업안정법」(법률 제21787호)·시행령(대통령령 제36857호)·시행규칙(고용노동부령 제492호)이 2026-12-10부터 시행되어 아래 1·3·5번이 새로 생기거나 바뀌었습니다.
+    </p>
+    <h4>1. 체불사업주·산재공표 사업장 게재 (개정)</h4>
+    <p>구인신청 당시 ① 「근로기준법」 제43조의2에 따라 <b>명단이 공개 중인 체불사업주</b> ② 최근 3년 이내 「산업안전보건법」 제10조제1항에 따라 <b>산업재해발생건수등이 공표된 사업장</b>에 해당하면, 그 사실을 구직자가 알 수 있도록 공고에 함께 게재합니다. (법 제25조제1항제1호)</p>
+    <p style="font-size:14px; color:#5c6770;">확인 경로 : 체불사업주 명단 wonil.moel.go.kr · 산업재해 발생건수 등 공표 명단 moel.go.kr(정보공개 → 사전정보공표, 연 1회)</p>
     <h4>2. 최저임금 미달 정보 미제공</h4>
-    <p>「최저임금법」 제10조에 따라 고시된 최저임금에 미달하는 구인 정보는 게시하지 않습니다. <b>2026년 최저임금은 시간급 10,320원</b>(1일 8시간 82,560원)입니다.</p>
-    <h4>3. 구인자 신원 확인</h4>
-    <p>구인자의 상호(또는 성명)가 표시되지 않거나, 연락처가 사서함 등으로만 표시되어 신원이 확실하지 않은 구인 광고는 게시하지 않습니다.</p>
-    <h4>4. 광고에 실리는 연락처</h4>
-    <p>구인·구직 광고에는 해당 구인자·구직자의 주소 또는 전화번호를 기재하고, 직업정보제공사업자(한서솔루션)의 주소·전화번호는 광고에 기재하지 않습니다.</p>
-    <h4>5. 금지되는 표현</h4>
-    <p>직업안정법 시행령 제28조 제5호에서 정한 채용 중개 업무로 오인되게 하는 표현은 사이트 어디에도 사용하지 않습니다. 이 사이트는 정보 게시만 하며 채용을 중개하거나 주선하지 않습니다.</p>
-    <h4>6. 이력서 대행·추천서 발부는 하지 않습니다</h4>
-    <p>구직자를 대신해 이력서를 보내 주거나 구직자에게 추천서를 발부하는 일은 하지 않습니다. 지원은 구직자 본인이 구인자에게 직접 하십니다.</p>
-    <h4>7. 신고번호 표시</h4>
-    <p>정보이용자가 알아보기 쉽도록 사이트 상단과 하단에 신고번호 <b>J1501020260014</b>를 표시합니다.</p>
-    <h4>8. 불법 업소 광고 금지</h4>
-    <p>「성매매처벌법」 제4조에 따른 금지행위가 행하여지는 업소의 구인 광고는 게시하지 않습니다.</p>
+    <p>「최저임금법」 제10조에 따라 고시된 최저임금에 미달하는 구인 정보는 게시하지 않습니다. <b>2026년 최저임금은 시간급 10,320원</b>(1일 8시간 82,560원)입니다. (법 제25조제1항제2호)</p>
+    <h4>3. 게재 전 검증·게재 후 모니터링 (신설)</h4>
+    <p>구인광고를 게재하기 전에 다음을 확인하고, 게재한 뒤에도 모니터링합니다. (법 제25조제1항제3호·시행규칙 제32조)</p>
+    <ul>
+      <li>구인자의 신원·기업정보와 직업정보가 <b>사실과 일치</b>하는지</li>
+      <li><b>객관적 근거 없이 구직자를 현혹</b>하거나 현혹할 우려가 있는 표현이 있는지</li>
+      <li>제시한 임금이 <b>동일·유사 직종보다 현저히 높은 경우 그 진위</b></li>
+    </ul>
+    <p style="font-size:14px; color:#5c6770;">최근 6개월 이내에 다른 광고에서 수정·게시중단 조치나 행정관청 명령을 받은 구인자의 공고는 더 세심히 확인합니다. (시행규칙 제32조제2항)</p>
+    <h4>4. 구인자 신원 확인</h4>
+    <p>구인자의 상호(또는 성명)가 표시되지 않거나, 연락처가 사서함 등으로만 표시되어 신원이 확실하지 않은 구인 광고는 게시하지 않습니다. (법 제25조제1항제4호)</p>
+    <h4>5. 수정 요청·게시 중단과 행정관청 명령 (신설)</h4>
+    <p>검증·모니터링 결과 허위·과장이라고 판단할 만한 <b>상당한 사유</b>가 있으면 <b>정보 수정 요청·게시 중단</b> 등 사후조치를 하고 기록을 남깁니다. (시행규칙 제32조제4항)<br>
+    행정관청은 거짓 구인광고에 대해 <b>수정·게시중지·삭제를 명할 수 있고</b>(법 제34조의3), 명령을 받으면 이행기한 안에 조치합니다.</p>
+    <h4>6. 광고에 실리는 연락처</h4>
+    <p>구인·구직 광고에는 해당 구인자·구직자의 주소 또는 전화번호를 기재하고, 직업정보제공사업자(한서솔루션)의 주소·전화번호는 광고에 기재하지 않습니다. (시행령 제28조제2호)</p>
+    <h4>7. 금지되는 표현 (개정)</h4>
+    <p>“<b>(무료)취업상담</b>”·“<b>취업추천</b>”·“<b>취업지원</b>” 등 직업소개·직업상담 업무로 오인되게 하는 표현은 게시판과 광고문 어디에도 사용하지 않습니다. (시행령 제28조제3호) 이 사이트는 정보 게시만 하며 채용을 중개하거나 주선하지 않습니다.</p>
+    <h4>8. 이력서 대행·추천서 발부는 하지 않습니다</h4>
+    <p>구직자를 대신해 이력서를 보내 주거나 구직자에게 추천서를 발부하지 않습니다. 지원은 구직자 본인이 구인자에게 직접 합니다. (시행령 제28조제4호)</p>
+    <h4>9. 신고번호 표시</h4>
+    <p>정보이용자가 알아보기 쉽도록 사이트 상단과 하단에 신고번호 <b>J1501020260014</b>를 상시 표시합니다. (시행령 제28조제5호)</p>
+    <h4>10. 불법 업소 광고 금지</h4>
+    <p>「성매매처벌법」 제4조에 따른 금지행위가 행하여지는 업소의 구인 광고는 게시하지 않습니다. (시행령 제28조제6호)</p>
     <h4>그 밖에</h4>
     <ul>
       <li>거짓 구인 광고·거짓 구인 조건 제시는 금지됩니다(법 제34조, 시행령 제34조).</li>
-      <li>게시 내용이 바뀌면 변경일부터 10일 이내에 변경신고하고, 폐업 시 폐업일부터 7일 이내에 폐업신고합니다.</li>
+      <li>게시 내용이 바뀌면 변경일부터 10일 이내에 변경신고하고, 폐업 시 폐업일부터 7일 이내에 폐업신고합니다. 폐업신고를 하지 않으면 행정관청이 신고 사항을 직권말소할 수 있습니다. (법 제36조제4항)</li>
       <li>지방고용노동관서의 분기 1회 정보 제공 매체 점검(모니터링)에 협조합니다.</li>
     </ul>
     <button class="close" onclick="closeModal('modal-law')">닫기</button>
@@ -522,7 +651,8 @@ const DEMO = [
    zone:"인천", region:"부평구", type:"보통인부·잡부", head:"3명", emp:"일용",
    pay:"일 150,000원", payhow:"당일 지급(계좌이체)", hours:8,
    time:"08:00~18:00 (점심 1시간)", contact:"010-0000-0000 (예시 자리표시 — 실제 번호 아님)",
-   arrears:"체불사업주 명단 해당 없음 (2026-12-09 확인)",
+   arrears:"체불사업주 명단 해당 없음 (2026-12-18 확인)",
+   safety:"최근 3년 이내 산업재해발생건수등 공표 사업장 해당 없음 (2026-12-18 확인)",
    period:"2026-12-10 ~ 12-12 · 전화 접수 (예시)", note:"안전화 착용자 우대"},
 ];
 
@@ -606,6 +736,7 @@ function render(){
       </dl>
       <div class="meta">📝 ${d.note}</div>
       <div class="arrears">✔ ${d.arrears}</div>
+      ${d.safety ? `<div class="arrears">✔ ${d.safety}</div>` : ''}
       <div class="sample-guide">
         <b>📋 공고를 올리실 때 이 항목을 이렇게 적어 주세요</b>
         <ul>
@@ -615,6 +746,7 @@ function render(){
           <li>일당과 지급방법 — 2026년 최저시급 10,320원 이상</li>
           <li>연락처 — 전화번호 필수(사서함 불가), 담당자 성함 함께</li>
           <li>모집 기간·채용 방법 — 예: 2026-12-10 ~ 12-12, 전화 접수</li>
+          <li>체불·산재공표 확인 결과 — 명단에 해당하면 공고에 함께 표시됩니다(개정법 제25조제1항제1호)</li>
         </ul>
       </div>
       <div class="btn-row">
@@ -635,6 +767,13 @@ function showTab(id){
     document.getElementById('sec-'+t).classList.toggle('active', t===id);
   });
   window.scrollTo(0,0);
+}
+
+/* ── 행정사 사무소 섬션으로 이동 ── */
+function goOffice(){
+  showTab('jobs');
+  const el = document.getElementById('office');
+  if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
 }
 
 /* ── 모달 ── */
@@ -674,6 +813,7 @@ function submitPost(){
   const payRaw = document.getElementById('p-pay').value.replace(/[^0-9]/g,'');
   const hours = parseFloat(document.getElementById('p-hours').value) || 8;
   const arrears = document.getElementById('p-arrears').value;
+  const safety = document.getElementById('p-safety').value;
 
   if(!name || !ceo || !addr || !site || !head || !tel){
     alert('구인자 상호·대표자 성명·사업장 주소·근무지·모집 인원·연락처는 반드시 적어 주세요.');
@@ -703,6 +843,10 @@ function submitPost(){
   }
   if(arrears === 'unknown'){
     alert('체불사업주 명단 해당 여부를 확인한 뒤 등록해 주세요. (고용노동부 공개 명단 wonil.moel.go.kr)');
+    return false;
+  }
+  if(safety === 'unknown'){
+    alert('최근 3년 이내 산업재해발생건수등 공표 사업장 해당 여부를 확인한 뒤 등록해 주세요. (고용노동부 사전정보공표 명단)');
     return false;
   }
   alert('예시 화면입니다. "구인 공고 등록" 실제 접수는 사업자등록증 확인 후 제공됩니다.');
