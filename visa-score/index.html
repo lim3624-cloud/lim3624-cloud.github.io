@@ -281,6 +281,10 @@
   .hero .backlink{margin-bottom:14px}
   footer p.footer-back{display:flex; justify-content:center; margin:0 0 12px}
   footer .backlink{background:#fff}
+  /* 사이트 공통 푸터 링크 */
+  footer p.footer-links{display:flex; flex-wrap:wrap; justify-content:center; gap:4px 12px; margin:0 0 8px; font-size:12px; font-weight:700}
+  footer p.footer-links a{color:var(--ink-2); text-decoration:underline; text-underline-offset:2px; text-decoration-color:#c7d1e0}
+  footer p.footer-links a:hover{color:var(--accent-2); text-decoration-color:currentColor}
 
   .sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
 
@@ -422,6 +426,11 @@
   <footer>
     <div class="wrap">
       <p class="footer-back"><a class="backlink" href="../visa-guide/"><span class="arw" aria-hidden="true">←</span><span data-i18n="nav.backFull">비자 셀프 작성 가이드로 돌아가기</span></a></p>
+      <p class="footer-links">
+        <a href="../" data-i18n="footer.home">생활도구허브 홈</a>
+        <a href="../about.html" data-i18n="footer.about">사이트 소개</a>
+        <a href="../privacy.html" data-i18n="footer.privacy">개인정보처리방침</a>
+      </p>
       <p data-i18n="footer.text">참고용 자가진단 · 법률·행정 자문 아님 · 기준일 2026-12-17 · 서버 전송 없음</p>
     </div>
   </footer>
@@ -610,7 +619,10 @@
       "sources.hikorea.desc":"방문예약·전자민원·최신 공지사항 확인",
       "sources.2027.title":"법무부 공고 제2026-485호 — 결혼동거 목적 사증 요건 고시 일부개정안 행정예고 (2026.12.11.)",
       "sources.2027.desc":"2027년 1월 1일 시행 예정, 2027년 기준 중위소득 반영안 (확정 전)",
-      "footer.text":"참고용 자가진단 · 법률·행정 자문 아님 · 기준일 2026-12-17 · 서버 전송 없음"
+      "footer.text":"참고용 자가진단 · 법률·행정 자문 아님 · 기준일 2026-12-17 · 서버 전송 없음",
+      "footer.home":"생활도구허브 홈",
+      "footer.about":"사이트 소개",
+      "footer.privacy":"개인정보처리방침"
     },
     en: {
       "brand.title":"Visa Self-Check",
@@ -787,7 +799,10 @@
       "sources.hikorea.desc":"Visit booking, e-civil service and latest notices",
       "sources.2027.title":"MOJ Public Notice No. 2026-485 — Pre-announcement of draft amendment to marriage visa criteria (2026-12-11)",
       "sources.2027.desc":"Scheduled to take effect 2027-01-01, reflecting 2027 median income (not final)",
-      "footer.text":"Reference self-check · Not legal or administrative advice · As of 2026-12-17 · No server transmission"
+      "footer.text":"Reference self-check · Not legal or administrative advice · As of 2026-12-17 · No server transmission",
+      "footer.home":"Hub home",
+      "footer.about":"About this site",
+      "footer.privacy":"Privacy policy"
     },
     vi: {
       "brand.title":"Tự chẩn đoán visa",
@@ -964,7 +979,10 @@
       "sources.hikorea.desc":"Đặt lịch đến, dịch vụ điện tử và thông báo mới nhất",
       "sources.2027.title":"Công báo Bộ Tư pháp số 2026-485 — Công bố trước dự thảo sửa đổi điều kiện visa kết hôn (2026-12-11)",
       "sources.2027.desc":"Dự kiến áp dụng 2027-01-01, phản ánh thu nhập trung vị năm 2027 (chưa chính thức)",
-      "footer.text":"Chẩn đoán tham khảo · Không phải tư vấn pháp lý/hành chính · Cập nhật 2026-12-17 · Không gửi lên máy chủ"
+      "footer.text":"Chẩn đoán tham khảo · Không phải tư vấn pháp lý/hành chính · Cập nhật 2026-12-17 · Không gửi lên máy chủ",
+      "footer.home":"Trang chủ",
+      "footer.about":"Giới thiệu",
+      "footer.privacy":"Chính sách quyền riêng tư"
     }
   };
 

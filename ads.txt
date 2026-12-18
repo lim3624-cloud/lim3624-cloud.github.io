@@ -1,4 +1,4 @@
 # 생활도구허브 — ads.txt
-# Google AdSense 게시자 ID: pub-2037927182931705 (lim3624@gmail.com)
+# Google AdSense 게시자 ID: pub-2037927182931705
 # 형식: <광고 시스템 도메인>, <게시자 계정 ID>, <관계>, <인증 기관 ID>
 google.com, pub-2037927182931705, DIRECT, f08c47fec0942fa0

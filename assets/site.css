@@ -126,7 +126,7 @@ input,select,textarea{font-family:inherit;font-size:1rem}
 
 /* ============================ 홈 히어로 ============================ */
 .hero{
-  position:relative;overflow:hidden;color:#fff;
+  position:relative;overflow:hidden;overflow:clip;color:#fff;
   background:
     radial-gradient(1100px 460px at 84% -12%,rgba(45,212,180,.26),transparent 62%),
     radial-gradient(720px 340px at 6% 112%,rgba(14,124,107,.4),transparent 66%),
@@ -481,7 +481,12 @@ input,select,textarea{font-family:inherit;font-size:1rem}
   .principles{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (min-width:860px){
-  .hero-grid{grid-template-columns:minmax(0,1.12fr) minmax(320px,.88fr)}
+  /* 도구 목록이 길어 왼쪽 제목·소개가 화면 가운데로 밀리던 문제: 위쪽 정렬로 바꾸고,
+     목록을 내리는 동안 왼쪽 소개가 따라오도록 sticky 로 고정한다. */
+  .hero-grid{grid-template-columns:minmax(0,1.12fr) minmax(320px,.88fr);align-items:start}
+  @supports (overflow:clip){
+    .hero-grid > :first-child{position:sticky;top:92px}
+  }
 }
 @media (min-width:900px){
   .tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
