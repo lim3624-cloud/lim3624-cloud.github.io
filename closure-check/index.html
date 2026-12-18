@@ -1,0 +1,1603 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#1d4ed8">
+<title>소상공인 폐업 지원금(점포철거비) · 폐업신고/지위승계 1분 진단기</title>
+<meta name="description" content="희망리턴패키지 원스톱폐업지원 점포철거비 지원 요건과 예상 상한을 2026년 공고 기준으로 1차 확인하고, 업종별 폐업신고·지위승계(운영자 변경) 절차와 기한을 비교하는 참고용 자가진단 웹앱. 서버 전송 없음.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4ed8'/%3E%3Cpath d='M16 44V22h10v6h6v-6h10v22M16 44h32M24 34h4v10M36 34h4v10' stroke='%23dbeafe' stroke-width='2.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#f4f6fa; --bg-grad:#e9f0ff; --panel:#ffffff; --panel-2:#f8fafd;
+    --ink:#0f172a; --ink-2:#334155; --muted:#64748b;
+    --line:#e3e8f0; --line-2:#cfd8e6;
+    --accent:#2563eb; --accent-2:#1d4ed8; --accent-weak:#eff4ff; --accent-line:#c7d7fe;
+    --green:#16a34a; --green-ink:#15803d; --green-bg:#eaf7ef; --green-line:#bbe6c9;
+    --red:#dc2626; --red-ink:#b91c1c; --red-bg:#fdeeee; --red-line:#f5c2c2;
+    --amber:#b45309; --amber-ink:#92400e; --amber-bg:#fff8e8; --amber-line:#f5d899;
+    --slate-ink:#334155; --slate-bg:#eef2f7; --slate-line:#cbd5e1;
+    --radius:20px; --radius-sm:14px;
+    --shadow:0 1px 2px rgba(15,23,42,.04), 0 10px 30px rgba(15,23,42,.055);
+    --shadow-soft:0 1px 2px rgba(15,23,42,.05);
+    --ease:cubic-bezier(.22,.61,.36,1);
+    --font:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono:ui-monospace, SFMono-Regular, "SF Mono", Menlo, "Roboto Mono", monospace;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink); font-family:var(--font);
+    font-size:16px; line-height:1.56; letter-spacing:-.01em; word-break:keep-all; overflow-wrap:break-word;
+    -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  }
+  body::before{
+    content:""; position:fixed; inset:0 0 auto 0; height:360px; z-index:0; pointer-events:none;
+    background:linear-gradient(180deg,var(--bg-grad) 0%, rgba(244,246,250,0) 100%);
+  }
+  .app{position:relative; z-index:1; display:flex; flex-direction:column; min-height:100vh; min-height:100dvh}
+  .app>main{flex:1 0 auto}
+  button{font-family:inherit; font-size:inherit; color:inherit; border:0; background:none; cursor:pointer}
+  a{color:var(--accent-2); text-decoration:none}
+  a:hover{text-decoration:underline}
+  :focus-visible{outline:2.5px solid var(--accent); outline-offset:2px}
+  .wrap{width:100%; max-width:1080px; margin:0 auto; padding:0 20px}
+  .num{font-variant-numeric:tabular-nums; font-feature-settings:"tnum" 1}
+
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:7px;
+    min-height:46px; padding:11px 18px; border-radius:12px; background:var(--panel); color:var(--ink-2);
+    border:1px solid var(--line-2); font-weight:700; font-size:14.5px; white-space:nowrap;
+    transition:transform .12s var(--ease), background-color .18s var(--ease), border-color .18s var(--ease), box-shadow .18s var(--ease);
+    touch-action:manipulation; -webkit-tap-highlight-color:transparent; text-decoration:none;
+  }
+  .btn:hover{background:#fafbfc; border-color:#bcc7d8; text-decoration:none}
+  .btn:active{transform:scale(.965); transition-duration:.06s}
+  .btn.small{min-height:44px; padding:9px 13px; font-size:13.5px; border-radius:10px}
+  .btn.primary{background:var(--accent-2); border-color:var(--accent-2); color:#fff}
+  .btn.primary:hover{background:#1a43b8}
+
+  .topbar{
+    position:sticky; top:0; z-index:40;
+    backdrop-filter:saturate(180%) blur(16px); -webkit-backdrop-filter:saturate(180%) blur(16px);
+    background:rgba(255,255,255,.84); border-bottom:1px solid rgba(227,232,240,.95);
+  }
+  .topbar-in{max-width:1080px; margin:0 auto; padding:11px 20px; display:flex; align-items:center; gap:12px}
+  .brand{display:flex; align-items:center; gap:10px; min-width:0}
+  .brand-mark{
+    width:36px; height:36px; border-radius:11px; flex:none; display:grid; place-items:center;
+    background:linear-gradient(160deg,#2563eb,#4f46e5); color:#fff;
+    box-shadow:0 4px 12px rgba(37,99,235,.28), inset 0 1px 0 rgba(255,255,255,.25);
+  }
+  .brand-mark svg{width:20px; height:20px}
+  .brand-name{font-size:17px; font-weight:800; letter-spacing:-.02em; line-height:1.15}
+  .brand-sub{font-size:11.5px; color:var(--muted); line-height:1.2}
+  .topbar-spacer{flex:1}
+  .topbar-note{flex:none; font-size:11.5px; font-weight:800; color:#42526b; background:#eef2f8; border:1px solid var(--line); border-radius:999px; padding:5px 10px; white-space:nowrap}
+
+  .hero{padding:32px 0 16px; text-align:center}
+  .kicker{display:inline-flex; align-items:center; gap:7px; font-size:12px; font-weight:800; color:var(--accent-2); background:var(--accent-weak); border:1px solid var(--accent-line); padding:5px 12px; border-radius:999px}
+  .hero h1{font-size:clamp(24px,4.5vw,36px); font-weight:850; line-height:1.24; margin:14px auto 10px; max-width:880px; letter-spacing:-.03em}
+  .hero p.lead{color:var(--ink-2); max-width:780px; margin:0 auto; font-size:15.5px; line-height:1.62}
+  .stats{display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:16px}
+  .stat{background:#fff; border:1px solid var(--line); border-radius:999px; padding:6px 12px; font-size:12px; font-weight:700; color:#44516a; box-shadow:var(--shadow-soft)}
+  .disclaimer{margin:18px auto 0; max-width:900px; display:flex; gap:10px; text-align:left; background:var(--amber-bg); border:1px solid var(--amber-line); color:var(--amber-ink); border-radius:14px; padding:12px 14px; font-size:13px; line-height:1.55}
+  .disclaimer svg{width:19px; height:19px; flex:none; margin-top:1px}
+  .disclaimer b{font-weight:850}
+
+  .card{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow)}
+  section{margin-top:16px}
+  .sec-title{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin:0 0 12px}
+  .sec-title h2{font-size:19px; font-weight:820; margin:0; letter-spacing:-.02em}
+  .sec-title p{margin:0; color:var(--muted); font-size:13px}
+
+  .tabs{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:4px}
+  .tab{
+    display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:2px;
+    min-height:68px; padding:10px 14px; border-radius:16px; background:#fff; border:1.5px solid var(--line);
+    text-align:left; box-shadow:var(--shadow-soft);
+    transition:transform .12s var(--ease), border-color .18s var(--ease), background-color .18s var(--ease), box-shadow .18s var(--ease);
+    touch-action:manipulation; -webkit-tap-highlight-color:transparent;
+  }
+  .tab:hover{border-color:#b9c8de}
+  .tab:active{transform:scale(.975)}
+  .tab .code{font-size:15.5px; font-weight:850; color:var(--ink-2); letter-spacing:-.01em; line-height:1.25}
+  .tab .nm{font-size:12px; font-weight:700; color:var(--muted); line-height:1.25}
+  .tab[aria-selected="true"]{background:var(--accent-weak); border-color:#9bbaf8; box-shadow:0 4px 14px rgba(37,99,235,.13)}
+  .tab[aria-selected="true"] .code{color:var(--accent-2)}
+  .tab[aria-selected="true"] .nm{color:#345b9e}
+  .tabpanel[hidden]{display:none}
+  .tabpanel{animation:panelIn .24s var(--ease) both}
+  @keyframes panelIn{from{opacity:0; transform:translateY(5px)} to{opacity:1; transform:translateY(0)}}
+
+  .form-card{padding:18px 20px 20px}
+  .field{margin-bottom:14px}
+  .field:last-child{margin-bottom:0}
+  .field-label{display:block; font-size:13.5px; font-weight:800; color:var(--ink-2); margin-bottom:6px}
+  .field-hint{font-size:12.2px; color:var(--muted); margin:6px 0 0; line-height:1.5}
+  .select, .input{
+    width:100%; min-height:48px; padding:11px 13px; border-radius:12px; border:1.5px solid var(--line-2);
+    background:#fff; color:var(--ink); font-family:inherit; font-size:16px; line-height:1.4;
+    transition:border-color .18s var(--ease), box-shadow .18s var(--ease);
+    -webkit-appearance:none; appearance:none;
+  }
+  .select{
+    padding-right:38px;
+    background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat:no-repeat; background-position:right 13px center;
+  }
+  .input:focus, .select:focus{border-color:var(--accent); outline:none; box-shadow:0 0 0 4px rgba(37,99,235,.13)}
+  .input::placeholder{color:#a5afbe}
+  .inputwrap{position:relative; display:flex; align-items:center}
+  .inputwrap .input{padding-right:52px}
+  .unit{position:absolute; right:13px; top:50%; transform:translateY(-50%); font-size:12.5px; font-weight:800; color:var(--muted); pointer-events:none}
+  .grid-2{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+  .hint-box{margin-top:12px; padding:10px 12px; border-radius:12px; background:#f7f9fd; border:1px solid var(--line); font-size:12.2px; color:var(--muted); line-height:1.55}
+  .hint-box b{color:var(--ink-2); font-weight:800}
+  .subhead{font-size:13px; font-weight:850; color:var(--accent-2); margin:20px 0 8px; padding-top:16px; border-top:1px solid #eef1f6}
+  .subhead:first-child{margin-top:0; padding-top:0; border-top:0}
+
+  .chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:6px}
+  .chip{min-height:44px; padding:6px 12px; border-radius:999px; border:1.5px solid var(--line-2); background:#fff; font-size:13px; font-weight:800; color:#42526b; transition:transform .1s var(--ease), border-color .18s var(--ease), background-color .18s var(--ease); touch-action:manipulation; -webkit-tap-highlight-color:transparent}
+  .chip:active{transform:scale(.94)}
+  .chip[aria-pressed="true"]{background:var(--accent-weak); border-color:#9bbaf8; color:var(--accent-2)}
+
+  .check{display:flex; gap:11px; align-items:flex-start; padding:12px 13px; min-height:52px; margin-bottom:9px; border:1.5px solid var(--line); border-radius:14px; background:#fff; cursor:pointer; transition:border-color .18s var(--ease), background-color .18s var(--ease), transform .12s var(--ease); touch-action:manipulation; -webkit-tap-highlight-color:transparent}
+  .check:hover{border-color:#bdcbe0; background:#fbfdff}
+  .check:active{transform:scale(.993)}
+  .check input{width:22px; height:22px; margin:1px 0 0; flex:none; accent-color:var(--accent); cursor:pointer}
+  .check-body{flex:1; min-width:0}
+  .check-t{display:block; font-size:14px; font-weight:700; color:var(--ink-2); line-height:1.48}
+  .check-s{display:block; font-size:12.2px; color:var(--muted); margin-top:2px; line-height:1.45}
+  .check:has(input:checked){border-color:#a9c2f8; background:var(--accent-weak)}
+
+  .result{margin-top:14px; overflow:hidden; scroll-margin-top:74px}
+  .result-top{padding:20px 22px 16px; border-bottom:1px solid var(--line); background:linear-gradient(135deg,#f5f8ff,#ffffff 70%)}
+  .result-top.s-blue{background:linear-gradient(135deg,#e8f0ff,#ffffff 70%)}
+  .result-top.s-amber{background:linear-gradient(135deg,#fff4e0,#ffffff 70%)}
+  .result-top.s-green{background:linear-gradient(135deg,#e9f8ef,#ffffff 70%)}
+  .result-top.s-slate{background:linear-gradient(135deg,#eef2f8,#ffffff 70%)}
+  .result-top.s-red{background:linear-gradient(135deg,#fdeeee,#ffffff 70%)}
+  .status-badge{display:inline-flex; align-items:center; gap:6px; padding:5px 10px; border-radius:999px; font-size:12px; font-weight:850; background:var(--slate-bg); color:var(--slate-ink); border:1px solid var(--slate-line)}
+  .s-blue .status-badge{background:var(--accent-weak); color:var(--accent-2); border-color:var(--accent-line)}
+  .s-amber .status-badge{background:var(--amber-bg); color:var(--amber-ink); border-color:var(--amber-line)}
+  .s-green .status-badge{background:var(--green-bg); color:var(--green-ink); border-color:var(--green-line)}
+  .s-red .status-badge{background:var(--red-bg); color:var(--red-ink); border-color:var(--red-line)}
+  .result-headline{font-size:clamp(20px,3.3vw,26px); font-weight:850; margin:10px 0 4px; letter-spacing:-.025em; line-height:1.28}
+  .result-sub{font-size:14px; color:var(--ink-2); margin:0; font-weight:650}
+  .result-body{padding:16px 22px 22px}
+  .h3{font-size:13px; font-weight:850; color:var(--accent-2); margin:18px 0 8px; letter-spacing:.01em}
+  .h3:first-child{margin-top:0}
+
+  .breakdown{list-style:none; margin:0; padding:0; border:1px solid var(--line); border-radius:14px; overflow:hidden; background:#fff}
+  .breakdown li{display:flex; align-items:flex-start; justify-content:space-between; gap:12px; padding:11px 14px; border-bottom:1px solid #eef1f6; font-size:13.6px}
+  .breakdown li:last-child{border-bottom:0}
+  .breakdown .bk-l{min-width:0; flex:1}
+  .breakdown .bk-l b{display:block; font-weight:750; color:var(--ink-2)}
+  .breakdown .bk-l span{display:block; font-size:11.8px; color:var(--muted); margin-top:2px; line-height:1.45}
+  .breakdown .bk-v{font-weight:850; white-space:nowrap; color:var(--ink); text-align:right}
+  .breakdown li.total{background:#f7f9fd}
+  .breakdown li.total .bk-v{font-size:15.5px; color:var(--accent-2)}
+  .breakdown li.big .bk-v{font-size:17px}
+  .breakdown li.pos .bk-v{color:var(--red-ink)}
+  .breakdown li.neg .bk-v{color:var(--green-ink)}
+
+  .tiles{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  .tile{border:1px solid var(--line); border-radius:14px; padding:12px 13px; background:var(--panel-2); min-width:0}
+  .tile.on{border-color:#a9c2f8; background:var(--accent-weak)}
+  .tile.ok{border-color:var(--green-line); background:var(--green-bg)}
+  .tile.warn{border-color:var(--amber-line); background:var(--amber-bg)}
+  .tile.bad{border-color:var(--red-line); background:var(--red-bg)}
+  .tile .tl{display:block; font-size:11.8px; font-weight:850; color:var(--accent-2); letter-spacing:.02em}
+  .tile.ok .tl{color:var(--green-ink)}
+  .tile.warn .tl{color:var(--amber-ink)}
+  .tile.bad .tl{color:var(--red-ink)}
+  .tile b{display:block; font-size:14.2px; font-weight:820; margin-top:4px; line-height:1.35; color:var(--ink)}
+  .tile p{font-size:12.2px; color:var(--muted); margin:4px 0 0; line-height:1.5}
+
+  .cmp{display:grid; gap:10px}
+  .cmp-card{border:1px solid var(--line); border-radius:16px; background:#fff; padding:14px 15px}
+  .cmp-card.pick{border-color:#9bbaf8; box-shadow:0 4px 16px rgba(37,99,235,.10); background:linear-gradient(160deg,#f7faff,#fff 60%)}
+  .cmp-head{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px}
+  .cmp-head b{font-size:15px; font-weight:850; color:var(--ink)}
+  .cmp-tag{font-size:10.8px; font-weight:850; color:var(--accent-2); background:var(--accent-weak); border:1px solid var(--accent-line); border-radius:999px; padding:2px 8px; white-space:nowrap}
+  .cmp-card.off .cmp-tag{color:var(--muted); background:#f1f4f9; border-color:var(--line)}
+  .kv{margin:0; display:grid; gap:6px}
+  .kv div{display:flex; gap:8px; font-size:13px; line-height:1.5}
+  .kv dt{flex:none; width:62px; color:var(--muted); font-weight:800; font-size:12.2px; padding-top:1px}
+  .kv dd{margin:0; flex:1; min-width:0; color:var(--ink-2)}
+  .kv dd b{font-weight:800; color:var(--ink)}
+
+  .timeline{list-style:none; margin:0; padding:0; display:grid; gap:8px}
+  .timeline li{display:flex; gap:10px; align-items:flex-start; padding:11px 13px; border-radius:13px; border:1px solid var(--line); background:#fff}
+  .timeline .dot{flex:none; width:9px; height:9px; border-radius:50%; margin-top:7px; background:var(--accent)}
+  .timeline .tl-l{flex:1; min-width:0}
+  .timeline .tl-l b{display:block; font-size:13.4px; font-weight:800; color:var(--ink-2)}
+  .timeline .tl-l span{display:block; font-size:11.8px; color:var(--muted); margin-top:2px; line-height:1.45}
+  .timeline .tl-v{font-weight:850; font-size:13.6px; white-space:nowrap; color:var(--accent-2)}
+  .timeline li.warn{border-color:var(--amber-line); background:var(--amber-bg)}
+  .timeline li.warn .tl-v{color:var(--amber-ink)}
+  .timeline li.warn .dot{background:var(--amber)}
+
+  .checklist{list-style:none; margin:0; padding:0; border:1px solid var(--line); border-radius:14px; overflow:hidden; background:#fff}
+  .checklist li{display:flex; gap:9px; align-items:flex-start; padding:10px 13px; border-bottom:1px solid #eef1f6; font-size:13.2px; color:var(--ink-2); line-height:1.5}
+  .checklist li:last-child{border-bottom:0}
+  .checklist .cb{flex:none; width:19px; height:19px; border-radius:6px; margin-top:1px; display:grid; place-items:center; background:var(--accent-weak); border:1px solid var(--accent-line); color:var(--accent-2); font-size:11px; font-weight:900; line-height:1}
+
+  .notes{display:grid; gap:8px; margin-top:14px}
+  .note-item{display:flex; gap:9px; align-items:flex-start; padding:11px 12px; border-radius:12px; font-size:12.8px; line-height:1.55; border:1px solid var(--line); background:var(--panel-2); color:var(--ink-2)}
+  .note-item b{font-weight:800}
+  .note-item.warn{background:var(--amber-bg); border-color:var(--amber-line); color:var(--amber-ink)}
+  .note-item.bad{background:var(--red-bg); border-color:var(--red-line); color:var(--red-ink)}
+  .note-item.good{background:var(--green-bg); border-color:var(--green-line); color:var(--green-ink)}
+  .note-item .ico{flex:none; width:17px; height:17px; margin-top:2px}
+  .note-item .nt{flex:1; min-width:0}
+
+  .actions{display:flex; flex-wrap:wrap; gap:8px; margin-top:16px}
+
+  .cta{margin-top:16px; padding:18px 18px 16px; border-radius:18px; background:linear-gradient(135deg,#f2f7ff,#f7f4ff 60%,#ffffff); border:1px solid #d5e2fb; box-shadow:var(--shadow-soft)}
+  .cta h2{font-size:17px; font-weight:850; margin:0 0 4px; color:#142b55; letter-spacing:-.02em}
+  .cta .lead{font-size:13px; color:#45546c; margin:0 0 12px; line-height:1.55}
+  .cta-cards{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  .cta-card{display:block; padding:14px 14px 13px; border-radius:14px; background:#fff; border:1.5px solid #cfdcf5; color:inherit; text-decoration:none; min-height:44px; transition:transform .12s var(--ease), border-color .18s var(--ease), box-shadow .18s var(--ease); touch-action:manipulation}
+  .cta-card:hover{text-decoration:none; border-color:#9bbaf8; box-shadow:0 4px 14px rgba(37,99,235,.10)}
+  .cta-card:active{transform:scale(.99)}
+  .cta-card .k{display:inline-block; font-size:11.2px; font-weight:850; color:var(--accent-2); background:var(--accent-weak); border:1px solid var(--accent-line); border-radius:999px; padding:2px 8px}
+  .cta-card b{display:block; font-size:14.6px; font-weight:850; color:#142b55; margin-top:7px; line-height:1.35}
+  .cta-card span.d{display:block; font-size:12.4px; color:#45546c; margin-top:4px; line-height:1.5}
+  .cta-card em{display:inline-block; font-style:normal; font-weight:800; color:var(--accent-2); font-size:12.8px; margin-top:8px}
+  .cta-card .chrow{display:grid; gap:6px; margin-top:10px}
+  .cta-card .ch{display:flex; align-items:center; justify-content:center; min-height:44px; padding:9px 12px; border-radius:10px; background:var(--accent-weak); border:1px solid var(--accent-line); color:var(--accent-2); font-size:12.8px; font-weight:800; line-height:1.3; text-align:center; text-decoration:none; touch-action:manipulation; transition:transform .12s var(--ease), background-color .18s var(--ease)}
+  .cta-card .ch:hover{background:#e3edff; text-decoration:none}
+  .cta-card .ch:active{transform:scale(.98)}
+  .cta-card .ch.primary{background:var(--accent-2); border-color:var(--accent-2); color:#fff}
+  .cta-card .ch.primary:hover{background:#1a43b8}
+  .cta .hubline{margin:11px 0 0; font-size:12.4px; color:#45546c; line-height:1.5}
+  .cta .hubline a{display:inline-flex; align-items:center; min-height:44px; font-weight:800; color:var(--accent-2)}
+  .cta .fine{font-size:11.5px; color:var(--muted); margin:11px 0 0; line-height:1.5}
+
+  .sources{padding:18px 20px 20px}
+  .source-list{display:grid; gap:9px; margin-top:12px}
+  .source-card{display:block; padding:12px 13px; border-radius:13px; background:#fff; border:1px solid var(--line); text-decoration:none; color:inherit; transition:border-color .18s var(--ease), background-color .18s var(--ease), transform .12s var(--ease)}
+  .source-card:hover{border-color:#b9c9e2; background:#fbfdff; text-decoration:none}
+  .source-card:active{transform:scale(.995)}
+  .source-card b{display:block; font-size:13.6px; font-weight:820; color:var(--ink-2)}
+  .source-card span{display:block; font-size:12.3px; color:var(--muted); margin-top:2px; line-height:1.5}
+  .source-card em{display:inline-block; margin-top:5px; font-style:normal; font-size:11.2px; font-weight:750; color:var(--accent-2); background:var(--accent-weak); border-radius:6px; padding:2px 6px}
+  .source-card .url{display:block; font-size:11.4px; color:#7c8aa0; margin-top:4px; word-break:break-all}
+
+  footer{padding:22px 0 34px; margin-top:26px; border-top:1px solid var(--line); background:rgba(255,255,255,.6)}
+  footer p{margin:0; font-size:12px; color:var(--muted); text-align:center; line-height:1.6}
+
+  #toast{position:fixed; left:50%; bottom:24px; transform:translate(-50%,14px); background:#0f172a; color:#fff; font-size:13px; font-weight:700; padding:11px 16px; border-radius:12px; opacity:0; pointer-events:none; transition:opacity .18s var(--ease), transform .18s var(--ease); z-index:60; max-width:calc(100% - 32px); text-align:center}
+  #toast.on{opacity:1; transform:translate(-50%,0)}
+
+  @media (max-width:640px){
+    .wrap{padding:0 16px}
+    .topbar-in{padding:10px 16px; gap:8px}
+    .brand-sub{display:none}
+    .brand-name{font-size:15.5px}
+    .topbar-note{font-size:10.5px; padding:4px 8px}
+    .hero{padding:24px 0 12px}
+    .hero p.lead{font-size:14.5px}
+    .tabs{gap:6px}
+    .tab{padding:9px 11px; min-height:64px}
+    .tab .code{font-size:14px}
+    .tab .nm{font-size:11.2px}
+    .form-card{padding:15px 15px 17px}
+    .result-top,.result-body{padding-left:16px; padding-right:16px}
+    .grid-2, .tiles, .cta-cards{grid-template-columns:1fr}
+    .breakdown li{padding:10px 12px; font-size:13.2px}
+    .sources{padding:16px 15px 18px}
+    .cta{padding:16px 15px 15px}
+    .kv dt{width:58px}
+  }
+  @media (max-width:360px){
+    .wrap{padding:0 12px}
+    .tab .nm{font-size:10.5px}
+    .tab .code{font-size:13px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; scroll-behavior:auto !important}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="topbar-in">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V9l7-5 7 5v12"/><path d="M9 13h2v3H9zM13 13h2v3h-2z"/><path d="M10 21v-2h4v2"/></svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-name">폐업 지원금 · 폐업신고 진단</div>
+          <div class="brand-sub">2026년 공고 · 법령 원문 확인 · 기준일 2026-12-19</div>
+        </div>
+      </div>
+      <div class="topbar-spacer"></div>
+      <span class="topbar-note">참고용 · 무설치</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="kicker">공고 기준 자가체크 · 기준일 2026-12-19</span>
+      <h1>소상공인 폐업 지원금(점포철거비)<br>폐업신고 · 지위승계 진단기</h1>
+      <p class="lead">희망리턴패키지 원스톱폐업지원의 <b>점포철거비 지원 요건</b>을 2026년 공고 기준으로 1차 확인하고, 업종별로 <b>폐업신고 · 지위승계(운영자 변경) · 신규 인허가</b> 중 무엇이 맞는지와 기한을 비교합니다. 입력값은 이 기기 안에서만 계산하며 서버로 전송하지 않습니다.</p>
+      <div class="stats">
+        <span class="stat">2026년 공고(2026-08-03 2차 수정) 기준</span>
+        <span class="stat">식품위생법 · 공중위생관리법 · 체육시설법 · 학원법</span>
+        <span class="stat">부가가치세법 폐업 절차</span>
+        <span class="stat">외부 전송 0건</span>
+      </div>
+      <div class="disclaimer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01M12 11v5"/></svg>
+        <p><b>참고용 안내</b> — 이 진단기는 소상공인시장진흥공단 <b>「2026년 희망리턴패키지 원스톱폐업지원」 공고</b>(2026-01-19 공고, 2026-08-03 2차 수정)와 국가법령정보센터 원문(2026-12-19 확인)을 옮긴 <b>참고용 자가체크</b>입니다. 지원 여부·금액은 공단 심사와 예산·공고 개정에 따라 달라지며, 이 화면은 <b>지원금 지급을 확정하지 않습니다.</b> 최종 확인은 소상공인24 · 희망리턴패키지 · 소상공인 통합콜센터 <b>1533-0100</b>(희망리턴패키지 4번)에서 하세요.</p>
+      </div>
+    </section>
+
+    <nav class="tabs" role="tablist" aria-label="진단 선택" id="mainTabs">
+      <button type="button" role="tab" class="tab" id="tab-grant" aria-selected="true" aria-controls="panel-grant" data-panel="grant">
+        <span class="code">① 점포철거비 지원금 자가체크</span>
+        <span class="nm">요건 · 예상 상한 · 제외 사유</span>
+      </button>
+      <button type="button" role="tab" class="tab" id="tab-biz" aria-selected="false" aria-controls="panel-biz" data-panel="biz" tabindex="-1">
+        <span class="code">② 폐업신고 vs 지위승계</span>
+        <span class="nm">업종별 절차 · 기한 · 승계 위험</span>
+      </button>
+    </nav>
+
+    <!-- ================= TAB 1 : 점포철거비 ================= -->
+    <section class="tabpanel" id="panel-grant" role="tabpanel" aria-labelledby="tab-grant">
+      <div class="card form-card">
+        <div class="sec-title">
+          <h2>가게와 폐업 상황을 고르세요</h2>
+          <p>입력 즉시 자동 계산됩니다</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label class="field-label" for="gStatus">폐업 상태</label>
+            <select id="gStatus" class="select">
+              <option value="planned" selected>아직 영업 중 (폐업 예정)</option>
+              <option value="closed">이미 폐업함</option>
+            </select>
+          </div>
+          <div class="field" id="gCloseField" hidden>
+            <label class="field-label" for="gCloseDate">폐업일</label>
+            <input id="gCloseDate" class="input num" type="date" value="2026-11-30">
+            <p class="field-hint">폐업일이 2025-07-11 이후면 한도 600만원, 2023-01-01~2025-07-10이면 400만원입니다.</p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="gLease">점포 임차 형태</label>
+          <select id="gLease" class="select">
+            <option value="paid" selected>유상임차 (보증금·차임을 주고 빌림)</option>
+            <option value="free">무상임차 (차임 없이 계약서만 작성)</option>
+            <option value="own">자가 건물 (일부 지분 소유 포함)</option>
+          </select>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label class="field-label" for="gDays">사업 운영기간 (일)</label>
+            <div class="inputwrap">
+              <input id="gDays" class="input num" type="text" inputmode="numeric" value="420" autocomplete="off">
+              <span class="unit">일</span>
+            </div>
+            <div class="chips" role="group" aria-label="운영기간 빠른 선택">
+              <button type="button" class="chip" data-days="30">30일</button>
+              <button type="button" class="chip" data-days="60">60일</button>
+              <button type="button" class="chip" data-days="180">6개월</button>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label" for="gBuilding">건축물대장상 용도</label>
+            <select id="gBuilding" class="select">
+              <option value="commercial" selected>상업용 · 근린생활시설 등 점포</option>
+              <option value="residential">주택 · 아파트 등 주거용도</option>
+              <option value="temporary">가설건축물 · 무허가 건축물</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="gIndustry">업종 (지원제외 업종 여부)</label>
+          <select id="gIndustry" class="select">
+            <option value="ok" selected>지원제외 업종에 해당하지 않음</option>
+            <option value="unknown">잘 모름 (주된 업종 확인 필요)</option>
+            <option value="excluded">지원제외 업종에 해당 (유흥주점 · 금융 · 부동산 · 약국 · 법무·회계·세무 · 보건업 등)</option>
+          </select>
+          <p class="field-hint">업종이 여러 개면 <b>매출 비중이 가장 큰 주된 업종</b>으로 판단하며, 최근 1년 부가가치세 확정신고서로 확인합니다(공고 [별첨2]).</p>
+        </div>
+
+        <h3 class="subhead">면적 — 임대차계약서와 건축물대장의 전용면적</h3>
+        <div class="grid-2">
+          <div class="field">
+            <label class="field-label" for="gAreaLease">임대차계약서 전용면적</label>
+            <div class="inputwrap">
+              <input id="gAreaLease" class="input num" type="text" inputmode="decimal" value="57" autocomplete="off" placeholder="예: 57">
+              <span class="unit">㎡</span>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label" for="gAreaBuilding">건축물대장 전용면적</label>
+            <div class="inputwrap">
+              <input id="gAreaBuilding" class="input num" type="text" inputmode="decimal" value="60" autocomplete="off" placeholder="예: 60">
+              <span class="unit">㎡</span>
+            </div>
+          </div>
+        </div>
+        <p class="hint-box"><b>작은 면적이 기준</b> — 공고 서류제출 가이드는 임대차계약서와 건축물대장의 전용면적 중 <b>작은 면적</b>으로 판단합니다. 3.3㎡(1평)로 나눈 뒤 <b>소수점 첫째 자리에서 올림</b>합니다(57㎡ → 17.27평 → 18평).</p>
+
+        <h3 class="subhead">철거비 — 전자세금계산서 공급가액</h3>
+        <div class="field">
+          <label class="field-label" for="gSupply">철거·원상복구 공급가액 (부가세 제외)</label>
+          <div class="inputwrap">
+            <input id="gSupply" class="input num" type="text" inputmode="numeric" value="3,000,000" autocomplete="off" placeholder="예: 3,000,000">
+            <span class="unit">원</span>
+          </div>
+          <p class="field-hint">이미 철거했다면 전자세금계산서(카드 결제는 카드전표)의 공급가액을 넣으세요. 부가세는 지원 대상이 아닙니다.</p>
+        </div>
+
+        <h3 class="subhead">참여 제한 확인</h3>
+        <label class="check" for="gPrior">
+          <input type="checkbox" id="gPrior">
+          <span class="check-body">
+            <span class="check-t">점포철거비를 이미 받았거나 유사 지원사업을 받았습니다</span>
+            <span class="check-s">주민등록번호 기준 1회만 신청할 수 있고, 정부·지자체 유사사업 수혜는 중복수혜로 환수될 수 있습니다.</span>
+          </span>
+        </label>
+        <label class="check" for="gSelf">
+          <input type="checkbox" id="gSelf">
+          <span class="check-body">
+            <span class="check-t">철거업체를 통하지 않고 직접 철거했습니다</span>
+            <span class="check-s">국세청에 사업자등록된 업체를 통한 철거만 인정됩니다(자력철거 지원 불가).</span>
+          </span>
+        </label>
+        <label class="check" for="gNonprofit">
+          <input type="checkbox" id="gNonprofit">
+          <span class="check-body">
+            <span class="check-t">비영리사업자 · 비영리법인입니다 (고유번호증)</span>
+            <span class="check-s">영리 여부와 관계없이 고유번호증 소지자는 지원 대상에서 제외됩니다.</span>
+          </span>
+        </label>
+        <label class="check" for="gMove">
+          <input type="checkbox" id="gMove">
+          <span class="check-body">
+            <span class="check-t">폐업이 아니라 사업장을 옮기거나, 같은 장소에서 다시 창업했습니다</span>
+            <span class="check-s">단순 이전은 지원 대상이 아니고, 폐업 후 같은 장소 재창업은 수혜일부터 3년간 제한됩니다.</span>
+          </span>
+        </label>
+      </div>
+
+      <section class="card result" id="grantResult" aria-live="polite">
+        <div class="result-top s-blue" id="grantTop">
+          <span class="status-badge" id="grantBadge">자가체크</span>
+          <h2 class="result-headline" id="grantHeadline"></h2>
+          <p class="result-sub" id="grantSub"></p>
+        </div>
+        <div class="result-body">
+          <h3 class="h3">예상 지원 상한 — 평수 상한 · 폐업일 한도 · 공급가액 중 가장 작은 금액</h3>
+          <ul class="breakdown" id="grantBreakdown"></ul>
+          <h3 class="h3">자부담 예상</h3>
+          <ul class="breakdown" id="grantSelf"></ul>
+          <h3 class="h3">신청 자격 1차 확인</h3>
+          <div class="tiles" id="grantTiles"></div>
+          <div class="notes" id="grantNotes"></div>
+          <div class="actions">
+            <button type="button" class="btn primary" id="btnCopyGrant">진단 요약 복사</button>
+            <button type="button" class="btn" id="btnResetGrant">입력 초기화</button>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ================= TAB 2 : 폐업신고 vs 지위승계 ================= -->
+    <section class="tabpanel" id="panel-biz" role="tabpanel" aria-labelledby="tab-biz" hidden>
+      <div class="card form-card">
+        <div class="sec-title">
+          <h2>업종과 상황을 고르세요</h2>
+          <p>인허가 종류에 따라 절차가 다릅니다</p>
+        </div>
+        <div class="field">
+          <label class="field-label" for="bIndustry">업종 (인허가 종류)</label>
+          <select id="bIndustry" class="select"></select>
+          <p class="field-hint" id="bLawHint"></p>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label class="field-label" for="bScenario">하는 일</label>
+            <select id="bScenario" class="select">
+              <option value="transfer" selected>가게를 넘기거나 넘겨받음 (양도·양수)</option>
+              <option value="inherit">영업자가 사망해 상속함</option>
+              <option value="close">폐업만 함 (넘기지 않음)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="field-label" for="bBase">기준일 (승계일 또는 폐업일)</label>
+            <input id="bBase" class="input num" type="date" value="2026-12-19">
+            <p class="field-hint">이 날짜로 신고·신청 기한을 계산합니다.</p>
+          </div>
+        </div>
+        <label class="check" for="bDispute">
+          <input type="checkbox" id="bDispute">
+          <span class="check-body">
+            <span class="check-t">권리금 · 보증금 · 원상복구 문제가 겹쳐 있습니다</span>
+            <span class="check-s">분쟁 대응 체크(사실관계 정리·내용증명 서류)를 함께 보여 드립니다. 법률 판단이나 소송·협상은 다루지 않습니다.</span>
+          </span>
+        </label>
+      </div>
+
+      <section class="card result" id="bizResult" aria-live="polite">
+        <div class="result-top s-blue" id="bizTop">
+          <span class="status-badge" id="bizBadge">비교 진단</span>
+          <h2 class="result-headline" id="bizHeadline"></h2>
+          <p class="result-sub" id="bizSub"></p>
+        </div>
+        <div class="result-body">
+          <h3 class="h3">세 가지 방법 비교</h3>
+          <div class="cmp" id="bizCmp"></div>
+          <h3 class="h3">기한 계산</h3>
+          <ul class="timeline" id="bizTimeline"></ul>
+          <h3 class="h3">신고 · 신청 서류</h3>
+          <ul class="checklist" id="bizDocs"></ul>
+          <h3 class="h3" id="bizRiskTitle">승계 전에 확인할 위험</h3>
+          <ul class="checklist" id="bizRisk"></ul>
+          <div class="notes" id="bizNotes"></div>
+          <div class="actions">
+            <button type="button" class="btn primary" id="btnCopyBiz">진단 요약 복사</button>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ================= CTA ================= -->
+    <section class="cta" id="cta" aria-labelledby="ctaTitle">
+      <h2 id="ctaTitle">도움이 필요할 때</h2>
+      <p class="lead">이 진단기는 참고용입니다. 폐업신고·지위승계 서류는 아래 창구에서 확인하세요. 지원금 신청은 본인이 소상공인24에서 직접 하며, 이 사무소는 <b>지원금 신청을 대행하지 않습니다.</b></p>
+      <div class="cta-cards">
+        <div class="cta-card" id="ctaExpert">
+          <span class="k">상담 연결</span>
+          <b>폐업신고 · 지위승계 서류 작성 및 제출 대행 상담</b>
+          <span class="d">임채호 행정사 사무소 · 인천광역시 계양구 아나지로 199</span>
+          <span class="d">전국 어디든 비대면 서류 작성·전자민원 대행 가능</span>
+          <div class="chrow">
+            <a class="ch primary" id="ctaTalk" href="https://talk.naver.com/WOWSLVB" target="_blank" rel="noopener noreferrer">네이버 톡톡 상담</a>
+            <a class="ch" id="ctaSms" href="sms:010-3358-5668">문자 상담 · 010-3358-5668</a>
+            <a class="ch" id="ctaMail" href="mailto:lim3624@naver.com">이메일 · lim3624@naver.com</a>
+          </div>
+        </div>
+        <a class="cta-card" id="ctaKmong" href="https://kmong.com/gig/903787" target="_blank" rel="noopener noreferrer">
+          <span class="k">자가접수 가이드 · 크몽 13권</span>
+          <b>사업자·인허가 폐업신고·지위승계 자가접수 가이드</b>
+          <span class="d">25쪽(본문 23쪽) · 업종별 기한표와 판단표 포함</span>
+          <em>크몽에서 내용 보기 →</em>
+        </a>
+      </div>
+      <p class="hubline">관련 도구 · <a id="ctaHub" href="https://lim3624-cloud.github.io/inhuga-hub/" target="_blank" rel="noopener noreferrer">인허가 허브 — 폐업·인허가 도구 모음 →</a></p>
+      <p class="fine">외부 링크는 클릭할 때만 이동합니다. 이 진단기는 참고용 안내 도구이며, 지원금 수급이나 인허가 처리를 확정하지 않습니다.</p>
+    </section>
+
+    <section class="card sources" id="sources">
+      <div class="sec-title">
+        <h2>공식 출처 · 기준일</h2>
+        <p>확인일 2026-12-19</p>
+      </div>
+      <p class="field-hint">아래 1차 자료를 직접 확인해 수치를 옮겼습니다. 제도·공고는 매년 바뀌므로 신청 전에 원문을 다시 확인하세요.</p>
+      <div class="source-list">
+        <a class="source-card" href="https://www.sbiz24.kr/#/pbanc/567" target="_blank" rel="noopener noreferrer">
+          <b>2026년 「희망리턴패키지 원스톱폐업지원」 소상공인 모집 공고 (2026-08-03 2차 수정)</b>
+          <span>점포철거비: 전용면적 3.3㎡당 20만원 이내, 폐업일 2023.1.1~2025.7.10은 400만원·2025.7.11 이후는 600만원, 부가세 제외. 신청자격·참여제한·제출서류.</span>
+          <em>소상공인24 · 소상공인시장진흥공단</em>
+          <span class="url">https://www.sbiz24.kr/#/pbanc/567</span>
+        </a>
+        <a class="source-card" href="https://hope.sbiz.or.kr" target="_blank" rel="noopener noreferrer">
+          <b>희망리턴패키지 — 사업정리 컨설팅 · 법률자문 · 채무조정 신청</b>
+          <span>원스톱폐업지원 사업 안내와 공고 원문, 신고센터. 점포철거비 신청은 소상공인24에서 접수합니다.</span>
+          <em>희망리턴패키지</em>
+          <span class="url">https://hope.sbiz.or.kr</span>
+        </a>
+        <a class="source-card" href="https://www.semas.or.kr" target="_blank" rel="noopener noreferrer">
+          <b>소상공인시장진흥공단 — 지원사업 안내 · 소상공인 기준</b>
+          <span>소상공인기본법 제2조 기준(상시근로자 수, 업종별 평균매출액)과 사업별 공고. 문의 1533-0100(4번 희망리턴패키지).</span>
+          <em>소상공인시장진흥공단</em>
+          <span class="url">https://www.semas.or.kr</span>
+        </a>
+        <a class="source-card" href="https://www.law.go.kr/법령/식품위생법" target="_blank" rel="noopener noreferrer">
+          <b>식품위생법 제37조(영업허가 등) · 제39조(영업 승계) · 제78조(제재처분 효과 승계) · 제97조(벌칙)</b>
+          <span>[시행 2026. 10. 8.] 법률 제21525호. 영업신고·폐업신고, 1개월 내 지위승계 신고, 결격사유 승계 제한, 미신고 벌칙.</span>
+          <em>국가법령정보센터</em>
+          <span class="url">https://www.law.go.kr/법령/식품위생법</span>
+        </a>
+        <a class="source-card" href="https://www.law.go.kr/법령/공중위생관리법" target="_blank" rel="noopener noreferrer">
+          <b>공중위생관리법 제3조(신고·폐업신고) · 제3조의2(영업 승계) · 제11조의3(제재처분 효과 승계) · 제20조(벌칙)</b>
+          <span>[시행 2026. 11. 12.] 법률 제21098호. 폐업 후 20일 내 신고, 1개월 내 지위승계 신고, 이용·미용업 면허 요건, 승계 시 6월 이하 징역 또는 500만원 이하 벌금.</span>
+          <em>국가법령정보센터</em>
+          <span class="url">https://www.law.go.kr/법령/공중위생관리법</span>
+        </a>
+        <a class="source-card" href="https://www.law.go.kr/법령/체육시설의설치ㆍ이용에관한법률" target="_blank" rel="noopener noreferrer">
+          <b>체육시설의 설치·이용에 관한 법률 제20조(신고) · 제27조(승계) · 제29조(휴업·폐업 통보) · 제32조의3(제재처분 효과 승계)</b>
+          <span>[시행 2026. 12. 3.] 법률 제21750호. 3개월 이상 휴업·폐업 시 30일 내 통보, 1개월 이상 휴·폐업 시 14일 전 이용자 통지, 회원 약정 승계.</span>
+          <em>국가법령정보센터</em>
+          <span class="url">https://www.law.go.kr/법령/체육시설의설치ㆍ이용에관한법률</span>
+        </a>
+        <a class="source-card" href="https://www.law.go.kr/법령/학원의설립ㆍ운영및과외교습에관한법률" target="_blank" rel="noopener noreferrer">
+          <b>학원의 설립·운영 및 과외교습에 관한 법률 제6조(등록·변경등록) · 제10조(휴원·폐원 신고) · 제17조(행정처분)</b>
+          <span>[시행 2026. 10. 1.] 법률 제21501호. 지위승계 규정이 없어 설립·운영자 변경등록으로 처리하며, 처분 기간 중에는 폐원신고를 할 수 없습니다.</span>
+          <em>국가법령정보센터</em>
+          <span class="url">https://www.law.go.kr/법령/학원의설립ㆍ운영및과외교습에관한법률</span>
+        </a>
+        <a class="source-card" href="https://www.law.go.kr/법령/부가가치세법" target="_blank" rel="noopener noreferrer">
+          <b>부가가치세법 제8조제8항(폐업신고) · 제49조제1항(확정신고와 납부)</b>
+          <span>[시행 2026. 1. 2.] 법률 제21065호. 폐업 시 지체 없이 세무서 신고, 폐업일이 속한 달의 다음 달 25일까지 확정신고. (일반 절차 안내)</span>
+          <em>국가법령정보센터</em>
+          <span class="url">https://www.law.go.kr/법령/부가가치세법</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap"><p>참고용 자가진단 · 지원금 지급·인허가 처리를 확정하지 않음 · 기준일 2026-12-19 · 2026년 공고(2026-08-03 2차 수정) · 서버 전송 없음</p></div>
+  </footer>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ============================================================
+     0. 링크 · 연락처 설정
+     ============================================================ */
+  var CONTACT = {
+    brand: '임채호 행정사 사무소',
+    addr: '인천광역시 계양구 아나지로 199',
+    sms: '010-3358-5668',
+    smsHref: 'sms:010-3358-5668',
+    email: 'lim3624@naver.com',
+    emailHref: 'mailto:lim3624@naver.com',
+    talk: 'https://talk.naver.com/WOWSLVB',
+    hub: 'https://lim3624-cloud.github.io/inhuga-hub/',
+    kmong: 'https://kmong.com/gig/903787'
+  };
+
+  function $(id){ return document.getElementById(id); }
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+
+  /* ============================================================
+     1. 날짜 헬퍼 (UTC 기준 · 기한 계산용)
+     ============================================================ */
+  function parseYMD(s){
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(s || ''))) return null;
+    var p = String(s).split('-').map(Number);
+    var d = new Date(Date.UTC(p[0], p[1] - 1, p[2]));
+    if (d.getUTCFullYear() !== p[0] || d.getUTCMonth() !== p[1] - 1 || d.getUTCDate() !== p[2]) return null;
+    return d;
+  }
+  function fmtYMD(d){ return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate()); }
+  function addDays(d, n){
+    var x = new Date(d.getTime());
+    x.setUTCDate(x.getUTCDate() + n);
+    return x;
+  }
+  function addMonths(d, n){
+    var y = d.getUTCFullYear(), m = d.getUTCMonth() + n, day = d.getUTCDate();
+    var first = new Date(Date.UTC(y, m, 1));
+    var lastDay = new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth() + 1, 0)).getUTCDate();
+    return new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth(), Math.min(day, lastDay)));
+  }
+  function nextMonth25(d){
+    return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 25));
+  }
+
+  /* ============================================================
+     2. 숫자 포맷 · 입력 헬퍼
+     ============================================================ */
+  function fmtNum(n){ return Math.round(n || 0).toLocaleString('ko-KR'); }
+  function fmtWon(n){ return fmtNum(n) + '원'; }
+  function fmtMan(n){
+    if (n >= 10000) return fmtNum(Math.round(n / 10000)) + '만원';
+    return fmtNum(n) + '원';
+  }
+  function fmtArea(a){
+    var s = (Math.round((a || 0) * 100) / 100).toString();
+    return s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+  function parseNum(v){
+    var s = String(v == null ? '' : v).replace(/,/g, '').trim();
+    if (s.indexOf('-') >= 0) return 0;
+    var m = s.match(/\d+(\.\d+)?/);
+    return m ? parseFloat(m[0]) : 0;
+  }
+  function sanitizeMoney(el){
+    var raw = el.value || '';
+    if (raw.indexOf('-') >= 0) { el.value = ''; return; }
+    var digits = raw.replace(/[^\d]/g, '');
+    if (digits.length > 12) digits = digits.slice(0, 12);
+    el.value = digits ? Number(digits).toLocaleString('ko-KR') : '';
+  }
+  function sanitizeInt(el, max){
+    var raw = (el.value || '').replace(/[^\d]/g, '').slice(0, 6);
+    if (raw === '') { el.value = ''; return; }
+    var n = parseInt(raw, 10);
+    if (max && n > max) { el.value = String(max); return; }
+    el.value = String(n);
+  }
+  function sanitizeArea(el){
+    var raw = el.value || '';
+    if (raw.indexOf('-') >= 0) { el.value = ''; return; }
+    var s = raw.replace(/[^\d.]/g, '');
+    var dot = s.indexOf('.');
+    if (dot >= 0) {
+      s = s.slice(0, dot + 1) + s.slice(dot + 1).replace(/\./g, '');
+      var parts = s.split('.');
+      s = parts[0].slice(0, 6) + '.' + (parts[1] || '').slice(0, 2);
+    } else {
+      s = s.slice(0, 6);
+    }
+    el.value = s;
+  }
+  function toast(msg){
+    var t = $('toast');
+    t.textContent = msg;
+    t.className = 'on';
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function(){ t.className = ''; }, 2200);
+  }
+  function copyText(text){
+    var done = function(){ toast('요약을 복사했어요. 상담 때 그대로 붙여 주세요.'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(text, done); });
+    } else {
+      fallbackCopy(text, done);
+    }
+  }
+  function fallbackCopy(text, done){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); done(); }
+    catch (e) { toast('복사가 막혀 있어요. 화면을 길게 눌러 복사해 주세요.'); }
+    document.body.removeChild(ta);
+  }
+
+  /* ============================================================
+     3. 점포철거비 지원 — 2026년 공고 기준
+        근거: 「2026년 희망리턴패키지 원스톱폐업지원」 소상공인 모집 공고
+              (2026-01-19 공고 · 2026-08-03 2차 수정 · 접수 2026-01-28 ~ 2026-10-21 18:00 마감)
+     ============================================================ */
+  var GRANT = {
+    year: 2026,
+    pyeongSqm: 3.3,
+    unitPerPyeong: 200000,   /* 전용면적 3.3㎡당 20만원 이내 */
+    capOld: 4000000,         /* 폐업일 2023-01-01 ~ 2025-07-10 */
+    capNew: 6000000,         /* 폐업일 2025-07-11 이후 (폐업·폐업예정) */
+    cutoffDate: '2025-07-11',
+    earliestClosed: '2023-01-01',
+    minOperateDays: 60,
+    applyFrom: '2026-01-28',
+    applyTo: '2026-10-21'
+  };
+
+  /* 전용면적 → 평 (소수점 첫째 자리 올림) */
+  function pyeongOf(area){
+    if (!(area > 0)) return 0;
+    var a10 = Math.round(area * 10);           /* ㎡×10 을 정수로 (3.3 = 33/10) */
+    return Math.ceil(a10 / 33);
+  }
+
+  function grantCheck(inp){
+    var status = inp.status === 'closed' ? 'closed' : 'planned';
+    var lease = inp.lease || 'paid';
+    var building = inp.building || 'commercial';
+    var industry = inp.industry || 'ok';
+    var days = Math.max(0, Math.floor(Number(inp.days) || 0));
+    var areaLease = Math.max(0, Number(inp.areaLease) || 0);
+    var areaBuilding = Math.max(0, Number(inp.areaBuilding) || 0);
+    var supply = Math.max(0, Math.floor(Number(inp.supply) || 0));
+    var closeD = parseYMD(inp.closeDate);
+    var cutoff = parseYMD(GRANT.cutoffDate);
+    var earliest = parseYMD(GRANT.earliestClosed);
+
+    var blockers = [], cautions = [];
+
+    /* --- 참여 제한 --- */
+    if (lease === 'own') blockers.push(['자가 건물', '자가 소유건물(일부 지분 소유자 포함)에 사업장을 두면 점포철거비 지원 대상이 아닙니다.']);
+    if (lease === 'free') blockers.push(['무상임차', '무상으로 임대차계약서를 작성한 경우(법인과 법인 대표 사이 포함)는 지원 대상이 아닙니다.']);
+    if (building === 'residential') blockers.push(['주거용도 건축물', '건축물대장상 용도가 주택·아파트 등 주거용이면 제외됩니다(숙박업 중 민박만 예외, 현장 확인).']);
+    if (building === 'temporary') blockers.push(['가설·무허가 건축물', '가설건축물과 무허가 건축물은 지원 대상이 아닙니다.']);
+    if (industry === 'excluded') blockers.push(['지원제외 업종', '공고 [별첨2] 지원제외 업종(소상공인 정책자금 융자제외 대상 업종)에 해당하면 지원되지 않습니다.']);
+    if (inp.prior) blockers.push(['기수혜·유사사업', '점포철거비를 이미 받았거나(주민등록번호 기준 1회) 정부·지자체 유사사업 수혜를 받았다면 제외되고, 중복수혜는 환수될 수 있습니다.']);
+    if (inp.selfDemolition) blockers.push(['자력철거', '사업자등록된 철거업체를 통하지 않고 직접 철거하면 지원되지 않습니다.']);
+    if (inp.nonprofit) blockers.push(['비영리', '비영리사업자·비영리법인(고유번호증 소지자)은 제외됩니다.']);
+    if (inp.relocated) blockers.push(['사업장 이전·재창업', '폐업이 아닌 단순 이전, 폐업 후 같은 장소 재창업(수혜일부터 3년)은 지원 대상이 아닙니다.']);
+    if (days < GRANT.minOperateDays) blockers.push(['운영기간 60일 미만', '사업 운영기간이 60일 이상이어야 합니다(개업일부터 폐업일 또는 신청일까지).']);
+
+    /* --- 폐업일 요건 --- */
+    if (status === 'closed') {
+      if (!closeD) {
+        cautions.push(['폐업일 미입력', '폐업일을 입력하면 한도(400만원·600만원)와 요건을 확정할 수 있습니다. 지금은 600만원 기준으로 계산했습니다.']);
+      } else if (closeD < earliest) {
+        blockers.push(['폐업일 2023-01-01 이전', '기폐업자는 폐업일이 2023년 1월 1일 이후여야 지원 대상입니다.']);
+      }
+    } else if (!closeD) {
+      cautions.push(['폐업 예정', '폐업 예정이면 2025-07-11 이후 폐업 기준(600만원 한도)으로 계산했습니다. 정산서류 제출 시 폐업사실증명원을 낼 수 있어야 합니다.']);
+    }
+
+    if (industry === 'unknown') cautions.push(['업종 확인 필요', '업종이 여러 개면 매출 비중이 가장 큰 주된 업종으로 판단합니다. 최근 1년 부가가치세 확정신고서와 공고 [별첨2]로 확인하세요.']);
+    if (areaLease <= 0 && areaBuilding <= 0) cautions.push(['전용면적 미입력', '임대차계약서·건축물대장의 전용면적을 입력해야 예상 금액이 계산됩니다.']);
+
+    /* --- 면적 · 평수 --- */
+    var area = 0;
+    if (areaLease > 0 && areaBuilding > 0) area = Math.min(areaLease, areaBuilding);
+    else if (areaLease > 0) area = areaLease;
+    else if (areaBuilding > 0) area = areaBuilding;
+    if (areaLease > 0 && areaBuilding > 0 && areaLease !== areaBuilding) {
+      cautions.push(['전용면적 차이', '임대차계약서 ' + fmtArea(areaLease) + '㎡ / 건축물대장 ' + fmtArea(areaBuilding) + '㎡ — 두 면적 중 <b>작은 ' + fmtArea(area) + '㎡</b>로 계산합니다.']);
+    }
+
+    var pyeong = pyeongOf(area);
+    var capByArea = pyeong * GRANT.unitPerPyeong;
+
+    /* --- 폐업일 한도 --- */
+    var capByDate;
+    if (status === 'planned') capByDate = GRANT.capNew;
+    else if (closeD && closeD < earliest) capByDate = 0;
+    else if (closeD && closeD < cutoff) capByDate = GRANT.capOld;
+    else capByDate = GRANT.capNew;
+
+    var cap = capByDate > 0 ? Math.min(capByArea, capByDate) : 0;
+    if (area <= 0) cap = 0;
+
+    var support = supply > 0 ? Math.min(cap, supply) : cap;
+    var vat = Math.floor(supply * 10 / 100);
+    var selfPay = supply > 0 ? (supply + vat - support) : 0;
+    var overCap = supply > 0 ? Math.max(0, supply - support) : 0;
+
+    var state;
+    if (blockers.length) state = 'excluded';
+    else if (industry === 'unknown' || area <= 0 || (status === 'closed' && !closeD)) state = 'check';
+    else state = 'ok';
+
+    return {
+      state: state,
+      status: status,
+      area: area, areaLease: areaLease, areaBuilding: areaBuilding,
+      pyeong: pyeong, capByArea: capByArea, capByDate: capByDate, cap: cap,
+      supply: supply, support: support, vat: vat, selfPay: selfPay, overCap: overCap,
+      days: days, lease: lease, building: building, industry: industry,
+      closeDate: closeD ? fmtYMD(closeD) : '',
+      blockers: blockers, cautions: cautions
+    };
+  }
+
+  /* ============================================================
+     4. 업종별 폐업신고 · 지위승계 데이터
+        (2026-12-19 국가법령정보센터 원문 확인)
+     ============================================================ */
+  var FOOD_SUCC = {
+    kind: '지위승계 신고',
+    article: '식품위생법 제39조',
+    dueMonths: 1,
+    form: '영업자 지위승계 신고서(시행규칙 별지 제49호서식)',
+    docs: ['영업신고증 또는 영업허가증', '양도·양수 계약서 등 승계를 증명하는 서류 사본', '식품위생교육 이수증(미리 받은 경우)'],
+    limit: '영업허가·신고 제한 사유(제38조 결격사유)가 있으면 승계할 수 없습니다.',
+    sanction: '종전 영업자의 영업정지 등 제재처분 효과는 처분기간이 끝난 날부터 1년간 양수인에게 승계되고, 진행 중인 처분 절차는 양수인에게 계속됩니다(제78조). 양수할 때 그 처분·위반 사실을 알지 못하였음을 증명하면 승계되지 않습니다.',
+    penalty: '승계 후 1개월 안에 신고하지 않으면 3년 이하 징역 또는 3천만원 이하 벌금(제97조제1호)'
+  };
+  var FOOD_CLOSE = {
+    article: '식품위생법 제37조제4항 후단 · 시행규칙 제44조',
+    dueDays: 0,
+    form: '영업의 폐업신고서(별지 제42호서식 · 수수료 없음)',
+    docs: ['영업신고증(분실 시 분실사유 기재)', '부가세 폐업신고를 함께 하려면 부가세법 시행규칙 별지 제9호서식 동봉'],
+    block: '영업정지 등 행정제재처분 기간과 그 처분 절차가 진행 중인 기간에는 폐업신고를 할 수 없습니다(제37조제8항).',
+    extra: '통합폐업신고(인허가+사업자등록)로 한 번에 처리할 수 있습니다.'
+  };
+
+  var SANIT_SUCC = {
+    kind: '지위승계 신고',
+    article: '공중위생관리법 제3조의2',
+    dueMonths: 1,
+    form: '영업자 지위승계 신고서(시행규칙 별지 제6호서식)',
+    docs: ['양도·양수 계약서 등 승계를 증명하는 서류 사본', '위생교육 수료증', '영업신고증'],
+    limit: '신고 대상 업종·시설기준을 갖춘 상태여야 하고, 이용업·미용업은 면허 소지자만 승계할 수 있습니다(제3조의2제3항).',
+    sanction: '종전 영업자의 영업정지 등 제재처분 효과는 처분기간이 만료된 날부터 1년간 승계되고, 진행 중인 처분 절차도 속행됩니다(제11조의3). 양수할 때 그 처분·위반 사실을 알지 못한 경우에는 승계되지 않습니다.',
+    penalty: '승계 후 1개월 안에 신고하지 않으면 6개월 이하 징역 또는 500만원 이하 벌금(제20조제3항제2호)'
+  };
+  var SANIT_CLOSE = {
+    article: '공중위생관리법 제3조제2항 · 시행규칙 제3조의3',
+    dueDays: 20,
+    form: '공중위생영업 폐업신고서(별지 제5호의2서식)',
+    docs: ['영업신고증', '부가세 폐업신고를 함께 하려면 부가세법 시행규칙 별지 제9호서식 동봉'],
+    block: '영업정지 등 처분 기간 중에는 폐업신고를 할 수 없습니다(제3조제2항 단서).',
+    extra: '폐업한 날부터 20일 이내에 신고해야 합니다. 통합폐업신고로 사업자등록과 함께 처리할 수 있습니다.'
+  };
+
+  var GYM_SUCC = {
+    kind: '지위승계 + 변경신고',
+    article: '체육시설의 설치·이용에 관한 법률 제27조 · 제20조제2항',
+    dueMonths: null,
+    form: '체육시설업 신고(변경신고)서(시행규칙 별지 제13호서식) 또는 승계신고서 — 관할 시·군·구 확인',
+    docs: ['양도·양수 계약서 등 승계를 증명하는 서류', '변경내용을 증명하는 서류', '신고증명서'],
+    limit: '등록 체육시설업(골프장업·종합체육시설업·스키장업 등)은 등록 사항이라 처리 방식이 다릅니다. 관할에 먼저 확인하세요.',
+    sanction: '영업 양도·상속 시 신고에 따른 권리·의무와 회원과 약정한 사항까지 승계됩니다(제27조). 종전 영업자의 행정제재처분 효과는 처분일부터 1년간 승계되며(제32조의3), 승계받을 때 그 처분·위반 사실을 알지 못하였음을 증명하면 승계되지 않습니다.',
+    penalty: '신고 없이 영업하면 1년 이하 징역 또는 1천만원 이하 벌금(제38조제2항제1호), 변경신고를 하지 않으면 영업정지·영업 폐쇄명령 대상입니다(제32조제2항제4호)'
+  };
+  var GYM_CLOSE = {
+    article: '체육시설의 설치·이용에 관한 법률 제29조',
+    dueDays: 30,
+    form: '휴업(폐업) 통보서(시행규칙 별지 제17호서식)',
+    docs: ['신고증명서', '회원·이용자에게 통지한 사실을 확인할 수 있는 자료'],
+    block: '3개월 이상 휴업하거나 폐업하면 그 날부터 30일 이내에 통보해야 합니다(제29조제1항).',
+    extra: '1개월 이상 휴업·폐업하려면 예정일 14일 전까지 회원과 선납 이용자에게 통지해야 합니다(제29조제3항). 회원권 환불·미제공 강습 정산을 함께 정리하세요.'
+  };
+
+  var ACADEMY_SUCC = {
+    kind: '설립·운영자 변경등록 (지위승계 규정 없음)',
+    article: '학원의 설립·운영 및 과외교습에 관한 법률 제6조제1항 후단 · 시행령 제7조제1항제1호',
+    dueMonths: null,
+    form: '학원설립·운영자 변경등록신청서(시행규칙 별지 제10호서식 · 처리기간 7일)',
+    docs: ['인계자가 자필 서명한 양도·양수 계약서 등 인계 의사를 증명하는 서류', '교습장소 사용권 증명 서류(임대차계약서 등)', '인수자 신분 증명(주민등록표 초본 등)'],
+    limit: '학원법에는 지위승계 조문이 없어 운영자 변경등록으로 처리합니다. 인수자는 결격사유가 없어야 하고, 등록말소 처분일부터 1년 이내거나 교습정지 기간 중이면 같은 장소·같은 과정 등록이 거부될 수 있습니다(제6조제6항).',
+    sanction: '변경등록 없이 운영자를 바꾸면 처분 대상이 됩니다(제17조제1항제6호). 종전 운영자의 처분 효과가 자동 승계되는 규정은 없지만, 같은 장소·같은 과정 재등록 제한을 확인해야 합니다.',
+    penalty: '변경등록을 하지 않으면 교습정지·등록말소 등 행정처분 대상입니다(제17조)'
+  };
+  var ACADEMY_CLOSE = {
+    article: '학원의 설립·운영 및 과외교습에 관한 법률 제10조',
+    dueDays: 0,
+    form: '학원 폐원 신고서(시행규칙 서식)',
+    docs: ['등록증명서', '선납 교습비 반환 내역(수강생별)'],
+    block: '1개월 이상 휴원하거나 폐원하면 지체 없이 신고해야 하고, 행정처분 기간과 처분 절차가 진행 중인 기간에는 폐원신고를 할 수 없습니다(제10조제4항).',
+    extra: '학원이 교습을 계속할 수 없게 되면 시행령 별표 4에 따라 일할 계산한 교습비를 반환사유 발생일부터 5일 이내에 돌려줘야 합니다(시행령 제18조).'
+  };
+
+  var BIZ = {
+    food_general: {
+      name: '일반음식점', cat: '식품접객업', law: '식품위생법', type: '영업신고',
+      authority: '시·군·구청 위생부서',
+      succ: FOOD_SUCC, close: FOOD_CLOSE,
+      fresh: '신규 영업신고 — 시설기준, 위생교육, 영업자 결격사유를 처음부터 갖춰야 합니다. 폐업 후 새로 신고하는 방식입니다.',
+      warn: '주류판매업면허, 담배소매인 지정, 배달앱·PG 계약은 별도로 정리해야 합니다.'
+    },
+    cafe: {
+      name: '휴게음식점 · 제과점 · 카페', cat: '식품접객업', law: '식품위생법', type: '영업신고',
+      authority: '시·군·구청 위생부서',
+      succ: FOOD_SUCC, close: FOOD_CLOSE,
+      fresh: '신규 영업신고 — 시설기준과 위생교육을 새로 갖추고 신고합니다.',
+      warn: '제과점은 영업 종류가 다르면 신규 신고가 필요할 수 있어 관할 확인이 필요합니다.'
+    },
+    lodging: {
+      name: '숙박업 (호텔 · 모텔 · 펜션)', cat: '공중위생영업', law: '공중위생관리법', type: '영업신고',
+      authority: '시·군·구청 위생부서',
+      succ: SANIT_SUCC, close: SANIT_CLOSE,
+      fresh: '신규 영업신고 — 객실 면적, 방화·피난, 승강기 등 시설기준을 새로 갖춰야 합니다.',
+      warn: '숙박업은 관광진흥법상 관광숙박업 등록이 별도로 필요한 경우가 있고, 숙박시설 안전성 검사 대상 여부도 확인해야 합니다.'
+    },
+    bath: {
+      name: '목욕장업 · 사우나', cat: '공중위생영업', law: '공중위생관리법', type: '영업신고',
+      authority: '시·군·구청 위생부서',
+      succ: SANIT_SUCC, close: SANIT_CLOSE,
+      fresh: '신규 영업신고 — 수질·위생 기준과 시설기준을 새로 갖춰야 합니다.',
+      warn: '목욕장 수질기준과 위생관리 의무는 승계 후에도 그대로 적용됩니다.'
+    },
+    beauty: {
+      name: '미용업 · 이용업', cat: '공중위생영업', law: '공중위생관리법', type: '영업신고',
+      authority: '시·군·구청 위생부서',
+      succ: SANIT_SUCC, close: SANIT_CLOSE,
+      fresh: '신규 영업신고 — 면허(미용사·이용사)와 시설기준을 갖춰 신고합니다.',
+      warn: '미용업·이용업은 면허 소지자만 지위를 승계할 수 있습니다(제3조의2제3항). 영업자 사망으로 면허 없는 상속인이 된 경우 상속받은 날부터 3개월 이내에 폐업신고를 해야 합니다(제3조제3항).'
+    },
+    laundry: {
+      name: '세탁업', cat: '공중위생영업', law: '공중위생관리법', type: '영업신고',
+      authority: '시·군·구청 위생부서',
+      succ: SANIT_SUCC, close: SANIT_CLOSE,
+      fresh: '신규 영업신고 — 시설·설비 기준을 갖춰 신고합니다.',
+      warn: '세탁물 손해배상 책임과 시설기준은 승계 후에도 적용됩니다.'
+    },
+    fitness: {
+      name: '헬스장 · 수영장 · 체육도장 · 당구장 등 (신고 체육시설업)', cat: '체육시설업(신고)', law: '체육시설의 설치·이용에 관한 법률', type: '신고',
+      authority: '시·군·구청 체육부서',
+      succ: GYM_SUCC, close: GYM_CLOSE,
+      fresh: '신규 신고 — 시설기준, 체육지도자 배치, 회원 모집 서류를 새로 갖춰야 합니다.',
+      warn: '회원(1년 이상 약정)과의 약정은 영업을 넘겨받은 사람이 승계합니다. 선납 이용권·미제공 강습 정산은 계약서에 미리 적어 두세요.'
+    },
+    dance: {
+      name: '무도학원 · 무도장', cat: '체육시설업(신고)', law: '체육시설의 설치·이용에 관한 법률', type: '신고',
+      authority: '시·군·구청 체육부서',
+      succ: GYM_SUCC, close: GYM_CLOSE,
+      fresh: '신규 신고 — 시설기준과 체육지도자 배치를 갖춰 신고합니다.',
+      warn: '다중이용업소에 해당할 수 있어 소방시설 완비증명·화재배상책임보험, 업종에 따라 유흥주점 인허가가 함께 걸릴 수 있습니다.'
+    },
+    academy: {
+      name: '학원 (보습 · 예체능 등)', cat: '학원', law: '학원의 설립·운영 및 과외교습에 관한 법률', type: '등록',
+      authority: '교육지원청(교육장)',
+      succ: ACADEMY_SUCC, close: ACADEMY_CLOSE,
+      fresh: '신규 등록 — 학원법 제6조에 따라 시설·설비, 교습과정, 강사명단, 교습비등을 갖춰 등록합니다.',
+      warn: '선납 교습비 정산과 수강생 안내를 인계 전에 정리해야 합니다. 다중이용업 학원은 화재배상책임보험·소방안전교육도 함께 정리하세요.'
+    },
+    tutoring: {
+      name: '교습소', cat: '학원·교습소', law: '학원의 설립·운영 및 과외교습에 관한 법률', type: '신고',
+      authority: '교육지원청(교육장)',
+      succ: {
+        kind: '운영자 변경 — 관할 확인 필요',
+        article: '학원의 설립·운영 및 과외교습에 관한 법률 제14조',
+        dueMonths: null,
+        form: '교습소 변경신고서 또는 폐소 신고 + 신규 신고 — 관할 교육지원청 확인',
+        docs: ['교습자 자격 증명서류', '시설 사용권 증명 서류', '교습소 신고증명서'],
+        limit: '교습소는 교습자 1명이 1과목만 직접 교습하는 구조로, 교습자가 바뀌는 경우의 처리 방식(변경신고 또는 폐소+신규)은 관할 교육지원청 안내에 따릅니다.',
+        sanction: '교습소는 학원과 달리 운영자 변경 전용 서식이 없어, 인수 전에 처리 방식을 서면으로 확인해 두는 것이 안전합니다.',
+        penalty: '미신고 교습소 운영은 1년 이하 징역 또는 1천만원 이하 벌금(제22조)'
+      },
+      close: {
+        article: '학원의 설립·운영 및 과외교습에 관한 법률 제14조',
+        dueDays: 0,
+        form: '교습소 폐소(휴소) 신고서',
+        docs: ['교습소 신고증명서', '선납 교습비 정산 내역'],
+        block: '폐지 처분 기간 중에는 같은 종류의 교습소 신고가 제한됩니다(제14조제10항).',
+        extra: '선납 교습비는 학원법 시행령 별표 4 기준으로 정산합니다.'
+      },
+      fresh: '신규 신고 — 교습자 자격, 시설, 교습비 신고를 새로 갖춰야 합니다.',
+      warn: '피아노 등 실기 교습은 동시 교습 인원 제한이 있어 면적을 다시 확인해야 합니다.'
+    },
+    other: {
+      name: '그 밖의 인허가 업종 (PC방 · 노래연습장 등)', cat: '기타 인허가', law: '업종별 개별 법률', type: '업종별 상이',
+      authority: '시·군·구청 해당 부서',
+      succ: {
+        kind: '관할 확인 필요',
+        article: '업종별 개별 법률(게임산업진흥법 · 음악산업진흥법 등)',
+        dueMonths: null,
+        form: '업종별 승계신고서 또는 변경신고서 — 관할 시·군·구 확인',
+        docs: ['양도·양수 계약서', '기존 인허가증', '시설 기준 충족 서류'],
+        limit: '업종마다 지위승계 조문과 기한이 다르고, 행정제재처분 효과가 승계되는 기간의 기산점(처분일 또는 처분기간 만료일)도 다릅니다.',
+        sanction: '승계 전에 종전 영업자의 영업정지·과징금 이력과 진행 중인 처분을 관할 부서에서 확인하세요.',
+        penalty: '업종별로 미신고·미승계 시 벌칙과 행정처분이 다릅니다.'
+      },
+      close: {
+        article: '업종별 개별 법률',
+        dueDays: 0,
+        form: '업종별 폐업신고서 — 통합폐업신고 대상 여부 확인',
+        docs: ['기존 인허가증', '사업자등록증'],
+        block: '영업정지 등 처분 기간 중에는 폐업신고가 제한되는 경우가 많습니다.',
+        extra: '통합폐업신고(세무서·시군구 한 곳)로 인허가와 사업자등록을 함께 정리할 수 있는 업종이 138개입니다.'
+      },
+      fresh: '신규 인허가 — 업종별 시설기준과 결격사유를 새로 갖춰야 합니다.',
+      warn: '업종별 조문과 기한이 달라, 계약 전에 관할 부서에서 처리 방식과 처분 이력을 확인해야 합니다.'
+    }
+  };
+
+  var INDUSTRY_GROUPS = [
+    { label: '식품접객업', ids: ['food_general', 'cafe'] },
+    { label: '공중위생영업', ids: ['lodging', 'bath', 'beauty', 'laundry'] },
+    { label: '체육시설업', ids: ['fitness', 'dance'] },
+    { label: '학원 · 교습소', ids: ['academy', 'tutoring'] },
+    { label: '기타', ids: ['other'] }
+  ];
+
+  var SCENARIO_LABEL = { transfer: '양도·양수', inherit: '상속', close: '폐업' };
+
+  /* 기한 목록 계산 */
+  function bizTimeline(industry, scenario, baseStr){
+    var b = BIZ[industry] || BIZ.other;
+    var base = parseYMD(baseStr);
+    var out = [];
+    if (!base) return out;
+    var s = scenario || 'transfer';
+
+    if (s !== 'inherit' || b.succ.kind.indexOf('폐업') >= 0) { /* 폐업 관련 기한은 항상 계산 */ }
+
+    /* 폐업신고·통보 기한 (양도로 영업이 이어지면 폐업신고는 하지 않음) */
+    if (s === 'close') {
+      var cd = b.close.dueDays;
+      out.push({
+        key: 'close',
+        label: b.close.form,
+        sub: b.close.article,
+        date: fmtYMD(addDays(base, cd)),
+        immediate: cd === 0
+      });
+    }
+
+    /* 지위승계 · 변경등록 기한 */
+    if (s !== 'close' && b.succ.dueMonths) {
+      out.push({
+        key: 'succ',
+        label: b.succ.kind + ' 기한',
+        sub: b.succ.article,
+        date: fmtYMD(addMonths(base, b.succ.dueMonths)),
+        immediate: false
+      });
+    }
+
+    /* 이용자 사전 통지 (체육시설업) */
+    if ((industry === 'fitness' || industry === 'dance') && s === 'close') {
+      out.push({
+        key: 'notify',
+        label: '회원·선납 이용자 사전 통지',
+        sub: '체육시설법 제29조제3항 — 휴업·폐업 예정일 14일 전',
+        date: fmtYMD(addDays(base, -14)),
+        immediate: false
+      });
+    }
+
+    /* 부가가치세 확정신고 */
+    out.push({
+      key: 'vat',
+      label: '부가가치세 확정신고·납부',
+      sub: '부가가치세법 제49조제1항 — 폐업일이 속한 달의 다음 달 25일',
+      date: fmtYMD(nextMonth25(base)),
+      immediate: false
+    });
+
+    return out;
+  }
+
+  function bizPlan(industry, scenario, baseStr){
+    var b = BIZ[industry] || BIZ.other;
+    var s = scenario || 'transfer';
+    var timeline = bizTimeline(industry, s, baseStr);
+    var headline, badge, sub;
+    if (s === 'close') {
+      badge = '폐업 절차';
+      headline = '폐업신고와 세무 정리 순서를 확인하세요';
+      sub = b.name + ' · ' + b.law + ' ' + b.type + ' · 관할 ' + b.authority;
+    } else if (b.succ.dueMonths) {
+      badge = '지위승계 ' + b.succ.dueMonths + '개월';
+      headline = '지위승계 신고로 처리하는 것이 일반적입니다';
+      sub = b.name + ' · ' + b.succ.article + ' · 승계한 날부터 ' + b.succ.dueMonths + '개월 이내';
+    } else {
+      badge = '관할 확인';
+      headline = b.succ.kind;
+      sub = b.name + ' · ' + b.succ.article;
+    }
+    return { industry: industry, name: b.name, scenario: s, badge: badge, headline: headline, sub: sub, timeline: timeline };
+  }
+
+  /* ============================================================
+     5. 탭 동작
+     ============================================================ */
+  function initTabs(){
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab[data-panel]'));
+    function activate(name, focus){
+      tabs.forEach(function(tb){
+        var on = tb.getAttribute('data-panel') === name;
+        tb.setAttribute('aria-selected', on ? 'true' : 'false');
+        tb.tabIndex = on ? 0 : -1;
+        if (on && focus) tb.focus();
+      });
+      ['grant', 'biz'].forEach(function(n){
+        var p = $('panel-' + n);
+        if (!p) return;
+        if (n === name) { p.hidden = false; p.classList.remove('tabpanel'); void p.offsetWidth; p.classList.add('tabpanel'); }
+        else p.hidden = true;
+      });
+    }
+    tabs.forEach(function(tb, i){
+      tb.addEventListener('click', function(){ activate(tb.getAttribute('data-panel'), false); });
+      tb.addEventListener('keydown', function(e){
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          var next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+          activate(next.getAttribute('data-panel'), true);
+        }
+      });
+    });
+    return activate;
+  }
+
+  /* ---------- 탭 1 렌더 ---------- */
+  function renderGrant(){
+    var inp = {
+      status: $('gStatus').value,
+      closeDate: $('gCloseDate').value,
+      lease: $('gLease').value,
+      days: parseNum($('gDays').value),
+      building: $('gBuilding').value,
+      industry: $('gIndustry').value,
+      areaLease: parseNum($('gAreaLease').value),
+      areaBuilding: parseNum($('gAreaBuilding').value),
+      supply: parseNum($('gSupply').value),
+      prior: $('gPrior').checked,
+      selfDemolition: $('gSelf').checked,
+      nonprofit: $('gNonprofit').checked,
+      relocated: $('gMove').checked
+    };
+    $('gCloseField').hidden = (inp.status !== 'closed');
+    var r = grantCheck(inp);
+
+    var top = $('grantTop');
+    top.className = 'result-top ' + (r.state === 'excluded' ? 's-red' : (r.state === 'check' ? 's-amber' : 's-green'));
+    $('grantBadge').textContent = r.state === 'excluded' ? '제외 사유 있음' : (r.state === 'check' ? '추가 확인 필요' : '요건 1차 충족');
+    if (r.state === 'excluded') {
+      $('grantHeadline').textContent = '지원 대상에서 제외될 가능성이 높습니다';
+      $('grantSub').textContent = '제외 사유 ' + r.blockers.length + '건 — 아래 ‘신청 자격 1차 확인’을 보세요.';
+    } else if (r.state === 'check') {
+      $('grantHeadline').textContent = '추가 확인이 필요합니다';
+      $('grantSub').textContent = '예상 상한 ' + fmtWon(r.cap) + ' · 입력값을 채우면 더 정확해집니다.';
+    } else {
+      $('grantHeadline').textContent = '예상 지원 상한 ' + fmtWon(r.cap);
+      $('grantSub').textContent = '전용면적 ' + fmtArea(r.area) + '㎡ = ' + r.pyeong + '평(올림) · 폐업일 한도 ' + fmtMan(r.capByDate) + ' 기준';
+    }
+
+    /* 산출 근거 */
+    var bd = $('grantBreakdown');
+    bd.innerHTML = '';
+    function row(label, sub, val, cls){
+      var li = document.createElement('li');
+      if (cls) li.className = cls;
+      var l = document.createElement('div'); l.className = 'bk-l';
+      var b = document.createElement('b'); b.textContent = label; l.appendChild(b);
+      if (sub) { var s = document.createElement('span'); s.innerHTML = sub; l.appendChild(s); }
+      var v = document.createElement('div'); v.className = 'bk-v'; v.textContent = val;
+      li.appendChild(l); li.appendChild(v);
+      return li;
+    }
+    bd.appendChild(row('① 전용면적 → 평 환산', '임대차계약서·건축물대장 중 작은 면적, 3.3㎡로 나눠 소수점 첫째 자리 올림', r.area > 0 ? fmtArea(r.area) + '㎡ → ' + r.pyeong + '평' : '면적 미입력'));
+    bd.appendChild(row('② 평당 단가 상한', '2026년 공고 — 전용면적 3.3㎡당 20만원 이내', fmtWon(r.capByArea)));
+    bd.appendChild(row('③ 폐업일 한도', r.status === 'planned' ? '폐업 예정 → 2025-07-11 이후 폐업 기준 600만원' : (r.closeDate ? '폐업일 ' + r.closeDate + ' 기준' : '폐업일 미입력 → 600만원 기준'), fmtMan(r.capByDate)));
+    bd.appendChild(row('④ 세금계산서 공급가액', r.supply > 0 ? '전자세금계산서(카드전표) 공급가액 — 부가세 제외' : '미입력 — 한도까지만 표시', r.supply > 0 ? fmtWon(r.supply) : '—'));
+    bd.appendChild(row('공급가액 반영 예상 지원액', '② · ③ · ④ 중 가장 작은 금액 (공단 심사 전 참고값)', fmtWon(r.support), 'total big'));
+
+    /* 자부담 */
+    var sf = $('grantSelf');
+    sf.innerHTML = '';
+    sf.appendChild(row('부가가치세 (지원 제외)', '철거 공급가액의 10% — 전액 사업자 부담', fmtWon(r.vat)));
+    sf.appendChild(row('한도 초과분', '공급가액이 상한을 넘는 부분', fmtWon(r.overCap)));
+    sf.appendChild(row('자부담 합계(예상)', '철거비 전액을 먼저 지급한 뒤 정산·지급됩니다(선지급 없음)', fmtWon(r.selfPay), 'total'));
+
+    /* 자격 타일 */
+    var tiles = $('grantTiles');
+    tiles.innerHTML = '';
+    function tile(label, state, text, desc){
+      var d = document.createElement('div');
+      d.className = 'tile' + (state === 'ok' ? ' ok' : (state === 'bad' ? ' bad' : (state === 'warn' ? ' warn' : '')));
+      var a = document.createElement('span'); a.className = 'tl'; a.textContent = label;
+      var b = document.createElement('b'); b.textContent = text;
+      var p = document.createElement('p'); p.textContent = desc;
+      d.appendChild(a); d.appendChild(b); d.appendChild(p);
+      return d;
+    }
+    var bLease = r.lease === 'own' || r.lease === 'free';
+    var bBuild = r.building !== 'commercial';
+    var bInd = r.industry === 'excluded';
+    var bDays = r.days < GRANT.minOperateDays;
+    var bOther = r.blockers.length > 0 && !bLease && !bBuild && !bInd && !bDays;
+
+    tiles.appendChild(tile('❶ 폐업(예정) 소상공인', r.status === 'closed' && r.closeDate && r.closeDate < GRANT.earliestClosed ? 'bad' : (r.status === 'closed' && !r.closeDate ? 'warn' : 'ok'),
+      r.status === 'closed' ? '이미 폐업' : '폐업 예정',
+      r.status === 'closed' ? '폐업일 ' + (r.closeDate || '미입력') + ' — 2023-01-01 이후여야 합니다.' : '정산서류 제출 시 폐업사실증명원을 낼 수 있어야 합니다.'));
+    tiles.appendChild(tile('❷ 사업 운영기간 60일 이상', bDays ? 'bad' : 'ok', r.days + '일', '개업일부터 폐업일(신청일)까지 60일 이상이어야 합니다.'));
+    tiles.appendChild(tile('❸ 유상임차 + 점포 용도', (bLease || bBuild) ? 'bad' : 'ok',
+      bLease ? (r.lease === 'own' ? '자가 건물' : '무상임차') : (bBuild ? (r.building === 'residential' ? '주거용도' : '가설·무허가') : '유상임차 · 점포'),
+      '임대차계약서를 낼 수 있어야 하고, 건축물대장상 주거용·가설·무허가가 아니어야 합니다.'));
+    tiles.appendChild(tile('❹ 지원제외 업종 아님', bInd ? 'bad' : (r.industry === 'unknown' ? 'warn' : 'ok'),
+      bInd ? '제외 업종' : (r.industry === 'unknown' ? '확인 필요' : '통과'),
+      '주된 업종(매출 비중 최대) 기준 — 공고 [별첨2] 확인.'));
+
+    /* 주의 문구 */
+    var notes = $('grantNotes');
+    notes.innerHTML = '';
+    if (r.blockers.length) {
+      r.blockers.forEach(function(x){
+        addNote(notes, 'bad', '<b>' + x[0] + '</b> — ' + x[1]);
+      });
+    }
+    if (r.cautions.length) {
+      r.cautions.forEach(function(x){
+        addNote(notes, 'warn', '<b>' + x[0] + '</b> — ' + x[1]);
+      });
+    }
+    addNote(notes, 'info', '<b>2026년 접수는 마감</b>되었습니다(2026-01-28 ~ 2026-10-21 18:00, 소상공인24 공고). 2027년 공고는 2026-12-19 기준 발표되지 않아, 이 진단은 <b>다음 공고 대비</b> 참고용입니다. 단가·한도·요건은 공고마다 다시 확인하세요.');
+    addNote(notes, 'info', '지원 여부와 금액은 소상공인시장진흥공단 심사로 정해지며, 실제 지급액은 <b>0원부터 위 상한까지</b> 달라집니다. 예산 소진·공고 개정에 따라서도 달라지므로 소상공인24 · 희망리턴패키지 · 1533-0100(4번)에서 확인하세요.');
+    if (r.capByArea > 0 && r.capByArea < r.capByDate) {
+      addNote(notes, 'info', '이번 조건은 <b>평수 상한(' + fmtWon(r.capByArea) + ')</b>이 폐업일 한도보다 작아, 한도까지 받지 못하는 경우입니다. 30평 미만이면 600만원에 닿지 않습니다.');
+    }
+  }
+
+  function addNote(container, type, html){
+    var d = document.createElement('div');
+    d.className = 'note-item' + (type === 'warn' ? ' warn' : (type === 'bad' ? ' bad' : (type === 'good' ? ' good' : '')));
+    var p = document.createElement('span');
+    p.className = 'nt';
+    p.innerHTML = html;
+    d.appendChild(p);
+    container.appendChild(d);
+  }
+
+  /* ---------- 탭 2 렌더 ---------- */
+  function fillBizSelect(){
+    var sel = $('bIndustry');
+    INDUSTRY_GROUPS.forEach(function(g){
+      var og = document.createElement('optgroup');
+      og.label = g.label;
+      g.ids.forEach(function(id){
+        var o = document.createElement('option');
+        o.value = id;
+        o.textContent = BIZ[id].name;
+        og.appendChild(o);
+      });
+      sel.appendChild(og);
+    });
+  }
+
+  function renderBiz(){
+    var id = $('bIndustry').value;
+    var b = BIZ[id] || BIZ.other;
+    var s = $('bScenario').value;
+    var base = $('bBase').value;
+    var plan = bizPlan(id, s, base);
+
+    $('bLawHint').innerHTML = b.law + ' · ' + b.type + ' · 관할 ' + b.authority;
+
+    $('bizBadge').textContent = plan.badge;
+    $('bizHeadline').textContent = plan.headline;
+    $('bizSub').textContent = plan.sub + (base ? ' · 기준일 ' + base : ' · 기준일 미입력');
+
+    /* 비교 카드 3개 */
+    var cmp = $('bizCmp');
+    cmp.innerHTML = '';
+    function kv(rows){
+      var dl = document.createElement('dl');
+      dl.className = 'kv';
+      rows.forEach(function(r){
+        var d = document.createElement('div');
+        var dt = document.createElement('dt'); dt.textContent = r[0];
+        var dd = document.createElement('dd'); dd.innerHTML = r[1];
+        d.appendChild(dt); d.appendChild(dd);
+        dl.appendChild(d);
+      });
+      return dl;
+    }
+    function card(title, tag, pick, rows){
+      var d = document.createElement('div');
+      d.className = 'cmp-card' + (pick ? ' pick' : '');
+      var h = document.createElement('div'); h.className = 'cmp-head';
+      var t = document.createElement('b'); t.textContent = title;
+      var g = document.createElement('span'); g.className = 'cmp-tag'; g.textContent = tag;
+      h.appendChild(t); h.appendChild(g);
+      d.appendChild(h); d.appendChild(kv(rows));
+      return d;
+    }
+    var succPick = (s !== 'close');
+    var closePick = (s === 'close');
+    cmp.appendChild(card('지위승계 · 운영자 변경', succPick ? '권장' : '참고', succPick, [
+      ['근거', b.succ.article],
+      ['기한', b.succ.dueMonths ? '승계한 날부터 <b>' + b.succ.dueMonths + '개월 이내</b>' : '<b>' + b.succ.kind + '</b>'],
+      ['서식', b.succ.form],
+      ['절차', b.succ.docs.join(' · ')],
+      ['제한', b.succ.limit]
+    ]));
+    cmp.appendChild(card('폐업신고', closePick ? '권장' : '참고', closePick, [
+      ['근거', b.close.article],
+      ['기한', b.close.dueDays === 0 ? '<b>폐업한 날 지체 없이</b>' : '<b>폐업한 날부터 ' + b.close.dueDays + '일 이내</b>'],
+      ['서식', b.close.form],
+      ['서류', b.close.docs.join(' · ')],
+      ['주의', b.close.block]
+    ]));
+    cmp.appendChild(card('신규 인허가 (폐업 후 새로)', '비교', false, [
+      ['내용', b.fresh],
+      ['기한', '정해진 기한은 없지만, 영업 시작 전 인허가를 마쳐야 합니다.'],
+      ['부담', '시설기준·교육·결격사유를 처음부터 다시 갖춰야 합니다.'],
+      ['승계 효과', '종전 영업자의 상호·허가 지위를 이어받지 않습니다.']
+    ]));
+
+    /* 기한 */
+    var tl = $('bizTimeline');
+    tl.innerHTML = '';
+    if (!plan.timeline.length) {
+      var li0 = document.createElement('li');
+      li0.innerHTML = '<span class="dot"></span><div class="tl-l"><b>기준일을 입력하세요</b><span>승계일 또는 폐업일을 넣으면 기한이 계산됩니다.</span></div>';
+      tl.appendChild(li0);
+    } else {
+      plan.timeline.forEach(function(t){
+        var li = document.createElement('li');
+        if (t.key === 'notify') li.className = 'warn';
+        var dot = document.createElement('span'); dot.className = 'dot';
+        var w = document.createElement('div'); w.className = 'tl-l';
+        var b1 = document.createElement('b'); b1.textContent = t.label;
+        var s1 = document.createElement('span'); s1.textContent = t.sub;
+        w.appendChild(b1); w.appendChild(s1);
+        var v = document.createElement('div'); v.className = 'tl-v';
+        v.textContent = (t.immediate ? '즉시' : t.date);
+        li.appendChild(dot); li.appendChild(w); li.appendChild(v);
+        tl.appendChild(li);
+      });
+      var li = document.createElement('li');
+      li.innerHTML = '<span class="dot"></span><div class="tl-l"><b>기한 계산 주의</b><span>승계 신고 기한은 승계 사유가 실제 발생한 날부터 계산합니다(계약서 작성일이 아닌 영업 이전일). 말일이 토요일·공휴일이면 다음 날로 연장됩니다(행정기본법 제6조·민법 제157조, 국세기본법 제5조).</span></div>';
+      tl.appendChild(li);
+    }
+
+    /* 서류 */
+    var docs = $('bizDocs');
+    docs.innerHTML = '';
+    var docList;
+    if (s === 'close') docList = b.close.docs.slice();
+    else docList = b.succ.docs.slice();
+    docList.push('사업자등록증(폐업·양도 시 통합폐업신고 또는 정정신고)');
+    if (s !== 'close') docList.push('양도·양수 계약서(인허가 특약·선납금 정산 조항 포함)');
+    docList.forEach(function(t){
+      var li = document.createElement('li');
+      var cb = document.createElement('span'); cb.className = 'cb'; cb.setAttribute('aria-hidden', 'true'); cb.textContent = '✓';
+      var sp = document.createElement('span'); sp.textContent = t;
+      li.appendChild(cb); li.appendChild(sp);
+      docs.appendChild(li);
+    });
+
+    /* 위험 체크 */
+    var riskTitle = $('bizRiskTitle');
+    var risk = $('bizRisk');
+    risk.innerHTML = '';
+    var risks;
+    if (s === 'close') {
+      riskTitle.textContent = '폐업 전에 정리할 것';
+      risks = [
+        '영업정지·과징금 등 처분 기간과 진행 중인 처분이 있으면 폐업신고가 막힙니다. 먼저 처분 상태를 확인하세요.',
+        '임대인과 원상복구 범위를 서면으로 확인하고, 철거 전 사진을 남겨 두세요(점포철거비 정산에 필요).',
+        '4대보험 상실신고, 직원 정산, 미납 과태료·수수료, 상호·간판, 전화·결제 단말 정리를 함께 하세요.',
+        b.warn
+      ];
+    } else {
+      riskTitle.textContent = '승계 전에 확인할 위험';
+      risks = [
+        b.succ.sanction,
+        '영업정지·과징금·시정명령 이력과 진행 중인 처분 절차를 관할 부서에서 확인하고, 확인서에 서명하기 전에 내용을 읽으세요(서명한 확인서가 선의 증명을 막은 사례가 많습니다).',
+        '양도인의 미납 과태료·세금·공과금과 4대보험, 직원 승계 여부를 계약서에 적으세요.',
+        '상호·간판·전화·배달앱·PG·상표, 온라인 주문 계정의 이전 또는 정리를 정하세요.',
+        '회원권·선납 이용권·상품권 등 선불금 잔액과 환불 주체를 계약서에 명시하세요.',
+        b.warn
+      ];
+    }
+    if ($('bDispute').checked) {
+      risks.push('보증금·권리금·원상복구가 겹치면 임대차계약서·특약, 사진, 대화기록, 견적서, 이체내역을 날짜순으로 정리해 두세요. 사실관계 정리와 내용증명 등 서류 작성까지가 이 사무소가 하는 일이고, 법률 판단·소송·협상은 다루지 않습니다.');
+    }
+    risks.forEach(function(t){
+      var li = document.createElement('li');
+      var cb = document.createElement('span'); cb.className = 'cb'; cb.setAttribute('aria-hidden', 'true'); cb.textContent = '!';
+      var sp = document.createElement('span'); sp.textContent = t;
+      li.appendChild(cb); li.appendChild(sp);
+      risk.appendChild(li);
+    });
+
+    /* 참고 문구 */
+    var notes = $('bizNotes');
+    notes.innerHTML = '';
+    addNote(notes, 'info', '이 비교는 국가법령정보센터 원문(2026-12-19 확인) 기준의 참고용 안내입니다. 최종 처리 방식과 서식은 관할 시·군·구청·교육지원청의 안내에 따르며, 조례·업종 세부기준에 따라 달라질 수 있습니다.');
+    addNote(notes, 'info', '<b>세무 절차는 일반 안내</b>입니다. 사업자 폐업신고와 부가가치세 확정신고는 세무서(홈택스)에서 직접 처리하세요. 이 사무소는 세무 관련 상담이나 신고 대리를 하지 않습니다.');
+    addNote(notes, 'warn', '권리금·보증금·원상복구는 <b>사실관계 정리와 서류 작성</b> 범위까지만 안내합니다. 법률 판단, 소송, 협상은 변호사 업무이므로 다루지 않습니다.');
+  }
+
+  /* ---------- 요약 텍스트 ---------- */
+  function grantSummary(){
+    var r = grantCheck({
+      status: $('gStatus').value, closeDate: $('gCloseDate').value, lease: $('gLease').value,
+      days: parseNum($('gDays').value), building: $('gBuilding').value, industry: $('gIndustry').value,
+      areaLease: parseNum($('gAreaLease').value), areaBuilding: parseNum($('gAreaBuilding').value),
+      supply: parseNum($('gSupply').value), prior: $('gPrior').checked,
+      selfDemolition: $('gSelf').checked, nonprofit: $('gNonprofit').checked, relocated: $('gMove').checked
+    });
+    var L = [];
+    L.push('[점포철거비 지원금 자가체크] 2026년 희망리턴패키지 공고 기준 참고용');
+    L.push('· 폐업 상태: ' + (r.status === 'closed' ? '기폐업' + (r.closeDate ? ' (' + r.closeDate + ')' : '') : '폐업 예정'));
+    L.push('· 전용면적: ' + (r.area > 0 ? fmtArea(r.area) + '㎡ = ' + r.pyeong + '평(올림)' : '미입력'));
+    L.push('· 평당 단가 상한: ' + fmtWon(r.capByArea) + ' / 폐업일 한도: ' + fmtMan(r.capByDate));
+    L.push('· 예상 지원 상한: ' + fmtWon(r.support) + (r.supply > 0 ? ' (공급가액 ' + fmtWon(r.supply) + ' 반영)' : ''));
+    L.push('· 자부담 예상: ' + fmtWon(r.selfPay) + ' (부가세 ' + fmtWon(r.vat) + ' + 한도 초과 ' + fmtWon(r.overCap) + ')');
+    L.push('· 1차 확인: ' + (r.state === 'excluded' ? '제외 사유 ' + r.blockers.length + '건' : (r.state === 'check' ? '추가 확인 필요' : '요건 1차 충족')));
+    r.blockers.forEach(function(x){ L.push('  - 제외: ' + x[0] + ' — ' + x[1].replace(/<[^>]+>/g, '')); });
+    if (r.cautions.length) r.cautions.forEach(function(x){ L.push('  - 확인: ' + x[0] + ' — ' + x[1].replace(/<[^>]+>/g, '')); });
+    L.push('※ 2026년 접수는 2026-10-21 18:00 마감. 2027년 공고 미발표(2026-12-19 기준). 지원 여부·금액은 공단 심사로 정해집니다.');
+    L.push('문의: ' + CONTACT.brand + ' · 문자 ' + CONTACT.sms + ' · 이메일 ' + CONTACT.email);
+    L.push('네이버 톡톡 ' + CONTACT.talk);
+    L.push('인허가 허브 ' + CONTACT.hub);
+    return L.join('\n');
+  }
+
+  function bizSummary(){
+    var id = $('bIndustry').value;
+    var b = BIZ[id] || BIZ.other;
+    var s = $('bScenario').value;
+    var plan = bizPlan(id, s, $('bBase').value);
+    var L = [];
+    L.push('[폐업신고·지위승계 비교 진단] 참고용');
+    L.push('· 업종: ' + b.name + ' (' + b.law + ' · ' + b.type + ' · ' + b.authority + ')');
+    L.push('· 상황: ' + (SCENARIO_LABEL[s] || s));
+    L.push('· 권장 처리: ' + (s === 'close' ? '폐업신고' : b.succ.kind));
+    L.push('· 근거: ' + (s === 'close' ? b.close.article : b.succ.article));
+    if (plan.timeline.length) {
+      L.push('· 기한:');
+      plan.timeline.forEach(function(t){ L.push('  - ' + t.label + ': ' + (t.immediate ? '즉시' : t.date)); });
+    }
+    L.push('· 승계 위험: ' + b.succ.sanction.replace(/<[^>]+>/g, ''));
+    L.push('· 미신고 제재: ' + b.succ.penalty);
+    L.push('※ 참고용이며 법률·세무 자문이 아닙니다. 최종 처리는 관할 관청 안내를 따르세요.');
+    L.push('문의: ' + CONTACT.brand + ' · 문자 ' + CONTACT.sms + ' · 이메일 ' + CONTACT.email);
+    L.push('네이버 톡톡 ' + CONTACT.talk);
+    L.push('인허가 허브 ' + CONTACT.hub);
+    return L.join('\n');
+  }
+
+  /* ============================================================
+     6. 초기화
+     ============================================================ */
+  function init(){
+    fillBizSelect();
+    $('bIndustry').value = 'food_general';
+    var activateTab = initTabs();
+
+    /* 탭 1 이벤트 */
+    ['gStatus', 'gLease', 'gBuilding', 'gIndustry', 'gCloseDate'].forEach(function(id){
+      $(id).addEventListener('change', renderGrant);
+    });
+    $('gDays').addEventListener('input', function(){ sanitizeInt($('gDays'), 36500); renderGrant(); });
+    $('gAreaLease').addEventListener('input', function(){ sanitizeArea($('gAreaLease')); renderGrant(); });
+    $('gAreaBuilding').addEventListener('input', function(){ sanitizeArea($('gAreaBuilding')); renderGrant(); });
+    $('gSupply').addEventListener('input', function(){ sanitizeMoney($('gSupply')); renderGrant(); });
+    ['gPrior', 'gSelf', 'gNonprofit', 'gMove'].forEach(function(id){
+      $(id).addEventListener('change', renderGrant);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.chip[data-days]'), function(ch){
+      ch.addEventListener('click', function(){
+        $('gDays').value = ch.getAttribute('data-days');
+        renderGrant();
+      });
+    });
+    $('btnCopyGrant').addEventListener('click', function(){ copyText(grantSummary()); });
+    $('btnResetGrant').addEventListener('click', function(){
+      $('gStatus').value = 'planned';
+      $('gCloseDate').value = '2026-11-30';
+      $('gLease').value = 'paid';
+      $('gDays').value = '420';
+      $('gBuilding').value = 'commercial';
+      $('gIndustry').value = 'ok';
+      $('gAreaLease').value = '57';
+      $('gAreaBuilding').value = '60';
+      $('gSupply').value = '3,000,000';
+      $('gPrior').checked = false;
+      $('gSelf').checked = false;
+      $('gNonprofit').checked = false;
+      $('gMove').checked = false;
+      renderGrant();
+      toast('입력을 초기화했어요.');
+    });
+
+    /* 탭 2 이벤트 */
+    ['bIndustry', 'bScenario', 'bBase', 'bDispute'].forEach(function(id){
+      $(id).addEventListener('change', renderBiz);
+    });
+    $('btnCopyBiz').addEventListener('click', function(){ copyText(bizSummary()); });
+
+    renderGrant();
+    renderBiz();
+
+    if (location.hash === '#biz') activateTab('biz', false);
+    else if (location.hash === '#grant') activateTab('grant', false);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+
+  /* 테스트·검증용 API */
+  window.APP = {
+    GRANT: GRANT,
+    pyeongOf: pyeongOf,
+    grantCheck: grantCheck,
+    bizTimeline: bizTimeline,
+    bizPlan: bizPlan,
+    BIZ: BIZ,
+    addMonths: function(s, n){ var d = parseYMD(s); return d ? fmtYMD(addMonths(d, n)) : null; },
+    addDays: function(s, n){ var d = parseYMD(s); return d ? fmtYMD(addDays(d, n)) : null; },
+    nextMonth25: function(s){ var d = parseYMD(s); return d ? fmtYMD(nextMonth25(d)) : null; }
+  };
+})();
+</script>
+</body>
+</html>
