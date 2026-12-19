@@ -86,6 +86,36 @@
   .disclaimer svg{width:19px; height:19px; flex:none; margin-top:1px}
   .disclaimer b{font-weight:850}
 
+  /* ── 히어로 제목 아래: 2026년 신청 접수 마감 안내 배너 ── */
+  .closed-banner{display:flex; align-items:flex-start; gap:9px; max-width:900px; margin:12px auto 16px; padding:12px 15px; border-radius:16px; background:linear-gradient(135deg,#fef2f2 0%,#fff8f0 100%); border:1.5px solid #eeb1b1; border-left:6px solid var(--red); box-shadow:0 2px 12px rgba(220,38,38,.10); text-align:left}
+  .closed-banner .cb-ico{flex:none; width:21px; height:21px; margin-top:3px; color:var(--red-ink)}
+  .closed-banner .cb-body{flex:1; min-width:0}
+  .closed-banner .cb-main{margin:0; font-size:14px; font-weight:750; color:#7f1d1d; line-height:1.58; letter-spacing:-.01em}
+
+  /* ── 점포 운영기간 입력 방식 (개업일·폐업일 / 년·월·일 / 일수) ── */
+  .op-req{display:inline-block; margin-left:5px; padding:1px 7px; border-radius:999px; font-size:10.8px; font-weight:850; color:var(--accent-2); background:var(--accent-weak); border:1px solid var(--accent-line); vertical-align:1px}
+  .seg{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px; padding:4px; border-radius:14px; background:#eef2f8; border:1px solid var(--line); margin-bottom:10px}
+  .seg-btn{min-height:44px; padding:8px 4px; border:1px solid transparent; border-radius:10px; background:transparent; font-size:12.4px; font-weight:800; color:#42526b; line-height:1.2; white-space:nowrap; transition:transform .1s var(--ease), background-color .18s var(--ease), color .18s var(--ease), box-shadow .18s var(--ease); touch-action:manipulation; -webkit-tap-highlight-color:transparent}
+  .seg-btn:active{transform:scale(.97)}
+  .seg-btn[aria-pressed="true"]{background:#fff; color:var(--accent-2); border-color:var(--accent-line); box-shadow:0 1px 3px rgba(15,23,42,.12)}
+  .op-pane[hidden]{display:none}
+  .op-pane .field{margin-bottom:0}
+  .op-pane .field-label{font-size:12.4px; margin-bottom:5px}
+  .lbl-sub{font-size:11px; font-weight:700; color:var(--muted)}
+  .op-ymd{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}
+  .op-ymd .input{padding:10px 32px 10px 10px}
+  .op-ymd .unit{right:8px; font-size:11px}
+  .readout{display:flex; align-items:center; min-height:48px; padding:11px 13px; border-radius:12px; border:1.5px solid var(--line); background:#f7f9fd; color:var(--ink-2); font-size:16px; font-weight:750}
+  .op-calc{margin:9px 0 0; padding:8px 11px; border-radius:10px; background:#f7f9fd; border:1px solid var(--line); font-size:12.4px; line-height:1.5; color:var(--ink-2)}
+  .op-calc b{font-weight:850; color:var(--accent-2)}
+  .op-calc.ok{background:var(--green-bg); border-color:var(--green-line); color:var(--green-ink)}
+  .op-calc.ok b{color:var(--green-ink)}
+  .op-calc.bad{background:var(--red-bg); border-color:var(--red-line); color:var(--red-ink)}
+  .op-calc.bad b{color:var(--red-ink)}
+  .op-quick{display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin-top:10px}
+  .op-quick .chips{margin-top:0}
+  .op-quick-l{font-size:12px; font-weight:800; color:var(--muted)}
+
   .card{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow)}
   section{margin-top:16px}
   .sec-title{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin:0 0 12px}
@@ -281,6 +311,9 @@
     .topbar-note{font-size:10.5px; padding:4px 8px}
     .hero{padding:24px 0 12px}
     .hero p.lead{font-size:14.5px}
+    .closed-banner{margin:12px auto 14px; padding:11px 12px; gap:7px}
+    .closed-banner .cb-main{font-size:13.6px}
+    .seg-btn{font-size:11.8px}
     .tabs{gap:6px}
     .tab{padding:9px 11px; min-height:64px}
     .tab .code{font-size:14px}
@@ -297,6 +330,7 @@
     .wrap{padding:0 12px}
     .tab .nm{font-size:10.5px}
     .tab .code{font-size:13px}
+    .seg-btn{font-size:11px}
   }
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; scroll-behavior:auto !important}
@@ -325,6 +359,13 @@
     <section class="hero">
       <span class="kicker">공고 기준 자가체크 · 기준일 2026-12-19</span>
       <h1>소상공인 폐업 지원금(점포철거비)<br>폐업신고 · 지위승계 진단기</h1>
+      <!-- 제목 아래: 2026년 신청 접수 마감·2027년 공고 기준 변경 안내 -->
+      <div class="closed-banner" id="closedBanner" role="note" aria-label="2026년 점포철거비 신청 접수 마감 안내">
+        <svg class="cb-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.5"/><path d="M12 16.2v.01"/></svg>
+        <div class="cb-body">
+          <p class="cb-main">2026년 점포철거비 신청 접수는 2026년 10월 21일 18시에 마감됐습니다. 이 진단기는 2026년 공고 기준으로 요건과 예상 상한을 미리 확인하는 참고용이며, 2027년 공고가 나오면 기준이 달라질 수 있습니다. 신청 가능 여부는 소상공인24에서 확인하세요.</p>
+        </div>
+      </div>
       <p class="lead">희망리턴패키지 원스톱폐업지원의 <b>점포철거비 지원 요건</b>을 2026년 공고 기준으로 1차 확인하고, 업종별로 <b>폐업신고 · 지위승계(운영자 변경) · 신규 인허가</b> 중 무엇이 맞는지와 기한을 비교합니다. 입력값은 이 기기 안에서만 계산하며 서버로 전송하지 않습니다.</p>
       <div class="stats">
         <span class="stat">2026년 공고(2026-08-03 2차 수정) 기준</span>
@@ -381,27 +422,88 @@
           </select>
         </div>
 
-        <div class="grid-2">
-          <div class="field">
-            <label class="field-label" for="gDays">사업 운영기간 (일)</label>
+        <div class="field">
+          <label class="field-label" for="gBuilding">건축물대장상 용도</label>
+          <select id="gBuilding" class="select">
+            <option value="commercial" selected>상업용 · 근린생활시설 등 점포</option>
+            <option value="residential">주택 · 아파트 등 주거용도</option>
+            <option value="temporary">가설건축물 · 무허가 건축물</option>
+          </select>
+        </div>
+
+        <div class="field" id="gOpField">
+          <span class="field-label" id="gOpLabel">점포 운영기간 <span class="op-req">공고 기준 60일 이상</span></span>
+          <div class="seg" role="group" aria-labelledby="gOpLabel">
+            <button type="button" class="seg-btn" data-opmode="date" aria-pressed="true">개업일·폐업일</button>
+            <button type="button" class="seg-btn" data-opmode="ymd" aria-pressed="false">년·월·일</button>
+            <button type="button" class="seg-btn" data-opmode="days" aria-pressed="false">일수로 입력</button>
+          </div>
+
+          <!-- 방식 ①: 개업일·폐업일 날짜로 계산 -->
+          <div class="op-pane" id="opPaneDate">
+            <div class="grid-2">
+              <div class="field">
+                <label class="field-label" for="gOpenDate">개업일</label>
+                <input id="gOpenDate" class="input num" type="date" value="2025-10-26">
+              </div>
+              <div class="field" id="gEndDateField">
+                <label class="field-label" for="gEndDate">종료일 <span class="lbl-sub">(폐업 예정일·신청일)</span></label>
+                <input id="gEndDate" class="input num" type="date" value="2026-12-19">
+              </div>
+              <div class="field" id="gEndReadoutField" hidden>
+                <span class="field-label">종료일 <span class="lbl-sub">(위 ‘폐업일’)</span></span>
+                <div class="readout num" id="gEndReadout">—</div>
+              </div>
+            </div>
+            <p class="op-calc" id="opDateCalc" aria-live="polite"></p>
+          </div>
+
+          <!-- 방식 ②: 년 · 개월 · 일로 입력 -->
+          <div class="op-pane" id="opPaneYmd" hidden>
+            <div class="op-ymd">
+              <div class="field">
+                <label class="field-label" for="gYears">년</label>
+                <div class="inputwrap">
+                  <input id="gYears" class="input num" type="text" inputmode="numeric" value="1" autocomplete="off">
+                  <span class="unit">년</span>
+                </div>
+              </div>
+              <div class="field">
+                <label class="field-label" for="gMonths">개월</label>
+                <div class="inputwrap">
+                  <input id="gMonths" class="input num" type="text" inputmode="numeric" value="1" autocomplete="off">
+                  <span class="unit">개월</span>
+                </div>
+              </div>
+              <div class="field">
+                <label class="field-label" for="gDayPart">일</label>
+                <div class="inputwrap">
+                  <input id="gDayPart" class="input num" type="text" inputmode="numeric" value="25" autocomplete="off">
+                  <span class="unit">일</span>
+                </div>
+              </div>
+            </div>
+            <p class="op-calc" id="opYmdCalc" aria-live="polite"></p>
+          </div>
+
+          <!-- 방식 ③: 일수 직접 입력 -->
+          <div class="op-pane" id="opPaneDays" hidden>
             <div class="inputwrap">
               <input id="gDays" class="input num" type="text" inputmode="numeric" value="420" autocomplete="off">
               <span class="unit">일</span>
             </div>
+            <p class="field-hint">개업일부터 폐업일(폐업 예정이면 신청일)까지 운영한 날을 직접 넣으세요.</p>
+          </div>
+
+          <div class="op-quick">
+            <span class="op-quick-l" aria-hidden="true">빠른 선택</span>
             <div class="chips" role="group" aria-label="운영기간 빠른 선택">
               <button type="button" class="chip" data-days="30">30일</button>
               <button type="button" class="chip" data-days="60">60일</button>
               <button type="button" class="chip" data-days="180">6개월</button>
             </div>
           </div>
-          <div class="field">
-            <label class="field-label" for="gBuilding">건축물대장상 용도</label>
-            <select id="gBuilding" class="select">
-              <option value="commercial" selected>상업용 · 근린생활시설 등 점포</option>
-              <option value="residential">주택 · 아파트 등 주거용도</option>
-              <option value="temporary">가설건축물 · 무허가 건축물</option>
-            </select>
-          </div>
+          <p class="field-hint">공고 기준 — 기폐업은 <b>폐업사실증명원</b>의 개업일~폐업일, 폐업 예정은 <b>사업자등록증</b>의 개업일~신청일까지 <b>60일 이상</b>이어야 합니다. 날짜로 계산할 때는 개업일을 1일째로 포함해 셉니다.</p>
         </div>
 
         <div class="field">
@@ -431,7 +533,7 @@
             </div>
           </div>
         </div>
-        <p class="hint-box"><b>작은 면적이 기준</b> — 공고 서류제출 가이드는 임대차계약서와 건축물대장의 전용면적 중 <b>작은 면적</b>으로 판단합니다. 3.3㎡(1평)로 나눈 뒤 <b>소수점 첫째 자리에서 올림</b>합니다(57㎡ → 17.27평 → 18평).</p>
+        <p class="hint-box"><b>작은 면적이 기준 · 평수 소수점 이하를 올림</b> — 공고 서류제출 가이드는 임대차계약서와 건축물대장의 전용면적 중 <b>작은 면적</b>으로 판단합니다. 평수는 <b>㎡ × 10 ÷ 33</b>으로 계산해 <b>평수 소수점 이하를 올림합니다</b>. 예: 57㎡ → 570 ÷ 33 = 17.27평 → <b>18평</b> (33㎡처럼 딱 나누어떨어지면 그대로 10평).</p>
 
         <h3 class="subhead">철거비 — 전자세금계산서 공급가액</h3>
         <div class="field">
@@ -789,11 +891,136 @@
     applyTo: '2026-10-21'
   };
 
-  /* 전용면적 → 평 (소수점 첫째 자리 올림) */
+  /* 전용면적 → 평: ceil(㎡ × 10 ÷ 33) — 평수 소수점 이하를 올림 (1평 = 3.3㎡ = 33/10㎡)
+     입력은 소수 둘째 자리까지이므로 ㎡×100 정수로 바꿔 ceil(a100 ÷ 330)과 같다. (예: 3.31㎡ → 331/330 → 2평) */
   function pyeongOf(area){
     if (!(area > 0)) return 0;
-    var a10 = Math.round(area * 10);           /* ㎡×10 을 정수로 (3.3 = 33/10) */
-    return Math.ceil(a10 / 33);
+    var a100 = Math.round(area * 100);        /* ㎡×100 을 정수로 (소수 둘째 자리까지 입력) */
+    return Math.ceil(a100 / 330);             /* ceil(㎡ × 10 / 33) */
+  }
+
+  /* ============================================================
+     3-1. 점포 운영기간 — 개업일·폐업일 / 년·월·일 / 일수 입력
+     ============================================================ */
+  var OP_MODE = 'date';                       /* 'date' | 'ymd' | 'days' */
+  var OP_BASE_DATE = '2026-12-19';            /* 기준일(신청일) — 폐업 예정일 기본값 */
+  var OP_MAX_DAYS = 36500;                    /* 운영기간 상한(약 100년) */
+
+  /* 개업일 포함 운영일수: (종료일 − 개업일) + 1, 0~36500 */
+  function daysBetweenYMD(startStr, endStr){
+    var a = parseYMD(startStr), b = parseYMD(endStr);
+    if (!a || !b) return 0;
+    var n = Math.round((b.getTime() - a.getTime()) / 86400000) + 1;
+    if (n <= 0) return 0;
+    return Math.min(n, OP_MAX_DAYS);
+  }
+
+  /* N년 N개월 N일 → 일수 (1년 = 365일, 1개월 = 30일) */
+  function ymdToDays(y, m, d){
+    var yy = Math.max(0, Math.floor(Number(y) || 0));
+    var mm = Math.max(0, Math.floor(Number(m) || 0));
+    var dd = Math.max(0, Math.floor(Number(d) || 0));
+    return Math.min(OP_MAX_DAYS, yy * 365 + mm * 30 + dd);
+  }
+
+  /* 현재 입력 방식의 종료일 — 기폐업은 위 ‘폐업일’, 폐업 예정은 ‘종료일(예정일·신청일)’ */
+  function opEndDate(){
+    if ($('gStatus').value === 'closed') return $('gCloseDate').value || '';
+    return $('gEndDate').value || '';
+  }
+
+  /* 현재 입력 방식으로 계산한 총 운영일수 */
+  function currentOpDays(){
+    if (OP_MODE === 'days') return Math.min(OP_MAX_DAYS, Math.max(0, Math.floor(parseNum($('gDays').value) || 0)));
+    if (OP_MODE === 'ymd') return ymdToDays(parseNum($('gYears').value), parseNum($('gMonths').value), parseNum($('gDayPart').value));
+    return daysBetweenYMD($('gOpenDate').value, opEndDate());
+  }
+
+  function setOpMode(mode){
+    OP_MODE = (mode === 'ymd' || mode === 'days') ? mode : 'date';
+    Array.prototype.forEach.call(document.querySelectorAll('.seg-btn[data-opmode]'), function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-opmode') === OP_MODE ? 'true' : 'false');
+    });
+    $('opPaneDate').hidden = OP_MODE !== 'date';
+    $('opPaneYmd').hidden = OP_MODE !== 'ymd';
+    $('opPaneDays').hidden = OP_MODE !== 'days';
+  }
+
+  /* 총 일수를 현재 입력 방식의 칸에 채워 넣는다(방식 전환·빠른 선택 공용) */
+  function setTotalDays(n){
+    n = Math.max(0, Math.min(OP_MAX_DAYS, Math.floor(Number(n) || 0)));
+    if (OP_MODE === 'days') { $('gDays').value = String(n); return; }
+    if (OP_MODE === 'ymd') {
+      var y = Math.floor(n / 365), rem = n % 365, m = Math.floor(rem / 30);
+      $('gYears').value = String(y);
+      $('gMonths').value = String(m);
+      $('gDayPart').value = String(rem % 30);
+      return;
+    }
+    if (n <= 0) { $('gOpenDate').value = ''; return; }
+    var endStr = opEndDate() || OP_BASE_DATE;
+    var ed = parseYMD(endStr);
+    if (!ed) return;
+    $('gOpenDate').value = fmtYMD(addDays(ed, -(n - 1)));
+  }
+
+  /* 입력 방식 전환 — 총 일수를 유지한 채 새 방식의 칸으로 옮긴다 */
+  function switchOpMode(next){
+    if (next !== 'date' && next !== 'ymd' && next !== 'days') return;
+    if (next === OP_MODE) return;
+    var total = currentOpDays();
+    setOpMode(next);
+    setTotalDays(total);
+    renderGrant();
+  }
+
+  function escHtml(s){
+    return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){
+      return c === '&' ? '&amp;' : (c === '<' ? '&lt;' : (c === '>' ? '&gt;' : '&quot;'));
+    });
+  }
+
+  /* 운영기간 입력칸 — 상태에 따른 종료일 표시 전환 + 계산 결과 문구 */
+  function updateOpUI(r){
+    var closed = $('gStatus').value === 'closed';
+    $('gEndDateField').hidden = closed;
+    $('gEndReadoutField').hidden = !closed;
+    if (closed) $('gEndReadout').textContent = $('gCloseDate').value || '미입력';
+
+    var ok60 = r.days >= GRANT.minOperateDays;
+    Array.prototype.forEach.call(document.querySelectorAll('.chip[data-days]'), function(ch){
+      ch.setAttribute('aria-pressed', String(parseInt(ch.getAttribute('data-days'), 10) === r.days));
+    });
+
+    if (OP_MODE === 'date') {
+      var el = $('opDateCalc');
+      var open = $('gOpenDate').value, end = opEndDate();
+      if (!open || !end) {
+        el.className = 'op-calc';
+        el.textContent = '개업일과 종료일을 입력하면 운영 일수를 자동으로 계산합니다.';
+      } else if (r.days <= 0) {
+        el.className = 'op-calc bad';
+        el.textContent = '종료일이 개업일보다 빠릅니다 — 날짜를 확인하세요.';
+      } else {
+        el.className = 'op-calc ' + (ok60 ? 'ok' : 'bad');
+        el.innerHTML = '개업일 포함 <b>' + fmtNum(r.days) + '일</b> 운영 (' + escHtml(open) + ' ~ ' + escHtml(end) + ') — ' + (ok60 ? '공고 기준 60일 이상 충족' : '60일 미만으로 지원 대상이 아닙니다');
+      }
+    } else if (OP_MODE === 'ymd') {
+      var el2 = $('opYmdCalc');
+      var yv = $('gYears').value || '0', mv = $('gMonths').value || '0', dv = $('gDayPart').value || '0';
+      el2.className = 'op-calc ' + (ok60 ? 'ok' : 'bad');
+      el2.innerHTML = '<b>' + escHtml(yv) + '년 ' + escHtml(mv) + '개월 ' + escHtml(dv) + '일</b> = 총 <b>' + fmtNum(r.days) + '일</b> (1년 = 365일, 1개월 = 30일 환산) — ' + (ok60 ? '공고 기준 60일 이상 충족' : '60일 미만으로 지원 대상이 아닙니다');
+    }
+  }
+
+  /* 요약·타일에 쓰는 운영기간 설명 */
+  function opPeriodLabel(){
+    if (OP_MODE === 'date') {
+      var o = $('gOpenDate').value, e = opEndDate();
+      return (o && e) ? o + ' ~ ' + e + ', 개업일 포함' : '날짜 미입력';
+    }
+    if (OP_MODE === 'ymd') return ($('gYears').value || '0') + '년 ' + ($('gMonths').value || '0') + '개월 ' + ($('gDayPart').value || '0') + '일 입력(1년=365일·1개월=30일)';   
+    return '일수 직접 입력';
   }
 
   function grantCheck(inp){
@@ -1200,7 +1427,7 @@
       status: $('gStatus').value,
       closeDate: $('gCloseDate').value,
       lease: $('gLease').value,
-      days: parseNum($('gDays').value),
+      days: currentOpDays(),
       building: $('gBuilding').value,
       industry: $('gIndustry').value,
       areaLease: parseNum($('gAreaLease').value),
@@ -1213,6 +1440,7 @@
     };
     $('gCloseField').hidden = (inp.status !== 'closed');
     var r = grantCheck(inp);
+    updateOpUI(r);
 
     var top = $('grantTop');
     top.className = 'result-top ' + (r.state === 'excluded' ? 's-red' : (r.state === 'check' ? 's-amber' : 's-green'));
@@ -1225,7 +1453,7 @@
       $('grantSub').textContent = '예상 상한 ' + fmtWon(r.cap) + ' · 입력값을 채우면 더 정확해집니다.';
     } else {
       $('grantHeadline').textContent = '예상 지원 상한 ' + fmtWon(r.cap);
-      $('grantSub').textContent = '전용면적 ' + fmtArea(r.area) + '㎡ = ' + r.pyeong + '평(올림) · 폐업일 한도 ' + fmtMan(r.capByDate) + ' 기준';
+      $('grantSub').textContent = '전용면적 ' + fmtArea(r.area) + '㎡ → ' + r.pyeong + '평(평수 소수점 이하를 올림) · 폐업일 한도 ' + fmtMan(r.capByDate) + ' 기준';
     }
 
     /* 산출 근거 */
@@ -1241,7 +1469,7 @@
       li.appendChild(l); li.appendChild(v);
       return li;
     }
-    bd.appendChild(row('① 전용면적 → 평 환산', '임대차계약서·건축물대장 중 작은 면적, 3.3㎡로 나눠 소수점 첫째 자리 올림', r.area > 0 ? fmtArea(r.area) + '㎡ → ' + r.pyeong + '평' : '면적 미입력'));
+    bd.appendChild(row('① 전용면적 → 평 환산', '임대차계약서·건축물대장 중 작은 면적을 ㎡ × 10 ÷ 33으로 환산, 평수 소수점 이하를 올림합니다', r.area > 0 ? fmtArea(r.area) + '㎡ → ' + r.pyeong + '평' : '면적 미입력'));
     bd.appendChild(row('② 평당 단가 상한', '2026년 공고 — 전용면적 3.3㎡당 20만원 이내', fmtWon(r.capByArea)));
     bd.appendChild(row('③ 폐업일 한도', r.status === 'planned' ? '폐업 예정 → 2025-07-11 이후 폐업 기준 600만원' : (r.closeDate ? '폐업일 ' + r.closeDate + ' 기준' : '폐업일 미입력 → 600만원 기준'), fmtMan(r.capByDate)));
     bd.appendChild(row('④ 세금계산서 공급가액', r.supply > 0 ? '전자세금계산서(카드전표) 공급가액 — 부가세 제외' : '미입력 — 한도까지만 표시', r.supply > 0 ? fmtWon(r.supply) : '—'));
@@ -1275,7 +1503,8 @@
     tiles.appendChild(tile('❶ 폐업(예정) 소상공인', r.status === 'closed' && r.closeDate && r.closeDate < GRANT.earliestClosed ? 'bad' : (r.status === 'closed' && !r.closeDate ? 'warn' : 'ok'),
       r.status === 'closed' ? '이미 폐업' : '폐업 예정',
       r.status === 'closed' ? '폐업일 ' + (r.closeDate || '미입력') + ' — 2023-01-01 이후여야 합니다.' : '정산서류 제출 시 폐업사실증명원을 낼 수 있어야 합니다.'));
-    tiles.appendChild(tile('❷ 사업 운영기간 60일 이상', bDays ? 'bad' : 'ok', r.days + '일', '개업일부터 폐업일(신청일)까지 60일 이상이어야 합니다.'));
+    tiles.appendChild(tile('❷ 사업 운영기간 60일 이상', bDays ? 'bad' : 'ok', fmtNum(r.days) + '일',
+      OP_MODE === 'days' ? '개업일부터 폐업일(신청일)까지 60일 이상이어야 합니다.' : opPeriodLabel() + ' · 60일 이상이어야 합니다.'));
     tiles.appendChild(tile('❸ 유상임차 + 점포 용도', (bLease || bBuild) ? 'bad' : 'ok',
       bLease ? (r.lease === 'own' ? '자가 건물' : '무상임차') : (bBuild ? (r.building === 'residential' ? '주거용도' : '가설·무허가') : '유상임차 · 점포'),
       '임대차계약서를 낼 수 있어야 하고, 건축물대장상 주거용·가설·무허가가 아니어야 합니다.'));
@@ -1479,7 +1708,7 @@
   function grantSummary(){
     var r = grantCheck({
       status: $('gStatus').value, closeDate: $('gCloseDate').value, lease: $('gLease').value,
-      days: parseNum($('gDays').value), building: $('gBuilding').value, industry: $('gIndustry').value,
+      days: currentOpDays(), building: $('gBuilding').value, industry: $('gIndustry').value,
       areaLease: parseNum($('gAreaLease').value), areaBuilding: parseNum($('gAreaBuilding').value),
       supply: parseNum($('gSupply').value), prior: $('gPrior').checked,
       selfDemolition: $('gSelf').checked, nonprofit: $('gNonprofit').checked, relocated: $('gMove').checked
@@ -1487,7 +1716,8 @@
     var L = [];
     L.push('[점포철거비 지원금 자가체크] 2026년 희망리턴패키지 공고 기준 참고용');
     L.push('· 폐업 상태: ' + (r.status === 'closed' ? '기폐업' + (r.closeDate ? ' (' + r.closeDate + ')' : '') : '폐업 예정'));
-    L.push('· 전용면적: ' + (r.area > 0 ? fmtArea(r.area) + '㎡ = ' + r.pyeong + '평(올림)' : '미입력'));
+    L.push('· 운영기간: ' + fmtNum(r.days) + '일 (' + opPeriodLabel() + ')');
+    L.push('· 전용면적: ' + (r.area > 0 ? fmtArea(r.area) + '㎡ → ' + r.pyeong + '평(평수 소수점 이하를 올림)' : '미입력'));
     L.push('· 평당 단가 상한: ' + fmtWon(r.capByArea) + ' / 폐업일 한도: ' + fmtMan(r.capByDate));
     L.push('· 예상 지원 상한: ' + fmtWon(r.support) + (r.supply > 0 ? ' (공급가액 ' + fmtWon(r.supply) + ' 반영)' : ''));
     L.push('· 자부담 예상: ' + fmtWon(r.selfPay) + ' (부가세 ' + fmtWon(r.vat) + ' + 한도 초과 ' + fmtWon(r.overCap) + ')');
@@ -1537,6 +1767,13 @@
     ['gStatus', 'gLease', 'gBuilding', 'gIndustry', 'gCloseDate'].forEach(function(id){
       $(id).addEventListener('change', renderGrant);
     });
+    ['gOpenDate', 'gEndDate'].forEach(function(id){
+      $(id).addEventListener('change', renderGrant);
+      $(id).addEventListener('input', renderGrant);
+    });
+    [['gYears', 100], ['gMonths', 1200], ['gDayPart', 36500]].forEach(function(pair){
+      $(pair[0]).addEventListener('input', function(){ sanitizeInt($(pair[0]), pair[1]); renderGrant(); });
+    });
     $('gDays').addEventListener('input', function(){ sanitizeInt($('gDays'), 36500); renderGrant(); });
     $('gAreaLease').addEventListener('input', function(){ sanitizeArea($('gAreaLease')); renderGrant(); });
     $('gAreaBuilding').addEventListener('input', function(){ sanitizeArea($('gAreaBuilding')); renderGrant(); });
@@ -1544,9 +1781,12 @@
     ['gPrior', 'gSelf', 'gNonprofit', 'gMove'].forEach(function(id){
       $(id).addEventListener('change', renderGrant);
     });
+    Array.prototype.forEach.call(document.querySelectorAll('.seg-btn[data-opmode]'), function(btn){
+      btn.addEventListener('click', function(){ switchOpMode(btn.getAttribute('data-opmode')); });
+    });
     Array.prototype.forEach.call(document.querySelectorAll('.chip[data-days]'), function(ch){
       ch.addEventListener('click', function(){
-        $('gDays').value = ch.getAttribute('data-days');
+        setTotalDays(parseInt(ch.getAttribute('data-days'), 10));
         renderGrant();
       });
     });
@@ -1555,7 +1795,13 @@
       $('gStatus').value = 'planned';
       $('gCloseDate').value = '2026-11-30';
       $('gLease').value = 'paid';
+      setOpMode('date');
+      $('gOpenDate').value = '2025-10-26';
+      $('gEndDate').value = '2026-12-19';
       $('gDays').value = '420';
+      $('gYears').value = '1';
+      $('gMonths').value = '1';
+      $('gDayPart').value = '25';
       $('gBuilding').value = 'commercial';
       $('gIndustry').value = 'ok';
       $('gAreaLease').value = '57';
@@ -1595,7 +1841,14 @@
     BIZ: BIZ,
     addMonths: function(s, n){ var d = parseYMD(s); return d ? fmtYMD(addMonths(d, n)) : null; },
     addDays: function(s, n){ var d = parseYMD(s); return d ? fmtYMD(addDays(d, n)) : null; },
-    nextMonth25: function(s){ var d = parseYMD(s); return d ? fmtYMD(nextMonth25(d)) : null; }
+    nextMonth25: function(s){ var d = parseYMD(s); return d ? fmtYMD(nextMonth25(d)) : null; },
+    /* 운영기간 입력 방식 */
+    daysBetween: daysBetweenYMD,
+    ymdToDays: ymdToDays,
+    opDays: currentOpDays,
+    opMode: function(){ return OP_MODE; },
+    setOpMode: setOpMode,
+    setTotalDays: setTotalDays
   };
 })();
 </script>
