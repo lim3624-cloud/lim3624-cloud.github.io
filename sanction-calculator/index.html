@@ -663,8 +663,9 @@ footer .fine{color:var(--soft);font-size:11px}
     <div class="telrow">
       <span class="org"><b>임채호 행정사 사무소</b>인천광역시 계양구 아나지로 199</span>
       <span class="chrow">
-        <a class="ch primary" id="ctaSms" href="sms:010-3358-5668">문자 · 010-3358-5668</a>
+        <a class="ch primary" id="ctaForm" href="https://docs.google.com/forms/d/e/1FAIpQLSdI0DRCPJbvC1js0IuEgbtodC9U3HBQOlnOAqL7fgtotkR0VA/viewform" target="_blank" rel="noopener">상담신청 폼 · 구글폼</a>
         <a class="ch" id="ctaMail" href="mailto:lim3624@naver.com">이메일 · lim3624@naver.com</a>
+        <a class="ch" id="ctaPlace" href="https://pcmap.place.naver.com/place/3406616719/home" target="_blank" rel="noopener">네이버 플레이스</a>
       </span>
     </div>
     <p class="hubline">관련 도구 · <a id="ctaHub" href="https://lim3624-cloud.github.io/inhuga-hub/" target="_blank" rel="noopener">인허가 허브 — 인허가·행정 도구 모음 →</a></p>
@@ -695,7 +696,8 @@ footer .fine{color:var(--soft);font-size:11px}
   <p>인천광역시 계양구 아나지로 199</p>
   <p class="contactlinks">
     <a href="https://talk.naver.com/WOWSLVB" target="_blank" rel="noopener">네이버 톡톡</a>
-    <a href="sms:010-3358-5668">문자 010-3358-5668</a>
+    <a href="https://docs.google.com/forms/d/e/1FAIpQLSdI0DRCPJbvC1js0IuEgbtodC9U3HBQOlnOAqL7fgtotkR0VA/viewform" target="_blank" rel="noopener">상담신청 폼</a>
+    <a href="https://pcmap.place.naver.com/place/3406616719/home" target="_blank" rel="noopener">네이버 플레이스</a>
     <a href="mailto:lim3624@naver.com">이메일 lim3624@naver.com</a>
     <a href="https://lim3624-cloud.github.io/inhuga-hub/" target="_blank" rel="noopener">인허가 허브</a>
   </p>
@@ -719,13 +721,13 @@ footer .fine{color:var(--soft);font-size:11px}
 
   /* ============================================================
      링크·연락처 설정 — 값이 바뀌면 여기만 고치면 됩니다.
-     상담 창구는 네이버 톡톡·문자·이메일로 통일합니다.
+     상담 창구는 네이버 톡톡·상담신청 폼·이메일·네이버 플레이스로 통일합니다.
      ============================================================ */
   var CONFIG = {
     brand: '임채호 행정사 사무소',
     addr: '인천광역시 계양구 아나지로 199',
-    sms: '010-3358-5668',
-    smsHref: 'sms:010-3358-5668',
+    form: 'https://docs.google.com/forms/d/e/1FAIpQLSdI0DRCPJbvC1js0IuEgbtodC9U3HBQOlnOAqL7fgtotkR0VA/viewform',
+    place: 'https://pcmap.place.naver.com/place/3406616719/home',
     email: 'lim3624@naver.com',
     emailHref: 'mailto:lim3624@naver.com',
     talk: 'https://talk.naver.com/WOWSLVB',
@@ -1352,8 +1354,8 @@ footer .fine{color:var(--soft);font-size:11px}
       }
     }
     L.push('법령 기준에 따른 참고용 예상치이며, 실제 처분 결과와 다를 수 있습니다.');
-    L.push(CONFIG.brand + ' · 문자 ' + CONFIG.sms + ' · 이메일 ' + CONFIG.email);
-    L.push('네이버 톡톡 ' + CONFIG.talk);
+    L.push(CONFIG.brand + ' · 이메일 ' + CONFIG.email + ' · 네이버 톡톡 ' + CONFIG.talk);
+    L.push('상담신청 폼 ' + CONFIG.form + ' · 네이버 플레이스 ' + CONFIG.place + ' · 인허가 허브 ' + CONFIG.hub);
     return L.join('\n');
   }
 
@@ -1484,8 +1486,9 @@ footer .fine{color:var(--soft);font-size:11px}
     el('ctaKmong2').href = CONFIG.kmongAppeal;
     el('ctaGuide').href = CONFIG.selfGuide;
     el('ctaTalk').href = CONFIG.talk;
-    el('ctaSms').href = CONFIG.smsHref;
+    el('ctaForm').href = CONFIG.form;
     el('ctaMail').href = CONFIG.emailHref;
+    el('ctaPlace').href = CONFIG.place;
     el('ctaHub').href = CONFIG.hub;
   }
 

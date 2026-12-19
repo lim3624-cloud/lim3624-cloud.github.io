@@ -373,11 +373,12 @@ body[data-screen="4"] .footer{display:none}
 
     <div class="offer">
       <b>진단 결과가 애매하면</b>
-      <p>권수를 고르기 어렵거나 기한이 걸려 있다면, 네이버 톡톡·문자·이메일로 먼저 확인하세요. 진단 결과를 그대로 보내주시면 됩니다.</p>
+      <p>권수를 고르기 어렵거나 기한이 걸려 있다면, 네이버 톡톡·상담신청 폼·이메일·네이버 플레이스로 먼저 확인하세요. 진단 결과를 그대로 보내주시면 됩니다.</p>
       <div class="offerch">
         <a class="btn small primary" id="offerTalk" href="https://talk.naver.com/WOWSLVB" target="_blank" rel="noopener">네이버 톡톡 상담</a>
-        <a class="btn small" id="offerSms" href="sms:010-3358-5668">문자 · 010-3358-5668</a>
+        <a class="btn small" id="offerForm" href="https://docs.google.com/forms/d/e/1FAIpQLSdI0DRCPJbvC1js0IuEgbtodC9U3HBQOlnOAqL7fgtotkR0VA/viewform" target="_blank" rel="noopener">상담신청 폼 · 구글폼</a>
         <a class="btn small" id="offerMail" href="mailto:lim3624@naver.com">이메일 · lim3624@naver.com</a>
+        <a class="btn small" id="offerPlace" href="https://pcmap.place.naver.com/place/3406616719/home" target="_blank" rel="noopener">네이버 플레이스</a>
       </div>
       <p>임채호 행정사 사무소 · 인천광역시 계양구 아나지로 199</p>
     </div>
@@ -418,7 +419,7 @@ body[data-screen="4"] .footer{display:none}
     <div class="screenhead no-print">
       <p class="kicker">STEP 4 · 진단 결과</p>
       <h2 class="h2">내 사안 진단 결과</h2>
-      <p class="sub">요약을 복사해 두면 네이버 톡톡·문자·이메일 상담 때 그대로 보내실 수 있습니다.</p>
+      <p class="sub">요약을 복사해 두면 네이버 톡톡·상담신청 폼·이메일·네이버 플레이스 상담 때 그대로 보내실 수 있습니다.</p>
     </div>
     <div class="paper" id="resultCard"></div>
     <div class="actions no-print">
@@ -451,7 +452,8 @@ body[data-screen="4"] .footer{display:none}
   <p>인천광역시 계양구 아나지로 199</p>
   <p class="links">
     <a href="https://talk.naver.com/WOWSLVB" target="_blank" rel="noopener">네이버 톡톡</a><span class="sep" aria-hidden="true">·</span>
-    <a href="sms:010-3358-5668">문자 010-3358-5668</a><span class="sep" aria-hidden="true">·</span>
+    <a href="https://docs.google.com/forms/d/e/1FAIpQLSdI0DRCPJbvC1js0IuEgbtodC9U3HBQOlnOAqL7fgtotkR0VA/viewform" target="_blank" rel="noopener">상담신청 폼</a><span class="sep" aria-hidden="true">·</span>
+    <a href="https://pcmap.place.naver.com/place/3406616719/home" target="_blank" rel="noopener">네이버 플레이스</a><span class="sep" aria-hidden="true">·</span>
     <a href="mailto:lim3624@naver.com">이메일 lim3624@naver.com</a><span class="sep" aria-hidden="true">·</span>
     <a href="https://lim3624-cloud.github.io/inhuga-hub/" target="_blank" rel="noopener">인허가 허브</a>
   </p>
@@ -482,8 +484,8 @@ body[data-screen="4"] .footer{display:none}
      참고: 제공받은 크몽 주소(#891986·#892009)는 2026-12-06 확인 시 비공개(404).
      ========================================================= */
   var CONTACT = {
-    sms: '010-3358-5668',
-    smsHref: 'sms:010-3358-5668?body=' + encodeURIComponent('[자가접수 진단] 결과 보고 문의드립니다.'),
+    form: 'https://docs.google.com/forms/d/e/1FAIpQLSdI0DRCPJbvC1js0IuEgbtodC9U3HBQOlnOAqL7fgtotkR0VA/viewform',
+    place: 'https://pcmap.place.naver.com/place/3406616719/home',
     email: 'lim3624@naver.com',
     emailHref: 'mailto:lim3624@naver.com',
     talk: 'https://talk.naver.com/WOWSLVB',
@@ -890,7 +892,7 @@ body[data-screen="4"] .footer{display:none}
     if (level === 'self') {
       reason = '첫 서면 대응이 핵심인 사안입니다. 세트의 체크리스트와 서식 예시를 순서대로 따라 쓰면 직접 접수할 수 있습니다.';
     } else if (level === 'check') {
-      reason = '서류는 직접 만들 수 있지만, 기한 계산과 요건 판단에서 한 번의 확인이 결과를 바꿉니다. 초안을 만든 뒤 네이버 톡톡·문자·이메일로 확인하고 내는 쪽을 권합니다.';
+      reason = '서류는 직접 만들 수 있지만, 기한 계산과 요건 판단에서 한 번의 확인이 결과를 바꿉니다. 초안을 만든 뒤 네이버 톡톡·상담신청 폼·이메일로 확인하고 내는 쪽을 권합니다.';
     } else {
       reason = '복잡한 소명이나 다툼이 얽혀 있어 서식만으로 대응하면 불리해질 수 있습니다. 기한이 남아 있을 때 검토를 받는 편이 안전합니다.';
     }
@@ -928,14 +930,14 @@ body[data-screen="4"] .footer{display:none}
     if (level === 'check') {
       return [
         v.no + '권으로 초안을 먼저 만들어 두기',
-        '네이버 톡톡·문자·이메일로 기한 계산·요건 한 번 확인 (' + CONTACT.sms + ')',
+        '네이버 톡톡·상담신청 폼·이메일로 기한 계산·요건 한 번 확인',
         '확인된 내용으로 수정해 접수·발송',
         '결과 통지 후 불복 절차 필요 여부 확인'
       ];
     }
     return [
       '처분서·통지서·증빙을 한 폴더에 모으기',
-      '네이버 톡톡·문자·이메일로 기한과 대응 방향 확인 (' + CONTACT.sms + ')',
+      '네이버 톡톡·상담신청 폼·이메일로 기한과 대응 방향 확인',
       '검토·대행 범위와 비용 안내받기',
       '대응 기한 안에 제출·발송'
     ];
@@ -1112,7 +1114,8 @@ body[data-screen="4"] .footer{display:none}
         '<p class="caddr">' + esc(CONTACT.addr) + '</p>' +
         '<div class="cbtns">' +
           '<a class="btn primary" id="resTalk" href="' + CONTACT.talk + '" target="_blank" rel="noopener">네이버 톡톡</a>' +
-          '<a class="btn" id="resSms" href="' + esc(CONTACT.smsHref) + '">문자 010-3358-5668</a>' +
+          '<a class="btn" id="resForm" href="' + CONTACT.form + '" target="_blank" rel="noopener">상담신청 폼</a>' +
+          '<a class="btn" id="resPlace" href="' + CONTACT.place + '" target="_blank" rel="noopener">네이버 플레이스</a>' +
           '<a class="btn wide" id="resMail" href="' + CONTACT.emailHref + '">이메일 lim3624@naver.com</a>' +
           (buy ? '<a class="btn small" href="' + esc(buy) + '" target="_blank" rel="noopener">' + (v.store ? '포스타입에서 구매' : '크몽 서비스 보기') + '</a>' : '<a class="btn small" href="' + CONTACT.talk + '" target="_blank" rel="noopener">네이버 톡톡 문의</a>') +
           (gigUrl(v) ? '<a class="btn small" href="' + esc(gigUrl(v)) + '" target="_blank" rel="noopener">크몽에서 구매</a>' : '') +
@@ -1123,7 +1126,7 @@ body[data-screen="4"] .footer{display:none}
         '</div>' +
       '</div>' +
 
-      '<p class="paper-foot">' + esc(CONTACT.name) + ' · 문자 ' + esc(CONTACT.sms) + ' · ' + esc(CONTACT.email) + '<br>' + esc(CONTACT.addr) + ' · 네이버 톡톡</p>' +
+      '<p class="paper-foot">' + esc(CONTACT.name) + ' · ' + esc(CONTACT.email) + ' · 네이버 톡톡<br>' + esc(CONTACT.addr) + ' · 상담신청 폼 · 네이버 플레이스</p>' +
       '<p class="paper-fine">이 진단은 참고용이며 법적 판단·대행 확인이 아닙니다. 기한과 요건은 받으신 통지서와 법령 원문으로 확인하세요.</p>';
   }
 
@@ -1236,7 +1239,8 @@ body[data-screen="4"] .footer{display:none}
     L.push('다음 할 일');
     nextSteps(d.level, v).forEach(function (t, i) { L.push(' ' + (i + 1) + '. ' + t); });
     L.push('');
-    L.push('문의: ' + CONTACT.name + ' · 문자 ' + CONTACT.sms + ' · 이메일 ' + CONTACT.email + ' · 네이버 톡톡 ' + CONTACT.talk);
+    L.push('문의: ' + CONTACT.name + ' · 이메일 ' + CONTACT.email + ' · 네이버 톡톡 ' + CONTACT.talk);
+    L.push('상담신청 폼 ' + CONTACT.form + ' · 네이버 플레이스 ' + CONTACT.place + ' · 인허가 허브 ' + CONTACT.hub);
     L.push(CONTACT.addr);
     L.push('※ 참고용 진단이며 법적 판단이 아닙니다.');
     return L.join('\n');

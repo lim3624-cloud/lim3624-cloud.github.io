@@ -288,7 +288,7 @@
   .sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
 
   @media (min-width:720px){
-    .consult-ch{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .consult-ch{grid-template-columns:repeat(2,minmax(0,1fr))}
   }
   @media (max-width:640px){
     .wrap{padding:0 16px}
@@ -422,13 +422,17 @@
           <b data-i18n="consult.talk">네이버 톡톡 상담</b>
           <span data-i18n="consult.talkSub">질문 남기면 답변드립니다</span>
         </a>
-        <a id="consultSms" href="sms:010-3358-5668">
-          <b data-i18n="consult.sms">문자 상담</b>
-          <span>010-3358-5668</span>
+        <a id="consultForm" href="https://docs.google.com/forms/d/e/1FAIpQLSdI0DRCPJbvC1js0IuEgbtodC9U3HBQOlnOAqL7fgtotkR0VA/viewform" target="_blank" rel="noopener noreferrer">
+          <b data-i18n="consult.form">상담신청 폼</b>
+          <span data-i18n="consult.formSub">구글폼으로 상담 신청</span>
         </a>
         <a id="consultMail" href="mailto:lim3624@naver.com">
           <b data-i18n="consult.email">이메일 상담</b>
           <span>lim3624@naver.com</span>
+        </a>
+        <a id="consultPlace" href="https://pcmap.place.naver.com/place/3406616719/home" target="_blank" rel="noopener noreferrer">
+          <b data-i18n="consult.place">네이버 플레이스</b>
+          <span data-i18n="consult.placeSub">사무소 소개·길찾기</span>
         </a>
       </div>
       <p class="office" data-i18n="consult.office">임채호 행정사 사무소 · 인천광역시 계양구 아나지로 199</p>
@@ -603,6 +607,7 @@
       "result.saveVi":"Hướng dẫn tự nộp hồ sơ (Tiếng Việt) · $5",
       "result.saveNote":"PDF는 일반 정보 제공용 자료이며 법률 자문이 아닙니다. 결제·환불은 판매 페이지 정책을 따릅니다.",
       "result.basis":"기준 확인일 2026-12-17 · 참고용 진단(법률·행정 자문 아님)",
+      "summary.contact":"문의: 네이버 톡톡 https://talk.naver.com/WOWSLVB · 상담신청 폼 https://docs.google.com/forms/d/e/1FAIpQLSdI0DRCPJbvC1js0IuEgbtodC9U3HBQOlnOAqL7fgtotkR0VA/viewform · 이메일 lim3624@naver.com · 네이버 플레이스 https://pcmap.place.naver.com/place/3406616719/home",
       "result.targetMissing":"신청 대상 요건 중 하나에 해당하는지 확인하세요. 대상이 아니면 점수와 관계없이 신청할 수 없습니다.",
       "result.f27.disq":"결격사유에 해당할 수 있어 점수와 관계없이 자격변경이 제한될 수 있습니다. 관할 관서에서 확인하세요.",
       "result.f27.crimBar":"최근 3년 이내 300만원 이상 벌금형(또는 그 이상의 형)은 자격변경 불허 대상입니다.",
@@ -639,8 +644,11 @@
       "consult.lead":"진단 결과 해석이나 신청 준비가 어려우면 아래 채널로 문의하세요. 결과 요약을 그대로 보내주시면 확인이 빠릅니다.",
       "consult.talk":"네이버 톡톡 상담",
       "consult.talkSub":"질문 남기면 답변드립니다",
-      "consult.sms":"문자 상담",
+      "consult.form":"상담신청 폼",
+      "consult.formSub":"구글폼으로 상담 신청",
       "consult.email":"이메일 상담",
+      "consult.place":"네이버 플레이스",
+      "consult.placeSub":"사무소 소개·길찾기",
       "consult.office":"임채호 행정사 사무소 · 인천광역시 계양구 아나지로 199",
       "consult.hub":"인허가 허브 — 인허가·행정 도구 모음 →",
       "consult.fine":"상담은 일반 안내이며 법률·행정 자문을 대신하지 않습니다. 체류 자격 심사는 관할 출입국·외국인관서가 합니다.",
@@ -788,6 +796,7 @@
       "result.saveVi":"Hướng dẫn tự nộp hồ sơ (Tiếng Việt) · $5",
       "result.saveNote":"The PDF is general information, not legal advice. Payment and refunds follow the sales page policy.",
       "result.basis":"Checked 2026-12-17 · Reference self-check (not legal/administrative advice)",
+      "summary.contact":"Contact: Naver TalkTalk https://talk.naver.com/WOWSLVB · Consultation request form https://docs.google.com/forms/d/e/1FAIpQLSdI0DRCPJbvC1js0IuEgbtodC9U3HBQOlnOAqL7fgtotkR0VA/viewform · Email lim3624@naver.com · Naver Place https://pcmap.place.naver.com/place/3406616719/home",
       "result.targetMissing":"Check whether you fall under an eligibility category. If not, you cannot apply regardless of score.",
       "result.f27.disq":"A disqualifying ground may apply; a change of status can be restricted regardless of score. Check with the competent office.",
       "result.f27.crimBar":"A fine of KRW 3M+ (or a heavier punishment) finalized within 3 years is a ground for refusal.",
@@ -824,8 +833,11 @@
       "consult.lead":"If the result is unclear or you need help preparing your application, contact us through the channels below. Sending your result summary helps us check it faster.",
       "consult.talk":"Naver TalkTalk",
       "consult.talkSub":"Leave a question and we will reply",
-      "consult.sms":"SMS",
+      "consult.form":"Consultation request form",
+      "consult.formSub":"Apply via Google Form",
       "consult.email":"Email",
+      "consult.place":"Naver Place",
+      "consult.placeSub":"Office info & directions",
       "consult.office":"Lim Chae-ho Administrative Office · 199 Anaji-ro, Gyeyang-gu, Incheon",
       "consult.hub":"Inhuga Hub — licensing & administrative tools →",
       "consult.fine":"Replies are general guidance, not legal or administrative advice. Your stay application is decided by the competent immigration office.",
@@ -973,6 +985,7 @@
       "result.saveVi":"Hướng dẫn tự nộp hồ sơ (Tiếng Việt) · $5",
       "result.saveNote":"PDF chỉ cung cấp thông tin chung, không phải tư vấn pháp lý. Thanh toán và hoàn tiền theo chính sách của trang bán.",
       "result.basis":"Kiểm tra 2026-12-17 · Chẩn đoán tham khảo (không phải tư vấn pháp lý/hành chính)",
+      "summary.contact":"Liên hệ: Naver TalkTalk https://talk.naver.com/WOWSLVB · Biểu mẫu đăng ký tư vấn https://docs.google.com/forms/d/e/1FAIpQLSdI0DRCPJbvC1js0IuEgbtodC9U3HBQOlnOAqL7fgtotkR0VA/viewform · Email lim3624@naver.com · Naver Place https://pcmap.place.naver.com/place/3406616719/home",
       "result.targetMissing":"Hãy kiểm tra xem bạn có thuộc đối tượng áp dụng không. Nếu không, bạn không thể nộp đơn bất kể điểm.",
       "result.f27.disq":"Có thể thuộc trường hợp loại trừ; việc chuyển tư cách có thể bị hạn chế bất kể điểm. Hãy hỏi cơ quan có thẩm quyền.",
       "result.f27.crimBar":"Phạt tiền 3 triệu won trở lên (hoặc hình phạt nặng hơn) được xác định trong 3 năm là trường hợp không cho chuyển tư cách.",
@@ -1009,8 +1022,11 @@
       "consult.lead":"Nếu kết quả khó hiểu hoặc cần hỗ trợ chuẩn bị hồ sơ, hãy liên hệ qua các kênh bên dưới. Gửi kèm tóm tắt kết quả sẽ giúp kiểm tra nhanh hơn.",
       "consult.talk":"Naver TalkTalk",
       "consult.talkSub":"Để lại câu hỏi, chúng tôi sẽ trả lời",
-      "consult.sms":"SMS",
+      "consult.form":"Biểu mẫu đăng ký tư vấn",
+      "consult.formSub":"Đăng ký qua Google Form",
       "consult.email":"Email",
+      "consult.place":"Naver Place",
+      "consult.placeSub":"Giới thiệu văn phòng & đường đi",
       "consult.office":"Văn phòng hành chính Lim Chae-ho · 199 Anaji-ro, Gyeyang-gu, Incheon",
       "consult.hub":"Inhuga Hub — công cụ giấy tờ hành chính →",
       "consult.fine":"Nội dung tư vấn chỉ mang tính hướng dẫn chung, không phải tư vấn pháp lý hay hành chính. Việc xét duyệt visa do cơ quan xuất nhập cảnh có thẩm quyền quyết định.",
@@ -1876,6 +1892,7 @@
     }
     lines.push(t("disclaimer.main"));
     lines.push(t("result.basis"));
+    lines.push(t("summary.contact"));
     return lines.join("\n");
   }
 

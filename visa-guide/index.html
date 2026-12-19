@@ -167,7 +167,7 @@
   .contact{margin-top:16px; background:linear-gradient(150deg,#12356f,#1f5cc0); color:#fff; border-radius:16px; padding:18px 20px}
   .contact h3{font-size:15px; font-weight:820}
   .contact p{font-size:13px; opacity:.92; margin-top:5px}
-  /* 사무소 문의 창구 (네이버 톡톡 · 문자 · 이메일 · 인허가 허브) */
+  /* 사무소 문의 창구 (네이버 톡톡 · 상담신청 폼 · 이메일 · 네이버 플레이스 · 인허가 허브) */
   .contact.contact--office{margin-top:12px; background:linear-gradient(150deg,#f4f8ff,#ffffff 70%); color:#12284f; border:1px solid #cfdffd}
   .contact--office p{color:#41506a; opacity:1; line-height:1.6}
   .contact-links{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:8px; margin-top:12px}
@@ -382,8 +382,9 @@
         <p id="ocBody"></p>
         <div class="contact-links">
           <a class="contact-btn" id="ocTalk" href="https://talk.naver.com/WOWSLVB" target="_blank" rel="noopener"></a>
-          <a class="contact-btn" id="ocSms" href="sms:010-3358-5668"></a>
+          <a class="contact-btn" id="ocForm" href="https://docs.google.com/forms/d/e/1FAIpQLSdI0DRCPJbvC1js0IuEgbtodC9U3HBQOlnOAqL7fgtotkR0VA/viewform" target="_blank" rel="noopener"></a>
           <a class="contact-btn" id="ocMail" href="mailto:lim3624@naver.com"></a>
+          <a class="contact-btn" id="ocPlace" href="https://pcmap.place.naver.com/place/3406616719/home" target="_blank" rel="noopener"></a>
           <a class="contact-btn contact-btn--hub" id="ocHub" href="https://lim3624-cloud.github.io/inhuga-hub/" target="_blank" rel="noopener"></a>
         </div>
         <p class="contact-hubnote" id="ocHubNote"></p>
@@ -563,14 +564,16 @@ var UI = {
     ocTitle: "임채호 행정사 사무소 문의 창구",
     ocBody: "서류 준비나 절차가 헷갈리면 아래 창구 중 편한 곳으로 문의해 주세요.",
     ocTalk: "네이버 톡톡으로 문의",
-    ocSms: "문자 010-3358-5668",
+    ocForm: "상담신청 폼 (구글폼)",
     ocMail: "이메일 lim3624@naver.com",
+    ocPlace: "네이버 플레이스에서 보기",
     ocHub: "인허가 허브 보기",
     ocHubNote: "창업 인허가·행정처분 구제·일용직 정산 등 무료 행정 도구는 인허가 허브에서 볼 수 있습니다.",
     footerContactTitle: "문의 창구",
     footerTalk: "네이버 톡톡",
-    footerSms: "문자 010-3358-5668",
+    footerForm: "상담신청 폼",
     footerMail: "이메일 lim3624@naver.com",
+    footerPlace: "네이버 플레이스",
     footerHub: "인허가 허브",
     hSources: "공식 출처",
     sourcesIntro: "이 가이드의 내용을 확인한 공식 자료입니다. 제도와 서류는 바뀔 수 있으므로 신청 전에 원문을 다시 확인하세요.",
@@ -657,14 +660,16 @@ var UI = {
     ocTitle: "Contact the office",
     ocBody: "If you are unsure about documents or procedure, contact us through whichever channel is easiest.",
     ocTalk: "Message us on Naver TalkTalk",
-    ocSms: "Text 010-3358-5668",
+    ocForm: "Consultation request form",
     ocMail: "Email lim3624@naver.com",
+    ocPlace: "View on Naver Place",
     ocHub: "Open Inhuga Hub (free tools)",
     ocHubNote: "Inhuga Hub has free administrative tools for business permits, administrative dispositions and daily-wage settlement.",
     footerContactTitle: "Contact",
     footerTalk: "Naver TalkTalk",
-    footerSms: "Text 010-3358-5668",
+    footerForm: "Request form",
     footerMail: "Email lim3624@naver.com",
+    footerPlace: "Naver Place",
     footerHub: "Inhuga Hub",
     hSources: "Official sources",
     sourcesIntro: "Official materials used to check this guide. Rules and documents change, so re-check the original before you apply.",
@@ -751,14 +756,16 @@ var UI = {
     ocTitle: "Kênh liên hệ Văn phòng Hành chính Im Chae-ho",
     ocBody: "Nếu băn khoăn về giấy tờ hoặc thủ tục, hãy liên hệ qua kênh thuận tiện nhất bên dưới.",
     ocTalk: "Nhắn tin qua Naver TalkTalk",
-    ocSms: "Tin nhắn 010-3358-5668",
+    ocForm: "Biểu mẫu đăng ký tư vấn",
     ocMail: "Email lim3624@naver.com",
+    ocPlace: "Xem trên Naver Place",
     ocHub: "Mở Inhuga Hub (công cụ miễn phí)",
     ocHubNote: "Inhuga Hub có công cụ hành chính miễn phí về giấy phép kinh doanh, xử lý vi phạm hành chính và tính lương theo ngày.",
     footerContactTitle: "Liên hệ",
     footerTalk: "Naver TalkTalk",
-    footerSms: "Tin nhắn 010-3358-5668",
+    footerForm: "Biểu mẫu tư vấn",
     footerMail: "Email lim3624@naver.com",
+    footerPlace: "Naver Place",
     footerHub: "Inhuga Hub",
     hSources: "Nguồn chính thức",
     sourcesIntro: "Các tài liệu chính thức đã dùng để kiểm tra nội dung này. Quy định và giấy tờ có thể thay đổi, hãy xem lại bản gốc trước khi nộp.",
@@ -845,14 +852,16 @@ var UI = {
     ocTitle: "林采浩行政士事务所联系渠道",
     ocBody: "对材料或流程有疑问时，请通过以下任一渠道联系我们。",
     ocTalk: "通过 Naver TalkTalk 留言",
-    ocSms: "短信 010-3358-5668",
+    ocForm: "咨询申请表（Google表单）",
     ocMail: "邮箱 lim3624@naver.com",
+    ocPlace: "在 Naver Place 查看",
     ocHub: "打开 Inhuga Hub（免费工具）",
     ocHubNote: "Inhuga Hub 还提供创业许可、行政处分救济、日薪结算等免费行政工具。",
     footerContactTitle: "联系渠道",
     footerTalk: "Naver TalkTalk",
-    footerSms: "短信 010-3358-5668",
+    footerForm: "咨询申请表",
     footerMail: "邮箱 lim3624@naver.com",
+    footerPlace: "Naver Place",
     footerHub: "Inhuga Hub",
     hSources: "官方来源",
     sourcesIntro: "用于核对本指南内容的官方资料。制度与材料可能变动，申请前请重新查看原文。",
@@ -1807,8 +1816,9 @@ function renderChrome() {
   document.getElementById("ocTitle").textContent = t("ocTitle");
   document.getElementById("ocBody").textContent = t("ocBody");
   document.getElementById("ocTalk").textContent = t("ocTalk");
-  document.getElementById("ocSms").textContent = t("ocSms");
+  document.getElementById("ocForm").textContent = t("ocForm");
   document.getElementById("ocMail").textContent = t("ocMail");
+  document.getElementById("ocPlace").textContent = t("ocPlace");
   document.getElementById("ocHub").textContent = t("ocHub");
   document.getElementById("ocHubNote").textContent = t("ocHubNote");
   renderFooterContact();
@@ -2119,8 +2129,9 @@ function renderFooterContact() {
   if (!el) return;
   el.innerHTML = '<span>' + esc(t("footerContactTitle")) + '</span>' +
     '<a href="https://talk.naver.com/WOWSLVB" target="_blank" rel="noopener noreferrer">' + esc(t("footerTalk")) + '</a>' +
-    '<a href="sms:010-3358-5668">' + esc(t("footerSms")) + '</a>' +
+    '<a href="https://docs.google.com/forms/d/e/1FAIpQLSdI0DRCPJbvC1js0IuEgbtodC9U3HBQOlnOAqL7fgtotkR0VA/viewform" target="_blank" rel="noopener noreferrer">' + esc(t("footerForm")) + '</a>' +
     '<a href="mailto:lim3624@naver.com">' + esc(t("footerMail")) + '</a>' +
+    '<a href="https://pcmap.place.naver.com/place/3406616719/home" target="_blank" rel="noopener noreferrer">' + esc(t("footerPlace")) + '</a>' +
     '<a href="https://lim3624-cloud.github.io/inhuga-hub/" target="_blank" rel="noopener noreferrer">' + esc(t("footerHub")) + '</a>';
   el.hidden = false;
 }
