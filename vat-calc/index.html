@@ -290,6 +290,17 @@
   @media print{
     .topbar,.hub-nav,footer.foot{display:none !important}
   }
+  /* 페이지 하단 안드로이드 앱 링크 (2026-12-20 추가) */
+  .app-promo{margin:18px 0 0; padding:14px 16px; display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; background:var(--panel); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow-soft)}
+  .app-promo-tx{flex:1 1 240px; min-width:0; display:flex; flex-direction:column; gap:2px}
+  .app-promo-k{font-size:11.5px; font-weight:800; color:var(--accent-2); letter-spacing:.02em}
+  .app-promo-tx strong{font-size:14.5px; font-weight:800; color:var(--ink); line-height:1.35}
+  .app-promo-d{font-size:12.5px; color:var(--muted); line-height:1.5}
+  .app-promo-btn{flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:10px 14px; border-radius:11px; background:var(--accent-2); color:#fff; font-size:13.5px; font-weight:800; text-decoration:none; white-space:nowrap; transition:background-color .18s var(--ease), transform .12s var(--ease); touch-action:manipulation}
+  .app-promo-btn:hover{background:#1a43b8; text-decoration:none}
+  .app-promo-btn:active{transform:scale(.97)}
+  @media (max-width:520px){ .app-promo-btn{width:100%} }
+  @media print{ .app-promo{display:none !important} }
 </style>
 <!-- Google AdSense (게시자 ID: ca-pub-2037927182931705) -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2037927182931705" crossorigin="anonymous"></script>
@@ -621,6 +632,16 @@
         </div>
       </div>
     </section>
+
+    <!-- 안드로이드 앱 안내 (페이지 하단 · 2026-12-20) -->
+    <aside class="app-promo" aria-label="안드로이드 앱 안내">
+      <div class="app-promo-tx">
+        <span class="app-promo-k">안드로이드 앱</span>
+        <strong>셀러 실마진 계산기 – 수수료</strong>
+        <span class="app-promo-d">멀티 마켓 수수료와 광고·배송비를 떼고 남는 실마진을 계산하는 앱</span>
+      </div>
+      <a class="app-promo-btn" href="https://play.google.com/store/apps/details?id=com.hanseo.sellermargin&referrer=utm_source%3Dhub%26utm_medium%3Dvat_calc" target="_blank" rel="noopener noreferrer">구글플레이에서 받기</a>
+    </aside>
 
     <footer class="foot">
       <strong>생활도구허브</strong> · 부가세 역산 · 일반/간이 과세자 납부세액 계산기<br>

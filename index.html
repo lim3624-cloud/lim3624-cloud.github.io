@@ -33,6 +33,17 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
 <link rel="stylesheet" href="assets/site.css?v=20261219">
+<style id="android-apps-style">
+/* 안드로이드 앱 섹션 (2026-12-20 추가) — 기존 도구 카드와 분리 */
+.app-section{background:linear-gradient(180deg,#F1F8F5 0%,#FFFFFF 62%)}
+.app-grid{display:grid;gap:12px}
+@media (min-width:720px){ .app-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (min-width:1080px){ .app-grid{grid-template-columns:repeat(3,minmax(0,1fr))} }
+.app-card{display:flex;flex-direction:column;gap:10px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow-sm);min-width:0}
+.app-card h3{font-size:1rem;font-weight:800;color:var(--brand-deep);line-height:1.4;letter-spacing:-.02em}
+.app-card .btn{width:100%;padding:11px 14px;font-size:.9rem}
+.app-foot{margin-top:14px;font-size:.8rem;color:var(--muted);line-height:1.65;text-align:center}
+</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -605,6 +616,43 @@
         <p class="tool-note">참고용 자가진단 · 입력값은 브라우저 안에서만 처리</p>
       </article>
     </div>
+  </div>
+</section>
+
+<section id="android-apps" class="section section-alt app-section">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">안드로이드 앱</p>
+      <h2>같은 계산기, 안드로이드 앱으로도</h2>
+      <p class="lead">웹 도구는 그대로 설치 없이 무료로 쓰고, 휴대폰에서는 같은 계산기를 안드로이드 앱으로도 내려받을 수 있습니다. 앱은 광고 포함 무료이며 로그인 없이 오프라인으로 동작합니다.</p>
+    </div>
+    <div class="app-grid">
+      <article class="app-card">
+        <h3>배달앱 실정산 · 메뉴 가격 역산기</h3>
+        <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.hanseo.deliverymargin&referrer=utm_source%3Dhub%26utm_medium%3Dapp_section" target="_blank" rel="noopener noreferrer">구글플레이에서 받기</a>
+      </article>
+      <article class="app-card">
+        <h3>면세한도·택스프리 계산기</h3>
+        <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.hanseo.dutyfreecalc&referrer=utm_source%3Dhub%26utm_medium%3Dapp_section" target="_blank" rel="noopener noreferrer">구글플레이에서 받기</a>
+      </article>
+      <article class="app-card">
+        <h3>수하물 계산기 - 항공사 규격 판정</h3>
+        <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.hanseo.baggagecalc&referrer=utm_source%3Dhub%26utm_medium%3Dapp_section" target="_blank" rel="noopener noreferrer">구글플레이에서 받기</a>
+      </article>
+      <article class="app-card">
+        <h3>수영장·스파 수질 계산기</h3>
+        <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.hanseo.poolwater&referrer=utm_source%3Dhub%26utm_medium%3Dapp_section" target="_blank" rel="noopener noreferrer">구글플레이에서 받기</a>
+      </article>
+      <article class="app-card">
+        <h3>셀러 실마진 계산기 – 수수료</h3>
+        <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.hanseo.sellermargin&referrer=utm_source%3Dhub%26utm_medium%3Dapp_section" target="_blank" rel="noopener noreferrer">구글플레이에서 받기</a>
+      </article>
+      <article class="app-card">
+        <h3>빵집 원가·배합 계산기</h3>
+        <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.hanseo.bakerycalc&referrer=utm_source%3Dhub%26utm_medium%3Dapp_section" target="_blank" rel="noopener noreferrer">구글플레이에서 받기</a>
+      </article>
+    </div>
+    <p class="app-foot">구글플레이에서 「한서솔루션」을 검색해도 6종을 모두 찾을 수 있습니다.</p>
   </div>
 </section>
 
