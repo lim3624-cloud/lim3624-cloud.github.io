@@ -1,0 +1,2045 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#1d4ed8">
+<title>온라인 판매 · 해외구매대행 인허가 1분 진단기</title>
+<meta name="description" content="스마트스토어·쿠팡·해외구매대행·직접수입 창업자가 취급 품목(식품·건강기능식품·화장품·의료기기·생활화학제품·전기용품·공산품)과 판매 방식(국내 사입·OEM·해외구매대행·직접수입)을 고르면 필요한 영업등록·신고·허가, 관할 기관, 위생교육·관리자 요건·수수료·처리기간·반려 포인트를 1분 안에 확인하는 참고용 자가진단 웹앱. 통신판매업 신고 면제 기준(공정위고시 제2022-4호) 반영. 서버 전송 없음.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4ed8'/%3E%3Cpath d='M14 30 32 15l18 15M19 28v20h26V28M27 48V36h10v12' stroke='%23dbeafe' stroke-width='3.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#f4f6fa; --bg-grad:#e9f0ff; --panel:#ffffff; --panel-2:#f8fafd;
+    --ink:#0f172a; --ink-2:#334155; --muted:#64748b;
+    --line:#e3e8f0; --line-2:#cfd8e6;
+    --accent:#2563eb; --accent-2:#1d4ed8; --accent-weak:#eff4ff; --accent-line:#c7d7fe;
+    --green:#16a34a; --green-ink:#15803d; --green-bg:#eaf7ef; --green-line:#bbe6c9;
+    --red:#dc2626; --red-ink:#b91c1c; --red-bg:#fdeeee; --red-line:#f5c2c2;
+    --amber:#b45309; --amber-ink:#92400e; --amber-bg:#fff8e8; --amber-line:#f5d899;
+    --slate-ink:#334155; --slate-bg:#eef2f7; --slate-line:#cbd5e1;
+    --radius:20px; --radius-sm:14px;
+    --shadow:0 1px 2px rgba(15,23,42,.04), 0 10px 30px rgba(15,23,42,.055);
+    --shadow-soft:0 1px 2px rgba(15,23,42,.05);
+    --ease:cubic-bezier(.22,.61,.36,1);
+    --font:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono:ui-monospace, SFMono-Regular, "SF Mono", Menlo, "Roboto Mono", monospace;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink); font-family:var(--font);
+    font-size:16px; line-height:1.56; letter-spacing:-.01em; word-break:keep-all; overflow-wrap:break-word;
+    -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  }
+  body::before{
+    content:""; position:fixed; inset:0 0 auto 0; height:360px; z-index:0; pointer-events:none;
+    background:linear-gradient(180deg,var(--bg-grad) 0%, rgba(244,246,250,0) 100%);
+  }
+  .app{position:relative; z-index:1; display:flex; flex-direction:column; min-height:100vh; min-height:100dvh}
+  .app>main{flex:1 0 auto}
+  button{font-family:inherit; font-size:inherit; color:inherit; border:0; background:none; cursor:pointer}
+  a{color:var(--accent-2); text-decoration:none}
+  a:hover{text-decoration:underline}
+  :focus-visible{outline:2.5px solid var(--accent); outline-offset:2px}
+  .wrap{width:100%; max-width:1080px; margin:0 auto; padding:0 20px}
+  .num{font-variant-numeric:tabular-nums; font-feature-settings:"tnum" 1}
+
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:7px;
+    min-height:46px; padding:11px 18px; border-radius:12px; background:var(--panel); color:var(--ink-2);
+    border:1px solid var(--line-2); font-weight:700; font-size:14.5px; white-space:nowrap;
+    transition:transform .12s var(--ease), background-color .18s var(--ease), border-color .18s var(--ease), box-shadow .18s var(--ease);
+    touch-action:manipulation; -webkit-tap-highlight-color:transparent; text-decoration:none;
+  }
+  .btn:hover{background:#fafbfc; border-color:#bcc7d8; text-decoration:none}
+  .btn:active{transform:scale(.965); transition-duration:.06s}
+  .btn.small{min-height:44px; padding:9px 13px; font-size:13.5px; border-radius:10px}
+  .btn.primary{background:var(--accent-2); border-color:var(--accent-2); color:#fff}
+  .btn.primary:hover{background:#1a43b8}
+
+  .topbar{
+    position:sticky; top:0; z-index:40;
+    backdrop-filter:saturate(180%) blur(16px); -webkit-backdrop-filter:saturate(180%) blur(16px);
+    background:rgba(255,255,255,.84); border-bottom:1px solid rgba(227,232,240,.95);
+  }
+  .topbar-in{max-width:1080px; margin:0 auto; padding:11px 20px; display:flex; align-items:center; gap:12px}
+  .brand{display:flex; align-items:center; gap:10px; min-width:0}
+  .brand-mark{
+    width:36px; height:36px; border-radius:11px; flex:none; display:grid; place-items:center;
+    background:linear-gradient(160deg,#2563eb,#4f46e5); color:#fff;
+    box-shadow:0 4px 12px rgba(37,99,235,.28), inset 0 1px 0 rgba(255,255,255,.25);
+  }
+  .brand-mark svg{width:20px; height:20px}
+  .brand-name{font-size:17px; font-weight:800; letter-spacing:-.02em; line-height:1.15}
+  .brand-sub{font-size:11.5px; color:var(--muted); line-height:1.2}
+  .topbar-spacer{flex:1}
+  .topbar-note{flex:none; font-size:11.5px; font-weight:800; color:#42526b; background:#eef2f8; border:1px solid var(--line); border-radius:999px; padding:5px 10px; white-space:nowrap}
+
+  .hero{padding:30px 0 14px; text-align:center}
+  .kicker{display:inline-flex; align-items:center; gap:7px; font-size:12px; font-weight:800; color:var(--accent-2); background:var(--accent-weak); border:1px solid var(--accent-line); padding:5px 12px; border-radius:999px}
+  .hero h1{font-size:clamp(24px,4.5vw,36px); font-weight:850; line-height:1.24; margin:14px auto 10px; max-width:880px; letter-spacing:-.03em}
+  .hero p.lead{color:var(--ink-2); max-width:780px; margin:0 auto; font-size:15.5px; line-height:1.62}
+  .stats{display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:16px}
+  .stat{background:#fff; border:1px solid var(--line); border-radius:999px; padding:6px 12px; font-size:12px; font-weight:700; color:#44516a; box-shadow:var(--shadow-soft)}
+  .disclaimer{margin:16px auto 0; max-width:900px; display:flex; gap:10px; text-align:left; background:var(--amber-bg); border:1px solid var(--amber-line); color:var(--amber-ink); border-radius:14px; padding:12px 14px; font-size:13px; line-height:1.55}
+  .disclaimer svg{width:19px; height:19px; flex:none; margin-top:1px}
+  .disclaimer b{font-weight:850}
+
+  /* ── 히어로 제목 아래: 2026년 10월 도농교류법 개정 · 시행 안내 배너 ── */
+  .law-banner{display:flex; align-items:flex-start; gap:10px; max-width:900px; margin:12px auto 14px; padding:12px 15px; border-radius:16px; background:linear-gradient(135deg,#eef4ff 0%,#f5f2ff 100%); border:1.5px solid #b8cdf8; border-left:6px solid var(--accent); box-shadow:0 2px 12px rgba(37,99,235,.10); text-align:left}
+  .law-banner .lb-ico{flex:none; width:22px; height:22px; margin-top:2px; color:var(--accent-2)}
+  .law-banner .lb-body{flex:1; min-width:0}
+  .law-banner .lb-kicker{display:inline-block; font-size:11px; font-weight:850; color:#fff; background:var(--accent-2); border-radius:999px; padding:2px 9px; margin-bottom:5px}
+  .law-banner .lb-main{margin:0; font-size:13.6px; font-weight:750; color:#16305e; line-height:1.58; letter-spacing:-.01em}
+  .law-banner .lb-sub{margin:4px 0 0; font-size:12.2px; color:#3f5170; line-height:1.5}
+
+  .card{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow)}
+  section{margin-top:16px}
+  .sec-title{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin:0 0 12px}
+  .sec-title h2{font-size:19px; font-weight:820; margin:0; letter-spacing:-.02em}
+  .sec-title p{margin:0; color:var(--muted); font-size:13px}
+
+  .form-card{padding:18px 20px 20px}
+  .field{margin-bottom:14px}
+  .field:last-child{margin-bottom:0}
+  .field-label{display:block; font-size:13.5px; font-weight:800; color:var(--ink-2); margin-bottom:6px}
+  .field-hint{font-size:12.2px; color:var(--muted); margin:6px 0 0; line-height:1.5}
+  .field-error{margin:7px 0 0; padding:8px 10px; border-radius:10px; background:var(--red-bg); border:1px solid var(--red-line); color:var(--red-ink); font-size:12.4px; font-weight:750; line-height:1.5}
+  .field.is-off .inputwrap, .field.is-off .chips{opacity:.5}
+  .input[aria-invalid="true"]{border-color:var(--red); box-shadow:0 0 0 4px rgba(220,38,38,.12)}
+  .input:disabled, .chip:disabled{cursor:not-allowed}
+  .select, .input{
+    width:100%; min-height:48px; padding:11px 13px; border-radius:12px; border:1.5px solid var(--line-2);
+    background:#fff; color:var(--ink); font-family:inherit; font-size:16px; line-height:1.4;
+    transition:border-color .18s var(--ease), box-shadow .18s var(--ease);
+    -webkit-appearance:none; appearance:none;
+  }
+  .select{
+    padding-right:38px;
+    background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat:no-repeat; background-position:right 13px center;
+  }
+  .input:focus, .select:focus{border-color:var(--accent); outline:none; box-shadow:0 0 0 4px rgba(37,99,235,.13)}
+  .input::placeholder{color:#a5afbe}
+  .inputwrap{position:relative; display:flex; align-items:center}
+  .inputwrap .input{padding-right:52px}
+  .unit{position:absolute; right:13px; top:50%; transform:translateY(-50%); font-size:12.5px; font-weight:800; color:var(--muted); pointer-events:none}
+  .grid-2{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+  .hint-box{margin-top:12px; padding:10px 12px; border-radius:12px; background:#f7f9fd; border:1px solid var(--line); font-size:12.2px; color:var(--muted); line-height:1.55}
+  .hint-box b{color:var(--ink-2); font-weight:800}
+  .subhead{font-size:13px; font-weight:850; color:var(--accent-2); margin:20px 0 8px; padding-top:16px; border-top:1px solid #eef1f6}
+  .subhead:first-child{margin-top:0; padding-top:0; border-top:0}
+
+  .chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:6px}
+  .chip{min-height:44px; padding:6px 12px; border-radius:999px; border:1.5px solid var(--line-2); background:#fff; font-size:13px; font-weight:800; color:#42526b; transition:transform .1s var(--ease), border-color .18s var(--ease), background-color .18s var(--ease); touch-action:manipulation; -webkit-tap-highlight-color:transparent}
+  .chip:active{transform:scale(.94)}
+  .chip[aria-pressed="true"]{background:var(--accent-weak); border-color:#9bbaf8; color:var(--accent-2)}
+
+  .check{display:flex; gap:11px; align-items:flex-start; padding:12px 13px; min-height:52px; margin-bottom:9px; border:1.5px solid var(--line); border-radius:14px; background:#fff; cursor:pointer; transition:border-color .18s var(--ease), background-color .18s var(--ease), transform .12s var(--ease); touch-action:manipulation; -webkit-tap-highlight-color:transparent}
+  .check:hover{border-color:#bdcbe0; background:#fbfdff}
+  .check:active{transform:scale(.993)}
+  .check input{width:22px; height:22px; margin:1px 0 0; flex:none; accent-color:var(--accent); cursor:pointer}
+  .check-body{flex:1; min-width:0}
+  .check-t{display:block; font-size:14px; font-weight:700; color:var(--ink-2); line-height:1.48}
+  .check-s{display:block; font-size:12.2px; color:var(--muted); margin-top:2px; line-height:1.45}
+  .check:has(input:checked){border-color:#a9c2f8; background:var(--accent-weak)}
+  .check.is-dim{opacity:.55}
+
+  .result{margin-top:14px; overflow:hidden; scroll-margin-top:74px}
+  .result-top{padding:20px 22px 16px; border-bottom:1px solid var(--line); background:linear-gradient(135deg,#f5f8ff,#ffffff 70%)}
+  .result-top.s-blue{background:linear-gradient(135deg,#e8f0ff,#ffffff 70%)}
+  .result-top.s-amber{background:linear-gradient(135deg,#fff4e0,#ffffff 70%)}
+  .result-top.s-green{background:linear-gradient(135deg,#e9f8ef,#ffffff 70%)}
+  .result-top.s-slate{background:linear-gradient(135deg,#eef2f8,#ffffff 70%)}
+  .result-top.s-red{background:linear-gradient(135deg,#fdeeee,#ffffff 70%)}
+  .status-badge{display:inline-flex; align-items:center; gap:6px; padding:5px 10px; border-radius:999px; font-size:12px; font-weight:850; background:var(--slate-bg); color:var(--slate-ink); border:1px solid var(--slate-line)}
+  .s-blue .status-badge{background:var(--accent-weak); color:var(--accent-2); border-color:var(--accent-line)}
+  .s-amber .status-badge{background:var(--amber-bg); color:var(--amber-ink); border-color:var(--amber-line)}
+  .s-green .status-badge{background:var(--green-bg); color:var(--green-ink); border-color:var(--green-line)}
+  .s-red .status-badge{background:var(--red-bg); color:var(--red-ink); border-color:var(--red-line)}
+  .result-headline{font-size:clamp(20px,3.3vw,26px); font-weight:850; margin:10px 0 4px; letter-spacing:-.025em; line-height:1.28}
+  .result-sub{font-size:14px; color:var(--ink-2); margin:0; font-weight:650}
+  .result-body{padding:16px 22px 22px}
+  .h3{font-size:13px; font-weight:850; color:var(--accent-2); margin:18px 0 8px; letter-spacing:.01em}
+  .h3:first-child{margin-top:0}
+  .h4{font-size:13px; font-weight:850; color:var(--accent-2); margin:16px 0 7px; letter-spacing:.01em}
+  .note{font-size:12px; color:var(--muted); line-height:1.5; margin:6px 0 0}
+
+  .breakdown{list-style:none; margin:0; padding:0; border:1px solid var(--line); border-radius:14px; overflow:hidden; background:#fff}
+  .breakdown li{display:flex; align-items:flex-start; justify-content:space-between; gap:12px; padding:11px 14px; border-bottom:1px solid #eef1f6; font-size:13.6px}
+  .breakdown li:last-child{border-bottom:0}
+  .breakdown .bk-l{min-width:0; flex:1}
+  .breakdown .bk-l b{display:block; font-weight:750; color:var(--ink-2)}
+  .breakdown .bk-l span{display:block; font-size:11.8px; color:var(--muted); margin-top:2px; line-height:1.45}
+  .breakdown .bk-v{font-weight:850; white-space:nowrap; color:var(--ink); text-align:right}
+  .breakdown li.total{background:#f7f9fd}
+  .breakdown li.total .bk-v{font-size:15.5px; color:var(--accent-2)}
+  .breakdown li.big .bk-v{font-size:17px}
+
+  .tiles{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  .tile{border:1px solid var(--line); border-radius:14px; padding:12px 13px; background:var(--panel-2); min-width:0}
+  .tile.on{border-color:#a9c2f8; background:var(--accent-weak)}
+  .tile.ok{border-color:var(--green-line); background:var(--green-bg)}
+  .tile.warn{border-color:var(--amber-line); background:var(--amber-bg)}
+  .tile.bad{border-color:var(--red-line); background:var(--red-bg)}
+  .tile .tl{display:block; font-size:11.8px; font-weight:850; color:var(--accent-2); letter-spacing:.02em}
+  .tile.ok .tl{color:var(--green-ink)}
+  .tile.warn .tl{color:var(--amber-ink)}
+  .tile.bad .tl{color:var(--red-ink)}
+  .tile b{display:block; font-size:14.2px; font-weight:820; margin-top:4px; line-height:1.35; color:var(--ink)}
+  .tile p{font-size:12.2px; color:var(--muted); margin:4px 0 0; line-height:1.5}
+
+  .route-card{margin-top:6px; border:1px solid var(--line); border-radius:16px; background:var(--panel-2); padding:14px 14px 16px}
+  .route-head{display:block}
+  .route-kicker{display:inline-block; font-size:11.5px; font-weight:850; color:var(--accent-2); background:var(--accent-weak); border:1px solid var(--accent-line); border-radius:999px; padding:2px 9px}
+  .route-card h3{margin:7px 0 2px; font-size:19px; font-weight:850; letter-spacing:-.02em; line-height:1.3}
+  .route-card .route-law{margin:0; font-size:12.4px; color:var(--muted); line-height:1.5}
+
+  .kv{margin:0; display:grid; gap:6px}
+  .kv div{display:flex; gap:8px; font-size:13px; line-height:1.5}
+  .kv dt{flex:none; width:72px; color:var(--muted); font-weight:800; font-size:12.2px; padding-top:1px}
+  .kv dd{margin:0; flex:1; min-width:0; color:var(--ink-2)}
+  .kv dd b{font-weight:800; color:var(--ink)}
+
+  .timeline{list-style:none; margin:0; padding:0; display:grid; gap:8px}
+  .timeline li{display:flex; gap:10px; align-items:flex-start; padding:11px 13px; border-radius:13px; border:1px solid var(--line); background:#fff}
+  .timeline .dot{flex:none; width:9px; height:9px; border-radius:50%; margin-top:7px; background:var(--accent)}
+  .timeline .tl-l{flex:1; min-width:0}
+  .timeline .tl-l b{display:block; font-size:13.4px; font-weight:800; color:var(--ink-2)}
+  .timeline .tl-l span{display:block; font-size:11.8px; color:var(--muted); margin-top:2px; line-height:1.45}
+  .timeline .tl-v{font-weight:850; font-size:13.6px; white-space:nowrap; color:var(--accent-2)}
+  .timeline li.warn{border-color:var(--amber-line); background:var(--amber-bg)}
+  .timeline li.warn .tl-v{color:var(--amber-ink)}
+  .timeline li.warn .dot{background:var(--amber)}
+
+  .checklist{list-style:none; margin:0; padding:0; border:1px solid var(--line); border-radius:14px; overflow:hidden; background:#fff}
+  .checklist li{display:flex; gap:9px; align-items:flex-start; padding:10px 13px; border-bottom:1px solid #eef1f6; font-size:13.2px; color:var(--ink-2); line-height:1.5}
+  .checklist li:last-child{border-bottom:0}
+  .checklist .cb{flex:none; width:19px; height:19px; border-radius:6px; margin-top:1px; display:grid; place-items:center; background:var(--accent-weak); border:1px solid var(--accent-line); color:var(--accent-2); font-size:11px; font-weight:900; line-height:1}
+  .checklist.reject .cb{background:var(--red-bg); border-color:var(--red-line); color:var(--red-ink)}
+
+  .notes{display:grid; gap:8px; margin-top:14px}
+  .note-item{display:flex; gap:9px; align-items:flex-start; padding:11px 12px; border-radius:12px; font-size:12.8px; line-height:1.55; border:1px solid var(--line); background:var(--panel-2); color:var(--ink-2)}
+  .note-item b{font-weight:800}
+  .note-item.warn{background:var(--amber-bg); border-color:var(--amber-line); color:var(--amber-ink)}
+  .note-item.bad{background:var(--red-bg); border-color:var(--red-line); color:var(--red-ink)}
+  .note-item.good{background:var(--green-bg); border-color:var(--green-line); color:var(--green-ink)}
+  .note-item .ico{flex:none; width:17px; height:17px; margin-top:2px}
+  .note-item .nt{flex:1; min-width:0}
+  .note-item a{font-weight:800; text-decoration:underline}
+
+  .actions{display:flex; flex-wrap:wrap; gap:8px; margin-top:16px}
+
+  .law-card, .info-card, .boundary-card{padding:18px 20px 20px}
+  .law-outcome{margin:12px 0 0; padding:10px 12px; border-radius:12px; background:var(--accent-weak); border:1px solid var(--accent-line); color:#1e3a8a; font-size:12.8px; line-height:1.55}
+  .law-outcome b{font-weight:850}
+  .law-chips{display:flex; flex-wrap:wrap; gap:6px; margin:0 0 10px}
+  .law-chip{font-size:11.5px; font-weight:800; color:#345b9e; background:#fff; border:1px solid var(--accent-line); border-radius:999px; padding:3px 9px}
+
+  .mandatory{margin:14px 0 0; padding:12px 14px; border-radius:14px; background:var(--amber-bg); border:1px solid var(--amber-line); color:var(--amber-ink); font-size:13px; font-weight:750; line-height:1.55}
+  .uselink{margin:12px 0 0; font-size:13px; color:var(--ink-2); line-height:1.55}
+  .uselink a{display:inline-flex; align-items:center; min-height:44px; font-weight:800; text-decoration:underline; touch-action:manipulation}
+
+  .cta{margin-top:16px; padding:18px 18px 16px; border-radius:18px; background:linear-gradient(135deg,#f2f7ff,#f7f4ff 60%,#ffffff); border:1px solid #d5e2fb; box-shadow:var(--shadow-soft)}
+  .cta h2{font-size:17px; font-weight:850; margin:0 0 4px; color:#142b55; letter-spacing:-.02em}
+  .cta .lead{font-size:13px; color:#45546c; margin:0 0 12px; line-height:1.55}
+  .cta-cards{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  .cta-card{display:block; padding:14px 14px 13px; border-radius:14px; background:#fff; border:1.5px solid #cfdcf5; color:inherit; text-decoration:none; min-height:44px; transition:transform .12s var(--ease), border-color .18s var(--ease), box-shadow .18s var(--ease); touch-action:manipulation}
+  .cta-card:hover{text-decoration:none; border-color:#9bbaf8; box-shadow:0 4px 14px rgba(37,99,235,.10)}
+  .cta-card:active{transform:scale(.99)}
+  .cta-card .k{display:inline-block; font-size:11.2px; font-weight:850; color:var(--accent-2); background:var(--accent-weak); border:1px solid var(--accent-line); border-radius:999px; padding:2px 8px}
+  .cta-card b{display:block; font-size:14.6px; font-weight:850; color:#142b55; margin-top:7px; line-height:1.35}
+  .cta-card span.d{display:block; font-size:12.4px; color:#45546c; margin-top:4px; line-height:1.5}
+  .cta-card em{display:inline-block; font-style:normal; font-weight:800; color:var(--accent-2); font-size:12.8px; margin-top:8px}
+  .cta-card .chrow{display:grid; gap:6px; margin-top:10px}
+  .cta-card .ch{display:flex; align-items:center; justify-content:center; min-height:44px; padding:9px 12px; border-radius:10px; background:var(--accent-weak); border:1px solid var(--accent-line); color:var(--accent-2); font-size:12.8px; font-weight:800; line-height:1.3; text-align:center; text-decoration:none; touch-action:manipulation; transition:transform .12s var(--ease), background-color .18s var(--ease)}
+  .cta-card .ch:hover{background:#e3edff; text-decoration:none}
+  .cta-card .ch:active{transform:scale(.98)}
+  .cta-card .ch.primary{background:var(--accent-2); border-color:var(--accent-2); color:#fff}
+  .cta-card .ch.primary:hover{background:#1a43b8}
+  .cta .hubline{margin:11px 0 0; font-size:12.4px; color:#45546c; line-height:1.5}
+  .cta .hubline a{display:inline-flex; align-items:center; min-height:44px; font-weight:800; color:var(--accent-2)}
+  .cta .fine{font-size:11.5px; color:var(--muted); margin:11px 0 0; line-height:1.5}
+
+  .sources{padding:18px 20px 20px}
+  .source-list{display:grid; gap:9px; margin-top:12px}
+  .source-card{display:block; padding:12px 13px; border-radius:13px; background:#fff; border:1px solid var(--line); text-decoration:none; color:inherit; transition:border-color .18s var(--ease), background-color .18s var(--ease), transform .12s var(--ease)}
+  .source-card:hover{border-color:#b9c9e2; background:#fbfdff; text-decoration:none}
+  .source-card:active{transform:scale(.995)}
+  .source-card b{display:block; font-size:13.6px; font-weight:820; color:var(--ink-2)}
+  .source-card span{display:block; font-size:12.3px; color:var(--muted); margin-top:2px; line-height:1.5}
+  .source-card em{display:inline-block; margin-top:5px; font-style:normal; font-size:11.2px; font-weight:750; color:var(--accent-2); background:var(--accent-weak); border-radius:6px; padding:2px 6px}
+  .source-card .url{display:block; font-size:11.4px; color:#7c8aa0; margin-top:4px; word-break:break-all}
+
+  footer{padding:22px 0 34px; margin-top:26px; border-top:1px solid var(--line); background:rgba(255,255,255,.6)}
+  footer p{margin:0; font-size:12px; color:var(--muted); text-align:center; line-height:1.6}
+
+  #toast{position:fixed; left:50%; bottom:24px; transform:translate(-50%,14px); background:#0f172a; color:#fff; font-size:13px; font-weight:700; padding:11px 16px; border-radius:12px; opacity:0; pointer-events:none; transition:opacity .18s var(--ease), transform .18s var(--ease); z-index:60; max-width:calc(100% - 32px); text-align:center}
+  #toast.on{opacity:1; transform:translate(-50%,0)}
+
+  @media (max-width:640px){
+    .wrap{padding:0 16px}
+    .topbar-in{padding:10px 16px; gap:8px}
+    .brand-sub{display:none}
+    .brand-name{font-size:15.5px}
+    .topbar-note{font-size:10.5px; padding:4px 8px}
+    .hero{padding:22px 0 12px}
+    .hero p.lead{font-size:14.5px}
+    .law-banner{margin:12px auto 14px; padding:11px 12px; gap:8px}
+    .law-banner .lb-main{font-size:13.2px}
+    .law-banner .lb-sub{font-size:11.8px}
+    .form-card{padding:15px 15px 17px}
+    .law-card, .info-card, .boundary-card{padding:16px 15px 18px}
+    .result-top,.result-body{padding-left:16px; padding-right:16px}
+    .grid-2, .tiles, .cta-cards{grid-template-columns:1fr}
+    .breakdown li{padding:10px 12px; font-size:13.2px}
+    .sources{padding:16px 15px 18px}
+    .cta{padding:16px 15px 15px}
+    .kv dt{width:66px}
+  }
+  @media (max-width:360px){
+    .wrap{padding:0 12px}
+    .law-banner .lb-main{font-size:12.8px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; scroll-behavior:auto !important}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="topbar-in">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16l-1.2 11.2a1 1 0 0 1-1 .8H6.2a1 1 0 0 1-1-.8L4 8Z"/><path d="M8.5 8V6.5a3.5 3.5 0 0 1 7 0V8"/></svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-name">온라인 판매 인허가 진단</div>
+          <div class="brand-sub">법령 원문 · 기준일 2026-12-21</div>
+        </div>
+      </div>
+      <div class="topbar-spacer"></div>
+      <span class="topbar-note">참고용 · 무설치</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="kicker">법령 원문 기준 자가진단 · 기준일 2026-12-21</span>
+      <h1>온라인 판매 · 해외구매대행<br>인허가 1분 진단기</h1>
+      <!-- 제목 아래: 통신판매업 신고 면제 기준 정정 배너 -->
+      <div class="law-banner" id="lawBanner" role="note" aria-label="통신판매업 신고 면제 기준 안내">
+        <svg class="lb-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 20h18L12 3Z"/><path d="M12 10v4M12 17v.01"/></svg>
+        <div class="lb-body">
+          <span class="lb-kicker">2026-12-21 현행 · 공정거래위원회고시 제2022-4호</span>
+          <p class="lb-main">통신판매업 신고 면제는 <b>“연매출 4,800만원 이하”가 아닙니다.</b> 면제는 <b>① 직전연도 통신판매 거래횟수 50회 미만</b>(청약철회·반품 제외) 또는 <b>② 부가가치세법상 간이과세자</b> — 둘 중 하나만 해당하면 됩니다.</p>
+          <p class="lb-sub">간이과세 기준은 직전연도 공급대가 <b>1억 400만원 미만</b>인 개인사업자(부가가치세법 시행령 제109조)이고 <b>법인은 간이과세자가 될 수 없습니다</b>. 4,800만원은 부동산임대·과세유흥장소의 간이과세 기준(및 간이과세 납부면제 기준)입니다.</p>
+        </div>
+      </div>
+      <p class="lead">스마트스토어·쿠팡·해외구매대행·직접수입 창업자가 <b>취급 품목 · 판매 방식 · 과세유형 · 거래횟수</b>만 고르면, <b>필요한 영업등록·신고·허가와 관할 기관(시·군·구청 / 지방식약청 / 세관 / 환경·산업부)</b>, <b>위생교육·관리자 요건 · 법정 수수료 · 처리기간 · 반려 포인트</b>를 한 번에 보여 드립니다. 입력값은 이 기기 안에서만 계산하며 서버로 전송하지 않습니다.</p>
+      <div class="stats">
+        <span class="stat">전자상거래법 · 식품위생법 · 수입식품법 · 건강기능식품법</span>
+        <span class="stat">화장품법 · 의료기기법 · 화학제품안전법 · 전안법</span>
+        <span class="stat">2026-12-21 법령 원문 확인</span>
+        <span class="stat">외부 전송 0건</span>
+      </div>
+      <div class="disclaimer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01M12 11v5"/></svg>
+        <p><b>참고용 안내</b> — 이 진단기는 국가법령정보센터 조문과 식품의약품안전처·공정거래위원회·관세청·기후에너지환경부·산업통상부 자료(2026-12-21 확인)를 정리한 <b>참고용 1분 자가진단이며 실제 관할 지자체·식약청 접수 전 서류·요건 확인이 필요합니다.</b> 이 화면은 인허가를 확정하지 않습니다.</p>
+      </div>
+    </section>
+
+    <section class="card form-card" id="formCard" aria-labelledby="formTitle">
+      <div class="sec-title">
+        <h2 id="formTitle">팔려는 품목과 판매 방식을 고르세요</h2>
+        <p>입력 즉시 자동 진단</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label class="field-label" for="fCat">취급 품목</label>
+          <select id="fCat" class="select">
+            <optgroup label="식품">
+              <option value="food_general" selected>일반가공식품 (과자·커피 등)</option>
+              <option value="hff">건강기능식품 (비타민·유산균·홍삼)</option>
+              <option value="food_container">식품 용기·포장·기구</option>
+            </optgroup>
+            <optgroup label="화장품">
+              <option value="cosmetic_general">일반화장품 (스킨·로션·메이크업)</option>
+              <option value="cosmetic_func">기능성화장품 (미백·주름·차단 등)</option>
+            </optgroup>
+            <optgroup label="의료기기">
+              <option value="medical">의료기기 (가정용 포함)</option>
+            </optgroup>
+            <optgroup label="생활화학 · 전기 · 공산품">
+              <option value="chemical">생활화학제품 (세정제·탈취제 등)</option>
+              <option value="electric">전기용품·생활용품 (KC 대상)</option>
+              <option value="general">일반 공산품·의류 (KC 비대상)</option>
+            </optgroup>
+          </select>
+          <p class="field-hint">제품이 ‘건강기능식품’ 표시(기능성 원료)면 건강기능식품, ‘기능성화장품’ 심사·보고 이력이 있으면 기능성화장품입니다.</p>
+        </div>
+        <div class="field">
+          <label class="field-label" for="fMethod">판매 방식</label>
+          <select id="fMethod" class="select">
+            <option value="domestic_stock" selected>국내 완제품 사입·위탁판매</option>
+            <option value="domestic_oem">국내 OEM·위탁생산</option>
+            <option value="daigae">해외구매대행 (주문 받아 해외 판매자 구매 대행)</option>
+            <option value="direct_import">해외 직접수입 (병행·자체수입)</option>
+          </select>
+          <p class="field-hint">재고를 미리 사입해 판매하면 ‘직접수입(또는 국내 사입)’, 주문마다 해외에서 구매·배송하면 ‘해외구매대행’입니다.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label class="field-label" for="fTax">부가가치세 과세유형</label>
+          <select id="fTax" class="select">
+            <option value="unknown">아직 모름 · 사업자등록 전</option>
+            <option value="simple">간이과세자 (연 1억 400만원 미만 개인)</option>
+            <option value="general">일반과세자 (개인사업자)</option>
+            <option value="corp">법인 (간이과세 불가)</option>
+          </select>
+          <p class="field-hint">간이과세자이면 통신판매업 신고가 면제됩니다(고시 제2조제1항제2호). 홈택스에서 과세유형을 확인하세요.</p>
+        </div>
+        <div class="field">
+          <div class="field" id="txnField">
+            <label class="field-label" for="fTxn">직전 연도 통신판매 거래횟수 (신규 개업이 아닌 경우)</label>
+            <div class="inputwrap">
+              <input id="fTxn" class="input num" type="text" inputmode="numeric" value="0" autocomplete="off" placeholder="예: 0" aria-describedby="txnHint txnError" aria-invalid="false">
+              <span class="unit">회</span>
+            </div>
+            <div class="chips" role="group" aria-label="거래횟수 빠른 선택">
+              <button type="button" class="chip" data-txn="0">0회</button>
+              <button type="button" class="chip" data-txn="49">49회</button>
+              <button type="button" class="chip" data-txn="50">50회</button>
+              <button type="button" class="chip" data-txn="120">120회</button>
+            </div>
+            <p class="field-error" id="txnError" role="alert" hidden></p>
+            <p class="field-hint" id="txnHint">정수(0 이상)만 입력됩니다. 음수(-1)·소수(12.5)·글자는 다른 숫자로 바꾸지 않고 입력 오류로 안내합니다. 청약철회·반품·취소된 건은 세지 않습니다(고시 제2조제2항). 50회 미만이면 신고가 면제됩니다 — 49회와 50회의 경계입니다.</p>
+          </div>
+        </div>
+      </div>
+
+      <label class="check" for="fNew" id="newField">
+        <input type="checkbox" id="fNew" checked>
+        <span class="check-body">
+          <span class="check-t">신규 개업자입니다 (직전연도 통신판매 거래 실적 없음)</span>
+          <span class="check-s">신규 개업은 직전연도 실적이 없어 0회로 보아 면제에 해당할 수 있지만, “면제 확정”으로 단정하지 않습니다. 간이과세자 여부, 당해 연도 거래횟수 50회 도달 시 신고 필요 여부를 공정위고시 제2022-4호와 관할 시·군·구청 실무 기준으로 확인합니다. 체크를 풀면 직전연도 거래횟수를 직접 입력합니다.</span>
+        </span>
+      </label>
+
+      <label class="check" for="fBiz" id="bizField">
+        <input type="checkbox" id="fBiz">
+        <span class="check-body">
+          <span class="check-t">사업자등록을 이미 마쳤습니다</span>
+          <span class="check-s">체크하지 않으면 ‘사업자등록 필요’로 안내합니다. 사업자등록은 개업일부터 20일 이내 홈택스(관할 세무서)에서 신청하며, 통신판매업 신고와는 별개입니다.</span>
+        </span>
+      </label>
+
+      <div class="field" id="medField" hidden>
+        <label class="check" for="fMedExempt">
+          <input type="checkbox" id="fMedExempt">
+          <span class="check-body">
+            <span class="check-t">판매업 신고 면제 품목만 취급합니다 (콘돔 · 전자·적외선·색조표시식 체온계 · 자동 전자혈압계 · 임신진단·배란시기 확인용 체외진단의료기기 등)</span>
+            <span class="check-s">의료기기법 제17조제2항제4호 · 시행규칙 제38조 · 식약처 고시(의료기기 허가·신고·심사 등에 관한 규정 제55조, 체외진단의료기기 허가·신고·심사 등에 관한 규정 제54조). 자동 전자혈압계, 전자·귀 적외선·피부 적외선·색조표시식 체온계, 임신진단·배란시기 확인용 체외진단의료기기, 콘돔, 휴대전화·가전제품 결합 혈당측정기, 자가진단용 모바일 앱은 면제 품목입니다. 반면 수동식·아네로이드식·수은주식 혈압계, 알코올 모세관 체온계, 일반 개인용 혈당측정기·혈당검사지, 펄스 옥시미터, 저주파자극기, 마사지기 등은 면제 목록에 없어 판매업 신고 대상입니다. 면제는 ‘판매업 신고’에만 적용되고 수입업 허가·품목허가(인증·신고)는 별도입니다.</span>
+          </span>
+        </label>
+      </div>
+
+      <p class="hint-box"><b>통신판매업 신고 면제 기준(2026-12-21 현행)</b> — 공정거래위원회고시 「통신판매업 신고 면제 기준에 대한 고시」 제2022-4호 제2조: <b>① 직전연도 동안 통신판매 거래횟수 50회 미만</b> 또는 <b>② 「부가가치세법」 제2조제4호의 간이과세자</b>, 둘 중 하나에 해당하면 신고하지 않을 수 있습니다. 간이과세 기준은 직전연도 공급대가 <b>1억 400만원 미만</b>인 개인사업자(부가가치세법 시행령 제109조)이고 법인은 간이과세자가 될 수 없습니다. <b>“연매출 4,800만원 이하”는 통신판매업 신고 면제 기준이 아닙니다</b>(4,800만원은 부동산임대·과세유흥장소의 간이과세 기준과 간이과세 납부면제 기준입니다). <b>신규 개업자</b>는 직전연도 실적이 없어 0회로 보아 면제에 해당할 수 있지만, 고시에 신규 개업자 특례 조항은 없으므로 간이과세자 여부와 당해 연도 거래 50회 도달 시 신고 시점을 관할 시·군·구청에 확인하세요. 면제는 신고 의무만 면제하며, 사이버몰 표시(제10조)와 광고 표시(제13조) 의무는 그대로 적용됩니다.</p>
+    </section>
+
+    <section class="card result" id="resultCard" aria-live="polite">
+      <div class="result-top s-blue" id="resultTop">
+        <span class="status-badge" id="resBadge">진단 결과</span>
+        <h2 class="result-headline" id="resHeadline">—</h2>
+        <p class="result-sub" id="resSub">—</p>
+      </div>
+      <div class="result-body">
+        <h3 class="h3">필요한 인허가 한눈에</h3>
+        <div class="tiles" id="itemTiles"></div>
+
+        <h3 class="h3" id="routeTitle">대표 절차</h3>
+        <div class="route-card" id="routeCard">
+          <div class="route-head">
+            <span class="route-kicker" id="routeKicker">대표 절차</span>
+            <h3 id="routeName">—</h3>
+            <p class="route-law" id="routeLaw">—</p>
+          </div>
+          <h4 class="h4">입력 확인</h4>
+          <dl class="kv" id="routeFacts"></dl>
+          <h4 class="h4">충족 · 확인 사항</h4>
+          <div class="notes" id="routeNotes"></div>
+          <h4 class="h4">주요 구비서류</h4>
+          <ul class="checklist" id="routeDocs"></ul>
+          <h4 class="h4">법정 처리기간 · 수수료 · 교육 · 관리자</h4>
+          <ul class="timeline" id="routeSteps"></ul>
+          <h4 class="h4">반려 · 과태료 주의점</h4>
+          <ul class="checklist reject" id="routeReject"></ul>
+        </div>
+
+        <p class="mandatory" id="mandatoryNotice">본 결과는 참고용 1분 자가진단이며 실제 관할 지자체·식약청 접수 전 서류·요건 확인이 필요합니다.</p>
+
+        <div class="notes" id="resultNotes">
+          <div class="note-item"><span class="nt"><b>기준일 2026-12-21</b> — 국가법령정보센터 현행 조문(시행일 기준)과 공정거래위원회 고시·식품의약품안전처·관세청·기후에너지환경부·산업통상부 안내를 확인해 정리했습니다. 법령·고시·수수료는 바뀔 수 있으므로 접수 전에 원문을 다시 확인하세요.</span></div>
+          <div class="note-item"><span class="nt"><b>신규 개업자 안내</b> — 직전연도 통신판매 실적이 없는 신규 개업자는 0회로 보아 고시 제2조제1항제1호의 면제에 해당할 수 있으나, 고시에 신규 개업자 별도 특례는 없습니다. 간이과세자(제1항제2호)면 거래횟수와 무관하게 면제가 확정되고, 일반과세자·법인은 당해 연도 거래횟수 50회 도달 시 신고 필요 여부와 시점을 관할 시·군·구청에 확인하세요(공정위 상담사례는 다음 연초부터 신고 의무로 안내).</span></div>
+        <div class="note-item warn"><span class="nt"><b>통신판매업 신고 면제 기준 정정</b> — 현행 면제 기준은 직전연도 거래 50회 미만 또는 간이과세자(직전연도 공급대가 1억 400만원 미만 개인사업자)입니다. “연매출 4,800만원 이하”는 통신판매업 신고 면제 기준이 아닙니다. 세법상 세부 판단(간이과세 해당 여부, 가산세)은 세무사·관할 세무서에서 확인하세요.</span></div>
+          <div class="note-item"><span class="nt"><b>업역 안내</b> — 이 진단기는 행정사법 제2조에 따른 행정 상담·서류 작성 참고 도구입니다. 세무 상담·신고 대리(세무사 업무), 수출입 통관 신고 대행(관세사 업무), 시험·인증 기술문서 작성(전문기관), 소송·법률 판단(변호사 업무)은 다루지 않습니다.</span></div>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn primary" id="btnCopy">진단 요약 복사</button>
+          <button type="button" class="btn" id="btnReset">입력 초기화</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card law-card" id="ecommCard" aria-labelledby="ecommTitle">
+      <div class="sec-title">
+        <h2 id="ecommTitle">통신판매업 신고 면제 기준 — 2026-12-21 현행</h2>
+        <p>전자상거래법 제12조 · 공정위고시 제2022-4호 · 부가가치세법 시행령 제109조</p>
+      </div>
+      <div class="law-chips">
+        <span class="law-chip">전자상거래법 제12조</span>
+        <span class="law-chip">공정위고시 제2022-4호</span>
+        <span class="law-chip">간이과세 1억 400만원 미만</span>
+        <span class="law-chip">법인은 간이과세 불가</span>
+      </div>
+      <ul class="breakdown" id="ecommFacts">
+        <li>
+          <div class="bk-l"><b>법 조문</b><span>전자상거래법 제12조제1항: 통신판매업자는 상호·주소·연락처, 전자우편주소·인터넷도메인 이름·호스트서버 소재지 등을 공정거래위원회 또는 시·군·구청장에게 신고. 다만 거래횟수·거래규모 등이 공정거래위원회가 고시로 정하는 기준 이하이면 그러하지 아니함</span></div>
+          <div class="bk-v">제12조</div>
+        </li>
+        <li>
+          <div class="bk-l"><b>면제 ① 거래횟수</b><span>「통신판매업 신고 면제 기준에 대한 고시」 제2조제1항제1호: 직전년도 동안 통신판매의 거래횟수가 50회 미만인 경우. 제2항: 청약철회 등의 경우에는 거래횟수에 산입하지 않음 → 49회는 면제, 50회는 면제 아님</span></div>
+          <div class="bk-v">50회 미만</div>
+        </li>
+        <li>
+          <div class="bk-l"><b>면제 ② 간이과세자</b><span>같은 고시 제2조제1항제2호: 「부가가치세법」 제2조제4호의 간이과세자인 경우. 간이과세자란 직전연도 공급대가 합계액이 1억 400만원에 미달하는 개인사업자(부가가치세법 제2조제4호·시행령 제109조제1항) — 법인은 개인사업자가 아니어서 해당하지 않음</span></div>
+          <div class="bk-v">간이과세자</div>
+        </li>
+        <li>
+          <div class="bk-l"><b>“4,800만원”의 실제 의미</b><span>4,800만원은 통신판매업 신고 면제 기준이 아님. ① 부동산임대업·과세유흥장소 사업자의 간이과세 기준, ② 간이과세자의 부가가치세 납부의무 면제 기준(공급대가 4,800만원 미만)에 쓰이는 숫자임. 온라인 판매 통신판매업 신고 면제와는 무관</span></div>
+          <div class="bk-v">오해 주의</div>
+        </li>
+      </ul>
+      <div class="notes">
+        <div class="note-item"><span class="nt"><b>신고 절차·비용</b> — 주된 사무소 소재지 관할 시·군·구청(정부24), 처리기간 3일, 신고 수수료 없음. 신고 후 등록면허세 제3종(지방세법 제34조: 특별시·광역시 구·인구 50만 이상 시 40,500원 / 그 밖의 시 22,500원 / 군 12,000원)이 별도로 부과되고 매년 1월 1일 기준 정기분으로 다시 나옵니다.</span></div>
+        <div class="note-item"><span class="nt"><b>면제여도 남는 의무</b> — 전자상거래법 제10조(사이버몰 초기 화면 표시: 상호·대표자 성명·주소·연락처·전자우편주소·사업자등록번호·이용약관), 제13조(광고 표시: 상호·대표자·주소·연락처·전자우편주소·신고번호와 신고기관 — 면제자는 신고번호 대신 면제 사실), 제17조(청약철회 7일)가 그대로 적용됩니다. 위반 시 1천만원 이하 과태료(제45조제4항).</span></div>
+        <div class="note-item warn"><span class="nt"><b>미신고 제재</b> — 신고 대상인데 신고하지 않거나 거짓으로 신고하면 3천만원 이하 벌금(제42조제1호). 변경사항은 발생일부터 15일 이내 변경신고, 휴업·폐업도 신고(미신고 시 1천만원 이하 과태료). 세무서 사업자 폐업신고만 하면 구청 통신판매업 신고가 남아 면허세가 계속 고지될 수 있습니다.</span></div>
+      </div>
+    </section>
+
+    <section class="card info-card" id="daigaeCard" aria-labelledby="daigaeTitle">
+      <div class="sec-title">
+        <h2 id="daigaeTitle">해외구매대행 — 품목별로 관문이 다릅니다</h2>
+        <p>2026-12-21 현행 법령 기준</p>
+      </div>
+      <ul class="checklist">
+        <li><span class="cb" aria-hidden="true">1</span><span><b>일반가공식품 · 식품 용기·포장·기구</b> — 「수입식품안전관리 특별법」상 <b>수입식품등 인터넷 구매 대행업 영업등록</b>(지방식약청, 3일, 28,000원, 사전 위생교육 4시간·매년 3시간). 매 수입 건별 수입신고 필요, 국내 반입차단 성분 제품은 구매대행 금지. <b>재고를 미리 사입하면</b> 구매대행이 아니라 <b>수입식품등 수입판매업</b> 등록·수입신고 대상입니다.</span></li>
+        <li><span class="cb" aria-hidden="true">2</span><span><b>건강기능식품</b> — 위 <b>인터넷 구매 대행업 영업등록</b>(지방식약청) + 매 건 수입신고. 한국에서 건강기능식품으로 팔려면 식약처 고시형 원료 또는 개별인정 원료여야 합니다(「건강기능식품의 기준 및 규격」).</span></li>
+        <li><span class="cb" aria-hidden="true">3</span><span><b>화장품(일반·기능성)</b> — 「화장품법 시행령」 제2조제2호라목: <b>수입대행형 거래(전자상거래만 해당)를 목적으로 화장품을 알선·수여(구매대행)하는 영업</b>도 <b>화장품책임판매업 등록</b> 대상입니다(지방식약청, 10일, 30,000원). 라목은 책임판매관리자 <b>자격기준</b>(시행규칙 제8조제1항)과 등록 시 기준 규정·자격 확인 서류 제출(제4조제2항)이 제외·면제될 뿐, 책임판매관리자 배치(법 제3조제3항)·품질관리 및 책임판매 후 안전관리기준 준수·수입관리기록서 작성·보관·안전성 정보 보고(시행규칙 제12조)·표시·광고 기준은 그대로 적용됩니다. 기능성 표시·광고는 심사·보고 요건을 관할 지방식약청에 확인하세요.</span></li>
+        <li><span class="cb" aria-hidden="true">4</span><span><b>의료기기</b> — 구매대행 특례가 없습니다. <b>의료기기 수입업 허가</b>(지방식약청, 25일, 144,000원) + 품목별 수입허가·인증·신고(1등급 신고 85,000원, 2등급 인증 130,000원, 3·4등급 허가 719,000원) + 소비자 직접 판매 시 판매업 신고 + 품질책임자 + 2등급 이상 해외 제조소 KGMP가 필요합니다. 판매업 신고 면제(콘돔, 전자·적외선·색조표시식 체온계, 자동 전자혈압계, 임신진단·배란시기 확인용 체외진단의료기기 등)는 판매업 신고에만 적용되고 수입업 허가·품목허가를 없애지 않습니다. 자가사용 수입요건 면제(외국 체류 중 쓰던 제품 귀국 후 계속 사용, 국내 미허가·대체품 없는 외국 허가 제품, 응급환자 치료용)는 판매·구매대행 목적에 적용되지 않습니다.</span></li>
+        <li><span class="cb" aria-hidden="true">5</span><span><b>생활화학제품(안전확인대상)</b> — 안전기준 적합확인을 받지 않았거나 신고하지 않은 제품은 판매·구매대행이 금지됩니다(화학제품안전법 제35조제1항·제2항). 구매대행으로 팔려면 직접 수입자로서 <b>안전기준 확인(시험·검사기관) → 신고(한국환경산업기술원)</b> 구조를 갖춰야 합니다.</span></li>
+        <li><span class="cb" aria-hidden="true">6</span><span><b>전기용품·생활용품(KC)</b> — 「전기용품 및 생활용품 안전관리법」 제35조·시행규칙 별표 13의 <b>구매대행 특례 품목</b>만 KC 표시 없이 구매대행할 수 있습니다. 그 밖의 안전인증·안전확인 대상 전기용품은 KC 없이 구매대행할 수 없고, 고지사항 게시·위해 시 10일 내 중지 의무가 있습니다.</span></li>
+        <li><span class="cb" aria-hidden="true">7</span><span><b>일반 공산품·의류</b> — 별도 영업 허가 없이 통신판매업 신고(또는 면제)로 시작할 수 있습니다. 다만 <b>어린이제품(만 13세 이하 대상)</b>은 「어린이제품 안전 특별법」상 안전인증·안전확인·공급자적합성확인 대상이고, 안전기준준수대상생활용품은 표시 의무가 있습니다.</span></li>
+        <li><span class="cb" aria-hidden="true">8</span><span><b>통관·세금</b> — 물품가격 미화 150달러(미국 200달러) 이하 자가사용 목록통관은 관세·부가세가 면제되지만, <b>“150달러 이하면 세금 0원” 단정 광고는 금지</b>입니다. 2026-01-01 시행 관세법 제19조제5항: 구매대행업자가 화주에게서 세금 명목 금액을 받으면 화주와 <b>연대납세</b>. 관부가세 포함/별도는 결제 전에 고지하고, 청약철회(7일)를 막는 문구는 쓸 수 없습니다.</span></li>
+      </ul>
+    </section>
+
+    <section class="card info-card" id="mistakeCard" aria-labelledby="mistakeTitle">
+      <div class="sec-title">
+        <h2 id="mistakeTitle">반려 · 과태료가 잦은 지점</h2>
+        <p>실무에서 자주 걸리는 순서</p>
+      </div>
+      <ul class="checklist reject">
+        <li><span class="cb" aria-hidden="true">!</span><span><b>통신판매업 신고 면제 오해</b> — “매출 4,800만원 이하라 면제”는 현행 기준이 아닙니다. 거래 50회 이상 + 일반과세자·법인이면 신고 대상(미신고 3천만원 이하 벌금).</span></li>
+        <li><span class="cb" aria-hidden="true">!</span><span><b>영업등록 없이 ‘사입판매’</b> — 건강기능식품·화장품(수입·위탁제조)·의료기기·수입식품은 사입·재판매도 개별법 영업신고·등록 대상입니다. 사업자등록·통신판매업 신고만으로는 부족합니다.</span></li>
+        <li><span class="cb" aria-hidden="true">!</span><span><b>해외구매대행 품목 착각</b> — 화장품 구매대행은 화장품책임판매업(라목) 등록 대상, 의료기기 구매대행은 수입업 허가 대상, 식품 구매대행은 인터넷 구매 대행업 등록 대상입니다.</span></li>
+        <li><span class="cb" aria-hidden="true">!</span><span><b>해외제조업소 등록 누락</b> — 수입식품은 수입신고 전까지 해외제조업소 등록(유효기간 2년)을 마쳐야 합니다. 등록하지 않으면 수입신고가 거부됩니다.</span></li>
+        <li><span class="cb" aria-hidden="true">!</span><span><b>표시·광고 위반</b> — 식품·건강기능식품·화장품·의료기기는 효능·효과 표현 제한이 있고, 건강기능식품은 기능성 광고 사전심의 대상입니다. ‘질병 치료’ ‘100% 효과’ 같은 표현은 즉시 제재 대상입니다.</span></li>
+        <li><span class="cb" aria-hidden="true">!</span><span><b>위탁생산(온라인 브랜드)에서 제조원 표시</b> — OEM 제품은 실제 제조업체와 주소를 제조원으로 표시해야 하며, 식품은 위탁생산계약서·자가품질검사, 화장품은 책임판매관리자, 건강기능식품은 전문제조업소(GMP) 확인이 필요합니다.</span></li>
+        <li><span class="cb" aria-hidden="true">!</span><span><b>KC 표시 없는 제품 판매</b> — 안전인증·안전확인 대상 전기용품을 KC 없이 판매·보관하면 3년 이하 징역 또는 3천만원 이하 벌금입니다. 온라인 상세페이지에 인증정보를 게시하지 않아도 500만원 이하 과태료입니다.</span></li>
+        <li><span class="cb" aria-hidden="true">!</span><span><b>폐업·변경 신고 누락</b> — 통신판매업 변경 15일 내, 영업등록·신고 변경은 각 법령 기한 내에 해야 합니다. 세무서 폐업신고만 하면 구청 면허세가 계속 나옵니다.</span></li>
+      </ul>
+    </section>
+
+    <section class="card boundary-card" id="boundary" aria-labelledby="boundaryTitle">
+      <div class="sec-title">
+        <h2 id="boundaryTitle">업무 범위 안내 (업역 경계)</h2>
+        <p>행정사법 제2조</p>
+      </div>
+      <ul class="checklist">
+        <li><span class="cb" aria-hidden="true">✓</span><span><b>행정사 업무</b>(행정사법 제2조제1항) — 행정기관에 제출하는 서류의 작성·제출 대행, 인가·허가·등록·신고의 대리, 행정 관계 법령 상담·자문. 통신판매업 신고, 식품·건강기능식품·화장품·의료기기 영업 신고·등록·허가, 수입식품 영업등록의 서류 작성과 전자민원 제출을 돕습니다.</span></li>
+        <li><span class="cb" aria-hidden="true">×</span><span><b>세무사 업무</b>(세무사법 제2조·제20조) — 세무 상담, 과세유형 판단, 부가가치세·종합소득세 신고 대리. 이 사무소는 세무 상담·신고 대리를 하지 않습니다.</span></li>
+        <li><span class="cb" aria-hidden="true">×</span><span><b>관세사 업무</b>(관세사법 제2조) — 수출입 통관 신고 대행. 통관 절차는 관세사·관세청 안내를 이용하세요.</span></li>
+        <li><span class="cb" aria-hidden="true">×</span><span><b>시험·인증 기술 업무</b> — KC 시험·인증, 식약처 품목허가 기술문서, 건강기능식품 기능성 원료 인정 등은 시험·인증기관·전문기관의 영역이며 이 사무소는 대행하지 않습니다.</span></li>
+        <li><span class="cb" aria-hidden="true">×</span><span><b>변호사 업무</b>(변호사법) — 소송·법률 판단·협상. 다루지 않습니다.</span></li>
+      </ul>
+      <p class="note">※ 이 진단기는 참고용 안내 도구이며, 최종 처리 방식과 서식은 관할 시·군·구청·지방식약청의 안내에 따릅니다. 수수료·기간은 법령 개정과 지자체 조례로 달라질 수 있습니다.</p>
+    </section>
+
+    <!-- ================= CTA ================= -->
+    <section class="cta" id="cta" aria-labelledby="ctaTitle">
+      <h2 id="ctaTitle">도움이 필요할 때</h2>
+      <p class="lead">이 진단기는 참고용입니다. 영업신고·등록·허가 서류 준비와 전자민원 제출은 아래 창구에서 확인하세요.</p>
+      <div class="cta-cards">
+        <div class="cta-card" id="ctaExpert">
+          <span class="k">상담 연결</span>
+          <b>온라인 판매 · 해외구매대행 인허가 서류 작성 및 제출 대행 상담</b>
+          <span class="d">임채호 행정사 사무소 · 인천광역시 계양구 아나지로 199</span>
+          <span class="d">전국 어디든 비대면 서류 작성·전자민원 대행 가능</span>
+          <div class="chrow">
+            <a class="ch primary" id="ctaTalk" href="https://talk.naver.com/WOWSLVB" target="_blank" rel="noopener noreferrer">네이버 톡톡 상담</a>
+            <a class="ch" id="ctaForm" href="https://docs.google.com/forms/d/e/1FAIpQLSdI0DRCPJbvC1js0IuEgbtodC9U3HBQOlnOAqL7fgtotkR0VA/viewform" target="_blank" rel="noopener noreferrer">상담신청 폼 · 구글폼</a>
+            <a class="ch" id="ctaMail" href="mailto:lim3624@naver.com">이메일 · lim3624@naver.com</a>
+            <a class="ch" id="ctaPlace" href="https://pcmap.place.naver.com/place/3406616719/home" target="_blank" rel="noopener noreferrer">네이버 플레이스</a>
+          </div>
+        </div>
+        <a class="cta-card" id="ctaKmong" href="https://kmong.com/gig/870758" target="_blank" rel="noopener noreferrer">
+          <span class="k">크몽 · 영업신고 대행</span>
+          <b>통신판매업 · 영업신고 서류 대행</b>
+          <span class="d">크몽 상품 #870758 · 온라인 판매 인허가 서류 작성·대행</span>
+          <em>크몽에서 내용 보기 →</em>
+        </a>
+        <a class="cta-card" id="ctaNaverExpert" href="https://m.expert.naver.com/mobile/counseling/100194445" target="_blank" rel="noopener noreferrer">
+          <span class="k">네이버 eXpert</span>
+          <b>1:1 유료 상담 — 품목·판매방식 사전 검토</b>
+          <span class="d">네이버 eXpert 상담 상품으로 문의하기</span>
+          <em>eXpert에서 상담 보기 →</em>
+        </a>
+        <a class="cta-card" id="ctaHubCard" href="https://lim3624-cloud.github.io/inhuga-hub/" target="_blank" rel="noopener noreferrer">
+          <span class="k">인허가 허브</span>
+          <b>무료 진단 · 인허가 도구 모음</b>
+          <span class="d">품목별 인허가 진단과 서류 안내를 한곳에서</span>
+          <em>인허가 허브 열기 →</em>
+        </a>
+      </div>
+      <p class="hubline">관련 도구 · <a id="ctaHub" href="https://lim3624-cloud.github.io/inhuga-hub/" target="_blank" rel="noopener noreferrer">인허가 허브 — 무료 진단·인허가 도구 모음 →</a></p>
+      <p class="fine">외부 링크는 클릭할 때만 이동합니다. 이 진단기는 참고용 안내 도구이며, 신고·등록 결과를 확정하지 않습니다.</p>
+    </section>
+
+    <section class="card sources" id="sources">
+      <div class="sec-title">
+        <h2>공식 출처 · 기준일</h2>
+        <p>확인일 2026-12-21</p>
+      </div>
+      <p class="field-hint">아래 1차 자료를 직접 확인해 수치를 옮겼습니다. 법령·고시는 바뀔 수 있으므로 접수 전에 원문을 다시 확인하세요.</p>
+      <div class="source-list">
+        <a class="source-card" href="https://www.law.go.kr/법령/전자상거래등에서의소비자보호에관한법률" target="_blank" rel="noopener noreferrer">
+          <b>전자상거래 등에서의 소비자보호에 관한 법률 제12조 · 제13조 · 제42조 · 제45조</b>
+          <span>[시행 2026. 7. 21.] [법률 제21312호] 통신판매업 신고(제12조), 통신판매업자의 신고 면제(같은 조 제1항 단서), 사이버몰 표시(제10조)·광고 표시(제13조), 미신고 3천만원 이하 벌금(제42조), 과태료(제45조).</span>
+          <em>국가법령정보센터</em>
+          <span class="url">https://www.law.go.kr/법령/전자상거래등에서의소비자보호에관한법률</span>
+        </a>
+        <a class="source-card" href="https://www.law.go.kr/행정규칙/통신판매업신고면제기준에대한고시" target="_blank" rel="noopener noreferrer">
+          <b>통신판매업 신고 면제 기준에 대한 고시 (공정거래위원회고시 제2022-4호)</b>
+          <span>[시행 2022. 4. 5.] 제2조: ① 직전년도 통신판매 거래횟수 50회 미만 ② 부가가치세법 제2조제4호의 간이과세자. 같은 조 제2항: 청약철회 등은 거래횟수에 산입하지 않음.</span>
+          <em>국가법령정보센터</em>
+          <span class="url">https://www.law.go.kr/행정규칙/통신판매업신고면제기준에대한고시</span>
+        </a>
+        <a class="source-card" href="https://www.law.go.kr/법령/부가가치세법시행령" target="_blank" rel="noopener noreferrer">
+          <b>부가가치세법 제2조제4호 · 같은 법 시행령 제109조 (간이과세 기준)</b>
+          <span>간이과세자: 직전연도 공급대가 합계액이 대통령령으로 정하는 금액(1억 400만원)에 미달하는 개인사업자. 법인은 개인사업자가 아니어서 간이과세자가 될 수 없음.</span>
+          <em>국가법령정보센터</em>
+          <span class="url">https://www.law.go.kr/법령/부가가치세법시행령</span>
+        </a>
+        <a class="source-card" href="https://www.law.go.kr/법령/식품위생법" target="_blank" rel="noopener noreferrer">
+          <b>식품위생법 제37조 · 제41조 · 제97조 · 시행령 제21조·제25조 · 시행규칙 제42조·제39조</b>
+          <span>[시행 2026. 9. 1.] 식품소분·판매업(유통전문판매업, 기타식품판매업 300㎡ 이상), 용기·포장류제조업 신고, 처리기간 즉시(3시간)·수수료 28,000원(전자 25,200원), 사전 위생교육(소분·판매업 4시간), 무신고 3년 이하·3천만원 이하 벌금(제97조).</span>
+          <em>국가법령정보센터</em>
+          <span class="url">https://www.law.go.kr/법령/식품위생법</span>
+        </a>
+        <a class="source-card" href="https://www.law.go.kr/법령/수입식품안전관리특별법" target="_blank" rel="noopener noreferrer">
+          <b>수입식품안전관리 특별법 제5조 · 제14조 · 제15조 · 제17조 · 제20조 · 제42조</b>
+          <span>[시행 2026. 10. 8.] [법률 제21525호] 수입식품등 수입판매업·인터넷 구매 대행업 등록(지방식약청, 3일, 28,000원), 위생교육 신규 4시간·매년 3시간, 해외제조업소 등록(수입신고 전, 유효 2년), 수입신고, 무등록 5년 이하·5천만원 이하 벌금(제42조).</span>
+          <em>국가법령정보센터</em>
+          <span class="url">https://www.law.go.kr/법령/수입식품안전관리특별법</span>
+        </a>
+        <a class="source-card" href="https://www.law.go.kr/법령/건강기능식품에관한법률" target="_blank" rel="noopener noreferrer">
+          <b>건강기능식품에 관한 법률 제4조 · 제6조 · 제13조 · 시행령 제2조 · 시행규칙 별표 1</b>
+          <span>[시행 2026. 10. 8.] 건강기능식품일반판매업·유통전문판매업 신고(시·군·구, 3일, 28,000원), 안전위생교육(일반 2시간·유통 4시간 신규, 매년 2시간), 주택 용도 건물 사무소 허용, 위탁생산계약서·보관시설.</span>
+          <em>국가법령정보센터</em>
+          <span class="url">https://www.law.go.kr/법령/건강기능식품에관한법률</span>
+        </a>
+        <a class="source-card" href="https://www.law.go.kr/법령/화장품법" target="_blank" rel="noopener noreferrer">
+          <b>화장품법 제3조 · 제3조의2 · 제4조 · 제5조 · 시행령 제2조 · 시행규칙 제4조·제8조·제9조·제10조</b>
+          <span>[시행 2026. 10. 20.] 화장품책임판매업 등록(지방식약청, 10일, 30,000원/전자 27,000원), 유형 가~라(라목: 수입대행형 거래 알선·수여 = 해외구매대행), 책임판매관리자 자격, 기능성화장품 심사(60일·189,000원)·보고.</span>
+          <em>국가법령정보센터</em>
+          <span class="url">https://www.law.go.kr/법령/화장품법</span>
+        </a>
+        <a class="source-card" href="https://www.law.go.kr/법령/의료기기법" target="_blank" rel="noopener noreferrer">
+          <b>의료기기법 제6조 · 제15조 · 제17조 · 제18조 · 시행규칙 제37조·제38조·별표 10</b>
+          <span>[시행 2026. 10. 20.] [법률 제22105호] 의료기기 판매업 신고(시·군·구, 3일, 9,000원), 제조업·수입업 허가(지방식약청, 25일, 144,000원), 품목별 허가·인증·신고, 면제 품목(콘돔·혈당측정기 등), 온라인 판매 영업소 주택 허용, 미신고 3년 이하·3천만원 이하 벌금(제52조).</span>
+          <em>국가법령정보센터</em>
+          <span class="url">https://www.law.go.kr/법령/의료기기법</span>
+        </a>
+        <a class="source-card" href="https://www.law.go.kr/법령/생활화학제품및살생물제의안전관리에관한법률" target="_blank" rel="noopener noreferrer">
+          <b>생활화학제품 및 살생물제의 안전관리에 관한 법률 제10조 · 제35조 · 제56조 · 제58조 · 제60조</b>
+          <span>[시행 2026. 7. 1.] [법률 제21310호] 안전확인대상생활화학제품 안전기준 적합확인(유효 3년)·신고(한국환경산업기술원, 25일), 확인·신고 없는 제품 판매·중개·구매대행 금지, 무확인 7년·7천만원, 무신고 3년·3천만원.</span>
+          <em>국가법령정보센터</em>
+          <span class="url">https://www.law.go.kr/법령/생활화학제품및살생물제의안전관리에관한법률</span>
+        </a>
+        <a class="source-card" href="https://www.law.go.kr/법령/전기용품및생활용품안전관리법" target="_blank" rel="noopener noreferrer">
+          <b>전기용품 및 생활용품 안전관리법 제3조~제25조 · 제35조 · 제36조 · 제51조 · 시행규칙 별표 3~6·13</b>
+          <span>[시행 2026. 12. 1.] [산업통상부령 제30호] 안전인증·안전확인·공급자적합성확인, 구매대행 특례(별표 13)·고지 의무, KC 표시 없는 전기용품 판매 3년 이하·3천만원 이하 벌금, 인증정보 미게시 500만원 이하 과태료.</span>
+          <em>국가법령정보센터</em>
+          <span class="url">https://www.law.go.kr/법령/전기용품및생활용품안전관리법</span>
+        </a>
+        <a class="source-card" href="https://www.law.go.kr/법령/관세법" target="_blank" rel="noopener noreferrer">
+          <b>관세법 제19조제5항 · 제241조 · 시행규칙 제45조</b>
+          <span>자가사용 목록통관 물품가격 미화 150달러(미국 200달러) 이하 면세, 2026-01-01 시행 관세법 제19조제5항 구매대행업자·화주 연대납세.</span>
+          <em>국가법령정보센터</em>
+          <span class="url">https://www.law.go.kr/법령/관세법</span>
+        </a>
+        <a class="source-card" href="https://www.law.go.kr/법령/행정사법" target="_blank" rel="noopener noreferrer">
+          <b>행정사법 제2조(업무) — 다른 법률에 따라 제한된 업무는 할 수 없음</b>
+          <span>[시행 2022. 11. 15.] 행정기관 제출 서류 작성·제출 대행, 인가·허가·신고 등의 대리, 행정 상담·자문.</span>
+          <em>국가법령정보센터</em>
+          <span class="url">https://www.law.go.kr/법령/행정사법</span>
+        </a>
+        <a class="source-card" href="https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=14710000059" target="_blank" rel="noopener noreferrer">
+          <b>정부24 민원안내 — 수입식품등 영업등록 신청 (처리 3일·수수료 28,000원)</b>
+          <span>수입식품등 수입·판매업, 인터넷 구매 대행업, 신고 대행업, 보관업 영업등록. 근거: 수입식품안전관리 특별법 제15조, 시행규칙 제16조.</span>
+          <em>정부24</em>
+          <span class="url">https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=14710000059</span>
+        </a>
+        <a class="source-card" href="https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=14710000002" target="_blank" rel="noopener noreferrer">
+          <b>정부24 민원안내 — 화장품책임판매업 등록 (처리 10일·수수료 30,000원/전자 27,000원)</b>
+          <span>접수·처리: 지방식품의약품안전청. 근거: 화장품법 제3조, 시행규칙 제4조.</span>
+          <em>정부24</em>
+          <span class="url">https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=14710000002</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap"><p>참고용 1분 자가진단 · 인허가 결과를 확정하지 않음 · 기준일 2026-12-21 · 통신판매업 신고 면제 기준(공정위고시 제2022-4호) 반영 · 서버 전송 없음</p></div>
+  </footer>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ============================================================
+     0. 링크 · 기준일 · 고지
+     ============================================================ */
+  var ASOF = '2026-12-21';
+  var MANDATORY = '본 결과는 참고용 1분 자가진단이며 실제 관할 지자체·식약청 접수 전 서류·요건 확인이 필요합니다.';
+  var CONTACT = {
+    brand: '임채호 행정사 사무소',
+    addr: '인천광역시 계양구 아나지로 199',
+    form: 'https://docs.google.com/forms/d/e/1FAIpQLSdI0DRCPJbvC1js0IuEgbtodC9U3HBQOlnOAqL7fgtotkR0VA/viewform',
+    place: 'https://pcmap.place.naver.com/place/3406616719/home',
+    email: 'lim3624@naver.com',
+    emailHref: 'mailto:lim3624@naver.com',
+    talk: 'https://talk.naver.com/WOWSLVB',
+    hub: 'https://lim3624-cloud.github.io/inhuga-hub/',
+    kmong: 'https://kmong.com/gig/870758',
+    expert: 'https://m.expert.naver.com/mobile/counseling/100194445'
+  };
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function byId(list, id){ for (var i = 0; i < list.length; i++){ if (list[i].id === id) return list[i]; } return null; }
+
+  /* ============================================================
+     1. 라벨
+     ============================================================ */
+  var CAT_LABEL = {
+    food_general: '일반가공식품',
+    hff: '건강기능식품',
+    food_container: '식품 용기·포장·기구',
+    cosmetic_general: '일반화장품',
+    cosmetic_func: '기능성화장품',
+    medical: '의료기기(가정용 포함)',
+    chemical: '생활화학제품',
+    electric: '전기용품·생활용품(KC)',
+    general: '일반 공산품·의류'
+  };
+  var METHOD_LABEL = {
+    domestic_stock: '국내 완제품 사입·위탁판매',
+    domestic_oem: '국내 OEM·위탁생산',
+    daigae: '해외구매대행',
+    direct_import: '해외 직접수입(병행·자체수입)'
+  };
+  var TAX_LABEL = {
+    unknown: '과세유형 미확인',
+    simple: '간이과세자(개인)',
+    general: '일반과세자(개인)',
+    corp: '법인'
+  };
+  var STATUS_LABEL = { ok: '필수', cond: '확인 필요', none: '면제·해당 없음' };
+  var TILE_CLASS = { ok: 'ok', cond: 'warn', none: 'on' };
+  var BADGE_LABEL = {
+    ok: '인허가 진행 필요',
+    cond: '조건부 — 추가 확인',
+    none: '추가 인허가 없음'
+  };
+  var ROLE_KICKER = {
+    main: '핵심 절차',
+    extra: '추가 인증·심사',
+    ecomm: '통신판매 신고',
+    biz: '사업자등록',
+    customs: '통관 · 수입신고'
+  };
+
+  /* ============================================================
+     2. 인허가 항목 데이터 (법령 원문 확인 2026-12-21)
+     ============================================================ */
+  var ITEM_INFO = {
+    biz: {
+      name: '사업자등록',
+      short: '국세청(세무서) — 개업일부터 20일 이내 · 수수료 없음',
+      authority: '관할 세무서 (국세청 홈택스)',
+      law: '「부가가치세법」 제8조 · 「소득세법」 제168조 / 「법인세법」 제109조',
+      period: '사업 개시일부터 20일 이내 신청 (개시 전 신청 가능) · 홈택스 전자 처리',
+      fee: '수수료 없음',
+      edu: '해당 없음',
+      manager: '해당 없음 (세무 상담·신고 대리는 세무사 업무)',
+      docs: [
+        '사업자등록신청서 (홈택스 전자신청)',
+        '임대차계약서 사본 또는 사업장 사용권 증빙 (자택이면 주민등록등본 등)',
+        '개인: 신분증 / 법인: 법인등기사항증명서'
+      ],
+      steps: [
+        ['1', '개업·사업장 확정', '온라인 판매는 사업장 주소(자택 가능)와 업종코드(통신판매·소매 등)를 정합니다.'],
+        ['2', '홈택스 사업자등록', '개업일부터 20일 이내 신청합니다.'],
+        ['3', '과세유형 확인', '간이과세자·일반과세자·법인 여부가 통신판매업 신고 면제 판단에 쓰입니다.'],
+        ['4', '사업자등록증 발급', '등록면허세·신고 시 사업자등록증명이 공동이용으로 확인됩니다.']
+      ],
+      reject: [
+        '사업 개시일부터 20일을 넘겨 신청하면 가산세(부가가치세법 제60조)',
+        '법인은 설립등기 후 사업자등록 — 등기 전 발급된 서류로는 신고 불가',
+        '업종코드를 실제 판매 품목과 다르게 등록하면 관할 세무서 보완 요청'
+      ],
+      notes: [
+        ['세무 분리', '과세유형 판단·가산세·부가세 신고는 세무사·관할 세무서 영역입니다. 이 진단기는 행정사 업무 범위의 인허가만 안내합니다.']
+      ]
+    },
+
+    ecomm: {
+      name: '통신판매업 신고',
+      short: '시·군·구청 · 3일 · 수수료 없음(등록면허세 별도)',
+      authority: '주된 사무소 소재지 관할 시·군·구청 (정부24 신고) — 사무소가 외국이면 공정거래위원회',
+      law: '「전자상거래 등에서의 소비자보호에 관한 법률」 제12조제1항 · 시행령 제13조 · 공정거래위원회고시 「통신판매업 신고 면제 기준에 대한 고시」(제2022-4호) 제2조',
+      period: '처리기간 3일 (정부24)',
+      fee: '신고 수수료 없음 · 등록면허세 제3종 별도(지방세법 제34조): 특별시·광역시 구·인구 50만 이상 시 40,500원 / 그 밖의 시 22,500원 / 군 12,000원 — 매년 1월 1일 기준 정기분',
+      edu: '해당 없음',
+      manager: '해당 없음',
+      docs: [
+        '통신판매업 신고서 (시행규칙 별지 제1호서식)',
+        '사업자등록증명 (행정정보 공동이용 동의로 갈음)',
+        '구매안전서비스 이용 확인 증명서 (선지급식 통신판매를 하는 경우만)'
+      ],
+      steps: [
+        ['1', '신고 대상 판단', '직전연도 통신판매 거래 50회 미만 또는 간이과세자이면 면제(고시 제2조). 둘 다 아니면 신고 대상입니다. 신규 개업자는 직전연도 실적이 없어 0회로 보되, 간이과세자 여부와 당해 연도 거래 50회 도달 시 신고 의무를 관할 지자체에 확인합니다.'],
+        ['2', '정부24 신고서 제출', '상호·주소·연락처·전자우편주소·인터넷도메인 이름·호스트서버 소재지를 적습니다.'],
+        ['3', '등록면허세 납부 · 신고증 발급', '지자체 등록면허세를 내고 신고증을 받습니다.'],
+        ['4', '사이트·광고 표시', '제10조 사이버몰 표시와 제13조 광고 표시(상호·대표자·주소·연락처·전자우편주소·신고번호·신고기관)를 넣습니다.']
+      ],
+      reject: [
+        '“연매출 4,800만원 이하라 면제”라는 오해 — 현행 면제 기준은 거래 50회 미만 또는 간이과세자',
+        '신규 개업을 “면제 확정”으로 단정 — 간이과세자 여부와 당해 연도 거래 50회 도달 시 신고 의무는 관할 시·군·구청 실무 확인이 필요합니다',
+        '변경사항 발생일부터 15일 이내 변경신고 누락 (1천만원 이하 과태료)',
+        '사이트·광고에 상호·대표자·주소·연락처·신고번호 미표시',
+        '세무서 폐업신고만 하고 구청 통신판매업 폐업신고를 하지 않아 면허세가 계속 고지'
+      ],
+      notes: [
+        ['신규 개업자', '신규 개업자는 직전연도 통신판매 거래횟수가 없어 0회로 보아 고시 제2조제1항제1호의 면제에 해당할 수 있습니다. 다만 간이과세자(제1항제2호) 해당 여부와 당해 연도 거래횟수가 50회에 도달했을 때의 신고 의무(공정위 상담사례는 다음 연초부터 신고 의무로 안내하나, 지자체 실무는 당해 연도 즉시 신고를 요구할 수 있음)는 관할 시·군·구청에 확인하세요.'],
+        ['표시 의무', '신고를 면제받아도 전자상거래법 제10조(사이버몰 초기 화면 표시)·제13조(광고 표시)·제17조(청약철회 7일)는 그대로 적용됩니다. 위반 시 1천만원 이하 과태료(제45조제4항).'],
+        ['미신고 제재', '신고하지 않거나 거짓 신고하면 3천만원 이하 벌금(제42조제1호). 공정위 시정조치·영업정지·과징금 대상이 될 수 있습니다.']
+      ]
+    },
+
+    food_dist: {
+      name: '식품유통전문판매업 신고',
+      short: '시·군·구 · 즉시(3시간) · 28,000원(전자 25,200원)',
+      authority: '영업소 관할 시·군·구청 (식품위생 부서)',
+      law: '「식품위생법」 제37조제4항 · 시행령 제21조제5호나목3) · 시행규칙 제42조',
+      period: '처리기간 즉시(근무시간 내 3시간) · 신고 수리 통지 3일 이내',
+      fee: '수수료 28,000원 (전자민원 25,200원) · 등록면허세 별도(지자체)',
+      edu: '신규 식품위생교육 4시간 사전 이수(집합) · 영업자 매년 3시간',
+      manager: '별도 품질관리자 없음 · 영업자·종사자 사전 건강진단(완전 포장 식품 운반·판매만 하는 종사자는 제외, 유효 1년)',
+      docs: [
+        '식품 영업신고서 (시행규칙 별지 제37호서식)',
+        '식품위생교육 이수증',
+        '건강진단결과서 (보건증)',
+        '식품제조·가공업자와 체결한 위탁생산계약서',
+        '사무소·창고 사용 증빙 (온라인 전용은 주택 용도 건축물을 사무소로 사용할 수 있음)'
+      ],
+      steps: [
+        ['1', '위탁생산자 선정', '식품제조·가공업 등록을 마친 업체와 위탁생산계약을 체결합니다.'],
+        ['2', '교육·건강진단·시설', '사전 위생교육 4시간, 건강진단, 사무소(주택 가능)·창고를 준비합니다.'],
+        ['3', '시·군·구청 영업신고', '신고서와 첨부서류를 제출하면 즉시(3시간 내) 처리됩니다.'],
+        ['4', '표시·자가품질검사', '제품명·원재료·소비기한·제조원(실제 위탁 제조업체) 표시와 자가품질검사 주기를 확인합니다.']
+      ],
+      reject: [
+        '위탁생산계약서 미비 또는 제조업체가 식품제조·가공업 등록을 하지 않은 경우',
+        '제조원을 실제 제조업체가 아닌 곳으로 표시',
+        '소비기한·원재료·영양·알레르기 표시기준 누락',
+        '신고 후 시설조사에서 사무소·창고 기준 미비',
+        '자가품질검사 누락'
+      ],
+      notes: [
+        ['직접 제조까지 하면', '공장을 차려 직접 만들면 식품제조·가공업 등록(시·군·구, 3일, 28,000원, 사전교육 8시간 집합, 별표 14 시설기준, 품목제조보고 7일 내)이 별도로 필요합니다.'],
+        ['위반 제재', '무신고 영업은 3년 이하 징역 또는 3천만원 이하 벌금(식품위생법 제97조제1호).']
+      ]
+    },
+
+    container_mfg: {
+      name: '용기·포장류제조업 신고',
+      short: '시·군·구 · 즉시(3시간) · 28,000원(전자 25,200원)',
+      authority: '영업소 관할 시·군·구청 (식품위생 부서)',
+      law: '「식품위생법」 제37조제4항 · 시행령 제21조제7호가목 · 제25조제1항제7호',
+      period: '처리기간 즉시(근무시간 내 3시간)',
+      fee: '수수료 28,000원 (전자민원 25,200원) · 등록면허세 별도(지자체)',
+      edu: '신규 식품위생교육 4시간(소분·판매·보존·용기포장류 4시간) · 매년 3시간',
+      manager: '없음 · 영업자·종사자 사전 건강진단',
+      docs: [
+        '식품 영업신고서 (시행규칙 별지 제37호서식)',
+        '식품위생교육 이수증 · 건강진단결과서',
+        '시설 배치도·설비 개요 (위탁생산은 위탁계약서)'
+      ],
+      steps: [
+        ['1', '기준·규격 확인', '식품에 직접 닿는 용기·포장·기구는 「기구 및 용기·포장의 기준 및 규격」 적합 여부를 확인합니다.'],
+        ['2', '사전교육·건강진단', '식품위생교육 4시간과 건강진단을 받습니다.'],
+        ['3', '시·군·구청 영업신고', '용기·포장류제조업으로 신고합니다.'],
+        ['4', '표시·납품', '용도·주의사항 등 표시기준을 지켜 납품합니다.']
+      ],
+      reject: [
+        '식품 접촉 용기·포장의 기준·규격 부적합(용출시험 등)',
+        '표시기준(용도·사용 시 주의사항) 누락',
+        '위탁생산 시 위탁계약서·제조업체 확인 누락'
+      ],
+      notes: [
+        ['수입하는 경우', '식품 용기·포장·기구는 「수입식품안전관리 특별법」상 ‘수입식품등’에 포함되어 수입판매업 등록·해외제조업소 등록·수입신고 대상입니다.']
+      ]
+    },
+
+    import_sales: {
+      name: '수입식품등 수입판매업 영업등록',
+      short: '지방식약청 · 3일 · 28,000원',
+      authority: '영업소 소재지 관할 지방식품의약품안전청 (식품안전나라 전자민원)',
+      law: '「수입식품안전관리 특별법」 제14조제1항제1호 · 제15조 · 시행규칙 제16조',
+      period: '처리기간 3일 (전자민원)',
+      fee: '수수료 28,000원 · 등록면허세 별도(지자체)',
+      edu: '신규 위생교육 4시간 (한국식품산업협회·한국건강기능식품협회·한국식품안전협회, 약 2만원) · 매년 보수교육 3시간',
+      manager: '별도 품질관리자 없음 · 독립 사무소(온라인 전용은 주택 용도 건축물 가능) + 위생적 보관 창고(직접 소비자에게 판매하지 않으면 별도 창고를 두지 않을 수 있음)',
+      docs: [
+        '영업등록신청서 (시행규칙 별지 제17호서식)',
+        '위생교육 이수증',
+        '사업자등록증 또는 임대차계약서 / 법인은 법인등기사항증명서',
+        '보관시설 임차계약서 (임차한 경우)',
+        '등록면허세 납부확인증 (전자민원)'
+      ],
+      steps: [
+        ['1', '위생교육 4시간', '식약처 지정 교육기관에서 신규 위생교육을 수료합니다.'],
+        ['2', '영업등록 신청', '식품안전나라에서 지방식약청으로 영업등록을 신청합니다(3일).'],
+        ['3', '해외제조업소 등록', '수입신고 전까지 해외제조업소를 등록합니다(유효기간 2년, 연장 가능).'],
+        ['4', '수입신고·검사', '매 수입 시 수입신고 후 서류·정밀·무작위 검사를 받고 수입신고확인증을 받습니다.'],
+        ['5', '한글 표시 후 판매', '원재료·소비기한·제조원·알레르기 등 한글 표시를 붙여 판매합니다.']
+      ],
+      reject: [
+        '해외제조업소 등록 누락 — 수입신고 전까지 등록해야 하며 미등록 시 수입신고 거부',
+        '수입신고 없이 통관·판매',
+        '한글 표시기준(원재료·소비기한·제조원·알레르기) 미비',
+        '기능성 원료·기준규격 부적합 제품 수입 불가',
+        '위생교육 미이수, 창고 기준 미비'
+      ],
+      notes: [
+        ['제재', '무등록 영업·미수입신고는 5년 이하 징역 또는 5천만원 이하 벌금(수입식품법 제42조). 시설기준 위반·준수사항 위반은 3년 이하·3천만원 이하(제43조).'],
+        ['건강기능식품을 수입하면', '수입식품등 수입판매업 등록으로 수입하되, 제3자에게 유통·판매할 때는 「건강기능식품에 관한 법률」상 판매업 신고가 필요할 수 있어 관할 시·군·구에 확인합니다.']
+      ]
+    },
+
+    import_daigae: {
+      name: '수입식품등 인터넷 구매 대행업 영업등록',
+      short: '지방식약청 · 3일 · 28,000원',
+      authority: '영업소 소재지 관할 지방식품의약품안전청 (식품안전나라 전자민원)',
+      law: '「수입식품안전관리 특별법」 제14조제1항제3호 · 제15조 · 시행령 제2조제3호 (국내 소비자의 요청에 따라 해외 판매자의 사이버몰 등으로부터 수입식품등의 구매를 대행하여 수입하는 영업)',
+      period: '처리기간 3일',
+      fee: '수수료 28,000원 · 등록면허세 별도(지자체)',
+      edu: '신규 위생교육 4시간 · 매년 보수교육 3시간',
+      manager: '독립 사무소 — 인터넷 구매대행업은 주택 용도 건축물을 사무소로 사용할 수 있음(2016.10.13. 이후)',
+      docs: [
+        '영업등록신청서 (시행규칙 별지 제17호서식)',
+        '위생교육 이수증',
+        '사업자등록증 또는 임대차계약서 / 법인 등기사항증명서',
+        '보관시설 임차계약서 (임차한 경우)',
+        '등록면허세 납부확인증'
+      ],
+      steps: [
+        ['1', '위생교육 4시간', '식약처 지정 교육기관에서 신규 위생교육을 수료합니다.'],
+        ['2', '영업등록 신청', '식품안전나라에서 지방식약청으로 인터넷 구매 대행업 영업등록을 신청합니다(3일).'],
+        ['3', '반입차단 성분 확인', '식약처 공고 ‘국내 반입차단 대상 원료·성분’에 해당하는 제품은 구매대행할 수 없습니다.'],
+        ['4', '건별 수입신고', '소비자 주문마다 수입신고를 하고 검사를 받습니다.'],
+        ['5', '소비자 고지·배송', '해외 배송·관부가세 부담 주체·청약철회 조건을 안내합니다.']
+      ],
+      reject: [
+        '재고를 미리 사입해 판매하면 구매대행이 아니라 수입식품등 수입판매업 등록·수입신고 대상',
+        '국내 반입차단 성분·수입금지 제품 구매대행 (2023.6.11. 시행)',
+        '수입신고 누락',
+        '영업자 준수사항(변경·폐업·위생교육) 누락',
+        '건강기능식품은 고시형·개별인정 원료가 아니면 건강기능식품으로 판매 불가'
+      ],
+      notes: [
+        ['제재', '무등록 영업은 5년 이하 징역 또는 5천만원 이하 벌금(수입식품법 제42조).'],
+        ['영업자 준수사항', '수입식품등 인터넷 구매대행업자는 국내 반입차단 원료·성분이 포함된 제품을 구매대행할 수 없고, 변경등록·폐업 신고와 매년 위생교육 의무가 있습니다(2026-03 경인식약청 안내).']
+      ]
+    },
+
+    hff_sales: {
+      name: '건강기능식품일반판매업 신고',
+      short: '시·군·구 · 3일 · 28,000원(전자 25,000원)',
+      authority: '영업소 관할 시·군·구청 (위생 담당 부서)',
+      law: '「건강기능식품에 관한 법률」 제6조제2항 · 시행령 제2조제3호가목 · 시행규칙 제5조',
+      period: '처리기간 3일',
+      fee: '수수료 28,000원 (전자민원 25,000원) · 면허세 별도(지자체, 약 27,000원)',
+      edu: '신규 안전위생교육 2시간 (영업 시작 전, 약 2만원) · 영업소별 매년 2시간',
+      manager: '없음 · 독립 영업소(전자상거래·통신판매로 구매자가 사무소를 방문하지 않으면 주택 용도 건축물을 사무소로 사용할 수 있음)',
+      docs: [
+        '건강기능식품 영업신고서 (시행규칙 별지 제6호서식)',
+        '안전위생교육 이수증',
+        '영업시설 배치도 (매장 판매를 하는 경우)',
+        '보관시설 임차계약서 (임차한 경우)'
+      ],
+      steps: [
+        ['1', '안전위생교육 2시간', '영업 시작 전에 이수합니다.'],
+        ['2', '영업소 확인', '사무소만 두거나 주택 용도 건축물을 사무소로 사용할 수 있습니다.'],
+        ['3', '시·군·구청 영업신고', '신고서와 교육 이수증을 제출합니다(3일).'],
+        ['4', '신고증 교부·표시 준수', '기능성 표시·광고는 사전심의 대상이고, 질병 치료·예방 표현은 금지입니다.']
+      ],
+      reject: [
+        '무신고 판매',
+        '표시·광고 기준 위반 (질병의 치료·예방 효능 표현)',
+        '소비기한·원료·기능성 내용 표시 누락',
+        '영업소 시설기준 미비',
+        '안전위생교육 미이수'
+      ],
+      notes: [
+        ['표시·광고', '건강기능식품의 기능성 표시·광고는 「식품 등의 표시·광고에 관한 법률」에 따른 사전심의 대상입니다.'],
+        ['매년 교육', '판매업 영업자는 영업소별로 매년 안전위생교육을 받아야 합니다(건강기능식품법 제13조제1항 단서).']
+      ]
+    },
+
+    hff_dist: {
+      name: '건강기능식품유통전문판매업 신고',
+      short: '시·군·구 · 3일 · 28,000원(전자 25,000원)',
+      authority: '영업소 관할 시·군·구청 (위생 담당 부서)',
+      law: '「건강기능식품에 관한 법률」 제6조제2항 · 시행령 제2조제3호나목 · 시행규칙 별표 1',
+      period: '처리기간 3일',
+      fee: '수수료 28,000원 (전자민원 25,000원) · 면허세 별도(지자체)',
+      edu: '신규 안전위생교육 4시간 · 매년 2시간',
+      manager: '없음 · 독립 영업소(온라인은 주택 용도 건축물 가능) + 위생적 보관 창고(영업소와 다른 곳 설치·임차 가능, 쥐·해충 차단)',
+      docs: [
+        '건강기능식품 영업신고서 (시행규칙 별지 제6호서식)',
+        '안전위생교육 이수증',
+        '건강기능식품전문제조업소와 체결한 위탁생산계약서',
+        '보관시설 임차계약서 (임차한 경우)',
+        '영업시설 배치도'
+      ],
+      steps: [
+        ['1', '전문제조업소와 위탁계약', '우수건강기능식품제조기준(GMP)을 갖춘 건강기능식품전문제조업소에 위탁합니다.'],
+        ['2', '교육 4시간·창고 준비', '안전위생교육과 보관시설을 갖춥니다.'],
+        ['3', '시·군·구청 영업신고', '위탁생산계약서와 교육 이수증을 제출합니다.'],
+        ['4', '표시·광고 준수', '기능성 표시·광고 사전심의, 원료·소비기한 표시를 지킵니다.']
+      ],
+      reject: [
+        '위탁생산계약서 미비',
+        '전문제조업소가 아니거나 GMP 인정을 받지 않은 업체에 위탁',
+        '보관시설 미비',
+        '질병 효능 표시 등 표시·광고 위반',
+        '안전위생교육 미이수'
+      ],
+      notes: [
+        ['일반판매업과의 관계', '유통전문판매업 신고를 하면 자기 상표 제품을 유통·판매할 수 있고, 일반판매업 신고를 따로 하지 않습니다. 유통전문판매업 신규교육(4시간)을 이수하면 일반판매업 신규교육은 별도로 받지 않습니다.']
+      ]
+    },
+
+    cosmetic_resp: {
+      name: '화장품책임판매업 등록',
+      short: '지방식약청 · 10일 · 30,000원(전자 27,000원)',
+      authority: '사업소 소재지 관할 지방식품의약품안전청 (의약품안전나라 전자민원)',
+      law: '「화장품법」 제3조제1항 · 시행령 제2조제2호 · 시행규칙 제4조·제8조',
+      period: '처리기한 10일 (구비서류 확인·대표자 신원조회)',
+      fee: '수수료 30,000원 (전자민원 27,000원) · 등록면허세 별도(지자체)',
+      edu: '책임판매관리자: 최초 종사한 날부터 6개월 이내 최초교육 · 매년 보수교육 (대한화장품협회·한국의약품수출입협회·대한화장품산업연구원)',
+      manager: '책임판매관리자 1명 — 의사·약사 / 이공계·향장학·화장품과학 등 학사 / 화장품 관련 전문학사 + 제조·품질관리 1년 / 화장품 제조·품질관리 2년 경력 / 식약처 고시 전문교육 이수 등. 상시근로자 10명 이하 사업자는 대표가 자격을 갖추면 겸직 가능. ※ 시행령 제2조제2호라목(수입대행형 거래 = 해외구매대행)은 시행규칙 제8조제1항상 자격기준 적용 제외(별도 자격요건 없음)지만, 법 제3조제3항의 책임판매관리자 배치 의무에 대한 예외 규정은 없고 등록 시 관리자 인적사항을 기재(제4조제4항제5호)합니다 — 지정·접수 방식은 관할 지방식약청 확인.',
+      docs: [
+        '화장품책임판매업 등록신청서 (시행규칙 별지 제3호서식)',
+        '품질관리기준 및 책임판매 후 안전관리기준에 관한 규정 (별표 1·2) — 라목은 제출하지 않음',
+        '책임판매관리자 자격을 확인할 수 있는 서류 — 라목은 제출하지 않음'
+      ],
+      steps: [
+        ['1', '유형 확인', '가 직접 제조·유통 / 나 위탁제조 유통 / 다 수입된 화장품 유통 / 라 수입대행형 거래(전자상거래) 알선·수여(해외구매대행)'],
+        ['2', '책임판매관리자·기준 준수', '라목을 포함해 법 제3조제3항상 품질관리·책임판매 후 안전관리기준을 갖추고 책임판매관리자를 두어야 합니다. 라목은 자격기준(시행규칙 제8조제1항)과 등록 시 기준 규정·자격 확인 서류 제출(제4조제2항)만 면제됩니다.'],
+        ['3', '지방식약청 등록', '의약품안전나라에서 등록신청(처리기한 10일).'],
+        ['4', '등록면허세 · 등록필증', '등록면허세를 납부하면 전자 등록필증이 발급됩니다.'],
+        ['5', '사후 보고', '생산·수입실적은 다음 해 2월 말까지, 원료목록은 유통·판매 전까지 보고합니다. 수입대행형(라목)은 이 보고 대상에서 제외됩니다(식약처 안내).']
+      ],
+      reject: [
+        '유형 오인 — 해외구매대행(라목)도 화장품책임판매업 등록 대상',
+        '책임판매관리자 자격 요건 미충족 (가·나·다목. 라목은 자격기준 적용 제외지만 배치 의무는 적용)',
+        '라목이라며 품질·안전관리 의무까지 면제되는 것으로 오해 — 품질관리기준·책임판매 후 안전관리기준 준수, 수입관리기록서(제품명·제조국·제조회사·최초 수입연월일·판매처·판매량), 안전성·유효성 정보 보고 의무는 그대로 적용(시행규칙 제12조)',
+        '등록 후 원료목록 보고 누락 (유통·판매 전)',
+        '실적 보고 누락 → 과태료 50만원',
+        '기능성화장품 심사·보고 없이 기능성 표시'
+      ],
+      notes: [
+        ['라목(수입대행형 거래) 면제·완화 범위', '라목도 화장품책임판매업 등록과 함께 법 제3조제3항의 품질·안전관리기준 및 책임판매관리자 배치 의무가 적용됩니다(법에 라목 예외 없음). 다만 ① 책임판매관리자 자격기준(시행규칙 제8조제1항), ② 등록 시 기준 규정·자격 확인 서류 제출(제4조제2항), ③ 화장품 안전성 평가(법 제4조의2제1항), ④ 생산·수입실적·원료목록 보고(식약처 안내)는 제외·면제됩니다. 반면 품질관리기준·책임판매 후 안전관리기준 준수, 수입관리기록서(제품명·제조국·제조회사·최초 수입연월일·판매처·판매량), 안전성·유효성 정보 보고·안전대책(시행규칙 제12조제1·2·4·10호), 표시·광고 기준(법 제10조~제12조) 등은 적용됩니다.'],
+        ['바로 그 대상인 경우', '국내에 정식 유통 중인 완제품을 그대로 사입해 재판매하는 것(시행령 제2조제2호 각 목에 해당하지 않음)은 책임판매업 등록 대상이 아닙니다. 자기 상표 위탁제조(나목), 수입 화장품 유통(다목), 해외구매대행(라목)은 등록 대상입니다.'],
+        ['단순 재판매 주의', '수입 화장품을 국내 책임판매업자로부터 사입해 재판매하는 경우에는 판매하는 제품의 표시·광고와 유통기한을 확인하세요.']
+      ]
+    },
+
+    cosmetic_func: {
+      name: '기능성화장품 심사·보고',
+      short: '심사 60일·189,000원 / 고시·동일 품목은 보고',
+      authority: '식품의약품안전평가원 (심사) · 식약처 (보고) — 의약품안전나라',
+      law: '「화장품법」 제4조 · 시행규칙 제9조·제10조',
+      period: '심사 60일 (변경심사 15일) · 보고는 서류 확인',
+      fee: '심사 수수료 189,000원 (방문·우편 210,000원) · 고시 품목 또는 이미 심사받은 품목과 동일하면 보고(수수료 없음)',
+      edu: '해당 없음',
+      manager: '화장품제조업자·화장품책임판매업자만 심사·보고를 신청할 수 있음',
+      docs: [
+        '기능성화장품 심사의뢰서 (시행규칙 별지 제7호서식) 또는 기능성화장품 심사 제외 품목 보고서 (별지 제10호서식)',
+        '원료의 종류·규격·함량, 효능·효과, 용법·용량, 기준 및 시험방법 자료',
+        '안전성·유효성에 관한 자료 (심사 대상)',
+        '자외선차단지수·차단등급 설정 근거자료 (자외선 차단 제품)'
+      ],
+      steps: [
+        ['1', '기능성 유형 확인', '미백·주름 개선·자외선 차단·염모·탈모 증상 완화 등 11종에 해당하는지 봅니다.'],
+        ['2', '심사 또는 보고 판단', '식약처 고시 품목·이미 심사받은 품목과 같으면 보고, 그 밖은 심사입니다.'],
+        ['3', '심사·보고 완료 후 표시', '완료 전에는 기능성 효능·효과를 표시·광고할 수 없습니다.']
+      ],
+      reject: [
+        '심사·보고 없이 기능성 효능·효과 표시·광고',
+        '효능·효과 표현이 심사 범위를 벗어남',
+        '자외선차단지수 근거자료 누락',
+        '전성분·사용기한 등 표시기준 누락'
+      ],
+      notes: [
+        ['심사·보고 이력 확인', '기능성화장품은 품목별 심사 또는 보고를 마친 제품만 기능성 효능·효과를 표시·광고할 수 있습니다(화장품법 제4조). 유통 중인 제품은 심사·보고 이력(통지서·보고번호)을 확인합니다.'],
+        ['해외구매대행', '해외구매대행 제품을 기능성화장품으로 표시·광고하려면 심사·보고 요건과 수입대행형(라목) 책임판매업자의 신청 가능 범위를 관할 지방식약청에 확인하세요.']
+      ]
+    },
+
+    medical_sales: {
+      name: '의료기기 판매업 신고',
+      short: '시·군·구 · 3일 · 9,000원(방문 10,000원)',
+      authority: '영업소 소재지 관할 시·군·구청 (보건소 등)',
+      law: '「의료기기법」 제17조제1항·제2항제4호 · 시행규칙 제37조 · 제38조 · 「의료기기 허가·신고·심사 등에 관한 규정」 제55조 · 「체외진단의료기기 허가·신고·심사 등에 관한 규정」 제54조',
+      period: '처리기간 3일 (기간 내 통지 없으면 다음 날 수리 간주)',
+      fee: '수수료 9,000원 (전자민원) / 10,000원 (방문·우편)',
+      edu: '해당 없음 (영업소 종업원 자체교육 분기 1회 이상·연 12시간 — 유통품질 관리기준은 판매업 신고자에게 적용되고, 면제 품목만 판매하는 경우는 제외)',
+      manager: '없음 · 영업소마다 신고, 전자상거래·통신판매 판매업자는 주택 용도 건축물·창업보육센터를 영업소로 사용할 수 있음(시행규칙 제37조제2항)',
+      docs: [
+        '의료기기 판매(임대)업 신고서 (시행규칙 별지 제36호서식)',
+        '법인은 법인등기사항증명서 (공동이용 확인) — 그 밖에 구비서류 없음'
+      ],
+      steps: [
+        ['1', '의료기기 여부·등급 확인', '품목허가·인증·신고번호가 있는 의료기기인지, 판매업 신고 면제 품목에 해당하는지 확인합니다.'],
+        ['2', '영업소 정해 신고', '자택 주소로 시·군·구청에 신고합니다.'],
+        ['3', '신고증 교부', '3일 내 통지, 신고증 발급.'],
+        ['4', '판매·표시 기준 준수', '유통품질 관리기준, 표시·광고 기준, 공급내역 보고 의무를 지킵니다.']
+      ],
+      reject: [
+        '면제 목록에 없는 품목은 신고 대상 — 수동식·아네로이드식·수은주식 혈압계, 알코올 모세관 체온계, 일반 개인용 혈당측정기·혈당검사지, 펄스 옥시미터, 저주파자극기, 마사지기 등',
+        '면제 범위를 잘못 이해 — 면제는 시행규칙 제38조(콘돔, 휴대전화·가전제품 등에 혈당측정 기능이 포함·결합된 혈당측정기)와 고시 제55조(전자체온계, 귀·피부 적외선 체온계, 색조표시식체온계, 자동 전자혈압계, 자가진단용 모바일 앱·탑재 제품), 체외진단 고시 제54조(개인용 임신내분비물질검사지·검사기 등)의 품목에만 해당',
+        '면제는 판매업 신고만 — 수입업 허가·품목별 수입허가·인증·신고는 별도이고, 자가사용 수입요건 면제를 판매·해외구매대행에 쓸 수 없음',
+        '미신고 판매 → 3년 이하 징역 또는 3천만원 이하 벌금(제52조)',
+        '온라인 판매 시 표시·광고 기준 위반'
+      ],
+      notes: [
+        ['면제 품목만 취급할 때', '면제 품목만 판매하면 판매업 신고를 하지 않을 수 있습니다. 면제는 ‘판매업 신고’에만 적용되고 수입업 허가·품목별 수입허가·인증·신고는 별도입니다. 면제 품목은 콘돔, 휴대전화·가전제품 등에 결합된 혈당측정기, 전자·귀 적외선·피부 적외선·색조표시식 체온계, 자동 전자혈압계, 자가진단용 모바일 앱, 임신진단·배란시기 확인용 개인용 임신내분비물질검사지·검사기 등이고, 수동식·아네로이드식 혈압계, 알코올 모세관 체온계, 일반 개인용 혈당측정기 등은 신고 대상입니다.'],
+        ['수입·해외구매대행 자가사용 예외', '「의료기기법 시행규칙」 제32조·「의료기기 수입요건확인 면제 등에 관한 규정」 제3조제10호의 자가사용 예외는 ① 외국 체류 중 쓰던 제품을 귀국 후 계속 사용 ② 국내에 허가·인증되지 않고 대체품도 없는 외국 허가 제품 ③ 응급환자 치료용 의료기기 세 경우뿐이며, 한국의료기기안전정보원·한국의료기기산업협회장의 요건면제확인 추천서(진단서·사용계획서 등)가 필요합니다. 판매·해외구매대행 목적에는 적용되지 않습니다.'],
+        ['수입·제조는 별도', '의료기기를 직접 수입하면 수입업 허가, 위탁생산은 제조업 허가·품목허가 주체를 관할 식약청에 확인해야 합니다.']
+      ]
+    },
+
+    medical_import: {
+      name: '의료기기 수입업 허가',
+      short: '지방식약청 · 25일 · 144,000원(방문 160,000원)',
+      authority: '수입업소 소재지 관할 지방식품의약품안전청',
+      law: '「의료기기법」 제15조 · 시행규칙 제29조~제31조',
+      period: '허가 25일 (통지 없으면 다음 날 허가 간주)',
+      fee: '수수료 144,000원 (전자민원) / 160,000원 (방문·우편) · 품목별 수입허가·인증·신고 수수료 별도: 1등급 신고 85,000원, 2등급 인증 130,000원(+기술문서 심사 561,000원), 3·4등급 허가 719,000원',
+      edu: '품질책임자: 연 8시간 이상 교육 (근무 시작 6개월 이내 최초교육)',
+      manager: '품질책임자 1명 · 2등급 이상 품목은 해외 제조소의 제조·품질관리체계 적합성 인정(KGMP) · 시험실은 시험·검사기관 등에 위탁 가능',
+      docs: [
+        '의료기기 제조(수입)업 허가신청서 (시행규칙 별지 제1호서식)',
+        '품질책임자 자격·선임 서류',
+        '시설·품질관리체계 관련 서류',
+        '품목별 수입허가·인증·신고 신청서 및 기술문서'
+      ],
+      steps: [
+        ['1', '품목 등급 확인', '1등급 신고 / 2등급 인증 / 3·4등급 허가.'],
+        ['2', '품질책임자·시험실', '품질책임자를 두고 시험실(위탁 가능)을 준비합니다.'],
+        ['3', '수입업 허가', '지방식약청에 품목 1개 이상과 함께 신청합니다(25일).'],
+        ['4', '품목별 허가·인증·신고', '수입허가(식약처)·수입인증(한국의료기기안전정보원)·수입신고(정보원), 2등급 이상 해외 제조소 KGMP.'],
+        ['5', '수입신고·통관 후 판매', '수입업 허가와 판매업 신고는 서로 다른 절차입니다.']
+      ],
+      reject: [
+        '해외구매대행도 수입업 허가·품목 수입허가·인증·신고 없이 불가 (의료기기 구매대행 특례 없음)',
+        '자가사용 수입요건 면제(시행규칙 제32조·고시 제3조제10호)를 판매·구매대행에 적용할 수 있다는 오해 — 자가사용은 3가지 경우에만 요건면제확인 추천서를 받아 본인 사용으로 수입 가능',
+        '소비자에게 직접 판매하면 판매업 신고도 별도로 필요(수입업 허가와 다른 절차)',
+        '품목 등급·KGMP 확인 누락',
+        '품질책임자 미선임',
+        '의료기기 표시·광고 기준 위반'
+      ],
+      notes: [
+        ['소비자에게 직접 판매하면', '수입업자가 자기 수입 제품을 의료기기취급자에게 판매하는 것은 판매업 신고가 면제되지만, 소비자에게 직접 온라인 판매하면 판매업 신고가 필요합니다.'],
+        ['자가사용 예외와 구분', '소비자가 자가사용으로 직접 구매하는 경우와 달리 판매·해외구매대행은 수입업 허가·품목별 수입허가·인증·신고·판매업 신고 대상입니다. 자가사용 수입요건 면제(의료기기법 시행규칙 제32조·「의료기기 수입요건확인 면제 등에 관한 규정」 제3조제10호)는 ① 외국 체류 중 쓰던 제품을 귀국 후 계속 사용 ② 국내에 허가·인증되지 않고 대체품도 없는 외국 허가 제품 ③ 응급환자 치료용 의료기기 세 경우뿐이고, 한국의료기기안전정보원·한국의료기기산업협회장의 요건면제확인 추천서가 필요하며 판매 목적에는 적용되지 않습니다.'],
+        ['제재', '무허가 수입·판매는 3년 이하 징역 또는 3천만원 이하 벌금(제52조).']
+      ]
+    },
+
+    medical_mfg: {
+      name: '의료기기 제조업 허가 (위탁생산 구조)',
+      short: '조건부 — 위탁제조 구조(허가·품목 주체) 관할 확인',
+      authority: '제조소 소재지 관할 지방식품의약품안전청',
+      law: '「의료기기법」 제6조 · 시행규칙 제3조~제5조',
+      period: '허가 25일 (통지 없으면 다음 날 허가 간주)',
+      fee: '수수료 144,000원 (전자민원) / 160,000원 (방문·우편) · 품목별 제조허가·인증·신고 수수료 별도',
+      edu: '품질책임자: 연 8시간 이상 교육',
+      manager: '품질책임자 1명 · 2등급 이상 품목 KGMP 인정 · 시험실(위탁 가능)',
+      docs: [
+        '의료기기 제조(수입)업 허가신청서 (시행규칙 별지 제1호서식)',
+        '품질책임자 자격·선임 서류',
+        '제조소 시설·제조 및 품질관리체계 서류',
+        '품목별 제조허가·인증·신고 신청서 및 기술문서'
+      ],
+      steps: [
+        ['1', '위탁 구조 확인', '자사 브랜드로 출시할 제조업체(수탁자)와 허가·품목허가 명의 주체를 관할 식약청에 확인합니다.'],
+        ['2', '품목 등급 확인', '1등급 신고 / 2등급 인증 / 3·4등급 허가.'],
+        ['3', '제조업 허가', '지방식약청에 품목과 함께 신청합니다(25일).'],
+        ['4', '품목 제조허가·인증·신고', '품목별 절차 완료 후 판매합니다.']
+      ],
+      reject: [
+        '위탁생산(자사 브랜드)에서 제조업 허가·품목허가 주체를 정하지 못한 경우',
+        'KGMP 미인정',
+        '품질책임자 미선임'
+      ],
+      notes: [
+        ['위탁생산 확인', '의료기기 위탁제조는 제조업 허가·품목허가 주체와 품질책임자 배치에 따라 구조가 달라지므로 접수 전에 관할 지방식약청에 확인이 필요합니다.']
+      ]
+    },
+
+    chemical_confirm: {
+      name: '안전확인대상생활화학제품 안전기준 확인·신고',
+      short: '확인 10일 · 신고 25일 — 시험기관 · 한국환경산업기술원',
+      authority: '시험·검사기관(한국환경공단·한국환경산업기술원 등) 확인 → 한국환경산업기술원(화학제품관리시스템) 신고 → 기후에너지환경부',
+      law: '「생활화학제품 및 살생물제의 안전관리에 관한 법률」 제10조 · 시행령 제5조 · 시행규칙 제5조',
+      period: '확인 결과 통지 10일 이내 · 적합확인 신고증명서 25일 이내 (보완 기간 제외)',
+      fee: '수수료 없음 (시험·검사비 별도) · 확인 유효기간 3년 (요건 충족 시 2년 범위 연장 가능)',
+      edu: '해당 없음 (제조·수입업자 품질관리 기준 준수)',
+      manager: '없음',
+      docs: [
+        '안전확인대상생활화학제품 확인신청서 (시행규칙 별지 제1호서식)',
+        '제품 사진·설명서 등 제품정보',
+        '제품에 함유된 모든 물질의 성분·배합비율·용도',
+        '사업자등록증 사본 등'
+      ],
+      steps: [
+        ['1', '품목 해당 여부 확인', '안전확인대상생활화학제품 43개 품목(세정제·탈취제·방향제·접착제·코팅제 등)에 해당하는지 봅니다.'],
+        ['2', '안전기준 적합 확인', '지정 시험·검사기관에 제품과 함께 확인을 신청합니다.'],
+        ['3', '신고', '확인결과를 통지받은 날부터 30일 이내에 화학제품관리시스템으로 신고합니다.'],
+        ['4', '신고증명서 · 표시', '신고증명서를 받은 뒤 표시기준(성분·주의사항 등)에 맞춰 판매합니다.']
+      ],
+      reject: [
+        '안전확인 대상 확인·신고 없이 제조·수입·판매 (누구든지 판매 금지, 제35조제1항)',
+        '확인·신고 없는 제품의 판매 중개·구매대행 금지 (제35조제2항)',
+        '표시기준(성분·주의사항) 미비',
+        '유효기간 3년 만료 후 재확인 누락'
+      ],
+      notes: [
+        ['제재', '확인 없이 제조·수입 7년 이하 징역·7천만원 이하 벌금(제56조) / 신고 없이 제조·수입 3년 이하·3천만원 이하(제58조) / 금지 제품 판매 3년 이하·3천만원 이하 또는 구매대행 1천만원 이하 과태료(제60조).'],
+        ['수입 통관', '세관장확인이 필요한 품목으로, 통관 전 안전기준 적합확인 신고증명서(또는 승인통지서)를 확인받습니다.']
+      ]
+    },
+
+    chemical_sell: {
+      name: '안전확인대상생활화학제품 유통 전 확인 (판매자)',
+      short: '확인·신고·표시기준 제품만 유통 — 유통 전 확인번호·표시기준 확인',
+      authority: '판매자 자체 확인 (한국환경산업기술원 화학제품관리시스템 조회)',
+      law: '「생활화학제품 및 살생물제의 안전관리에 관한 법률」 제35조제1항·제2항 · 제10조제1항·제4항·제8항',
+      period: '판매 전 확인 (확인 유효기간 3년)',
+      fee: '없음 (확인·신고 의무는 제조·수입업자 부담)',
+      edu: '해당 없음',
+      manager: '해당 없음',
+      docs: [
+        '공급업체의 안전기준 적합 확인결과 통지서·신고증명서 (확인번호·신고번호)',
+        '제품 겉면·포장의 한글 표시사항(제품명·제조·수입자·화학물질 정보·주의사항 등) 확인 자료'
+      ],
+      steps: [
+        ['1', '안전확인대상 여부 확인', '안전확인대상생활화학제품 43개 품목(세정제·탈취제·방향제·접착제·코팅제 등)에 해당하는지 봅니다.'],
+        ['2', '확인·신고 제품인지 확인', '화학제품관리시스템에서 공급업체 제품의 확인 또는 신고 이력(확인·신고번호, 확인 유효기간 3년)을 확인합니다.'],
+        ['3', '표시기준 확인', '제품 겉면·포장에 제품명, 제조·수입자, 화학물질 정보, 주의사항 등 한글 표시(제10조제8항)가 있는지 확인합니다.'],
+        ['4', '확인·신고·표시 없는 제품 판매 금지', '확인·승인·신고를 받지 않았거나 표시기준을 위반한 안전확인대상생활화학제품은 판매·진열·보관·저장 및 구매대행이 금지됩니다(제35조제1항·제2항).']
+      ],
+      reject: [
+        '안전기준 확인·승인·신고 또는 표시기준을 갖추지 않은 안전확인대상생활화학제품 사입·판매 (제35조제1항 금지)',
+        '공급업체의 확인결과 통지서·신고증명서 확인 없이 사입·유통',
+        '표시기준(성분·주의사항 등 한글 표시) 위반 제품 판매',
+        '확인 유효기간 3년 만료 또는 개정 표시기준 미반영',
+        '확인·신고된 제품과 다른 제품·용량을 판매'
+      ],
+      notes: [
+        ['판매자 책임', '확인·승인·신고를 받지 않았거나 표시기준을 위반한 안전확인대상생활화학제품을 판매하면 3년 이하 징역 또는 3천만원 이하 벌금(제60조), 구매대행은 1천만원 이하 과태료입니다. 제조·수입할 때의 확인·신고 의무는 제조·수입업자에게 있고, 국내 사입 판매자는 확인·신고·표시가 갖춰진 제품만 유통해야 합니다.'],
+        ['직접 제조·수입하면', '직접 제조·수입하거나 해외구매대행을 하려면 안전기준 적합확인(확인 10일)과 신고(25일), 수입신고가 별도로 필요합니다.']
+      ]
+    },
+
+    kc: {
+      name: '전기용품·생활용품 KC 안전관리',
+      short: '모델별 인증·신고·확인 — 출고·통관 전',
+      authority: '산업통상부 국가기술표준원 · 안전인증기관(한국제품안전관리원 등) — 제조업자·수입업자가 의무 주체',
+      law: '「전기용품 및 생활용품 안전관리법」 제3조~제25조 · 시행규칙 별표 3~6',
+      period: '품목·등급별 상이 — 안전인증(제품시험+공장심사) / 안전확인(시험 후 신고) / 공급자적합성확인(시험·확인, 전기용품은 신고) — 출고·통관 전에 완료',
+      fee: '제품시험·인증기관 수수료 별도',
+      edu: '해당 없음',
+      manager: '해당 없음',
+      docs: [
+        '안전인증·안전확인 신고서 / 공급자적합성확인서 (모델별)',
+        '제품시험 결과서 (지정 시험기관)',
+        '제품설명서·전기회로도·부품명세표',
+        'KC 표시 견본 (도안·인증번호)'
+      ],
+      steps: [
+        ['1', '대상 여부 확인', '안전인증·안전확인·공급자적합성확인·안전기준준수대상 중 어디에 해당하는지 봅니다.'],
+        ['2', '시험·심사', '지정 시험기관 시험(안전인증은 공장심사 포함).'],
+        ['3', '인증·신고·확인', '모델별로 인증서 발급·신고·확인서 작성.'],
+        ['4', '표시·게시', '통관 전 KC 표시, 온라인 판매 시 상세페이지에 인증정보를 게시합니다.']
+      ],
+      reject: [
+        'KC 표시 없는 제품 판매·진열·보관',
+        '모델별 인증·신고 누락 (색상만 다른 경우 외 구조·전원부 변경은 별도 모델)',
+        '온라인 상세페이지 인증정보 미게시 (500만원 이하 과태료)',
+        '다른 수입업자가 받은 인증을 그대로 쓰면 별도 신청이 필요'
+      ],
+      notes: [
+        ['제재', '인증·신고·확인 없이 제조·수입 또는 KC 표시 없는 전기용품 판매는 3년 이하 징역 또는 3천만원 이하 벌금(제49조). 생활용품은 1천만원 이하 과태료 등(제51조).'],
+        ['어린이제품', '만 13세 이하 어린이 대상 제품은 「어린이제품 안전 특별법」상 별도 인증·확인 대상입니다.']
+      ]
+    },
+
+    kc_sell: {
+      name: 'KC 표시·인증정보 확인 (판매자)',
+      short: 'KC 표시·인증정보 게시 확인 — 판매 전',
+      authority: '판매자 자체 확인 (국가기술표준원·한국제품안전관리원 조회)',
+      law: '「전기용품 및 생활용품 안전관리법」 제10조·제19조·제26조',
+      period: '판매 전 확인',
+      fee: '없음',
+      edu: '해당 없음',
+      manager: '해당 없음',
+      docs: [
+        '공급업체의 KC 인증·신고·확인서 또는 인증번호',
+        '온라인 상세페이지 인증정보 게시'
+      ],
+      steps: [
+        ['1', 'KC 표시·인증번호 확인', '제품과 포장의 KC 도안·인증번호를 공급업체에 요구합니다.'],
+        ['2', '온라인 인증정보 게시', '상세페이지에 도안·인증(신고)번호·제품명·모델명·제조업자명 또는 수입업자명을 게시합니다.'],
+        ['3', '표시 없는 제품 판매 금지', 'KC 표시가 없는 안전인증·안전확인 대상 제품은 판매·진열·보관할 수 없습니다.']
+      ],
+      reject: [
+        'KC 표시 없는 제품 사입·판매',
+        '온라인 인증정보 미게시 (500만원 이하 과태료)',
+        '인증번호 조회 결과 불일치'
+      ],
+      notes: [
+        ['판매자 책임', 'KC 표시 없는 전기용품 판매는 3년 이하·3천만원 이하 벌금, 생활용품은 1천만원 이하 과태료입니다.']
+      ]
+    },
+
+    kc_daigae: {
+      name: '해외구매대행 KC 특례·고지 (전안법)',
+      short: '별표 13 특례 품목만 KC 없이 구매대행 가능 · 고지 의무',
+      authority: '국가기술표준원 · 구매대행업자 자체 고지',
+      law: '「전기용품 및 생활용품 안전관리법」 제2조제16호 · 제35조 · 제36조 · 시행규칙 별표 13',
+      period: '구매대행 전 고지 · 위해 사실을 알게 된 날부터 10일 내 구매대행 중지',
+      fee: '없음',
+      edu: '해당 없음',
+      manager: '해당 없음',
+      docs: [
+        '고지사항 (구매대행으로 유통되는 제품임·안전관리대상 제품임·KC 표시 및 인증번호)',
+        '시행규칙 별표 13 특례 품목 여부 확인 자료'
+      ],
+      steps: [
+        ['1', '안전관리대상 여부 확인', '제품이 안전인증·안전확인·공급자적합성확인 대상인지 봅니다.'],
+        ['2', '특례 품목 확인', '시행규칙 별표 13에 있는 품목이면 KC 없이 구매대행할 수 있습니다.'],
+        ['3', '고지·중지 의무', '고지사항을 게시하고, 위해 사실을 알게 되면 10일 내 구매대행을 중지해 국가기술표준원에 통보합니다.']
+      ],
+      reject: [
+        '별표 13에 없는 안전인증·안전확인 대상 전기용품을 KC 없이 구매대행',
+        '고지사항 누락 (1천만원 이하 과태료)',
+        '위해 시 중지·통보 의무 누락'
+      ],
+      notes: [
+        ['제재', '구매대행 고지사항 미고지 시 1천만원 이하 과태료(제51조제1항제5호). 특례가 아닌 제품의 구매대행은 제한됩니다.']
+      ]
+    },
+
+    customs_import: {
+      name: '수입신고·통관 (사업용 수입)',
+      short: '세관 수입신고 · 관세·부가세 10%',
+      authority: '관세청 (통관장소 관할 세관) — 통관 신고 대행은 관세사 영역',
+      law: '「관세법」 제241조 · 제226조 · 「부가가치세법」 제27조 · 관세법 시행규칙 제45조',
+      period: '수입신고 수리 후 통관 (요건확인·검사 기간 별도)',
+      fee: '관세·수입 부가가치세(10%)·개별소비세 등 세금 별도 — 자가사용 150달러(미국 200달러) 이하 면세는 사업용 수입에 적용되지 않음',
+      edu: '해당 없음',
+      manager: '해당 없음',
+      docs: [
+        '수입신고서 (전자)',
+        '상업송장·포장명세서·선하증권',
+        '요건확인 서류 (식품 수입신고확인증·KC 인증·화장품 등)',
+        '원산지 증명서 (해당 시)'
+      ],
+      steps: [
+        ['1', '품목·요건확인 확인', 'HS 코드와 식약처·전안법·화학제품 등 요건확인 대상을 확인합니다.'],
+        ['2', '해외 발주·선적', '수입 계약·선적 서류를 준비합니다.'],
+        ['3', '세관 수입신고·세금 납부', '수입신고 후 세금을 내고 검사를 받습니다.'],
+        ['4', '통관 후 판매', '수입신고필증·수입세금계산서를 보관하고 판매합니다.']
+      ],
+      reject: [
+        '사업용 수입에 자가사용 150달러 면세를 적용할 수 있다는 오해',
+        '요건확인 서류 미비로 통관 보류',
+        '수입 부가가치세 매입세액 공제(수입세금계산서) 누락'
+      ],
+      notes: [
+        ['관세사 분리', '수입신고 대행은 관세사 업무입니다. 이 사무소는 통관 대행을 하지 않습니다.']
+      ]
+    },
+
+    customs_daigae: {
+      name: '해외구매대행 통관·관부가세 고지',
+      short: '목록통관 150/200달러 면제 · 연대납세',
+      authority: '관세청 · 구매대행업자',
+      law: '「관세법」 제19조제5항(2026.1.1. 시행) · 시행규칙 제45조 · 「전자상거래법」 제13조·제17조',
+      period: '건별 통관 (소비자 개인통관고유부호 사용)',
+      fee: '물품가격 미화 150달러(미국 200달러) 이하 자가사용 목록통관은 관세·부가세 면제 · 초과 시 관세·부가세(10%)',
+      edu: '해당 없음',
+      manager: '해당 없음',
+      docs: [
+        '개인통관고유부호 (소비자)',
+        '주문·결제 내역·견적서',
+        '관부가세 포함/별도 고지 문구',
+        '청약철회·반품 비용 고지 문구'
+      ],
+      steps: [
+        ['1', '결제 전 비용 고지', '상품가·수수료·국제 배송비·관부가세 포함 여부를 결제 전에 안내합니다.'],
+        ['2', '수입신고', '소비자 개인통관고유부호로 수입신고합니다.'],
+        ['3', '통관·국내 배송', '통관 후 국내로 배송합니다.'],
+        ['4', '청약철회·환불', '7일 청약철회와 환불 규정을 지킵니다.']
+      ],
+      reject: [
+        '관부가세를 받아 두고 실제 납부 누락 — 구매대행업자·화주 연대납세(관세법 제19조제5항, 2026.1.1. 시행)',
+        '“150달러 이하면 세금 0원” 단정 광고',
+        '“해외 상품이라 환불 불가” 문구 (전자상거래법 제17조 위반)',
+        '상호·대표자·주소·연락처·신고번호 미표시'
+      ],
+      notes: [
+        ['광고 표시', '전자상거래법 제13조에 따라 상호·대표자 성명·주소·연락처·전자우편주소·신고번호와 신고기관을 광고에 표시합니다.']
+      ]
+    },
+
+    customs_medical_daigae: {
+      name: '의료기기 구매대행 통관 — 표준통관예정보고·수입신고',
+      short: '의료기기 수입신고·표준통관예정보고 — 자가사용 면세 적용 불가',
+      authority: '관세청 (통관장소 관할 세관) · 표준통관예정보고: 한국의료기기산업협회 — 통관 신고 대행은 관세사 영역',
+      law: '「관세법」 제241조 · 「의료기기법」 제15조·제26조 · 시행규칙 제32조 · 「의료기기 수입요건확인 면제 등에 관한 규정」 제3조제10호',
+      period: '건별 수입신고·요건확인 (수입업 허가 25일은 별도)',
+      fee: '관세·수입 부가가치세(10%) 등 세금 별도 — 자가사용 150달러(미국 200달러) 이하 목록통관 면세는 판매·해외구매대행에 적용되지 않음',
+      edu: '해당 없음',
+      manager: '해당 없음',
+      docs: [
+        '수입신고서 (전자) · 상업송장·포장명세서·선하증권',
+        '의료기기 수입업 허가증 및 품목별 수입허가·인증·신고서 (수입요건 확인)',
+        '표준통관예정보고 확인 자료 (한국의료기기산업협회)',
+        '원산지 증명서 (해당 시)'
+      ],
+      steps: [
+        ['1', '수입요건 확인', '의료기기는 의료기기법상 수입업 허가를 받은 자만 수입할 수 있고, 품목별 수입허가·인증·신고를 받은 제품만 통관됩니다.'],
+        ['2', '표준통관예정보고', '한국의료기기산업협회에 표준통관예정보고를 합니다. 수입허가자와 세관 수입신고서의 수입자 명의가 같아야 통관됩니다.'],
+        ['3', '세관 수입신고·세금 납부', '수입신고 후 관세·부가가치세를 내고 검사를 받습니다(수입신고 대행은 관세사 업무).'],
+        ['4', '통관 후 판매', '수입신고필증을 보관하고 판매업 신고(면제 품목만이면 면제) 후 소비자에게 판매합니다.']
+      ],
+      reject: [
+        '의료기기 구매대행에 자가사용 목록통관 면세(150/200달러)를 적용할 수 있다는 오해 — 자가사용 수입요건 면제는 판매·해외구매대행에 적용되지 않습니다(의료기기법 시행규칙 제32조·고시 제3조제10호)',
+        '수입업 허가·품목별 수입허가·인증·신고 없이 통관·판매 (의료기기법 제26조·제52조)',
+        '표준통관예정보고 누락 또는 수입허가자·수입신고 명의 불일치로 통관 보류',
+        '요건확인 서류 미비로 통관 보류'
+      ],
+      notes: [
+        ['자가사용 예외와 구분', '소비자가 자가사용으로 직접 수입하는 경우에만 시행규칙 제32조·고시 제3조제10호의 세 가지 예외(외국 체류 중 쓰던 제품 귀국 후 계속 사용, 국내 미허가·대체품 없는 외국 허가 제품, 응급환자 치료용)와 요건면제확인 추천서가 적용됩니다. 해외구매대행으로 판매하는 경우에는 수입업 허가·품목별 수입허가·인증·신고와 수입신고가 필요합니다.'],
+        ['관세사 분리', '수입신고 대행은 관세사 업무입니다. 이 사무소는 통관 대행을 하지 않습니다.']
+      ]
+    }
+  };
+
+  /* ============================================================
+     3. 품목 × 판매방식 매핑 (main = 주된 영업등록·신고·허가)
+     ============================================================ */
+  var PLAN = {
+    food_general: {
+      domestic_stock: { main: null, extras: [], customs: 'none' },
+      domestic_oem:   { main: 'food_dist', extras: [], customs: 'none' },
+      daigae:         { main: 'import_daigae', extras: [], customs: 'daigae' },
+      direct_import:  { main: 'import_sales', extras: [], customs: 'import' }
+    },
+    food_container: {
+      domestic_stock: { main: null, extras: [], customs: 'none' },
+      domestic_oem:   { main: 'container_mfg', extras: [], customs: 'none' },
+      daigae:         { main: 'import_daigae', extras: [], customs: 'daigae' },
+      direct_import:  { main: 'import_sales', extras: [], customs: 'import' }
+    },
+    hff: {
+      domestic_stock: { main: 'hff_sales', extras: [], customs: 'none' },
+      domestic_oem:   { main: 'hff_dist', extras: [], customs: 'none' },
+      daigae:         { main: 'import_daigae', extras: [], customs: 'daigae' },
+      direct_import:  { main: 'import_sales', extras: [{ id: 'hff_sales', status: 'cond' }], customs: 'import' }
+    },
+    cosmetic_general: {
+      domestic_stock: { main: null, extras: [], customs: 'none' },
+      domestic_oem:   { main: 'cosmetic_resp', extras: [], customs: 'none', variant: 'b' },
+      daigae:         { main: 'cosmetic_resp', extras: [], customs: 'none', variant: 'd' },
+      direct_import:  { main: 'cosmetic_resp', extras: [], customs: 'import', variant: 'c' }
+    },
+    cosmetic_func: {
+      domestic_stock: { main: null, extras: [{ id: 'cosmetic_func', status: 'cond' }], customs: 'none' },
+      domestic_oem:   { main: 'cosmetic_resp', extras: [{ id: 'cosmetic_func', status: 'ok' }], customs: 'none', variant: 'b' },
+      daigae:         { main: 'cosmetic_resp', extras: [{ id: 'cosmetic_func', status: 'cond' }], customs: 'none', variant: 'd' },
+      direct_import:  { main: 'cosmetic_resp', extras: [{ id: 'cosmetic_func', status: 'ok' }], customs: 'import', variant: 'c' }
+    },
+    medical: {
+      domestic_stock: { main: 'medical_sales', extras: [], customs: 'none' },
+      domestic_oem:   { main: 'medical_mfg', extras: [{ id: 'medical_sales', status: 'ok' }], customs: 'none', mainStatus: 'cond' },
+      daigae:         { main: 'medical_import', extras: [{ id: 'medical_sales', status: 'ok' }], customs: 'medical_daigae' },
+      direct_import:  { main: 'medical_import', extras: [{ id: 'medical_sales', status: 'ok' }], customs: 'import' }
+    },
+    chemical: {
+      domestic_stock: { main: null, extras: [{ id: 'chemical_sell', status: 'cond' }], customs: 'none' },
+      domestic_oem:   { main: 'chemical_confirm', extras: [], customs: 'none' },
+      daigae:         { main: 'chemical_confirm', extras: [], customs: 'none', mainStatus: 'cond', variant: 'daigae' },
+      direct_import:  { main: 'chemical_confirm', extras: [], customs: 'import' }
+    },
+    electric: {
+      domestic_stock: { main: null, extras: [{ id: 'kc_sell', status: 'cond' }], customs: 'none' },
+      domestic_oem:   { main: 'kc', extras: [], customs: 'none' },
+      daigae:         { main: 'kc_daigae', extras: [], customs: 'none' },
+      direct_import:  { main: 'kc', extras: [], customs: 'import' }
+    },
+    general: {
+      domestic_stock: { main: null, extras: [], customs: 'none' },
+      domestic_oem:   { main: null, extras: [], customs: 'none' },
+      daigae:         { main: null, extras: [], customs: 'daigae' },
+      direct_import:  { main: null, extras: [], customs: 'import' }
+    }
+  };
+
+  /* ============================================================
+     4. 입력 정규화 · 판정
+     ============================================================ */
+  function norm(inp){
+    inp = inp || {};
+    var txn = -1;
+    var raw = ('txn' in inp) ? inp.txn : 0;
+    if (typeof raw === 'number'){
+      if (isFinite(raw) && isIntNum(raw) && raw >= 0) txn = Math.min(999999, raw);
+    } else if (typeof raw === 'string'){
+      var cleaned = raw.trim().replace(/,/g, '');
+      if (cleaned !== '' && /^\d+$/.test(cleaned)){
+        var n = Number(cleaned);
+        if (isFinite(n)) txn = Math.min(999999, n);
+      }
+    }
+    return {
+      cat: CAT_LABEL[inp.cat] ? inp.cat : 'food_general',
+      method: METHOD_LABEL[inp.method] ? inp.method : 'domestic_stock',
+      tax: TAX_LABEL[inp.tax] ? inp.tax : 'unknown',
+      txn: txn,
+      newBiz: !!inp.newBiz,
+      biz: !!inp.biz,
+      medExempt: !!inp.medExempt
+    };
+  }
+
+  function isIntNum(n){
+    return typeof n === 'number' && isFinite(n) && Math.floor(n) === n;
+  }
+
+  function evalBiz(s){
+    if (s.biz) return { id: 'biz', role: 'biz', status: 'none', summary: '이미 완료 — 과세유형·업종코드 확인' };
+    return { id: 'biz', role: 'biz', status: 'ok', summary: '사업자등록 필요 — 개업일부터 20일 이내 (홈택스)' };
+  }
+
+  function evalEcomm(s){
+    if (s.tax === 'simple') {
+      return { id: 'ecomm', role: 'ecomm', status: 'none', reason: 'simple', summary: '면제(간이과세자) — 고시 제2조제1항제2호' };
+    }
+    if (s.newBiz) {
+      if (s.tax === 'unknown') {
+        return { id: 'ecomm', role: 'ecomm', status: 'cond', reason: 'newBizUnknown', summary: '확인 필요(신규 개업) — 간이과세자 여부·당해 연도 거래 50회 도달 시 신고 의무 확인' };
+      }
+      return { id: 'ecomm', role: 'ecomm', status: 'cond', reason: 'newBiz', summary: '확인 필요(신규 개업) — 당해 연도 50회 도달 시 신고 필요(관할 지자체 확인)' };
+    }
+    if (s.txn >= 0 && s.txn < 50) {
+      return { id: 'ecomm', role: 'ecomm', status: 'none', reason: 'txn', summary: '면제(직전연도 ' + s.txn + '회, 50회 미만) — 고시 제2조제1항제1호' };
+    }
+    if (s.txn < 0) {
+      return { id: 'ecomm', role: 'ecomm', status: 'cond', reason: 'needTxn', summary: '확인 필요(거래횟수 입력) — 직전연도 거래횟수를 입력하세요' };
+    }
+    if (s.tax === 'unknown') {
+      return { id: 'ecomm', role: 'ecomm', status: 'cond', reason: 'needTax', summary: '확인 필요(과세유형 확인) — 간이과세자면 면제' };
+    }
+    return { id: 'ecomm', role: 'ecomm', status: 'ok', reason: 'required', summary: '신고 대상 — 정부24 · 3일 · 수수료 없음(등록면허세 별도)' };
+  }
+
+  function planFor(s){
+    var p = PLAN[s.cat][s.method];
+    var mainId = p.main;
+    var mainStatus = p.mainStatus || 'ok';
+    var extras = (p.extras || []).map(function(x){ return { id: x.id, status: x.status }; });
+    if (s.cat === 'medical'){
+      if (s.method === 'domestic_stock' && s.medExempt) mainStatus = 'none';
+      if (s.medExempt && (s.method === 'direct_import' || s.method === 'daigae' || s.method === 'domestic_oem')){
+        extras = extras.map(function(x){ return x.id === 'medical_sales' ? { id: 'medical_sales', status: 'none' } : x; });
+      }
+    }
+    return { mainId: mainId, mainStatus: mainStatus, extras: extras, customs: p.customs || 'none', variant: p.variant || null };
+  }
+
+  function summaryFor(id, status, s){
+    if (id === 'medical_sales' && status === 'none') return '면제 — 콘돔·전자체온계·자동 전자혈압계·임신진단키트 등 면제 품목만 판매';
+    if (id === 'medical_mfg' && status === 'cond') return '조건부 — 위탁제조 구조(허가·품목 주체) 관할 확인';
+    if (id === 'chemical_confirm' && status === 'cond') return '구매대행 불가·직접수입 구조면 확인·신고 필요';
+    if (id === 'chemical_sell' && status === 'cond') return '확인·신고·표시 제품만 유통 — 유통 전 확인번호·표시기준 확인';
+    if (id === 'hff_sales' && status === 'cond') return '수입 건강기능식품 판매업 신고 확인 — 일반판매업·유통전문판매업 해당 여부 관할 시·군·구 확인';
+    if (id === 'cosmetic_func' && status === 'cond' && s.method === 'daigae') return '해외구매대행 기능성 표시 — 관할 지방식약청 확인';
+    if (id === 'cosmetic_func' && status === 'cond' && s.method === 'domestic_stock') return '이미 심사·보고된 품목만 유통 — 심사·보고 이력 확인';
+    if (id === 'cosmetic_func' && status === 'ok') return '심사·보고 필요 — 심사 60일·189,000원 / 고시·동일 품목은 보고';
+    if (id === 'cosmetic_resp' && s.method === 'daigae') return '등록 — 지방식약청 · 10일 · 30,000원 (수입대행형 라목)';
+    if (id === 'cosmetic_resp' && s.method === 'domestic_oem') return '등록 — 지방식약청 · 10일 · 30,000원 (위탁제조 나목)';
+    if (id === 'cosmetic_resp' && s.method === 'direct_import') return '등록 — 지방식약청 · 10일 · 30,000원 (수입 화장품 다목)';
+    return ITEM_INFO[id].short;
+  }
+
+  function diagnose(inp){
+    var s = norm(inp);
+    var pl = planFor(s);
+    var items = [];
+    var biz = evalBiz(s);
+    var ecomm = evalEcomm(s);
+    items.push(biz);
+    items.push(ecomm);
+    if (pl.mainId) items.push({ id: pl.mainId, role: 'main', status: pl.mainStatus, summary: summaryFor(pl.mainId, pl.mainStatus, s) });
+    pl.extras.forEach(function(x){ items.push({ id: x.id, role: 'extra', status: x.status, summary: summaryFor(x.id, x.status, s) }); });
+    if (pl.customs === 'import') items.push({ id: 'customs_import', role: 'customs', status: 'ok', summary: ITEM_INFO.customs_import.short });
+    if (pl.customs === 'daigae') items.push({ id: 'customs_daigae', role: 'customs', status: 'cond', summary: ITEM_INFO.customs_daigae.short });
+    if (pl.customs === 'medical_daigae') items.push({ id: 'customs_medical_daigae', role: 'customs', status: 'ok', summary: ITEM_INFO.customs_medical_daigae.short });
+    items.forEach(function(it){
+      it.name = ITEM_INFO[it.id].name;
+      it.authority = ITEM_INFO[it.id].authority;
+    });
+
+    var okCount = 0, condCount = 0;
+    items.forEach(function(it){ if (it.status === 'ok') okCount++; else if (it.status === 'cond') condCount++; });
+    var overall = okCount > 0 ? 'ok' : (condCount > 0 ? 'cond' : 'none');
+
+    var order = ['main', 'extra', 'ecomm', 'biz', 'customs'];
+    var top = null;
+    for (var k = 0; k < order.length && !top; k++){
+      for (var i = 0; i < items.length; i++){
+        if (items[i].role === order[k] && (items[i].status === 'ok' || items[i].status === 'cond')){ top = items[i]; break; }
+      }
+    }
+    if (!top) top = byId(items, 'ecomm') || items[0];
+
+    var headline;
+    if (overall === 'ok'){
+      if (top.status === 'cond') headline = '추가 확인이 필요한 항목이 있습니다 — ' + top.name;
+      else if (top.role === 'main' || top.role === 'extra') headline = top.name + ' 절차가 필요해 보입니다';
+      else if (top.id === 'ecomm') headline = '통신판매업 신고 후 판매를 시작하면 됩니다';
+      else if (top.id === 'biz') headline = '사업자등록부터 시작하세요';
+      else if (top.id === 'customs_import' || top.id === 'customs_daigae' || top.id === 'customs_medical_daigae') headline = '수입·통관 절차를 함께 챙겨야 합니다';
+      else headline = top.name + ' 절차가 필요해 보입니다';
+    } else if (overall === 'cond'){
+      headline = '추가 확인이 필요한 항목이 있습니다 — ' + top.name;
+    } else {
+      headline = '이 조합은 별도 영업 인허가 없이 시작할 수 있습니다';
+    }
+
+    var badge = overall === 'ok'
+      ? ('필수 ' + okCount + '건' + (condCount ? ' · 확인 ' + condCount + '건' : ''))
+      : (overall === 'cond' ? ('확인 필요 ' + condCount + '건') : BADGE_LABEL.none);
+
+    var txnTxt = s.newBiz ? '신규 개업(직전연도 실적 없음)' : (s.txn < 0 ? '미입력' : (s.txn + '회'));
+    var sub = CAT_LABEL[s.cat] + ' · ' + METHOD_LABEL[s.method] + ' · ' + TAX_LABEL[s.tax] + ' · 거래 ' + txnTxt + ' · 사업자등록 ' + (s.biz ? '완료' : '미완료');
+    if (s.cat === 'medical' && s.medExempt) sub += ' · 면제 품목만';
+
+    return {
+      s: s, plan: pl, items: items, top: top, overall: overall,
+      headline: headline, badge: badge, sub: sub,
+      okCount: okCount, condCount: condCount
+    };
+  }
+
+  /* ============================================================
+     5. 화면 렌더
+     ============================================================ */
+  function readInputs(){
+    var isNew = $('fNew').checked;
+    return {
+      cat: $('fCat').value,
+      method: $('fMethod').value,
+      tax: $('fTax').value,
+      txn: parseTxn($('fTxn').value),
+      newBiz: isNew,
+      biz: $('fBiz').checked,
+      medExempt: $('fMedExempt').checked
+    };
+  }
+
+  function parseTxn(v){
+    var str = String(v == null ? '' : v).trim();
+    if (str === '') return -1;
+    if (!/^\d+$/.test(str)) return -1;
+    var n = Number(str);
+    if (!isFinite(n)) return -1;
+    return Math.min(999999, n);
+  }
+
+  function setTxnError(msg){
+    var e = $('txnError');
+    if (!e) return;
+    if (msg){ e.textContent = msg; e.hidden = false; } else { e.textContent = ''; e.hidden = true; }
+  }
+
+  /* 정수(0 이상)만 허용. 음수·소수·글자가 들어오면 엉뚱한 숫자로 바꾸지 않고 입력을 비우고 오류를 표시한다. */
+  function validateTxnInput(el){
+    var raw = String(el.value || '');
+    if (raw === ''){
+      el.setAttribute('aria-invalid', 'false');
+      setTxnError('');
+      return;
+    }
+    if (/^\d+$/.test(raw)){
+      var v = raw.replace(/^0+(?=\d)/, '').slice(0, 6);
+      if (v !== raw) el.value = v;
+      el.setAttribute('aria-invalid', 'false');
+      setTxnError('');
+      return;
+    }
+    el.value = '';
+    el.setAttribute('aria-invalid', 'true');
+    setTxnError('0 이상의 정수만 입력할 수 있어요. 음수(-1)·소수(12.5)·글자는 거래횟수로 계산하지 않습니다. 정수로 다시 입력해 주세요.');
+  }
+
+  function addNote(container, type, title, html){
+    var d = document.createElement('div');
+    d.className = 'note-item' + (type === 'warn' ? ' warn' : (type === 'bad' ? ' bad' : (type === 'good' ? ' good' : '')));
+    var nt = document.createElement('span'); nt.className = 'nt';
+    if (title) nt.innerHTML = '<b>' + esc(title) + '</b> — ' + html;
+    else nt.innerHTML = html;
+    d.appendChild(nt); container.appendChild(d);
+  }
+
+  function checklistItem(ul, mark, text){
+    var li = document.createElement('li');
+    var cb = document.createElement('span'); cb.className = 'cb'; cb.setAttribute('aria-hidden', 'true'); cb.textContent = mark;
+    var sp = document.createElement('span'); sp.textContent = text;
+    li.appendChild(cb); li.appendChild(sp); ul.appendChild(li);
+  }
+
+  function timelineItem(ul, title, desc){
+    var li = document.createElement('li');
+    var dot = document.createElement('span'); dot.className = 'dot'; dot.setAttribute('aria-hidden', 'true');
+    var w = document.createElement('div'); w.className = 'tl-l';
+    var b = document.createElement('b'); b.textContent = title;
+    var sp = document.createElement('span'); sp.textContent = desc;
+    w.appendChild(b); w.appendChild(sp);
+    li.appendChild(dot); li.appendChild(w); ul.appendChild(li);
+  }
+
+  function renderTiles(d){
+    var box = $('itemTiles'); box.innerHTML = '';
+    d.items.forEach(function(it){
+      var tile = document.createElement('div');
+      tile.className = 'tile ' + TILE_CLASS[it.status];
+      tile.setAttribute('data-item', it.id);
+      tile.setAttribute('data-status', it.status);
+      tile.setAttribute('data-role', it.role);
+      var tl = document.createElement('span'); tl.className = 'tl';
+      tl.textContent = STATUS_LABEL[it.status] + ' · ' + (it.role === 'main' ? '품목별 주 인허가' : (it.role === 'extra' ? '추가 절차' : (it.role === 'ecomm' ? '통신판매' : (it.role === 'biz' ? '세무' : '통관'))));
+      var b = document.createElement('b'); b.textContent = it.name;
+      var p = document.createElement('p'); p.textContent = String(it.summary).split(' — ')[0];
+      tile.appendChild(tl); tile.appendChild(b); tile.appendChild(p);
+      box.appendChild(tile);
+    });
+  }
+
+  function buildNotes(d){
+    var s = d.s, top = d.top;
+    var notes = [];
+    var ecomm = byId(d.items, 'ecomm');
+    var info = ITEM_INFO[top.id];
+
+    if (top.status === 'cond') notes.push(['warn', '조건부 — 관할 확인', '이 항목은 입력만으로 확정되지 않아 관할 기관 확인이 필요합니다.']);
+    if (top.status === 'none') notes.push(['good', '이미 완료·면제', '이 항목은 현재 입력 기준으로 추가 절차가 필요하지 않습니다.']);
+    if (top.status === 'ok') notes.push(['good', '진행 필요', '이 항목은 입력 기준으로 진행이 필요한 절차입니다.']);
+
+    if (!s.biz) notes.push(['warn', '사업자등록', '사업자등록(개업일부터 20일 이내, 홈택스)과 통신판매업 신고는 별개입니다. 신고 때 사업자등록증명이 공동이용으로 확인됩니다.']);
+
+    if (ecomm){
+      if (ecomm.status === 'none' && ecomm.reason === 'simple') notes.push(['good', '통신판매업 신고 면제', '간이과세자(부가가치세법 제2조제4호)라 고시 제2조제1항제2호에 따라 신고가 면제됩니다. 면제는 신고 의무만 면제하며 제10조·제13조 표시 의무는 그대로 적용됩니다.']);
+      else if (ecomm.status === 'none' && ecomm.reason === 'txn') notes.push(['good', '통신판매업 신고 면제', '직전연도 통신판매 거래 ' + s.txn + '회(50회 미만)라 고시 제2조제1항제1호에 따라 신고가 면제됩니다. 청약철회·반품 건은 세지 않으며, 내년에는 올해 거래횟수가 기준이 됩니다.']);
+      else if (ecomm.status === 'ok') notes.push(['warn', '통신판매업 신고 대상', '직전연도 거래 50회 이상이고 간이과세자에 해당하지 않아 신고 대상입니다. 정부24 신고(3일), 수수료 없음, 등록면허세 별도. 미신고 시 3천만원 이하 벌금(전자상거래법 제42조).']);
+      else if (ecomm.reason === 'needTxn') notes.push(['warn', '통신판매업 신고 — 거래횟수 입력', '직전연도 통신판매 거래횟수를 입력하면 면제(50회 미만) 여부를 판정합니다.']);
+      else if (ecomm.reason === 'needTax') notes.push(['warn', '통신판매업 신고 — 과세유형 확인', '과세유형이 간이과세자이면 신고가 면제됩니다. 홈택스에서 과세유형을 확인해 선택하세요.']);
+      else if (ecomm.reason === 'newBizUnknown') notes.push(['warn', '통신판매업 신고 — 신규 개업(과세유형 확인 필요)', '신규 개업자는 직전연도 거래횟수가 없어 0회로 보아 고시 제2조제1항제1호의 면제에 해당할 수 있습니다. 다만 간이과세자(제1항제2호)에 해당하면 거래횟수와 무관하게 면제가 확정되고, 일반과세자·법인은 당해 연도 거래횟수가 50회에 도달했을 때 신고 의무가 생기므로(공정위 상담사례는 다음 연초부터, 지자체 실무는 즉시 신고를 요구할 수 있음) 관할 시·군·구청에 확인하세요.']);
+      else if (ecomm.reason === 'newBiz') notes.push(['warn', '통신판매업 신고 — 신규 개업(당해 연도 기준)', '신규 개업(직전연도 실적 없음)은 0회로 보아 면제될 수 있으나, 당해 연도 거래횟수가 50회에 도달하면 신고 대상이 됩니다. 즉시 신고해야 하는지·다음 연도 초 신고인지는 관할 시·군·구청 실무 기준을 확인하세요. 간이과세자라면 거래횟수와 무관하게 면제(고시 제2조제1항제2호)입니다.']);
+    }
+
+    if (top.id === 'cosmetic_resp'){
+      if (d.plan.variant === 'd') notes.push(['', '유형 — 시행령 제2조제2호라목', '수입대행형 거래(전자상거래만)를 목적으로 화장품을 알선·수여하는 영업(해외구매대행)도 화장품책임판매업 등록 대상입니다. 라목은 책임판매관리자 자격기준 적용 제외(시행규칙 제8조제1항)와 등록 시 기준 규정·자격 확인 서류 제출 면제(제4조제2항)에 해당할 뿐, 책임판매관리자 배치(법 제3조제3항)와 품질관리·안전관리기준 준수, 수입관리기록서 작성·보관, 안전성 정보 보고(시행규칙 제12조)는 그대로 적용됩니다.']);
+      if (d.plan.variant === 'b') notes.push(['', '유형 — 시행령 제2조제2호나목', '화장품제조업자에게 위탁하여 제조된 화장품을 유통·판매하는 영업입니다. 책임판매관리자를 두고 기준 서류를 제출합니다.']);
+      if (d.plan.variant === 'c') notes.push(['', '유형 — 시행령 제2조제2호다목', '수입된 화장품을 유통·판매하는 영업입니다. 수입 화장품의 통관·표준통관예정보고와 한글 표시를 함께 확인하세요.']);
+    }
+    if (s.cat === 'medical' && s.medExempt && (s.method === 'domestic_stock' || s.method === 'direct_import' || s.method === 'daigae' || s.method === 'domestic_oem')){
+      notes.push(['good', '판매업 신고 면제 품목', '콘돔, 휴대전화·가전제품 등에 혈당측정 기능이 포함·결합된 혈당측정기(시행규칙 제38조), 전자체온계·귀 적외선 체온계·피부 적외선 체온계·색조표시식체온계·자동 전자혈압계·자가진단용 모바일 앱(고시 제55조), 개인용 임신내분비물질검사지·검사기 등(체외진단 고시 제54조)만 판매하면 판매업 신고를 하지 않을 수 있습니다(의료기기법 제17조제2항제4호). 수동식·아네로이드식 혈압계, 알코올 모세관 체온계, 일반 개인용 혈당측정기 등은 신고 대상이고, 면제는 판매업 신고에만 적용되며 수입업 허가·품목허가·인증·신고는 별도입니다.']);
+    }
+    if (s.method === 'daigae' && (s.cat === 'food_general' || s.cat === 'food_container' || s.cat === 'hff')){
+      notes.push(['warn', '재고 사입은 구매대행이 아님', '재고를 미리 들여 판매하면 수입식품등 수입판매업 등록·수입신고 대상입니다. 주문마다 해외 판매자에게 구매를 대행하는 구조만 인터넷 구매 대행업입니다.']);
+    }
+    if (s.cat === 'hff' && s.method === 'daigae'){
+      notes.push(['', '건강기능식품 판매업 신고 확인', '수입 건강기능식품을 국내 소비자에게 유통·판매할 때는 건강기능식품법상 판매업 신고가 추가로 필요할 수 있습니다(식약처 2026-02-24 해석: 수입판매업자가 수입한 제품을 제3자가 유통·판매하는 경우 필요할 수 있음). 인터넷 구매 대행업 등록과 별개이므로 관할 시·군·구청에 확인하세요.']);
+    }
+    if (s.cat === 'hff' && s.method === 'direct_import'){
+      notes.push(['', '건강기능식품 판매업 신고 확인', '수입 건강기능식품을 국내 소비자에게 유통·판매할 때는 「건강기능식품에 관한 법률」상 판매업 신고(일반판매업 또는 유통전문판매업)가 추가로 필요할 수 있습니다(식약처 2026-02-24 해석: 수입판매업자가 수입한 제품을 제3자가 유통·판매하는 경우 필요할 수 있음). 수입식품등 수입판매업 등록과 별개이므로 관할 시·군·구청에 확인하세요.']);
+    }
+    if (s.method === 'direct_import' && (s.cat === 'food_general' || s.cat === 'food_container' || s.cat === 'hff')){
+      notes.push(['', '해외제조업소 등록', '수입식품은 수입신고 전까지 해외제조업소 등록(유효기간 2년)이 필요합니다.']);
+    }
+    if (s.method === 'direct_import' && (s.cat === 'cosmetic_general' || s.cat === 'cosmetic_func')){
+      notes.push(['', '수입 화장품 통관', '수입 화장품은 표준통관예정보고와 한글 표시(제품명·제조원·사용기한 등)·유통기한을 확인합니다. 해외제조업소 등록은 수입식품에만 적용되며 화장품에는 해당하지 않습니다.']);
+    }
+    if (s.cat === 'cosmetic_func' && s.method === 'daigae'){
+      notes.push(['warn', '해외구매대행 기능성화장품', '해외구매대행 제품을 기능성화장품으로 표시·광고하려면 심사·보고 요건과 수입대행형(라목) 책임판매업자의 신청 가능 범위를 관할 지방식약청에 확인하세요.']);
+    }
+    if (s.cat === 'chemical' && s.method === 'daigae'){
+      notes.push(['warn', '구매대행 전 확인 — 확인·신고 제품만', '안전기준 적합확인을 받지 않았거나 신고하지 않은 안전확인대상생활화학제품은 판매·중개·구매대행이 금지됩니다(화학제품안전법 제35조제1항·제2항). 구매대행으로 팔려면 확인·신고된 제품이어야 하고, 직접 수입·판매 구조라면 확인·신고와 수입신고가 필요합니다.']);
+    }
+    if (s.cat === 'medical' && s.method === 'daigae'){
+      notes.push(['warn', '의료기기 구매대행 통관 — 표준통관예정보고·수입신고', '의료기기는 수입업 허가를 받은 자만 수입할 수 있고, 통관 전 한국의료기기산업협회에 표준통관예정보고를 한 뒤 세관 수입신고를 합니다. 자가사용 150달러(미국 200달러) 이하 목록통관 면세와 자가사용 수입요건 면제는 판매·해외구매대행에 적용되지 않습니다.']);
+    }
+    if (s.cat === 'general'){
+      notes.push(['', '공산품·의류', '별도 영업 허가 없이 통신판매업 신고(또는 면제)로 시작할 수 있습니다. 다만 어린이제품(만 13세 이하 대상)은 어린이제품안전특별법상 인증·확인 대상이고, 안전기준준수대상생활용품은 표시 의무가 있습니다.']);
+    }
+    if (!d.plan.mainId){
+      if (s.cat === 'food_general') notes.push(['', '식품 영업신고 — 해당 없음', '완제품을 개봉·소분·재포장하지 않고 그대로 판매하면 식품제조·가공업·식품소분업에 해당하지 않습니다. 기타식품판매업은 영업장 면적 300㎡ 이상만 신고 대상(식품위생법 시행규칙 제39조)입니다. 소분하면 식품소분업 신고, 자기 상표로 위탁생산하면 식품유통전문판매업 신고 대상입니다.']);
+      else if (s.cat === 'food_container') notes.push(['', '용기·포장류 제조업 — 해당 없음', '국내에서 적법하게 제조·유통 중인 식품용 용기·포장·기구를 그대로 판매하는 경우 별도 영업신고는 없습니다. 식품에 직접 닿는 제품의 기준·규격 적합 여부와 표시는 확인하세요.']);
+      else if (s.cat === 'cosmetic_general' || s.cat === 'cosmetic_func') notes.push(['', '화장품책임판매업 — 해당 없음', '시행령 제2조제2호 가~라목(직접 제조, 위탁제조, 수입 화장품 유통, 수입대행형 거래)에 해당하지 않는 단순 사입·재판매는 화장품책임판매업 등록 대상이 아닙니다. 자기 상표로 위탁제조하거나 수입·해외구매대행하면 등록 대상이 됩니다.']);
+      else if (s.cat === 'chemical') notes.push(['', '안전확인대상생활화학제품 유통 전 확인', '안전기준 적합확인·신고 의무는 제조·수입업자에게 있지만, 확인·승인·신고를 받지 않았거나 표시기준을 위반한 안전확인대상생활화학제품은 누구든지 판매·진열·보관·저장할 수 없습니다(화학제품안전법 제35조제1항). 국내 사입 판매자는 공급업체의 확인결과 통지서·신고증명서와 한글 표시기준을 확인하고 유통해야 합니다.']);
+      else if (s.cat === 'electric') notes.push(['', '전기용품 영업신고 — 해당 없음', '국내에서 적법하게 인증·신고·확인된 제품을 그대로 사입·판매하는 경우 별도 영업등록은 없지만, 판매 전 KC 표시와 온라인 상세페이지 인증정보 게시를 확인해야 합니다(전안법 제10조·제19조·제26조).']);
+    }
+    (info.notes || []).forEach(function(x){ notes.push(['', x[0], x[1]]); });
+    return notes;
+  }
+
+  function renderDetail(d){
+    var top = d.top, info = ITEM_INFO[top.id], s = d.s;
+    $('routeKicker').textContent = ROLE_KICKER[top.role] || '대표 절차';
+    $('routeName').textContent = info.name + ' — ' + STATUS_LABEL[top.status];
+    $('routeLaw').textContent = info.law + ' · 관할: ' + info.authority;
+
+    var facts = $('routeFacts'); facts.innerHTML = '';
+    function kv(k, v){
+      var div = document.createElement('div');
+      var dt = document.createElement('dt'); dt.textContent = k;
+      var dd = document.createElement('dd'); dd.textContent = v;
+      div.appendChild(dt); div.appendChild(dd); facts.appendChild(div);
+    }
+    kv('취급 품목', CAT_LABEL[s.cat]);
+    kv('판매 방식', METHOD_LABEL[s.method]);
+    kv('과세유형', TAX_LABEL[s.tax]);
+    kv('직전연도 거래횟수', s.newBiz ? '신규 개업(직전연도 실적 없음)' : (s.txn < 0 ? '미입력' : (s.txn + '회' + (s.txn < 50 ? ' (50회 미만)' : ' (50회 이상)'))));
+    kv('사업자등록', s.biz ? '완료' : '미완료');
+    if (s.cat === 'medical') kv('면제 품목만', s.medExempt ? '예 (콘돔·체온계·자동 전자혈압계·임신진단키트 등)' : '아니오');
+
+    var notes = $('routeNotes'); notes.innerHTML = '';
+    buildNotes(d).forEach(function(x){ addNote(notes, x[0], x[1], esc(x[2])); });
+
+    var docs = $('routeDocs'); docs.innerHTML = '';
+    info.docs.forEach(function(t){ checklistItem(docs, '✓', t); });
+
+    var steps = $('routeSteps'); steps.innerHTML = '';
+    info.steps.forEach(function(st){ timelineItem(steps, st[1], st[2]); });
+    timelineItem(steps, '관할', info.authority);
+    timelineItem(steps, '처리기간', info.period);
+    timelineItem(steps, '수수료', info.fee);
+    timelineItem(steps, '교육', info.edu);
+    timelineItem(steps, '관리자·시설', info.manager);
+
+    var rj = $('routeReject'); rj.innerHTML = '';
+    info.reject.forEach(function(t){ checklistItem(rj, '!', t); });
+  }
+
+  function renderResult(d){
+    $('resultTop').className = 'result-top ' + (d.overall === 'ok' ? 's-green' : (d.overall === 'none' ? 's-blue' : 's-amber'));
+    $('resBadge').textContent = d.badge;
+    $('resHeadline').textContent = d.headline;
+    $('resSub').textContent = d.sub;
+    renderTiles(d);
+    renderDetail(d);
+    $('mandatoryNotice').textContent = MANDATORY;
+  }
+
+  var lastResult = null;
+
+  function render(){
+    lastResult = diagnose(readInputs());
+    renderResult(lastResult);
+    return lastResult;
+  }
+
+  /* ============================================================
+     6. 요약 복사 · 초기화 · 토스트
+     ============================================================ */
+  function summaryText(){
+    var d = lastResult || diagnose(readInputs());
+    var s = d.s, top = d.top, info = ITEM_INFO[top.id];
+    var L = [];
+    L.push('[온라인 판매·해외구매대행 인허가 1분 진단] 참고용 · 기준일 ' + ASOF);
+    L.push('· 입력: ' + d.sub);
+    L.push('· 판정: ' + d.badge + ' / ' + d.headline);
+    L.push('· 대표 절차: ' + top.name + ' (' + STATUS_LABEL[top.status] + ') — ' + info.law);
+    L.push('· 필요한 인허가 목록:');
+    d.items.forEach(function(it){
+      L.push('  - ' + STATUS_LABEL[it.status] + ' · ' + it.name + ' — ' + it.authority + ' · ' + it.summary);
+    });
+    L.push('· 통신판매업 신고 면제 기준: 직전연도 통신판매 거래 50회 미만 또는 부가가치세법상 간이과세자(직전연도 공급대가 1억 400만원 미만 개인사업자) — 공정거래위원회고시 제2022-4호 제2조. “연매출 4,800만원 이하”는 현행 면제 기준이 아닙니다.');
+    if (s.newBiz) L.push('· 신규 개업: 직전연도 거래 실적 없음(0회로 보아 면제 가능) — 간이과세자 여부와 당해 연도 거래 50회 도달 시 신고 의무는 관할 시·군·구청 확인 필요');
+    (info.notes || []).forEach(function(x){ L.push('· ' + x[0] + ': ' + x[1]); });
+    L.push('· 필수 고지: ' + MANDATORY);
+    L.push('문의: ' + CONTACT.brand + ' · 이메일 ' + CONTACT.email + ' · 네이버 톡톡 ' + CONTACT.talk);
+    L.push('상담신청 폼 ' + CONTACT.form + ' · 네이버 플레이스 ' + CONTACT.place);
+    L.push('인허가 허브 ' + CONTACT.hub);
+    return L.join('\n');
+  }
+
+  function copyText(text){
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function(){ toast('진단 요약을 복사했어요.'); }, function(){ fallbackCopy(text); });
+    } else {
+      fallbackCopy(text);
+    }
+  }
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); toast('진단 요약을 복사했어요.'); } catch (e) { toast('복사가 되지 않았어요. 길게 눌러 선택해 주세요.'); }
+    document.body.removeChild(ta);
+  }
+
+  var toastTimer = null;
+  function toast(msg){
+    var t = $('toast'); t.textContent = msg; t.classList.add('on');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove('on'); }, 2200);
+  }
+
+  var DEFAULTS = { cat: 'food_general', method: 'domestic_stock', tax: 'unknown', txn: '0', newBiz: true, biz: false, medExempt: false };
+
+  function resetInputs(){
+    $('fCat').value = DEFAULTS.cat;
+    $('fMethod').value = DEFAULTS.method;
+    $('fTax').value = DEFAULTS.tax;
+    $('fTxn').value = DEFAULTS.txn;
+    $('fNew').checked = DEFAULTS.newBiz;
+    $('fBiz').checked = DEFAULTS.biz;
+    $('fMedExempt').checked = DEFAULTS.medExempt;
+    $('fTxn').setAttribute('aria-invalid', 'false');
+    setTxnError('');
+    syncNewField();
+    syncMedField();
+    render();
+    toast('입력을 초기화했어요.');
+  }
+
+  function syncMedField(){
+    $('medField').hidden = ($('fCat').value !== 'medical');
+  }
+
+  function syncNewField(){
+    var isNew = $('fNew').checked;
+    $('fTxn').disabled = isNew;
+    $('txnField').classList.toggle('is-off', isNew);
+    Array.prototype.forEach.call(document.querySelectorAll('.chip[data-txn]'), function(ch){ ch.disabled = isNew; });
+    if (isNew){ $('fTxn').setAttribute('aria-invalid', 'false'); setTxnError(''); }
+  }
+
+  /* ============================================================
+     7. 초기화
+     ============================================================ */
+  function init(){
+    $('mandatoryNotice').textContent = MANDATORY;
+
+    ['fCat', 'fMethod', 'fTax'].forEach(function(id){
+      $(id).addEventListener('change', function(){ syncMedField(); render(); });
+    });
+    $('fBiz').addEventListener('change', render);
+    $('fMedExempt').addEventListener('change', render);
+    $('fNew').addEventListener('change', function(){ syncNewField(); render(); });
+    $('fTxn').addEventListener('input', function(){
+      validateTxnInput($('fTxn'));
+      render();
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.chip[data-txn]'), function(ch){
+      ch.addEventListener('click', function(){
+        if (ch.disabled) return;
+        $('fTxn').value = ch.getAttribute('data-txn');
+        $('fTxn').setAttribute('aria-invalid', 'false');
+        setTxnError('');
+        render();
+      });
+    });
+    $('btnCopy').addEventListener('click', function(){ copyText(summaryText()); });
+    $('btnReset').addEventListener('click', resetInputs);
+
+    syncNewField();
+    syncMedField();
+    render();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+
+  /* 테스트·검증용 API */
+  window.APP = {
+    ASOF: ASOF,
+    MANDATORY: MANDATORY,
+    CONTACT: CONTACT,
+    ITEM_INFO: ITEM_INFO,
+    PLAN: PLAN,
+    LABELS: { CAT_LABEL: CAT_LABEL, METHOD_LABEL: METHOD_LABEL, TAX_LABEL: TAX_LABEL, STATUS_LABEL: STATUS_LABEL, BADGE_LABEL: BADGE_LABEL },
+    norm: norm,
+    evalBiz: evalBiz,
+    evalEcomm: evalEcomm,
+    planFor: planFor,
+    diagnose: diagnose,
+    parseTxn: parseTxn,
+    summaryText: summaryText,
+    render: render
+  };
+})();
+</script>
+
+</body>
+</html>
