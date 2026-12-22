@@ -1,0 +1,2060 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#1d4ed8">
+<meta name="version" content="v2 (2026-12-22 v2)">
+<title>학원 · 교습소 · 독서실 설립 1분 진단기</title>
+<meta name="description" content="[v2 · 2026-12-22 v2] 학원·교습소·독서실·스터디카페 창업자가 시설 유형, 교습 대상(유아·학생/성인), 건축물 용도, 건물 내 동일 용도 바닥면적 합계, 해당 층 거실 바닥면적 합계, 층수, 건물 연면적, 유해업소, 동시 교습 예상 인원, 소방 수용인원, 기숙학원 여부를 고르면 건축물 용도(500㎡ 경계)·직통계단 2개소(200㎡·400㎡ 경계)·유해업소(1,650㎡·20m·6m — 학교교과교습학원·교습소만)·다중이용업소(소방 수용인원 100·300명)·동시 교습 인원(9·5·10명)을 법령 원문 경계값으로 판정하는 참고용 자가진단 웹앱. 초기값은 비어 있고 입력 전에는 확인 필요로 시작합니다. 서버 전송 없음.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4ed8'/%3E%3Cpath d='M14 30 32 15l18 15M19 28v20h26V28M27 48V36h10v12' stroke='%23dbeafe' stroke-width='3.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#f4f6fa; --bg-grad:#e9f0ff; --panel:#ffffff; --panel-2:#f8fafd;
+    --ink:#0f172a; --ink-2:#334155; --muted:#64748b;
+    --line:#e3e8f0; --line-2:#cfd8e6;
+    --accent:#2563eb; --accent-2:#1d4ed8; --accent-weak:#eff4ff; --accent-line:#c7d7fe;
+    --green:#16a34a; --green-ink:#15803d; --green-bg:#eaf7ef; --green-line:#bbe6c9;
+    --red:#dc2626; --red-ink:#b91c1c; --red-bg:#fdeeee; --red-line:#f5c2c2;
+    --amber:#b45309; --amber-ink:#92400e; --amber-bg:#fff8e8; --amber-line:#f5d899;
+    --slate-ink:#334155; --slate-bg:#eef2f7; --slate-line:#cbd5e1;
+    --radius:20px; --radius-sm:14px;
+    --shadow:0 1px 2px rgba(15,23,42,.04), 0 10px 30px rgba(15,23,42,.055);
+    --shadow-soft:0 1px 2px rgba(15,23,42,.05);
+    --ease:cubic-bezier(.22,.61,.36,1);
+    --font:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono:ui-monospace, SFMono-Regular, "SF Mono", Menlo, "Roboto Mono", monospace;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink); font-family:var(--font);
+    font-size:16px; line-height:1.56; letter-spacing:-.01em; word-break:keep-all; overflow-wrap:break-word;
+    -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  }
+  body::before{
+    content:""; position:fixed; inset:0 0 auto 0; height:360px; z-index:0; pointer-events:none;
+    background:linear-gradient(180deg,var(--bg-grad) 0%, rgba(244,246,250,0) 100%);
+  }
+  .app{position:relative; z-index:1; display:flex; flex-direction:column; min-height:100vh; min-height:100dvh}
+  .app>main{flex:1 0 auto}
+  button{font-family:inherit; font-size:inherit; color:inherit; border:0; background:none; cursor:pointer}
+  a{color:var(--accent-2); text-decoration:none}
+  a:hover{text-decoration:underline}
+  :focus-visible{outline:2.5px solid var(--accent); outline-offset:2px}
+  .wrap{width:100%; max-width:1080px; margin:0 auto; padding:0 20px}
+  .num{font-variant-numeric:tabular-nums; font-feature-settings:"tnum" 1}
+
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:7px;
+    min-height:46px; padding:11px 18px; border-radius:12px; background:var(--panel); color:var(--ink-2);
+    border:1px solid var(--line-2); font-weight:700; font-size:14.5px; white-space:nowrap;
+    transition:transform .12s var(--ease), background-color .18s var(--ease), border-color .18s var(--ease), box-shadow .18s var(--ease);
+    touch-action:manipulation; -webkit-tap-highlight-color:transparent; text-decoration:none;
+  }
+  .btn:hover{background:#fafbfc; border-color:#bcc7d8; text-decoration:none}
+  .btn:active{transform:scale(.965); transition-duration:.06s}
+  .btn.small{min-height:44px; padding:9px 13px; font-size:13.5px; border-radius:10px}
+  .btn.primary{background:var(--accent-2); border-color:var(--accent-2); color:#fff}
+  .btn.primary:hover{background:#1a43b8}
+
+  .topbar{
+    position:sticky; top:0; z-index:40;
+    backdrop-filter:saturate(180%) blur(16px); -webkit-backdrop-filter:saturate(180%) blur(16px);
+    background:rgba(255,255,255,.84); border-bottom:1px solid rgba(227,232,240,.95);
+  }
+  .topbar-in{max-width:1080px; margin:0 auto; padding:11px 20px; display:flex; align-items:center; gap:12px}
+  .brand{display:flex; align-items:center; gap:10px; min-width:0}
+  .brand-mark{
+    width:36px; height:36px; border-radius:11px; flex:none; display:grid; place-items:center;
+    background:linear-gradient(160deg,#2563eb,#4f46e5); color:#fff;
+    box-shadow:0 4px 12px rgba(37,99,235,.28), inset 0 1px 0 rgba(255,255,255,.25);
+  }
+  .brand-mark svg{width:20px; height:20px}
+  .brand-name{font-size:17px; font-weight:800; letter-spacing:-.02em; line-height:1.15}
+  .brand-sub{font-size:11.5px; color:var(--muted); line-height:1.2}
+  .topbar-spacer{flex:1}
+  .topbar-note{flex:none; font-size:11.5px; font-weight:800; color:#42526b; background:#eef2f8; border:1px solid var(--line); border-radius:999px; padding:5px 10px; white-space:nowrap}
+
+  .hero{padding:30px 0 14px; text-align:center}
+  .kicker{display:inline-flex; align-items:center; gap:7px; font-size:12px; font-weight:800; color:var(--accent-2); background:var(--accent-weak); border:1px solid var(--accent-line); padding:5px 12px; border-radius:999px}
+  .hero h1{font-size:clamp(24px,4.5vw,36px); font-weight:850; line-height:1.24; margin:14px auto 10px; max-width:880px; letter-spacing:-.03em}
+  .hero p.lead{color:var(--ink-2); max-width:800px; margin:0 auto; font-size:15.5px; line-height:1.62}
+  .stats{display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:16px}
+  .stat{background:#fff; border:1px solid var(--line); border-radius:999px; padding:6px 12px; font-size:12px; font-weight:700; color:#44516a; box-shadow:var(--shadow-soft)}
+  .disclaimer{margin:16px auto 0; max-width:900px; display:flex; gap:10px; text-align:left; background:var(--amber-bg); border:1px solid var(--amber-line); color:var(--amber-ink); border-radius:14px; padding:12px 14px; font-size:13px; line-height:1.55}
+  .disclaimer svg{width:19px; height:19px; flex:none; margin-top:1px}
+  .disclaimer b{font-weight:850}
+
+  .law-banner{display:flex; align-items:flex-start; gap:10px; max-width:900px; margin:12px auto 14px; padding:12px 15px; border-radius:16px; background:linear-gradient(135deg,#eef4ff 0%,#f5f2ff 100%); border:1.5px solid #b8cdf8; border-left:6px solid var(--accent); box-shadow:0 2px 12px rgba(37,99,235,.10); text-align:left}
+  .law-banner .lb-ico{flex:none; width:22px; height:22px; margin-top:2px; color:var(--accent-2)}
+  .law-banner .lb-body{flex:1; min-width:0}
+  .law-banner .lb-kicker{display:inline-block; font-size:11px; font-weight:850; color:#fff; background:var(--accent-2); border-radius:999px; padding:2px 9px; margin-bottom:5px}
+  .law-banner .lb-main{margin:0; font-size:13.6px; font-weight:750; color:#16305e; line-height:1.58; letter-spacing:-.01em}
+  .law-banner .lb-sub{margin:4px 0 0; font-size:12.2px; color:#3f5170; line-height:1.5}
+
+  .card{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow)}
+  section{margin-top:16px}
+  .sec-title{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin:0 0 12px}
+  .sec-title h2{font-size:19px; font-weight:820; margin:0; letter-spacing:-.02em}
+  .sec-title p{margin:0; color:var(--muted); font-size:13px}
+
+  .form-card{padding:18px 20px 20px}
+  .field{margin-bottom:14px}
+  .field:last-child{margin-bottom:0}
+  .field-label{display:block; font-size:13.5px; font-weight:800; color:var(--ink-2); margin-bottom:6px}
+  .field-hint{font-size:12.2px; color:var(--muted); margin:6px 0 0; line-height:1.5}
+  .field-error{margin:7px 0 0; padding:8px 10px; border-radius:10px; background:var(--red-bg); border:1px solid var(--red-line); color:var(--red-ink); font-size:12.4px; font-weight:750; line-height:1.5}
+  .field.is-off .inputwrap, .field.is-off .chips{opacity:.5}
+  .input[aria-invalid="true"]{border-color:var(--red); box-shadow:0 0 0 4px rgba(220,38,38,.12)}
+  .input:disabled, .chip:disabled{cursor:not-allowed}
+  .select, .input{
+    width:100%; min-height:48px; padding:11px 13px; border-radius:12px; border:1.5px solid var(--line-2);
+    background:#fff; color:var(--ink); font-family:inherit; font-size:16px; line-height:1.4;
+    transition:border-color .18s var(--ease), box-shadow .18s var(--ease);
+    -webkit-appearance:none; appearance:none;
+  }
+  .select{
+    padding-right:38px;
+    background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat:no-repeat; background-position:right 13px center;
+  }
+  .input:focus, .select:focus{border-color:var(--accent); outline:none; box-shadow:0 0 0 4px rgba(37,99,235,.13)}
+  .input::placeholder{color:#a5afbe}
+  .inputwrap{position:relative; display:flex; align-items:center}
+  .inputwrap .input{padding-right:52px}
+  .unit{position:absolute; right:13px; top:50%; transform:translateY(-50%); font-size:12.5px; font-weight:800; color:var(--muted); pointer-events:none}
+  .grid-2{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+  .hint-box{margin-top:12px; padding:10px 12px; border-radius:12px; background:#f7f9fd; border:1px solid var(--line); font-size:12.2px; color:var(--muted); line-height:1.55}
+  .hint-box b{color:var(--ink-2); font-weight:800}
+  .form-tools{display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; margin:-2px 0 14px}
+  .form-tools .btn.small{white-space:normal; text-align:left; line-height:1.35}
+  .cap-title b{font-weight:850; color:var(--accent-2)}
+
+  .chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:6px}
+  .chip{min-height:44px; padding:6px 12px; border-radius:999px; border:1.5px solid var(--line-2); background:#fff; font-size:13px; font-weight:800; color:#42526b; transition:transform .1s var(--ease), border-color .18s var(--ease), background-color .18s var(--ease); touch-action:manipulation; -webkit-tap-highlight-color:transparent}
+  .chip:active{transform:scale(.94)}
+  .chip[aria-pressed="true"]{background:var(--accent-weak); border-color:#9bbaf8; color:var(--accent-2)}
+
+  .check{display:flex; gap:11px; align-items:flex-start; padding:12px 13px; min-height:52px; margin-bottom:9px; border:1.5px solid var(--line); border-radius:14px; background:#fff; cursor:pointer; transition:border-color .18s var(--ease), background-color .18s var(--ease), transform .12s var(--ease); touch-action:manipulation; -webkit-tap-highlight-color:transparent}
+  .check:hover{border-color:#bdcbe0; background:#fbfdff}
+  .check:active{transform:scale(.993)}
+  .check input{width:22px; height:22px; margin:1px 0 0; flex:none; accent-color:var(--accent); cursor:pointer}
+  .check-body{flex:1; min-width:0}
+  .check-t{display:block; font-size:14px; font-weight:700; color:var(--ink-2); line-height:1.48}
+  .check-s{display:block; font-size:12.2px; color:var(--muted); margin-top:2px; line-height:1.45}
+  .check:has(input:checked){border-color:#a9c2f8; background:var(--accent-weak)}
+
+  .cap-box{margin-top:4px; padding:12px 13px; border:1.5px dashed var(--accent-line); border-radius:14px; background:#f7f9ff}
+  .cap-title{font-size:13px; font-weight:850; color:var(--accent-2); margin-bottom:8px}
+  .cap-title span{font-weight:650; color:var(--muted); font-size:11.8px; margin-left:4px}
+  .cap-result{margin:4px 0 8px; font-size:13.4px; font-weight:800; color:var(--ink); line-height:1.5}
+  .cap-result.ok{color:var(--green-ink)}
+  .cap-result.warn{color:var(--amber-ink)}
+
+  .result{margin-top:14px; overflow:hidden; scroll-margin-top:74px}
+  .result-top{padding:20px 22px 16px; border-bottom:1px solid var(--line); background:linear-gradient(135deg,#f5f8ff,#ffffff 70%)}
+  .result-top.s-blue{background:linear-gradient(135deg,#e8f0ff,#ffffff 70%)}
+  .result-top.s-amber{background:linear-gradient(135deg,#fff4e0,#ffffff 70%)}
+  .result-top.s-green{background:linear-gradient(135deg,#e9f8ef,#ffffff 70%)}
+  .result-top.s-red{background:linear-gradient(135deg,#fdeeee,#ffffff 70%)}
+  .status-badge{display:inline-flex; align-items:center; gap:6px; padding:5px 10px; border-radius:999px; font-size:12px; font-weight:850; background:var(--slate-bg); color:var(--slate-ink); border:1px solid var(--slate-line)}
+  .s-blue .status-badge{background:var(--accent-weak); color:var(--accent-2); border-color:var(--accent-line)}
+  .s-amber .status-badge{background:var(--amber-bg); color:var(--amber-ink); border-color:var(--amber-line)}
+  .s-green .status-badge{background:var(--green-bg); color:var(--green-ink); border-color:var(--green-line)}
+  .s-red .status-badge{background:var(--red-bg); color:var(--red-ink); border-color:var(--red-line)}
+  .result-headline{font-size:clamp(20px,3.3vw,26px); font-weight:850; margin:10px 0 4px; letter-spacing:-.025em; line-height:1.28}
+  .result-sub{font-size:14px; color:var(--ink-2); margin:0; font-weight:650}
+  .result-counts{margin:8px 0 0; font-size:12.5px; font-weight:750; color:var(--muted)}
+  .result-body{padding:16px 22px 22px}
+  .h3{font-size:13px; font-weight:850; color:var(--accent-2); margin:18px 0 8px; letter-spacing:.01em}
+  .h3:first-child{margin-top:0}
+  .h4{font-size:13px; font-weight:850; color:var(--accent-2); margin:16px 0 7px; letter-spacing:.01em}
+  .note{font-size:12px; color:var(--muted); line-height:1.5; margin:6px 0 0}
+
+  .breakdown{list-style:none; margin:0; padding:0; border:1px solid var(--line); border-radius:14px; overflow:hidden; background:#fff}
+  .breakdown li{display:flex; align-items:flex-start; justify-content:space-between; gap:12px; padding:11px 14px; border-bottom:1px solid #eef1f6; font-size:13.6px}
+  .breakdown li:last-child{border-bottom:0}
+  .breakdown .bk-l{min-width:0; flex:1}
+  .breakdown .bk-l b{display:block; font-weight:750; color:var(--ink-2)}
+  .breakdown .bk-l span{display:block; font-size:11.8px; color:var(--muted); margin-top:2px; line-height:1.45}
+  .breakdown .bk-v{font-weight:850; white-space:nowrap; color:var(--ink); text-align:right}
+  .breakdown li.total{background:#f7f9fd}
+  .breakdown li.total .bk-v{font-size:15.5px; color:var(--accent-2)}
+
+  .tiles{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  .tile{border:1px solid var(--line); border-radius:14px; padding:12px 13px; background:var(--panel-2); min-width:0}
+  .tile.on{border-color:#a9c2f8; background:var(--accent-weak)}
+  .tile.ok{border-color:var(--green-line); background:var(--green-bg)}
+  .tile.warn{border-color:var(--amber-line); background:var(--amber-bg)}
+  .tile.bad{border-color:var(--red-line); background:var(--red-bg)}
+  .tile .tl{display:block; font-size:11.8px; font-weight:850; color:var(--accent-2); letter-spacing:.02em}
+  .tile.ok .tl{color:var(--green-ink)}
+  .tile.warn .tl{color:var(--amber-ink)}
+  .tile.bad .tl{color:var(--red-ink)}
+  .tile b{display:block; font-size:14.2px; font-weight:820; margin-top:4px; line-height:1.35; color:var(--ink)}
+  .tile p{font-size:12.2px; color:var(--muted); margin:4px 0 0; line-height:1.5}
+
+  .detail-list{display:grid; gap:10px}
+  .detail-card{border:1px solid var(--line); border-radius:16px; padding:14px 14px 15px; background:var(--panel-2)}
+  .detail-card.st-no{border-color:var(--red-line); background:var(--red-bg)}
+  .detail-card.st-cond{border-color:var(--amber-line); background:var(--amber-bg)}
+  .detail-card.st-check{border-color:var(--accent-line); background:var(--accent-weak)}
+  .detail-card.st-ok{border-color:var(--green-line); background:var(--green-bg)}
+  .dc-head{display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap}
+  .dc-head h4{margin:0; font-size:15.5px; font-weight:850; letter-spacing:-.01em}
+  .dc-chip{flex:none; font-size:11.5px; font-weight:850; border-radius:999px; padding:3px 9px; border:1px solid var(--line-2); background:#fff; color:var(--ink-2)}
+  .dc-chip.ok{color:var(--green-ink)}
+  .dc-chip.cond{color:var(--amber-ink)}
+  .dc-chip.check{color:var(--accent-2)}
+  .dc-chip.no{color:var(--red-ink)}
+  .dc-summary{margin:8px 0 0; font-size:13.8px; font-weight:750; color:var(--ink); line-height:1.5}
+  .dc-facts{margin:9px 0 0; display:grid; gap:5px; background:#fff; border:1px solid var(--line); border-radius:12px; padding:9px 11px}
+  .dc-facts div{display:flex; gap:8px; font-size:12.6px; line-height:1.5}
+  .dc-facts dt{flex:none; width:112px; color:var(--muted); font-weight:800; font-size:11.8px; padding-top:1px}
+  .dc-facts dd{margin:0; flex:1; min-width:0; color:var(--ink-2)}
+  .dc-block{margin-top:10px}
+  .dc-k{display:block; font-size:12px; font-weight:850; color:var(--accent-2); margin-bottom:3px}
+  .dc-p{margin:0 0 4px; font-size:12.6px; color:var(--ink-2); line-height:1.55}
+  .dc-tips{margin-top:10px}
+
+  .kv{margin:0; display:grid; gap:6px}
+  .kv div{display:flex; gap:8px; font-size:13px; line-height:1.5}
+  .kv dt{flex:none; width:72px; color:var(--muted); font-weight:800; font-size:12.2px; padding-top:1px}
+  .kv dd{margin:0; flex:1; min-width:0; color:var(--ink-2)}
+  .kv dd b{font-weight:800; color:var(--ink)}
+
+  .timeline{list-style:none; margin:0; padding:0; display:grid; gap:8px}
+  .timeline li{display:flex; gap:10px; align-items:flex-start; padding:11px 13px; border-radius:13px; border:1px solid var(--line); background:#fff}
+  .timeline .dot{flex:none; width:9px; height:9px; border-radius:50%; margin-top:7px; background:var(--accent)}
+  .timeline .tl-l{flex:1; min-width:0}
+  .timeline .tl-l b{display:block; font-size:13.4px; font-weight:800; color:var(--ink-2)}
+  .timeline .tl-l span{display:block; font-size:11.8px; color:var(--muted); margin-top:2px; line-height:1.45}
+
+  .checklist{list-style:none; margin:0; padding:0; border:1px solid var(--line); border-radius:14px; overflow:hidden; background:#fff}
+  .checklist li{display:flex; gap:9px; align-items:flex-start; padding:10px 13px; border-bottom:1px solid #eef1f6; font-size:13.2px; color:var(--ink-2); line-height:1.5}
+  .checklist li:last-child{border-bottom:0}
+  .checklist .cb{flex:none; width:19px; height:19px; border-radius:6px; margin-top:1px; display:grid; place-items:center; background:var(--accent-weak); border:1px solid var(--accent-line); color:var(--accent-2); font-size:11px; font-weight:900; line-height:1}
+  .checklist.reject .cb{background:var(--red-bg); border-color:var(--red-line); color:var(--red-ink)}
+
+  .cl-group{margin-top:12px}
+  .cl-group:first-child{margin-top:0}
+  .cl-title{margin:0 0 6px; font-size:13.5px; font-weight:850; color:var(--accent-2)}
+  .cl-list li{padding:6px 10px}
+  .cl-item{display:flex; gap:9px; align-items:flex-start; cursor:pointer; width:100%}
+  .cl-cb{flex:none; width:20px; height:20px; margin:2px 0 0; accent-color:var(--accent); cursor:pointer}
+  .cl-item span{flex:1; min-width:0}
+  .cl-item:has(.cl-cb:checked) span{color:var(--muted); text-decoration:line-through}
+
+  .notes{display:grid; gap:8px; margin-top:14px}
+  .note-item{display:flex; gap:9px; align-items:flex-start; padding:11px 12px; border-radius:12px; font-size:12.8px; line-height:1.55; border:1px solid var(--line); background:var(--panel-2); color:var(--ink-2)}
+  .note-item b{font-weight:800}
+  .note-item.warn{background:var(--amber-bg); border-color:var(--amber-line); color:var(--amber-ink)}
+  .note-item.bad{background:var(--red-bg); border-color:var(--red-line); color:var(--red-ink)}
+  .note-item.good{background:var(--green-bg); border-color:var(--green-line); color:var(--green-ink)}
+  .note-item .nt{flex:1; min-width:0}
+  .note-item a{font-weight:800; text-decoration:underline}
+
+  .actions{display:flex; flex-wrap:wrap; gap:8px; margin-top:16px}
+
+  .law-card, .info-card, .boundary-card, .ord-card{padding:18px 20px 20px}
+  .law-chips{display:flex; flex-wrap:wrap; gap:6px; margin:0 0 10px}
+  .law-chip{font-size:11.5px; font-weight:800; color:#345b9e; background:#fff; border:1px solid var(--accent-line); border-radius:999px; padding:3px 9px}
+
+  .ord-table{width:100%; border-collapse:collapse; font-size:12.4px}
+  .ord-table th, .ord-table td{border:1px solid var(--line); padding:7px 8px; text-align:left; vertical-align:top; line-height:1.45}
+  .ord-table th{background:#f3f7ff; font-weight:850; color:var(--ink-2); white-space:nowrap}
+  .ord-wrap{overflow-x:auto}
+
+  .mandatory{margin:14px 0 0; padding:12px 14px; border-radius:14px; background:var(--amber-bg); border:1px solid var(--amber-line); color:var(--amber-ink); font-size:13px; font-weight:750; line-height:1.55}
+
+  .cta{margin-top:16px; padding:18px 18px 16px; border-radius:18px; background:linear-gradient(135deg,#f2f7ff,#f7f4ff 60%,#ffffff); border:1px solid #d5e2fb; box-shadow:var(--shadow-soft)}
+  .cta h2{font-size:17px; font-weight:850; margin:0 0 4px; color:#142b55; letter-spacing:-.02em}
+  .cta .lead{font-size:13px; color:#45546c; margin:0 0 12px; line-height:1.55}
+  .cta-cards{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  .cta-card{display:block; padding:14px 14px 13px; border-radius:14px; background:#fff; border:1.5px solid #cfdcf5; color:inherit; text-decoration:none; min-height:44px; transition:transform .12s var(--ease), border-color .18s var(--ease), box-shadow .18s var(--ease); touch-action:manipulation}
+  .cta-card:hover{text-decoration:none; border-color:#9bbaf8; box-shadow:0 4px 14px rgba(37,99,235,.10)}
+  .cta-card:active{transform:scale(.99)}
+  .cta-card .k{display:inline-block; font-size:11.2px; font-weight:850; color:var(--accent-2); background:var(--accent-weak); border:1px solid var(--accent-line); border-radius:999px; padding:2px 8px}
+  .cta-card b{display:block; font-size:14.6px; font-weight:850; color:#142b55; margin-top:7px; line-height:1.35}
+  .cta-card span.d{display:block; font-size:12.4px; color:#45546c; margin-top:4px; line-height:1.5}
+  .cta-card em{display:inline-block; font-style:normal; font-weight:800; color:var(--accent-2); font-size:12.8px; margin-top:8px}
+  .cta-card .chrow{display:grid; gap:6px; margin-top:10px}
+  .cta-card .ch{display:flex; align-items:center; justify-content:center; min-height:44px; padding:9px 12px; border-radius:10px; background:var(--accent-weak); border:1px solid var(--accent-line); color:var(--accent-2); font-size:12.8px; font-weight:800; line-height:1.3; text-align:center; text-decoration:none; touch-action:manipulation; transition:transform .12s var(--ease), background-color .18s var(--ease)}
+  .cta-card .ch:hover{background:#e3edff; text-decoration:none}
+  .cta-card .ch:active{transform:scale(.98)}
+  .cta-card .ch.primary{background:var(--accent-2); border-color:var(--accent-2); color:#fff}
+  .cta-card .ch.primary:hover{background:#1a43b8}
+  .cta .hubline{margin:11px 0 0; font-size:12.4px; color:#45546c; line-height:1.5}
+  .cta .hubline a{display:inline-flex; align-items:center; min-height:44px; font-weight:800; color:var(--accent-2)}
+  .cta .fine{font-size:11.5px; color:var(--muted); margin:11px 0 0; line-height:1.5}
+
+  .sources{padding:18px 20px 20px}
+  .source-list{display:grid; gap:9px; margin-top:12px}
+  .source-card{display:block; padding:12px 13px; border-radius:13px; background:#fff; border:1px solid var(--line); text-decoration:none; color:inherit; transition:border-color .18s var(--ease), background-color .18s var(--ease), transform .12s var(--ease)}
+  .source-card:hover{border-color:#b9c9e2; background:#fbfdff; text-decoration:none}
+  .source-card:active{transform:scale(.995)}
+  .source-card b{display:block; font-size:13.6px; font-weight:820; color:var(--ink-2)}
+  .source-card span{display:block; font-size:12.3px; color:var(--muted); margin-top:2px; line-height:1.5}
+  .source-card em{display:inline-block; margin-top:5px; font-style:normal; font-size:11.2px; font-weight:750; color:var(--accent-2); background:var(--accent-weak); border-radius:6px; padding:2px 6px}
+  .source-card .url{display:block; font-size:11.4px; color:#7c8aa0; margin-top:4px; word-break:break-all}
+
+  footer{padding:22px 0 34px; margin-top:26px; border-top:1px solid var(--line); background:rgba(255,255,255,.6)}
+  footer p{margin:0; font-size:12px; color:var(--muted); text-align:center; line-height:1.6}
+
+  #toast{position:fixed; left:50%; bottom:24px; transform:translate(-50%,14px); background:#0f172a; color:#fff; font-size:13px; font-weight:700; padding:11px 16px; border-radius:12px; opacity:0; pointer-events:none; transition:opacity .18s var(--ease), transform .18s var(--ease); z-index:60; max-width:calc(100% - 32px); text-align:center}
+  #toast.on{opacity:1; transform:translate(-50%,0)}
+
+  @media (max-width:640px){
+    .wrap{padding:0 16px}
+    .topbar-in{padding:10px 16px; gap:8px}
+    .brand-sub{display:none}
+    .brand-name{font-size:15.5px}
+    .topbar-note{font-size:10.5px; padding:4px 8px}
+    .hero{padding:22px 0 12px}
+    .hero p.lead{font-size:14.5px}
+    .law-banner{margin:12px auto 14px; padding:11px 12px; gap:8px}
+    .law-banner .lb-main{font-size:13.2px}
+    .law-banner .lb-sub{font-size:11.8px}
+    .form-card{padding:15px 15px 17px}
+    .law-card, .info-card, .boundary-card, .ord-card{padding:16px 15px 18px}
+    .result-top,.result-body{padding-left:16px; padding-right:16px}
+    .grid-2, .tiles, .cta-cards{grid-template-columns:1fr}
+    .breakdown li{padding:10px 12px; font-size:13.2px}
+    .sources{padding:16px 15px 18px}
+    .cta{padding:16px 15px 15px}
+    .kv dt{width:66px}
+    .dc-facts dt{width:96px}
+  }
+  @media (max-width:360px){
+    .wrap{padding:0 12px}
+    .law-banner .lb-main{font-size:12.8px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; scroll-behavior:auto !important}
+  }
+  @media print{
+    body{background:#fff}
+    body::before{display:none}
+    .topbar, .form-card, .cta, .sources, .actions, #toast, .hero .stats, .hero .kicker, .hero .disclaimer, .no-print{display:none !important}
+    .wrap{max-width:100%; padding:0}
+    .card{box-shadow:none; border-color:#8a8a8a; break-inside:avoid}
+    .detail-card, .tile{break-inside:avoid}
+    .result{margin-top:0}
+    .hero{padding-top:0}
+    .dc-block, .dc-facts{background:#fff}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="topbar-in">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 4l9 6"/><path d="M5 10v9h14v-9"/><path d="M9 19v-5h6v5"/></svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-name">학원·교습소 설립 진단</div>
+          <div class="brand-sub">v2 (2026-12-22 v2) · 법령 원문 · 기준일 2026-12-22</div>
+        </div>
+      </div>
+      <div class="topbar-spacer"></div>
+      <span class="topbar-note">v2 · 참고용 · 무설치</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="kicker">법령 원문 기준 자가진단 · v2 (2026-12-22 v2)</span>
+      <h1>학원 · 교습소 · 독서실<br>설립 1분 진단기</h1>
+      <div class="law-banner" id="lawBanner" role="note" aria-label="건축물 용도 500제곱미터 경계 안내">
+        <svg class="lb-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 20h18L12 3Z"/><path d="M12 10v4M12 17v.01"/></svg>
+        <div class="lb-body">
+          <span class="lb-kicker">2026-12-22 현행 · 건축법 시행령 별표 1 · 학원법 제2조의2·제5조 · v2</span>
+          <p class="lb-main">건축물 용도는 <b>500㎡ 경계</b>입니다 — <b>499.9㎡는 제2종 근린생활시설(학원·교습소)</b>, <b>500㎡부터 교육연구시설(학원)</b>.</p>
+          <p class="lb-sub"><b>독서실</b>은 면적과 무관하게 <b>제2종 근린생활시설(별표 1 제4호타목)</b>이고, 교육연구시설을 독서실로 쓰려면 용도변경이 필요합니다(법제처 19-0162). 유해업소 규제(제5조제2항)는 <b>학교교과교습학원·교습소에만</b> 적용되어, 성인 대상 외국어·예능·독서실 등 <b>평생직업교육학원</b>은 적용 대상이 아닙니다(학원법 제2조의2, 시행령 별표 2). 바닥면적은 <b>건물 내 동일 용도 바닥면적 합계(500㎡ 기준)</b>와 <b>해당 층 거실 바닥면적 합계(직통계단 200·400㎡ 기준)</b>를 나누어 입력합니다.</p>
+        </div>
+      </div>
+      <p class="lead">학원·교습소·독서실·스터디카페 창업자가 <b>시설 유형 · 교습 대상(유아·학생/성인) · 건축물 용도 · 건물 내 동일 용도 바닥면적 · 해당 층 거실 바닥면적 · 층수 · 유해업소 · 동시 교습 인원 · 소방 수용인원</b>을 고르면, ① 건축물 용도(500㎡ 경계) ② 직통계단 2개소(200㎡·400㎡ 경계) ③ 유해업소(1,650㎡·20m·6m — 학교교과교습학원·교습소만) ④ 다중이용업소·안전시설등 완비증명(소방 수용인원 100·300명) ⑤ 동시 교습 인원(9·5·10명)을 법령 원문으로 판정하고, <b>임대차 계약 전 체크리스트</b>와 관할 교육지원청·소방서·구청 건축과 확인 항목을 보여 드립니다. 처음에는 모든 입력이 비어 <b>확인 필요</b>로 시작하며, 입력값은 이 기기 안에서만 계산하고 서버로 전송하지 않습니다.</p>
+      <div class="stats">
+        <span class="stat">학원법 제2조의2·제5조 · 건축법 시행령 별표 1 · 다중이용업소법 · 소방시설법 별표 7 · 평생교육법</span>
+        <span class="stat">v2 (2026-12-22 v2) · 법령 원문 확인</span>
+        <span class="stat">외부 전송 0건</span>
+      </div>
+      <div class="disclaimer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01M12 11v5"/></svg>
+        <p><b>참고용 안내</b> — 이 진단기는 국가법령정보센터 현행 조문과 교육청·소방·건축 안내(2026-12-22 확인)를 정리한 <b>참고용 1분 자가진단입니다. 시·도 조례별 차이와 관할 기관의 실무 기준이 있으므로 관할 교육지원청 최종 확인이 필수입니다.</b> 이 화면은 등록·허가를 확정하지 않습니다.</p>
+      </div>
+    </section>
+
+    <section class="card form-card" id="formCard" aria-labelledby="formTitle">
+      <div class="sec-title">
+        <h2 id="formTitle">시설과 건물 조건을 고르세요</h2>
+        <p>입력 즉시 자동 진단 · 초기값 없음(미입력 = 확인 필요)</p>
+      </div>
+      <div class="form-tools">
+        <button type="button" class="btn small" id="btnExample">예시로 채우기 — 입시·보습 학원 · 유아·학생 · 제2종 근생 · 400㎡ · 1~2층 · 20명 · 소방 99명</button>
+        <span class="field-hint" style="margin:0">처음에는 모든 칸이 비어 있어 <b>확인 필요</b>로 시작합니다. 빠른 확인용 예시일 뿐 실제 조건으로 바꿔 입력하세요.</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label class="field-label" for="fType">시설 유형</label>
+          <select id="fType" class="select">
+            <option value="" selected>선택하세요 — 미입력(확인 필요)</option>
+            <optgroup label="학원 (교육감 등록)">
+              <option value="entrance">입시·보습 (학교교과교습학원·보통교과)</option>
+              <option value="foreign">외국어 (교습 대상에 따라 학교교과교습학원·평생직업교육학원)</option>
+              <option value="arts">예능·피아노 등 (교습 대상에 따라 학교교과교습학원·평생직업교육학원)</option>
+              <option value="vocational">직업기술 (평생직업교육학원)</option>
+              <option value="reading">독서실 (교습 대상에 따라 학교교과교습학원·평생직업교육학원)</option>
+            </optgroup>
+            <optgroup label="학원법 적용 여부를 따지는 시설">
+              <option value="study_cafe">스터디카페</option>
+            </optgroup>
+            <optgroup label="교습소 (교육감 신고)">
+              <option value="gyoseupso">교습소 (교습자 1명·1과목)</option>
+            </optgroup>
+          </select>
+          <p class="field-hint">유형을 고르면 그에 맞는 입력 칸과 판정이 나타납니다. 입시·보습(보통교과)은 학교교과교습학원, 직업기술은 평생직업교육학원입니다.</p>
+        </div>
+        <div class="field">
+          <label class="field-label" for="fAudience">교습 대상 (주된 학습자)</label>
+          <select id="fAudience" class="select">
+            <option value="" selected>미입력 — 확인 필요</option>
+            <option value="student">유아·학생 (유아·초·중·고 학생)</option>
+            <option value="adult">성인</option>
+          </select>
+          <p class="field-hint">외국어·예능·독서실은 주된 교습대상이 <b>유아·학생이면 학교교과교습학원</b>(유해업소 규제 적용), <b>성인이면 평생직업교육학원</b>(제5조제2항 유해업소 규제 미적용)입니다(학원법 제2조의2, 시행령 별표 2). 교습소는 유아·학생 대상 과외교습 시설입니다.</p>
+        </div>
+      </div>
+
+      <div class="field" id="pianoField" hidden>
+        <label class="check" for="fPiano">
+          <input type="checkbox" id="fPiano">
+          <span class="check-body">
+            <span class="check-t">피아노 교습소입니다 (같은 시간 5명 이하)</span>
+            <span class="check-s">학원법 시행령 제16조제1호: 교습소에서 같은 시간에 교습 받는 인원은 9명(피아노 교습의 경우에는 5명) 이하. 교습소 강의실은 1㎡당 0.3명 이하입니다.</span>
+          </span>
+        </label>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label class="field-label" for="fUse">건축물 용도 (건축물대장)</label>
+          <select id="fUse" class="select">
+            <option value="" selected>선택하세요 — 미입력(확인 필요)</option>
+            <option value="c2">제2종 근린생활시설 (학원·교습소·독서실)</option>
+            <option value="edu">교육연구시설 (학원)</option>
+            <option value="c1">제1종 근린생활시설</option>
+            <option value="office">업무시설 · 오피스텔</option>
+            <option value="unknown">모름 · 건축물대장 미확인</option>
+          </select>
+          <p class="field-hint">건물 내 동일 용도 바닥면적 합계 500㎡ 미만이면 제2종 근생(학원·교습소), 500㎡ 이상이면 교육연구시설(학원)입니다. 독서실은 면적과 무관하게 제2종 근생입니다.</p>
+        </div>
+        <div class="field">
+          <label class="field-label" for="fFloor">해당 층수</label>
+          <select id="fFloor" class="select">
+            <option value="" selected>선택하세요 — 미입력(확인 필요)</option>
+            <option value="b1">지하층</option>
+            <option value="low">1~2층</option>
+            <option value="high">3층 이상</option>
+          </select>
+          <p class="field-hint">3층 이상이면 직통계단 2개소 기준(학원·독서실 200㎡ 이상, 교습소 400㎡ 이상)을 봅니다. 지하층은 200㎡ 이상이면 2개소이고, 시·도 조례상 지하 사용 제한도 확인하세요.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label class="field-label" for="fArea">건물 내 동일 용도 바닥면적 합계 (㎡) — 건축물 용도 500㎡ 기준</label>
+          <div class="inputwrap">
+            <input id="fArea" class="input num" type="text" inputmode="decimal" value="" autocomplete="off" placeholder="예: 499.9" aria-describedby="areaHint areaError" aria-invalid="false">
+            <span class="unit">㎡</span>
+          </div>
+          <div class="chips" role="group" aria-label="건물 내 동일 용도 바닥면적 빠른 선택">
+            <button type="button" class="chip" data-area="400">400</button>
+            <button type="button" class="chip" data-area="499.9">499.9</button>
+            <button type="button" class="chip" data-area="500">500</button>
+            <button type="button" class="chip" data-area="500.1">500.1</button>
+          </div>
+          <p class="field-error" id="areaError" role="alert" hidden></p>
+          <p class="field-hint" id="areaHint"><b>건축물 용도(500㎡) 판정에만</b> 사용합니다. 같은 건축물에 해당 용도로 쓰는 바닥면적 합계(부설 주차장 제외 · 공용부분 비례배분 합산, 별표 1 비고 1). 499.9㎡ → 제2종 근생 / 500㎡ → 교육연구시설. 직통계단 판정의 ‘해당 층 거실 바닥면적’과 다른 값이며 서로 섞지 않습니다.</p>
+        </div>
+        <div class="field">
+          <label class="field-label" for="fFloorArea">해당 층 거실 바닥면적 합계 (㎡) — 직통계단 2개소 기준</label>
+          <div class="inputwrap">
+            <input id="fFloorArea" class="input num" type="text" inputmode="decimal" value="" autocomplete="off" placeholder="예: 199.9" aria-describedby="floorAreaHint floorAreaError" aria-invalid="false">
+            <span class="unit">㎡</span>
+          </div>
+          <div class="chips" role="group" aria-label="해당 층 거실 바닥면적 빠른 선택">
+            <button type="button" class="chip" data-floor-area="199.9">199.9</button>
+            <button type="button" class="chip" data-floor-area="200">200</button>
+            <button type="button" class="chip" data-floor-area="399.9">399.9</button>
+            <button type="button" class="chip" data-floor-area="400">400</button>
+          </div>
+          <p class="field-error" id="floorAreaError" role="alert" hidden></p>
+          <p class="field-hint" id="floorAreaHint"><b>직통계단 2개소 판정에만</b> 사용합니다. 3층 이상 그 층의 해당 용도로 쓰는 거실 바닥면적 합계: 학원·독서실 200㎡ 이상, 교습소 400㎡ 이상, 지하층 200㎡ 이상(건축법 시행령 제34조제2항). 건물 전체 합계(500㎡ 기준)와 다른 값입니다.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label class="field-label" for="fGross">건물 연면적 (유해업소 예외 기준)</label>
+          <select id="fGross" class="select">
+            <option value="" selected>선택하세요 — 미입력(확인 필요)</option>
+            <option value="lt1650">1,650㎡ 미만</option>
+            <option value="ge1650">1,650㎡ 이상</option>
+            <option value="unknown">모름</option>
+          </select>
+          <p class="field-hint">유해업소 규제가 연면적 1,650㎡를 경계로 달라집니다. 1,650㎡ 미만은 같은 건물에 유해업소가 있으면 위치와 무관하게 불가합니다.</p>
+        </div>
+        <div class="field">
+          <label class="field-label" for="fHarm">같은 건물 유해업소 유무 · 위치</label>
+          <select id="fHarm" class="select">
+            <option value="" selected>선택하세요 — 미입력(확인 필요)</option>
+            <option value="none">없음</option>
+            <option value="same20">있음 — 같은 층 · 수평거리 20m 이내</option>
+            <option value="adj6">있음 — 바로 위·아래층 · 수평거리 6m 이내</option>
+            <option value="far">있음 — 같은 건물의 그 밖의 위치</option>
+            <option value="unknown">모름 · 확인 전</option>
+          </select>
+          <p class="field-hint">유해업소는 게임제공업·PC방·노래연습장·단란주점·유흥주점·숙박업·무도장 등 교육환경법 제9조의 시설을 갖춘 영업소입니다. 일정 요건에 따라 20m·6m 이내(경계 포함)면 불가합니다.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label class="field-label" for="fPeople"><span id="peopleLabel">동시 교습 예상 인원 (명) — 학원·교습소 기준</span></label>
+          <div class="inputwrap">
+            <input id="fPeople" class="input num" type="text" inputmode="numeric" value="" autocomplete="off" placeholder="예: 10" aria-describedby="peopleHint peopleError" aria-invalid="false">
+            <span class="unit">명</span>
+          </div>
+          <div class="chips" role="group" aria-label="동시 교습 예상 인원 빠른 선택">
+            <button type="button" class="chip" data-people="5">5명</button>
+            <button type="button" class="chip" data-people="6">6명</button>
+            <button type="button" class="chip" data-people="9">9명</button>
+            <button type="button" class="chip" data-people="10">10명</button>
+          </div>
+          <p class="field-error" id="peopleError" role="alert" hidden></p>
+          <p class="field-hint" id="peopleHint"><b>학원(같은 시간 10명 이상) · 교습소(9명, 피아노 5명) 판정에만</b> 사용합니다(학원법 시행령 제2조제2항·제16조). 소방 수용인원과 다른 값이며, 환산 도우미는 이 칸을 바꾸지 않습니다. 0 이상의 정수만 입력됩니다.</p>
+        </div>
+        <div class="field">
+          <label class="field-label" for="fFirePeople">소방 수용인원 (명) — 다중이용업소·완비증명 기준</label>
+          <div class="inputwrap">
+            <input id="fFirePeople" class="input num" type="text" inputmode="numeric" value="" autocomplete="off" placeholder="예: 100" aria-describedby="firePeopleHint firePeopleError" aria-invalid="false">
+            <span class="unit">명</span>
+          </div>
+          <div class="chips" role="group" aria-label="소방 수용인원 빠른 선택">
+            <button type="button" class="chip" data-fire-people="99">99명</button>
+            <button type="button" class="chip" data-fire-people="100">100명</button>
+            <button type="button" class="chip" data-fire-people="299">299명</button>
+            <button type="button" class="chip" data-fire-people="300">300명</button>
+          </div>
+          <p class="field-error" id="firePeopleError" role="alert" hidden></p>
+          <p class="field-hint" id="firePeopleHint"><b>다중이용업소·안전시설등 완비증명 판정에만</b> 사용합니다. 소방시설법 시행령 별표 7로 산출한 수용인원(강의실 등 ÷1.9㎡, 강당 등 ÷4.6㎡, 그 밖·독서실 ÷3㎡, 반올림)으로 100명·300명 경계를 판정합니다. 아래 환산 도우미의 ‘적용’ 버튼은 이 칸만 채웁니다. 0 이상의 정수만 입력됩니다.</p>
+        </div>
+      </div>
+
+      <div class="cap-box" id="capBox">
+        <div class="cap-title">수용인원 환산 도우미 → <b>소방 수용인원 칸</b> <span>소방시설 설치 및 관리에 관한 법률 시행령 별표 7</span></div>
+        <div class="grid-2">
+          <div class="field">
+            <label class="field-label" for="fCapKind">용도 구분</label>
+            <select id="fCapKind" class="select">
+              <option value="lecture" selected>강의실·교무실·상담실·실습실·휴게실 (÷1.9㎡)</option>
+              <option value="assembly">강당·문화집회·운동·종교시설 (÷4.6㎡)</option>
+              <option value="other">그 밖의 용도 · 독서실 (÷3㎡)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="field-label" for="fCapArea">바닥면적 (㎡)</label>
+            <div class="inputwrap">
+              <input id="fCapArea" class="input num" type="text" inputmode="decimal" value="" autocomplete="off" placeholder="예: 570" aria-describedby="capHint capResult" aria-invalid="false">
+              <span class="unit">㎡</span>
+            </div>
+          </div>
+        </div>
+        <p class="cap-result" id="capResult" role="status" aria-live="polite">면적을 입력하면 수용인원을 계산합니다. 이 값은 소방 수용인원 칸에만 적용됩니다.</p>
+        <button type="button" class="btn small" id="btnCapApply">계산한 수용인원을 소방 수용인원 칸에 적용</button>
+        <p class="field-hint" id="capHint">이 계산값은 <b>소방 수용인원</b> 칸에만 적용되며 <b>동시 교습 예상 인원</b> 칸은 바꾸지 않습니다. 복도(준불연재료 이상으로 바닥부터 천장까지 벽으로 구획한 것)·계단·화장실 바닥면적은 제외합니다. 1.9㎡ 기준: 189.05㎡→100명·569.05㎡→300명 / 3㎡ 기준: 298.5㎡→100명·898.5㎡→300명(반올림).</p>
+      </div>
+
+      <label class="check" for="fDorm" id="dormField">
+        <input type="checkbox" id="fDorm">
+        <span class="check-body">
+          <span class="check-t">기숙학원입니다 (숙박시설을 갖춘 학교교과교습학원)</span>
+          <span class="check-s">보통교과계열만 등록할 수 있고, 숙박시설은 학원과 같은 건물 또는 300m 이내(학원 수강생만 이용)여야 합니다. 급식시설·영양사·생활지도 담당인력, 시·도 조례 교습 제한기준도 확인합니다(학원법 시행령 제5조의2).</span>
+        </span>
+      </label>
+
+      <div class="field" id="otherField" hidden>
+        <label class="check" for="fOther">
+          <input type="checkbox" id="fOther">
+          <span class="check-body">
+            <span class="check-t">같은 건물에 다른 학원(수용인원 합산 300명 이상)이나 다른 다중이용업(노래방·PC방·목욕장·영화관 등)이 함께 있습니다</span>
+            <span class="check-s">소방 수용인원 100명 이상 300명 미만일 때 다중이용업소에 해당하는 3가지 조건입니다: ① 학원과 기숙사가 함께 ② 같은 건물에 학원이 둘 이상 있어 수용인원 합산 300명 이상 ③ 같은 건물에 다른 다중이용업과 학원이 함께. 방화구획으로 나뉜 경우는 제외합니다(다중이용업소법 시행령 제2조제3호나목).</span>
+          </span>
+        </label>
+      </div>
+
+      <p class="hint-box"><b>경계값 요약 (v2)</b> — 건축물 용도 <b>500㎡</b>(건물 내 동일 용도 바닥면적 합계: 499.9㎡ 제2종 근생 · 500㎡부터 교육연구시설) · 직통계단 2개소 <b>3층 이상 200㎡</b>(해당 층 거실 바닥면적 합계; 학원·독서실, 교습소는 400㎡, 지하 200㎡) · 유해업소 <b>연면적 1,650㎡ · 같은 층 20m · 위아래층 6m</b>(학교교과교습학원·교습소만 — 평생직업교육학원은 제외) · 다중이용업소 <b>소방 수용인원 100명·300명</b> · 동시 교습 인원 <b>교습소 9명(피아노 5명) 이하 · 학원 10명 이상</b> · 학원 종류: 교습 대상 <b>유아·학생 → 학교교과교습학원 / 성인 → 평생직업교육학원</b>(외국어·예능·독서실).</p>
+    </section>
+
+    <section class="card result" id="resultCard" aria-live="polite">
+      <div class="result-top s-green" id="resultTop">
+        <span class="status-badge" id="resBadge">진단 결과</span>
+        <h2 class="result-headline" id="resHeadline">—</h2>
+        <p class="result-sub" id="resSub">—</p>
+        <p class="result-counts" id="resCounts">—</p>
+      </div>
+      <div class="result-body">
+        <h3 class="h3">① 즉시 판정 요약 — 항목별 판정</h3>
+        <div class="tiles" id="itemTiles"></div>
+
+        <h3 class="h3" id="detailTitle">② 항목별 법령 근거 · 판정 상세</h3>
+        <div class="detail-list" id="detailList"></div>
+
+        <h3 class="h3" id="checklistTitle">③ 임대차 계약 전 확인 체크리스트 — 관할 기관 확인 항목</h3>
+        <div id="checklistBox"></div>
+
+        <h3 class="h3" id="leaseTitle">④ 임대차 계약 전 특약 팁</h3>
+        <ul class="checklist lease-list" id="leaseList"></ul>
+
+        <p class="mandatory" id="mandatoryNotice">본 결과는 참고용 1분 자가진단입니다. 시·도 조례와 관할 기관의 실무 기준에 따라 달라질 수 있으므로, 임대차 계약·등록(신고) 전에 관할 교육지원청·소방서·구청 건축과의 최종 확인이 필수입니다.</p>
+
+        <div class="notes" id="resultNotes">
+          <div class="note-item"><span class="nt"><b>기준일 2026-12-22 · v2 (2026-12-22 v2)</b> — 국가법령정보센터 현행 조문(시행일 기준)과 교육청·소방·건축 안내를 확인해 정리했습니다. v2에서는 교습 대상(유아·학생/성인)에 따른 학원 종류(학교교과교습학원·평생직업교육학원) 구분, 건물 내 동일 용도 바닥면적(500㎡ 기준)과 해당 층 거실 바닥면적(200·400㎡ 기준) 분리, 동시 교습 예상 인원과 소방 수용인원 분리, 미입력 기본값(확인 필요)을 반영했습니다. 법령·조례·수수료는 바뀔 수 있으므로 접수 전에 원문을 다시 확인하세요.</span></div>
+          <div class="note-item warn"><span class="nt"><b>시·도 조례별 차이</b> — 학원·교습소의 교습과정별 강의실·실습실·열람실 최소 면적, 단위시설 면적·일시수용인원, 교습시간, 보험·공제 가입은 시·도 조례로 정합니다. 이 진단기는 조례 면적을 자동 판정하지 않으므로 <b>관할 교육지원청의 시·도 조례 기준을 최종 확인</b>하세요.</span></div>
+          <div class="note-item"><span class="nt"><b>업역 안내</b> — 이 진단기는 행정사법 제2조에 따른 행정 상담·서류 작성 참고 도구입니다. 건축 설계·구조 판단(건축사), 소송·법률 판단(변호사), 세무 상담(세무사)은 다루지 않습니다.</span></div>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn primary" id="btnPrint">체크리스트 인쇄</button>
+          <button type="button" class="btn" id="btnCopy">진단 요약 복사</button>
+          <button type="button" class="btn" id="btnReset">입력 초기화</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card law-card" id="boundaryCard" aria-labelledby="boundaryTitle">
+      <div class="sec-title">
+        <h2 id="boundaryTitle">경계값 — 이상 · 초과 · 이하 · 미만</h2>
+        <p>v2 · 2026-12-22 현행 법령 원문 기준</p>
+      </div>
+      <div class="law-chips">
+        <span class="law-chip">학원법 제2조의2 학교교과교습학원·평생직업교육학원</span>
+        <span class="law-chip">건축법 시행령 별표 1 500㎡</span>
+        <span class="law-chip">건축법 시행령 제34조 200㎡·400㎡</span>
+        <span class="law-chip">학원법 제5조 1,650㎡·20m·6m</span>
+        <span class="law-chip">다중이용업소법 시행령 제2조 100명·300명</span>
+        <span class="law-chip">학원법 시행령 제16조 9명·5명</span>
+      </div>
+      <ul class="breakdown">
+        <li>
+          <div class="bk-l"><b>학원의 종류 — 교습 대상 분기 (학원법 제2조의2 · 시행령 별표 2)</b><span>유아·학생을 주된 대상으로 하는 외국어·예능·독서실 → 학교교과교습학원(유해업소 규제 적용) / 성인을 주된 대상으로 하는 어학·예능(기예)·독서실(학교교과교습학원에 속하지 않는 독서실) → 평생직업교육학원(제5조제2항 미적용). 입시·보습(보통교과)은 학교교과교습학원, 직업기술은 평생직업교육학원.</span></div>
+          <div class="bk-v">유아·학생 / 성인</div>
+        </li>
+        <li>
+          <div class="bk-l"><b>건축물 용도 — 학원·교습소 (별표 1 제4호카목·제10호라목)</b><span>같은 건축물에 해당 용도로 쓰는 바닥면적의 합계(건물 내 동일 용도 바닥면적 합계)가 500제곱미터 미만 → 제2종 근린생활시설 / 500제곱미터 이상 → 교육연구시설. 499.9㎡는 근생, 500㎡·500.1㎡는 교육연구시설.</span></div>
+          <div class="bk-v">500㎡</div>
+        </li>
+        <li>
+          <div class="bk-l"><b>독서실 (별표 1 제4호타목)</b><span>면적 제한 없이 제2종 근린생활시설(독서실). 교육연구시설은 독서실로 용도변경 없이 사용할 수 없음(법제처 19-0162).</span></div>
+          <div class="bk-v">면적 제한 없음</div>
+        </li>
+        <li>
+          <div class="bk-l"><b>직통계단 2개소 — 학원·독서실 (건축법 시행령 제34조제2항제2호)</b><span>3층 이상의 층으로서 그 층의 해당 용도로 쓰는 거실 바닥면적 합계(해당 층 거실 바닥면적 합계)가 200제곱미터 이상. 199.9㎡ → 1개소 / 200㎡·200.1㎡ → 2개소 이상.</span></div>
+          <div class="bk-v">200㎡</div>
+        </li>
+        <li>
+          <div class="bk-l"><b>직통계단 2개소 — 교습소·그 밖의 용도 (제34조제2항제4호)</b><span>교습소는 건축법상 “학원”이 아니어서(건축정책과-3817) 3층 이상의 층 400제곱미터 이상 기준. 399.9㎡ → 1개소 / 400㎡ → 2개소 이상. 지하층은 용도와 무관하게 200㎡ 이상 → 2개소(제5호).</span></div>
+          <div class="bk-v">400㎡ · 지하 200㎡</div>
+        </li>
+        <li>
+          <div class="bk-l"><b>유해업소 — 같은 건물 제한 (학원법 제5조제2항·제5항)</b><span>학교교과교습학원·교습소만 적용. 연면적 1,650제곱미터 미만 → 같은 건물에 유해업소가 있으면 위치와 무관하게 불가. 1,650제곱미터 이상 → ① 같은 층 수평거리 20미터 이내 ② 바로 위·아래층 수평거리 6미터 이내만 불가(20m·6m 포함, 그 밖은 허용). 평생직업교육학원은 적용 대상 아님.</span></div>
+          <div class="bk-v">1,650㎡ · 20m · 6m</div>
+        </li>
+        <li>
+          <div class="bk-l"><b>다중이용업소 — 학원 (다중이용업소법 시행령 제2조제3호)</b><span>소방 수용인원 300명 이상 → 무조건 다중이용업소. 소방 수용인원 100명 이상 300명 미만 → ① 학원과 기숙사 함께 ② 같은 건물 학원 수용인원 합산 300명 이상 ③ 다른 다중이용업과 함께 중 하나면 해당(방화구획 제외). 99명 → 100명 미만은 해당 없음.</span></div>
+          <div class="bk-v">100명 · 300명</div>
+        </li>
+        <li>
+          <div class="bk-l"><b>수용인원 환산 (소방시설법 시행령 별표 7)</b><span>강의실·교무실·상담실·실습실·휴게실 ÷1.9㎡ / 강당·문화집회·운동·종교 ÷4.6㎡ / 그 밖·독서실 ÷3㎡, 소수점 반올림. 복도(준불연 이상 벽 구획)·계단·화장실 제외. 1.9㎡: 189.05㎡→100명, 569.05㎡→300명 / 3㎡: 298.5㎡→100명, 898.5㎡→300명. (관행 환산 190㎡·570㎡·900㎡는 경계값이 아니라 189.05·569.05·898.5㎡가 실제 경계)</span></div>
+          <div class="bk-v">1.9㎡ · 3㎡</div>
+        </li>
+        <li>
+          <div class="bk-l"><b>동시 교습 인원 — 학원 (학원법 시행령 제2조제2항)</b><span>같은 시간에 교습을 받거나 학습장소로 이용할 수 있는 인원 10명(장애인 대상은 1명) 이상 → 학원. 9명 이하면 교습소·개인과외교습 검토.</span></div>
+          <div class="bk-v">10명</div>
+        </li>
+        <li>
+          <div class="bk-l"><b>동시 교습 인원 — 교습소 (학원법 시행령 제16조)</b><span>같은 시간에 교습 받는 인원 9명(피아노 교습 5명) 이하. 5명(피아노)·9명(그 밖) 가능 / 6명(피아노)·10명(그 밖) 초과 → 학원 등록. 교습소 강의실 1㎡당 수용인원 0.3명 이하(9명 → 30㎡, 5명 → 16.7㎡ 이상).</span></div>
+          <div class="bk-v">9명 · 5명</div>
+        </li>
+      </ul>
+      <div class="notes">
+        <div class="note-item warn"><span class="nt"><b>“190㎡ → 100명, 570㎡ → 300명, 900㎡ → 300명”은 어디서 나온 숫자인가요?</b> — 100명 × 1.9㎡ = 190㎡, 300명 × 1.9㎡ = 570㎡, 300명 × 3㎡ = 900㎡로 정확히 떨어지는 값입니다. 다만 법령은 <b>소수점 이하 반올림</b>을 하므로 실제 경계는 <b>189.05㎡(100명)·569.05㎡(300명)·898.5㎡(300명)</b>부터입니다. 189.9㎡는 반올림하면 100명이라 100명 이상 기준에 해당합니다.</span></div>
+        <div class="note-item"><span class="nt"><b>“이내”는 경계값을 포함합니다</b> — 수평거리 20미터 이내·6미터 이내, 100명 이상·300명 이상·500제곱미터 이상·200제곱미터 이상은 모두 그 값을 포함합니다. “미만”은 포함하지 않습니다.</span></div>
+      </div>
+    </section>
+
+    <section class="card info-card" id="harmCard" aria-labelledby="harmTitle">
+      <div class="sec-title">
+        <h2 id="harmTitle">유해업소 — 같은 건물 제한 (학원법 제5조)</h2>
+        <p>학교교과교습학원 · 교습소에 적용</p>
+      </div>
+      <ul class="checklist">
+        <li><span class="cb" aria-hidden="true">1</span><span><b>원칙</b> — 학교교과교습학원을 설립·운영하는 자 또는 교습자는 유해업소와 <b>동일한 건축물 안</b>에서 학교교과교습학원이나 교습소를 설립·운영할 수 없습니다(학원법 제5조제2항).</span></li>
+        <li><span class="cb" aria-hidden="true">2</span><span><b>연면적 1,650㎡ 미만</b> — 위치와 무관하게 같은 건물에 유해업소가 있으면 불가합니다(제5조제5항 본문).</span></li>
+        <li><span class="cb" aria-hidden="true">3</span><span><b>연면적 1,650㎡ 이상</b> — ① 학원이 유해업소로부터 <b>수평거리 20미터 이내의 같은 층</b>에 있는 경우 ② <b>수평거리 6미터 이내의 바로 위층 또는 바로 아래층</b>에 있는 경우에만 불가하고, 그 밖의 위치는 허용됩니다(제5조제5항제1호·제2호). 20m·6m 경계값을 포함합니다(“이내”).</span></li>
+        <li><span class="cb" aria-hidden="true">4</span><span><b>유해업소의 뜻</b> — 「교육환경 보호에 관한 법률」 제9조 각 호의 어느 하나에 해당하는 행위를 하거나 시설을 갖춘 영업소입니다(제5조제4항). 대표적으로 게임제공업·인터넷컴퓨터게임시설제공업·복합유통게임제공업, 노래연습장업, 단란주점·유흥주점, 숙박업·관광숙박업, 무도학원·무도장, 비디오물감상실업·복합영상물제공업, 청소년 출입·고용금지업, 제한상영관, 경마장·장외발매소·경륜·경정장, 사행행위영업, 카지노업, 담배자동판매기 등입니다.</span></li>
+        <li><span class="cb" aria-hidden="true">5</span><span><b>제외</b> — 인터넷컴퓨터게임시설제공업(PC방)과 음주행위가 허용되지 않는 음식류 조리·판매 영업(휴게음식점영업)을 같은 장소에서 함께 운영하는 영업소는 유해업소에서 제외됩니다(제5조제4항, 시행령 제4조의2).</span></li>
+        <li><span class="cb" aria-hidden="true">6</span><span><b>적용 대상 아님 — 평생직업교육학원</b> — 학원법 제2조의2·시행령 별표 2: <b>성인 대상 외국어</b>(국제화·국제: 성인 대상 어학), <b>성인 대상 예능</b>(기예), <b>성인 대상 독서실</b>(학교교과교습학원에 속하지 않는 독서실), <b>직업기술</b>은 평생직업교육학원으로서 학원법 제5조제2항의 유해업소 동일 건물 금지 대상이 아닙니다. 반대로 <b>유아·학생을 주된 대상으로 하는 외국어·예능·독서실</b>은 학교교과교습학원으로서 규제 대상입니다. 다만 교육환경보호구역 안에서는 교육환경법 제9조의 금지행위가 별도로 적용됩니다.</span></li>
+        <li><span class="cb" aria-hidden="true">7</span><span><b>유해업소가 들어오려면</b> — 같은 건축물 안에 유해업소를 설치하는 경우 그 영업의 허가·인가 행정기관의 장은 미리 관할 교육감과 협의해야 합니다(제5조제3항).</span></li>
+      </ul>
+    </section>
+
+    <section class="card info-card" id="studyCard" aria-labelledby="studyTitle">
+      <div class="sec-title">
+        <h2 id="studyTitle">스터디카페 vs 독서실 — 이름이 아니라 운영 실질</h2>
+        <p>학원법 제2조제1호 · 시행령 제2조 · 대법원 2023. 2. 2. 선고 2021도16198</p>
+      </div>
+      <ul class="checklist">
+        <li><span class="cb" aria-hidden="true">1</span><span><b>독서실의 정의</b> — 학원법 시행령 제2조제1항제4호: “독서실”이란 <b>학습장소로 제공되는 학원인 시설</b>. 학원법 제2조제1호는 같은 시간 10명 이상(장애인 대상은 1명)의 학습자에게 <b>30일 이상 학습장소로 제공되는 시설</b>을 학원에 포함합니다.</span></li>
+        <li><span class="cb" aria-hidden="true">2</span><span><b>대법원 판단 기준</b> — “30일 이상 학습장소로 제공되는 시설인 독서실”이 학원법상 등록 대상인 학원에 해당하는지는 그 기능이나 목적이 <b>“지식·기술·예능을 교습하는 시설”에 준할 정도</b>에 이르러야 하는바, ① 이용 목적이 학습으로 제한되거나 관리자가 학습 이외의 목적을 위한 이용을 금지하는지 ② 구조·비품 등이 주로 학습 환경 조성에 맞추어져 있는지 ③ 학습 이외의 목적으로 이용되는 공간·시설의 존부와 면적 ④ 제공되는 서비스의 내용 ⑤ 이용자들의 대금 지급 방식과 이용 목적, 그 밖의 이용 실태 등을 종합적으로 고려하여 <b>엄격하게 해석</b>해야 합니다.</span></li>
+        <li><span class="cb" aria-hidden="true">3</span><span><b>대법원 사례</b> — 스터디존 외에 PC존·스터디룸·간식 공간이 있고, 시간제 요금과 28일(30일 미만) 정기권이 주를 이루며, 95석 중 고정석은 6석뿐인 스터디카페는 학원법상 독서실에 해당하지 않는다고 보았습니다(2021도16198, 2023. 2. 2. 선고).</span></li>
+        <li><span class="cb" aria-hidden="true">4</span><span><b>독서실로 보일 수 있는 경우</b> — 30일 이상 이용권·고정석 중심, 학습 목적 외 이용 제한, 학습 외 공간·서비스가 없고 구조·비품이 학습 환경에 맞춰진 경우 → 학원법상 독서실(학원)로 <b>학원 설립·운영 등록</b> 대상이 될 수 있습니다. 미등록 운영은 1년 이하 징역 또는 1천만원 이하 벌금(학원법 제22조).</span></li>
+        <li><span class="cb" aria-hidden="true">5</span><span><b>공간임대업(자유업)으로 볼 수 있는 경우</b> — 시간제 요금, 스터디룸·PC존·카페 등 복합 공간, 학습 외 목적 이용 허용 등 공간 대여 중심 → 학원법 적용을 받지 않는 <b>공간임대업</b> 등으로 사업자등록 가능(음료·간식 판매 시 식품위생법상 휴게음식점 영업신고 별도 확인).</span></li>
+        <li><span class="cb" aria-hidden="true">6</span><span><b>건축물 용도</b> — 독서실은 제2종 근린생활시설(별표 1 제4호타목, 면적 제한 없음). 공간임대업은 사무소 등 일반업무시설(제2종 근린생활시설, 500㎡ 미만) 등으로 구청 건축과 확인이 필요합니다. 어느 쪽인지에 따라 유해업소·다중이용업소·직통계단 기준이 달라집니다.</span></li>
+        <li><span class="cb" aria-hidden="true">7</span><span><b>독서실의 학원 종류</b> — 시행령 별표 2: 유아 또는 초·중·고 학생을 주된 대상으로 하는 독서실은 <b>학교교과교습학원</b>, 학교교과교습학원에 속하지 않는 독서실(성인 대상)은 <b>평생직업교육학원</b>입니다. 유해업소 규제는 학교교과교습학원에만 적용됩니다.</span></li>
+      </ul>
+      <p class="note">※ 상호가 “스터디카페”라는 이유만으로 학원법 적용 여부가 정해지지 않습니다. 관할 교육지원청에 이용권·좌석·부대시설·운영 방식을 설명하고 <b>사전 검토</b>를 받으세요.</p>
+    </section>
+
+    <section class="card info-card" id="lifelongCard" aria-labelledby="lifelongTitle">
+      <div class="sec-title">
+        <h2 id="lifelongTitle">평생교육시설 안내 — 학원 등록 대상 vs 평생교육법상 신고·등록</h2>
+        <p>학원법 제2조제1호 · 제2조의2 · 평생교육법 제30조·제31조·제33조·제35조·제36조·제38조</p>
+      </div>
+      <ul class="checklist">
+        <li><span class="cb" aria-hidden="true">1</span><span><b>학원법상 학원 (교육감 등록)</b> — 사인이 대통령령으로 정하는 수(같은 시간 10명) 이상의 학습자 또는 불특정다수의 학습자에게 30일 이상의 교습과정에 따라 지식·기술·예능을 교습하거나 30일 이상 학습장소로 제공하는 시설입니다(학원법 제2조제1호). 종류는 <b>학교교과교습학원</b>(유아·학생 대상, 학교교육과정)과 <b>평생직업교육학원</b>(성인 대상 어학·예능·독서실, 직업기술 등)으로 나뉩니다(제2조의2, 시행령 별표 2).</span></li>
+        <li><span class="cb" aria-hidden="true">2</span><span><b>학원에서 제외되는 평생교육시설</b> — 「평생교육법」에 따라 인가·등록·신고 또는 보고된 평생교육시설은 학원법상 학원에서 제외됩니다(학원법 제2조제1호라목). 이 경우 학원 등록 대상이 아니고 학원법 제5조 유해업소 규제도 적용되지 않습니다(건축·소방 등 다른 법령은 별도 확인).</span></li>
+        <li><span class="cb" aria-hidden="true">3</span><span><b>원격평생교육시설 (교육감 신고)</b> — 학습비를 받고 <b>10명 이상의 불특정 학습자</b>에게 <b>30시간 이상</b>의 교습과정에 따라 영상강의·인터넷강의 등으로 교육하는 시설입니다(평생교육법 제33조제2항, 시행령 제48조). 다만 학교교과교습학원에 해당하는 경우는 신고 대상에서 제외됩니다(제33조제2항 괄호).</span></li>
+        <li><span class="cb" aria-hidden="true">4</span><span><b>사업장 부설 평생교육시설 (교육감 신고)</b> — <b>종업원 100명 이상</b> 사업장의 경영자가 해당 사업장 고객 등을 대상으로 설치·운영하는 평생교육시설입니다(제35조, 시행령 제64조).</span></li>
+        <li><span class="cb" aria-hidden="true">5</span><span><b>시민사회단체 부설 평생교육시설 (교육감 신고)</b> — 법인·주무관청 등록 단체·회원 300명 이상 단체 등으로서 전문인력을 1명 이상 확보한 시민사회단체가 일반 시민을 대상으로 설치·운영하는 평생교육시설입니다(제36조, 시행령 제65조). 언론기관 부설(제37조)·지식·인력개발사업 관련(제38조)도 교육감 신고 대상입니다.</span></li>
+        <li><span class="cb" aria-hidden="true">6</span><span><b>학교형태의 평생교육시설 (교육감 등록)</b> — 시행령으로 정하는 시설·설비를 갖추어 교육감에게 등록하며, 일정 기준을 갖추면 고등학교 졸업 이하 학력인정 시설로 지정될 수 있습니다(제31조). 학교 부설은 보고(제30조), 사내대학형태·학력학위 인정 원격대학형태는 교육부장관 인가(제32조·제33조제3항) 대상입니다.</span></li>
+        <li><span class="cb" aria-hidden="true">7</span><span><b>무엇으로 할지 먼저 정하세요</b> — 성인 대상 학원(평생직업교육학원)은 학원법상 <b>학원 등록</b>이고, 평생교육법상 평생교육시설은 별도 <b>신고·등록</b> 제도입니다. 같은 시설이라도 어느 제도로 신고·등록하느냐에 따라 학원법·유해업소·건축물 용도 판정이 달라지므로 관할 교육지원청에 먼저 확인하세요.</span></li>
+      </ul>
+    </section>
+
+    <section class="card ord-card" id="ordCard" aria-labelledby="ordTitle">
+      <div class="sec-title">
+        <h2 id="ordTitle">시·도 조례 시설기준 — 대표 예시</h2>
+        <p>학원법 제8조 · 시·도 조례로 정하는 교습과정별 강의실·실습실·열람실 최소 면적</p>
+      </div>
+      <div class="ord-wrap">
+        <table class="ord-table">
+          <thead>
+            <tr><th>지역 (조례)</th><th>입시·보습</th><th>외국어</th><th>예능</th><th>독서실</th><th>단위시설(강의실·열람실·실습실)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>서울</td><td>입시 660㎡ · 보습·논술 70㎡ · 검정고시 90㎡</td><td>150㎡</td><td>음악·미술 실습실 60㎡ · 무용 70㎡(탈의실 5㎡)</td><td>120㎡</td><td>강의실 30~135㎡(보통교과 종합반 85㎡) · 열람실 45㎡ · 실습실 35㎡ · 칸막이 최소 10㎡</td></tr>
+            <tr><td>경기</td><td>입시·검정·보습·논술 60㎡</td><td>90㎡</td><td>조례 별표 2</td><td>90㎡</td><td>강의실 30~135㎡ · 열람실 60㎡ · 실습실 45㎡ (1㎡당 수용: 강의실 1명·열람실 0.8명)</td></tr>
+            <tr><td>인천</td><td>입시 300㎡(시지역)·150㎡(읍면) · 보습·논술 60㎡</td><td>120㎡(시)·60㎡(읍면)</td><td>60㎡</td><td>90㎡(시)·60㎡(읍면)</td><td>강의실 30㎡ · 실습실 45㎡ · 열람실 60㎡ · 지하실은 원칙 불가(한 방향 지면 완전 노출 예외)</td></tr>
+            <tr><td>대구</td><td>입시종합 230㎡(자치구)·130㎡(군) · 보습 60㎡</td><td>110㎡(구)·80㎡(군)</td><td>조례 별표 2</td><td>130㎡(구)·90㎡(군)</td><td>강의실·실습실·열람실 단위 기준은 조례 별표 확인</td></tr>
+            <tr><td>제주</td><td>입시 120㎡(동)·60㎡(읍면) · 보습 60㎡(동)·45㎡(읍면)</td><td>90㎡(동)·60㎡(읍면)</td><td>60㎡(동)·45㎡(읍면)</td><td>90㎡(동)·60㎡(읍면)</td><td>강의실 30㎡ 이상, 실습실은 조례 별표 2</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="notes">
+        <div class="note-item warn"><span class="nt"><b>최종 기준은 관할 교육지원청</b> — 위 표는 2026-12-22 확인한 각 시·도 교육청·교육지원청 안내의 대표 예시입니다. 조례는 개정될 수 있고, 같은 시·도에서도 지역(시·구·군·읍면)에 따라 기준이 다릅니다. <b>계약·인테리어 전에 관할 교육지원청에 도면으로 기준면적을 확인</b>하세요.</span></div>
+        <div class="note-item"><span class="nt"><b>면적 산정 방법</b> — 사무실·교무실·복도·기둥·붙박이장은 제외하고, 강의실·실습실·열람실의 <b>내벽 간 바닥면적</b>을 실측해 합산합니다. 각 실에는 별도 출입문이 있어야 하며 다른 실을 통과하는 구조는 인정되지 않습니다.</span></div>
+        <div class="note-item"><span class="nt"><b>교습소</b> — 교습소는 1과목만 가르치고 강사를 둘 수 없습니다. 같은 시간 교습 인원 9명(피아노 5명) 이하, 강의실 1㎡당 0.3명 이하(시행령 제16조). 시·도 조례의 교습소 시설기준(강의실 면적·채광·환기 등)을 함께 확인하세요.</span></div>
+      </div>
+    </section>
+
+    <section class="card info-card" id="mistakeCard" aria-labelledby="mistakeTitle">
+      <div class="sec-title">
+        <h2 id="mistakeTitle">반려 · 과태료가 잦은 지점</h2>
+        <p>실무에서 자주 걸리는 순서</p>
+      </div>
+      <ul class="checklist reject">
+        <li><span class="cb" aria-hidden="true">!</span><span><b>미등록 학원 · 미신고 교습소</b> — 학원법 제22조제1항제1호·제3호: 1년 이하 징역 또는 1천만원 이하 벌금. 스터디카페도 운영 실질이 독서실이면 미등록 학원 운영이 될 수 있습니다.</span></li>
+        <li><span class="cb" aria-hidden="true">!</span><span><b>건축물 용도 불일치</b> — 500㎡ 이상인데 제2종 근생으로 등록하거나, 500㎡ 미만인데 교육연구시설로 그대로 두면 용도변경·위반건축물 문제가 생깁니다. 무허가·위반건축물은 등록 자체가 되지 않습니다.</span></li>
+        <li><span class="cb" aria-hidden="true">!</span><span><b>유해업소 같은 건물</b> — 학교교과교습학원·교습소에 적용됩니다(성인 대상 외국어·예능·독서실 등 평생직업교육학원은 제외). 연면적 1,650㎡ 미만은 위치와 무관하게 불가, 1,650㎡ 이상도 같은 층 20m 이내·바로 위아래층 6m 이내는 불가합니다. 계약 전에 유해업소 위치를 확인하세요.</span></li>
+        <li><span class="cb" aria-hidden="true">!</span><span><b>직통계단 2개소 미설치</b> — 3층 이상 학원·독서실 200㎡ 이상, 교습소 400㎡ 이상, 지하층 200㎡ 이상이면 피난층·지상으로 통하는 직통계단이 2개소 이상 있어야 합니다(건축법 시행령 제34조제2항).</span></li>
+        <li><span class="cb" aria-hidden="true">!</span><span><b>다중이용업소 안전시설등 완비증명 누락</b> — 수용인원 300명 이상 또는 100~300명 미만이면서 기숙사·다른 학원 합산 300명 이상·다른 다중이용업이 함께 있으면 다중이용업소입니다. 설계도서 신고 → 공사완료 신고 → 완비증명서가 필요하고, 소방안전교육·화재배상책임보험·실내장식물 기준이 함께 적용됩니다.</span></li>
+        <li><span class="cb" aria-hidden="true">!</span><span><b>교습소 인원 초과 · 강사 채용</b> — 교습소 같은 시간 교습 인원은 9명(피아노 5명) 이하이고 강사를 둘 수 없습니다(시행령 제15조제2항·제16조). 초과하면 학원으로 등록해야 합니다.</span></li>
+        <li><span class="cb" aria-hidden="true">!</span><span><b>교습비 초과 징수 · 게시 누락</b> — 교습비등을 거짓으로 표시·게시하거나 등록·신고한 금액을 초과해 징수할 수 없고, 게시·영수증 발급 의무가 있습니다(학원법 제15조).</span></li>
+        <li><span class="cb" aria-hidden="true">!</span><span><b>유아 대상 모집시험 금지 (2026-10-01 시행)</b> — 학원법 제12조의2: 유아를 대상으로 모집이나 수준별 배정을 목적으로 하는 시험·평가는 금지됩니다(보호자 사전 동의를 받은 진단 행위는 예외). 위반 시 300만원 이하 과태료(제23조제1항제2호의2).</span></li>
+        <li><span class="cb" aria-hidden="true">!</span><span><b>변경등록 · 휴원·폐원 신고 누락</b> — 설립자·위치·시설·설비 변경은 변경등록(시행령 제7조), 1개월 이상 휴원·폐원은 신고(법 제10조) 대상입니다. 명칭 표시(학원 / 교습소)도 확인하세요(법 제15조의2).</span></li>
+      </ul>
+    </section>
+
+    <section class="card boundary-card" id="boundary" aria-labelledby="boundaryTitle2">
+      <div class="sec-title">
+        <h2 id="boundaryTitle2">업무 범위 안내 (업역 경계)</h2>
+        <p>행정사법 제2조</p>
+      </div>
+      <ul class="checklist">
+        <li><span class="cb" aria-hidden="true">✓</span><span><b>행정사 업무</b>(행정사법 제2조제1항) — 학원 설립·운영 등록, 교습소 설립·운영 신고, 변경등록·변경신고 서류 작성과 제출 대행, 행정 관계 법령 상담·자문.</span></li>
+        <li><span class="cb" aria-hidden="true">×</span><span><b>건축사 업무</b>(건축사법) — 건축 설계·도면 작성, 구조·용도변경 설계. 용도변경 가능 여부는 관할 구청 건축과와 건축사에게 확인하세요.</span></li>
+        <li><span class="cb" aria-hidden="true">×</span><span><b>변호사 업무</b>(변호사법) — 소송·법률 판단·협상. 다루지 않습니다.</span></li>
+        <li><span class="cb" aria-hidden="true">×</span><span><b>세무사 업무</b>(세무사법) — 세무 상담, 부가가치세·종합소득세 신고 대리. 다루지 않습니다.</span></li>
+        <li><span class="cb" aria-hidden="true">×</span><span><b>소방시설 설계·시공</b> — 소방시설공사업 등록 업체·소방시설관리업자·관할 소방서의 영역입니다.</span></li>
+      </ul>
+      <p class="note">※ 이 진단기는 참고용 안내 도구이며, 최종 처리 방식과 기준은 관할 교육지원청·소방서·구청 건축과의 안내에 따릅니다.</p>
+    </section>
+
+    <!-- ================= CTA ================= -->
+    <section class="cta" id="cta" aria-labelledby="ctaTitle">
+      <h2 id="ctaTitle">도움이 필요할 때</h2>
+      <p class="lead">이 진단기는 참고용입니다. 학원 설립·운영 등록, 교습소 신고 서류 준비와 전자민원 제출은 아래 창구에서 확인하세요.</p>
+      <div class="cta-cards">
+        <div class="cta-card" id="ctaExpert">
+          <span class="k">상담 연결</span>
+          <b>학원 · 교습소 설립신고 서류 작성 및 제출 대행 상담</b>
+          <span class="d">임채호 행정사 사무소 · 인천광역시 계양구 아나지로 199</span>
+          <span class="d">전국 어디든 비대면 서류 작성·전자민원 대행 가능 · 대면 상담은 사무소 인근 지역 중심</span>
+          <div class="chrow">
+            <a class="ch primary" id="ctaTalk" href="https://talk.naver.com/WOWSLVB" target="_blank" rel="noopener noreferrer">네이버 톡톡 상담</a>
+            <a class="ch" id="ctaForm" href="https://docs.google.com/forms/d/e/1FAIpQLSdI0DRCPJbvC1js0IuEgbtodC9U3HBQOlnOAqL7fgtotkR0VA/viewform" target="_blank" rel="noopener noreferrer">상담신청 폼 · 구글폼</a>
+            <a class="ch" id="ctaMail" href="mailto:lim3624@naver.com">이메일 · lim3624@naver.com</a>
+            <a class="ch" id="ctaPlace" href="https://pcmap.place.naver.com/place/3406616719/home" target="_blank" rel="noopener noreferrer">네이버 플레이스</a>
+          </div>
+        </div>
+        <a class="cta-card" id="ctaKmong" href="https://kmong.com/gig/903270" target="_blank" rel="noopener noreferrer">
+          <span class="k">크몽 · 학원·교습소 설립신고 대행</span>
+          <b>학원 / 교습소 설립신고 대행 — 요건 검토부터 접수까지</b>
+          <span class="d">크몽 상품 #903270 · 학원·교습소 설립신고 대행</span>
+          <em>크몽에서 내용 보기 →</em>
+        </a>
+        <a class="cta-card" id="ctaSelfGuide" href="https://lim3624-cloud.github.io/self-guide/" target="_blank" rel="noopener noreferrer">
+          <span class="k">자가접수 PDF 전자책 09권</span>
+          <b>학원 · 교습소 · 독서실 설립신고 자가접수 세트</b>
+          <span class="d">자가접수 가이드 허브에서 09권 「학원·교습소·독서실」을 확인하세요</span>
+          <em>자가접수 허브 열기 →</em>
+        </a>
+        <a class="cta-card" id="ctaNaverExpert" href="https://m.expert.naver.com/mobile/counseling/100194445" target="_blank" rel="noopener noreferrer">
+          <span class="k">네이버 eXpert</span>
+          <b>1:1 유료 상담 — 시설·서류 사전 검토</b>
+          <span class="d">네이버 eXpert 상담으로 문의하기</span>
+          <em>eXpert에서 상담 보기 →</em>
+        </a>
+        <a class="cta-card" id="ctaHubCard" href="https://lim3624-cloud.github.io/inhuga-hub/" target="_blank" rel="noopener noreferrer">
+          <span class="k">인허가 허브</span>
+          <b>무료 진단 · 인허가 도구 모음</b>
+          <span class="d">분야별 인허가 진단과 서류 안내를 한곳에서</span>
+          <em>인허가 허브 열기 →</em>
+        </a>
+      </div>
+      <p class="hubline">관련 도구 · <a id="ctaHub" href="https://lim3624-cloud.github.io/inhuga-hub/" target="_blank" rel="noopener noreferrer">인허가 허브 — 무료 진단·인허가 도구 모음 →</a></p>
+      <p class="fine">외부 링크는 클릭할 때만 이동합니다. 이 진단기는 참고용 안내 도구이며, 신고·등록 결과를 확정하지 않습니다.</p>
+    </section>
+
+    <section class="card sources" id="sources">
+      <div class="sec-title">
+        <h2>공식 출처 · 기준일</h2>
+        <p>확인일 2026-12-22</p>
+      </div>
+      <p class="field-hint">아래 1차 자료를 직접 확인해 수치를 옮겼습니다(v2 · 2026-12-22 재대조). 법령·조례는 바뀔 수 있으므로 접수 전에 원문을 다시 확인하세요.</p>
+      <div class="source-list">
+        <a class="source-card" href="https://www.law.go.kr/법령/학원의설립ㆍ운영및과외교습에관한법률" target="_blank" rel="noopener noreferrer">
+          <b>학원의 설립·운영 및 과외교습에 관한 법률 [시행 2026. 10. 1.] [법률 제21501호]</b>
+          <span>제2조(정의·평생교육시설 제외 제1호라목) · 제2조의2(학원의 종류 — 학교교과교습학원·평생직업교육학원) · 제5조(교육환경의 정화, 유해업소 1,650㎡·20m·6m, 제2항은 학교교과교습학원·교습소에만) · 제6조(등록) · 제7조(조건부 등록) · 제8조(시설기준) · 제9조(결격사유) · 제14조(교습소 신고·8일) · 제15조(교습비등) · 제15조의2(명칭) · 제17조(행정처분) · 제22조(벌칙) · 제23조(과태료).</span>
+          <em>국가법령정보센터</em>
+          <span class="url">https://www.law.go.kr/법령/학원의설립ㆍ운영및과외교습에관한법률</span>
+        </a>
+        <a class="source-card" href="https://www.law.go.kr/법령/학원의설립ㆍ운영및과외교습에관한법률시행령" target="_blank" rel="noopener noreferrer">
+          <b>같은 법 시행령 [시행 2026. 10. 1.] [대통령령 제36703호]</b>
+          <span>제2조(독서실 정의·10명) · 제4조의2(유해업소 제외 휴게음식점) · 제5조의2(숙박시설을 갖춘 학교교과교습학원) · 제6조(조건부 등록) · 제10조(일시수용능력 초과 금지) · 제15조(교습자 자격) · 제16조(교습소 9명·피아노 5명·1㎡당 0.3명) · 별표 2(교습과정: 유아·학생 대상 실용 외국어·독서실은 학교교과교습학원, 성인 대상 어학·기예·학교교과교습학원에 속하지 않는 독서실은 평생직업교육학원) · 별표 3(강사 자격).</span>
+          <em>국가법령정보센터</em>
+          <span class="url">https://www.law.go.kr/법령/학원의설립ㆍ운영및과외교습에관한법률시행령</span>
+        </a>
+        <a class="source-card" href="https://www.law.go.kr/법령/평생교육법" target="_blank" rel="noopener noreferrer">
+          <b>평생교육법 [시행 2026. 12. 3.] [법률 제21721호] 제31조·제33조·제35조·제36조·제38조</b>
+          <span>학교형태 평생교육시설 등록(제31조) · 원격평생교육시설 신고(제33조제2항, 시행령 제48조: 학습비를 받고 10명 이상 불특정 학습자에게 30시간 이상) · 사업장 부설(제35조, 종업원 100명 이상) · 시민사회단체 부설(제36조) · 지식·인력개발사업 관련(제38조) 신고. 학원법 제2조제1호라목: 평생교육법에 따라 인가·등록·신고 또는 보고된 평생교육시설은 학원에서 제외.</span>
+          <em>국가법령정보센터</em>
+          <span class="url">https://www.law.go.kr/법령/평생교육법</span>
+        </a>
+        <a class="source-card" href="https://www.law.go.kr/법령/건축법시행령" target="_blank" rel="noopener noreferrer">
+          <b>건축법 시행령 [시행 2026. 11. 12.] [대통령령 제36817호] — 별표 1 · 제34조</b>
+          <span>별표 1 제4호카목(학원·교습소 500㎡ 미만 제2종 근생)·타목(독서실)·제10호라목(교육연구시설 학원), 비고 1·2(바닥면적 산정). 제34조제2항제2호(학원·독서실 3층 이상 200㎡ 이상)·제4호(그 밖의 용도 3층 이상 400㎡ 이상)·제5호(지하 200㎡ 이상).</span>
+          <em>국가법령정보센터</em>
+          <span class="url">https://www.law.go.kr/법령/건축법시행령</span>
+        </a>
+        <a class="source-card" href="https://www.law.go.kr/법령/건축법" target="_blank" rel="noopener noreferrer">
+          <b>건축법 [시행 2026. 11. 12.] [법률 제21880호] 제19조(용도변경)</b>
+          <span>용도변경은 변경하려는 용도의 건축기준에 맞게 하여야 하며, 시장·군수·구청장의 허가 또는 신고 대상입니다.</span>
+          <em>국가법령정보센터</em>
+          <span class="url">https://www.law.go.kr/법령/건축법</span>
+        </a>
+        <a class="source-card" href="https://www.law.go.kr/법령/다중이용업소의안전관리에관한특별법시행령" target="_blank" rel="noopener noreferrer">
+          <b>다중이용업소의 안전관리에 관한 특별법 시행령 [시행 2026. 7. 1.] [대통령령 제36432호] 제2조제3호</b>
+          <span>학원: 수용인원 300명 이상 또는 100명 이상 300명 미만으로서 ① 학원과 기숙사 함께 ② 같은 건물 학원 수용인원 300명 이상 ③ 다른 다중이용업과 함께(방화구획 제외).</span>
+          <em>국가법령정보센터</em>
+          <span class="url">https://www.law.go.kr/법령/다중이용업소의안전관리에관한특별법시행령</span>
+        </a>
+        <a class="source-card" href="https://www.law.go.kr/법령/다중이용업소의안전관리에관한특별법" target="_blank" rel="noopener noreferrer">
+          <b>다중이용업소의 안전관리에 관한 특별법 [시행 2024. 1. 4.] [법률 제19157호]</b>
+          <span>제8조(소방안전교육) · 제9조(안전관리기준, 설계도서 신고, 안전시설등 완비증명서) · 제10조(실내장식물) · 제12조(피난안내도) · 제13조(정기점검) · 제13조의2(화재배상책임보험) · 제25조(과태료 300만원 이하).</span>
+          <em>국가법령정보센터</em>
+          <span class="url">https://www.law.go.kr/법령/다중이용업소의안전관리에관한특별법</span>
+        </a>
+        <a class="source-card" href="https://www.law.go.kr/법령/소방시설설치및관리에관한법률시행령" target="_blank" rel="noopener noreferrer">
+          <b>소방시설 설치 및 관리에 관한 법률 시행령 [시행 2026. 10. 2.] [대통령령 제36728호] 제17조·별표 7</b>
+          <span>수용인원 산정: 강의실·교무실·상담실·실습실·휴게실 ÷1.9㎡, 강당·문화집회·운동·종교 ÷4.6㎡, 그 밖의 특정소방대상물 ÷3㎡, 소수점 반올림, 복도·계단·화장실 제외.</span>
+          <em>국가법령정보센터</em>
+          <span class="url">https://www.law.go.kr/법령/소방시설설치및관리에관한법률시행령</span>
+        </a>
+        <a class="source-card" href="https://www.law.go.kr/법령/교육환경보호에관한법률" target="_blank" rel="noopener noreferrer">
+          <b>교육환경 보호에 관한 법률 [시행 2026. 12. 16.] [법률 제21919호] 제9조</b>
+          <span>교육환경보호구역에서의 금지행위 및 시설 — 학원법 제5조제4항 유해업소의 범위가 되는 조문(게임제공업·PC방·노래연습장·단란주점·유흥주점·숙박업·무도장 등).</span>
+          <em>국가법령정보센터</em>
+          <span class="url">https://www.law.go.kr/법령/교육환경보호에관한법률</span>
+        </a>
+        <a class="source-card" href="https://www.law.go.kr/법령/전기안전관리법시행령" target="_blank" rel="noopener noreferrer">
+          <b>전기안전관리법 시행령 제7조제4항제9호</b>
+          <span>숙박시설을 갖춘 학원, 수용인원 300명 이상 학원, 같은 건물 학원 수용인원 합산 300명 이상 학원 → 전기안전점검확인서 제출 대상.</span>
+          <em>국가법령정보센터</em>
+          <span class="url">https://www.law.go.kr/법령/전기안전관리법시행령</span>
+        </a>
+        <a class="source-card" href="https://www.law.go.kr/LSW/precInfoP.do?precSeq=233897" target="_blank" rel="noopener noreferrer">
+          <b>대법원 2023. 2. 2. 선고 2021도16198 판결 (스터디카페·독서실)</b>
+          <span>스터디카페가 학원법상 독서실(학원)에 해당하는지에 관한 판단 기준과 사례.</span>
+          <em>국가법령정보센터</em>
+          <span class="url">https://www.law.go.kr/LSW/precInfoP.do?precSeq=233897</span>
+        </a>
+        <a class="source-card" href="https://www.law.go.kr/LSW/expcInfoP.do?expcSeq=330409" target="_blank" rel="noopener noreferrer">
+          <b>법제처 19-0162 (2019. 5. 20.) — 교육연구시설을 독서실로 사용 가능 여부</b>
+          <span>교육연구시설인 건축물을 용도변경 없이 독서실로 사용할 수 없음.</span>
+          <em>국가법령정보센터</em>
+          <span class="url">https://www.law.go.kr/LSW/expcInfoP.do?expcSeq=330409</span>
+        </a>
+        <a class="source-card" href="https://www.law.go.kr/LSW/expcInfoP.do?expcSeq=315437" target="_blank" rel="noopener noreferrer">
+          <b>법제처 15-0561 (2015. 11. 2.) — 둘 이상의 학원 수용인원 합산</b>
+          <span>하나의 건축물에 운영자가 다른 둘 이상의 학원이 있는 경우(방화구획 제외), 각 학원의 수용인원을 합산해 다중이용업 해당 여부를 판단.</span>
+          <em>국가법령정보센터</em>
+          <span class="url">https://www.law.go.kr/LSW/expcInfoP.do?expcSeq=315437</span>
+        </a>
+        <a class="source-card" href="https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=278532&amp;mode=2&amp;ofiClsCd=350102" target="_blank" rel="noopener noreferrer">
+          <b>국토교통부 건축정책과-4928 (2021. 5. 4.) — 학원·교습소 용도분류</b>
+          <span>구분 독립 건축물의 학원·교습소는 임차인별 면적을 산정해 500㎡ 미만 제2종 근생, 500㎡ 이상 교육연구시설로 분류.</span>
+          <em>국가법령정보센터 중앙부처 1차 해석</em>
+          <span class="url">https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=278532&amp;mode=2&amp;ofiClsCd=350102</span>
+        </a>
+        <a class="source-card" href="http://www.ancnews.kr/news/articleView.html?idxno=19716" target="_blank" rel="noopener noreferrer">
+          <b>국토교통부 건축정책과-3817 (2017. 3. 13.) — 교습소 직통계단 기준</b>
+          <span>교습소는 건축법 시행령 별표 1에서 학원과 별도 세부 용도이므로 제34조제2항의 “학원”으로 볼 수 없음(400㎡ 기준 적용).</span>
+          <em>건축사신문 해석례 연재</em>
+          <span class="url">http://www.ancnews.kr/news/articleView.html?idxno=19716</span>
+        </a>
+        <a class="source-card" href="https://dongbu.ice.go.kr/civil/academy/academy.jsp" target="_blank" rel="noopener noreferrer">
+          <b>인천광역시 동부교육지원청 — 학원 설립안내 (시설기준·소방완비 대상)</b>
+          <span>건축물 용도 500㎡ 기준, 직통계단 200㎡, 학원 시설기준(입시 300㎡·보습 60㎡·외국어 120㎡·독서실 90㎡ 등), 소방완비증명 대상(학원 570㎡·독서실 900㎡).</span>
+          <em>인천광역시 동부교육지원청</em>
+          <span class="url">https://dongbu.ice.go.kr/civil/academy/academy.jsp</span>
+        </a>
+        <a class="source-card" href="https://dbedu.sen.go.kr/CMS/civilapp/civilapp02/civilapp0204/civilapp020401/index.html" target="_blank" rel="noopener noreferrer">
+          <b>서울특별시 동부교육지원청 — 학원 설립 절차·시설 면적 기준</b>
+          <span>서울특별시 조례 시설규모(입시 660㎡·보습 70㎡·외국어 150㎡·독서실 120㎡), 단위시설 기준(강의실 30~135㎡·열람실 45㎡·실습실 35㎡).</span>
+          <em>서울특별시 동부교육지원청</em>
+          <span class="url">https://dbedu.sen.go.kr/CMS/civilapp/civilapp02/civilapp0204/civilapp020401/index.html</span>
+        </a>
+        <a class="source-card" href="https://www.goeyi.kr/goeyi/cm/cntnts/cntntsView.do?cntntsId=3359&amp;mi=24338" target="_blank" rel="noopener noreferrer">
+          <b>경기도 용인교육지원청 — 학원 설립 안내</b>
+          <span>경기도 조례 시설규모(입시·보습 60㎡·외국어 90㎡·독서실 90㎡), 단위시설 기준(강의실 30~135㎡·열람실 60㎡·실습실 45㎡).</span>
+          <em>경기도 용인교육지원청</em>
+          <span class="url">https://www.goeyi.kr/goeyi/cm/cntnts/cntntsView.do?cntntsId=3359&amp;mi=24338</span>
+        </a>
+        <a class="source-card" href="https://www.law.go.kr/자치법규/인천광역시학원의설립ㆍ운영및과외교습에관한조례" target="_blank" rel="noopener noreferrer">
+          <b>인천광역시 학원의 설립·운영 및 과외교습에 관한 조례 [시행 2025. 7. 14.]</b>
+          <span>인천광역시 조례 제7518호 — 교습과정별 시설기준.</span>
+          <em>국가법령정보센터</em>
+          <span class="url">https://www.law.go.kr/자치법규/인천광역시학원의설립ㆍ운영및과외교습에관한조례</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap"><p>참고용 1분 자가진단 · v2 (2026-12-22 v2) · 인허가 결과를 확정하지 않음 · 기준일 2026-12-22 · 학원법 제2조의2·제5조·건축법 시행령 별표 1·다중이용업소법 시행령·소방시설법 시행령 별표 7·평생교육법 원문 반영 · 서버 전송 없음</p></div>
+  </footer>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ============================================================
+     0. 링크 · 기준일 · 고지
+     ============================================================ */
+  var ASOF = '2026-12-22';
+  var MANDATORY = '본 결과는 참고용 1분 자가진단입니다. 시·도 조례와 관할 기관의 실무 기준에 따라 달라질 수 있으므로, 임대차 계약·등록(신고) 전에 관할 교육지원청·소방서·구청 건축과의 최종 확인이 필수입니다.';
+  var CONTACT = {
+    brand: '임채호 행정사 사무소',
+    addr: '인천광역시 계양구 아나지로 199',
+    form: 'https://docs.google.com/forms/d/e/1FAIpQLSdI0DRCPJbvC1js0IuEgbtodC9U3HBQOlnOAqL7fgtotkR0VA/viewform',
+    place: 'https://pcmap.place.naver.com/place/3406616719/home',
+    email: 'lim3624@naver.com',
+    emailHref: 'mailto:lim3624@naver.com',
+    talk: 'https://talk.naver.com/WOWSLVB',
+    hub: 'https://lim3624-cloud.github.io/inhuga-hub/',
+    selfguide: 'https://lim3624-cloud.github.io/self-guide/',
+    kmong: 'https://kmong.com/gig/903270',
+    expert: 'https://m.expert.naver.com/mobile/counseling/100194445'
+  };
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function byId(list, id){ for (var i = 0; i < list.length; i++){ if (list[i].id === id) return list[i]; } return null; }
+
+  /* ============================================================
+     1. 라벨 · 구분
+     ============================================================ */
+  var TYPE_LABEL = {
+    entrance: '입시·보습 (학교교과교습학원·보통교과)',
+    foreign: '외국어 (교습 대상에 따라 학교교과교습학원·평생직업교육학원)',
+    arts: '예능·피아노 등 (교습 대상에 따라 학교교과교습학원·평생직업교육학원)',
+    vocational: '직업기술 (평생직업교육학원)',
+    reading: '독서실 (교습 대상에 따라 학교교과교습학원·평생직업교육학원)',
+    study_cafe: '스터디카페',
+    gyoseupso: '교습소'
+  };
+  var AUDIENCE_LABEL = {
+    student: '유아·학생',
+    adult: '성인'
+  };
+  var USE_LABEL = {
+    c2: '제2종 근린생활시설',
+    edu: '교육연구시설',
+    c1: '제1종 근린생활시설',
+    office: '업무시설·오피스텔',
+    unknown: '모름(건축물대장 미확인)'
+  };
+  var FLOOR_LABEL = { b1: '지하층', low: '1~2층', high: '3층 이상' };
+  var GROSS_LABEL = { lt1650: '1,650㎡ 미만', ge1650: '1,650㎡ 이상', unknown: '모름' };
+  var HARM_LABEL = {
+    none: '없음',
+    same20: '같은 층 · 수평거리 20m 이내',
+    adj6: '바로 위·아래층 · 수평거리 6m 이내',
+    far: '같은 건물의 그 밖의 위치',
+    unknown: '모름·확인 전'
+  };
+  var CAP_RATE = { lecture: 1.9, assembly: 4.6, other: 3.0 };
+  var CAP_KIND_LABEL = {
+    lecture: '강의실·교무실·상담실·실습실·휴게실 (÷1.9㎡)',
+    assembly: '강당·문화집회·운동·종교시설 (÷4.6㎡)',
+    other: '그 밖의 용도 · 독서실 (÷3㎡)'
+  };
+  var STATUS_LABEL = { ok: '충족', cond: '조건부', check: '확인 필요', no: '불가' };
+  var TILE_CLASS = { ok: 'ok', cond: 'warn', check: 'on', no: 'bad' };
+  var BADGE_LABEL = { ok: '가능', cond: '조건부', check: '확인 필요', no: '불가' };
+  var TOP_CLASS = { ok: 's-green', cond: 's-amber', check: 's-blue', no: 's-red' };
+  var ROLE_KICKER = {
+    reg: '등록·신고', use: '건축물 용도', stairs: '직통계단', harm: '유해업소',
+    fire: '다중이용업소', people: '동시 교습 인원', dorm: '기숙학원', study: '스터디카페'
+  };
+  var SCHOOL_TYPES = { entrance: 1, foreign: 1, arts: 1 };
+  var ACADEMIC_TYPES = { entrance: 1, foreign: 1, arts: 1, vocational: 1, reading: 1 };
+
+  /* ============================================================
+     2. 항목 정보 (법령 근거 · 경계 기준 · 확인 사항)
+     ============================================================ */
+  var ITEM_INFO = {
+    reg: {
+      name: '학원 설립·운영 등록 · 교습소 신고',
+      law: '학원의 설립·운영 및 과외교습에 관한 법률 제6조 · 제14조',
+      authority: '교육감(관할 교육지원청)',
+      basis: [
+        '학원법 제6조제1항 — 학원을 설립·운영하려는 자는 제8조에 따른 시설과 설비를 갖추어 대통령령으로 정하는 바에 따라 설립자의 인적사항, 교습과정, 강사명단, 교습비등, 시설·설비 등을 학원설립·운영등록신청서에 기재하여 교육감에게 등록하여야 한다.',
+        '학원법 제14조제1항·제2항 — 교습소를 설립·운영하려는 자는 교육감에게 신고하여야 하고, 교육감은 신고 또는 변경신고를 받은 날부터 8일 이내에 신고수리 여부를 신고인에게 통지하여야 한다.',
+        '학원법 제14조제7항 — 교습소는 교습자 1명이 한 장소에서 1과목만을 교습하여야 한다. 시행령 제15조제2항 — 교습소에는 강사를 둘 수 없다(보조요원 1명은 가능).',
+        '학원법 시행령 제2조제2항 — 법 제2조제1호에서 “대통령령으로 정하는 수”란 같은 시간에 교습을 받거나 학습장소로 이용할 수 있는 인원 10명(「장애인 등에 대한 특수교육법」 제15조제1항 각 호의 어느 하나에 해당하는 장애가 있는 사람을 대상으로 하는 경우는 1명)을 말한다.',
+        '학원법 제7조 · 시행령 제6조 — 1년 이내에 시설과 설비를 갖출 것을 조건으로 조건부 등록을 수리할 수 있고, 부득이한 사유가 있으면 6개월 범위에서 연장할 수 있다.',
+        '학원법 제2조의2 — 학원의 종류: ① 학교교과교습학원(「초·중등교육법」 제23조에 따른 학교교육과정을 교습하거나 유아·장애인·초·중·고 학생을 대상으로 교습하는 학원) ② 평생직업교육학원(그 밖에 평생교육이나 직업교육을 목적으로 하는 학원). 종류별 교습과정 분류는 시행령 별표 2.',
+        '학원법 제2조제1호라목 — 「평생교육법」에 따라 인가·등록·신고 또는 보고된 평생교육시설은 학원에서 제외한다. 학원으로 등록하지 않고 평생교육법상 평생교육시설로 신고·등록하는 제도가 따로 있다(아래 안내 카드).'
+      ],
+      boundary: '같은 시간 교습·학습장소 이용 9명 이하 → 교습소 신고 / 10명 이상 → 학원 등록. 교습소는 피아노 교습 5명 이하, 그 밖의 교습 9명 이하(영 제16조).',
+      tips: [
+        '학원 등록: 학원설립·운영등록신청서, 원칙(정원·교습과정·교습일시·휴강일·교습비등), 학원 시설평면도, 교습장소로 사용할 시설의 사용권을 증명할 수 있는 서류, (법인) 정관·이사회 회의록 사본, (해당 시) 전기안전점검확인서 — 시행규칙 제3조제2항.',
+        '교습소 신고: 교습소설립·운영신고서, 교습소 시설평면도 등 — 시행규칙 제11조제2항. 접수일부터 8일 이내 통지(법 제14조제2항).',
+        '미등록 학원·미신고 교습소 운영은 1년 이하 징역 또는 1천만원 이하 벌금(법 제22조제1항제1호·제3호).',
+        '등록사항(설립자·위치·시설·설비)을 변경하면 변경등록(영 제7조), 명칭은 “학원” 또는 고유명칭+교습과목+“교습소”(법 제15조의2).',
+        '평생교육법에 따라 인가·등록·신고 또는 보고된 평생교육시설은 학원법상 학원에서 제외됩니다(법 제2조제1호라목). 평생교육시설 안내 카드를 함께 확인하세요.'
+      ]
+    },
+    use: {
+      name: '건축물 용도 (제2종 근생 · 교육연구시설)',
+      law: '건축법 시행령 제3조의5 · 별표 1 제4호카목·타목, 제10호라목 · 건축법 제19조',
+      authority: '구청 건축과 · 교육지원청',
+      basis: [
+        '건축법 시행령 별표 1 제4호카목 — 학원(자동차학원·무도학원 및 정보통신기술을 활용하여 원격으로 교습하는 것은 제외한다), 교습소(자동차교습·무도교습 및 원격 교습 제외), 직업훈련소(운전·정비 관련 제외)로서 같은 건축물에 해당 용도로 쓰는 바닥면적의 합계가 500제곱미터 미만인 것 → 제2종 근린생활시설.',
+        '건축법 시행령 별표 1 제4호타목 — 독서실, 기원 → 제2종 근린생활시설(면적 제한 없음).',
+        '건축법 시행령 별표 1 제10호 — 교육연구시설(제2종 근린생활시설에 해당하는 것은 제외한다) … 라. 학원(자동차학원·무도학원 및 원격 교습 제외), 교습소(자동차교습·무도교습 및 원격 교습 제외).',
+        '같은 표 비고 1 — “해당 용도로 쓰는 바닥면적”이란 부설 주차장 면적을 제외한 실 사용면적에 공용부분 면적(복도, 계단, 화장실 등의 면적)을 비례 배분한 면적을 합한 면적을 말한다.',
+        '같은 표 비고 2 — 내부를 여러 개의 부분으로 구분하여 독립한 건축물로 사용하는 경우에는 그 구분된 면적 단위로 산정한다. 다만 동일인이 둘 이상의 구분된 건축물을 같은 세부 용도로 사용하는 경우, 구분 소유자(임차인 포함)가 다른 경우에도 같은 세부 용도로 연계하여 함께 사용하는 경우(통로·창고 공동 활용, 명칭 일부를 동일하게 사용한 홍보·관리 등)에는 모두 합산한다.',
+        '건축법 제19조 — 건축물의 용도변경은 변경하려는 용도의 건축기준에 맞게 하여야 하며, 시장·군수·구청장의 허가를 받거나 신고를 하여야 한다.',
+        '법제처 19-0162(2019. 5. 20.) — 교육연구시설인 건축물을 용도변경 없이 독서실로 사용할 수 없음. 국토교통부 건축정책과-4928(2021. 5. 4.) — 구분 독립 건축물의 학원·교습소는 임차인별 면적을 산정해 500㎡ 미만이면 제2종 근생, 500㎡ 이상이면 교육연구시설로 분류.'
+      ],
+      boundary: '499.9㎡ → 500㎡ 미만 = 제2종 근린생활시설(학원·교습소) / 500㎡ → 500㎡ 이상 = 교육연구시설(학원) / 500.1㎡ → 교육연구시설. 독서실은 면적과 무관하게 제2종 근린생활시설(타목).',
+      tips: [
+        '제2종 근생(학원·교습소)으로 등록하려면 같은 건물 동일 용도 바닥면적 합계(‘건물 내 동일 용도 바닥면적 합계’ 칸)가 500㎡ 미만이어야 합니다. 500㎡ 이상이면 교육연구시설로 용도변경이 필요합니다. 이 칸은 500㎡ 판정 전용이며 직통계단의 ‘해당 층 거실 바닥면적’과 섞지 않습니다.',
+        '교육연구시설로 분류된 구분 건축물을 500㎡ 미만 학원·교습소로 쓰려면 임차인별 면적 산정상 제2종 근생에 해당해 용도변경 절차가 필요할 수 있습니다(국토교통부 건축정책과-4928).',
+        '무허가·위반건축물은 학원·교습소 등록이 되지 않으므로 건축물대장과 위반건축물 표기를 먼저 확인하세요.',
+        '용도변경 신청은 건물주(소유자)가 하고 비용·동의가 필요하므로 계약 전에 임대인과 협의하세요.'
+      ]
+    },
+    stairs: {
+      name: '직통계단 2개소 이상',
+      law: '건축법 시행령 제34조제2항제2호·제4호·제5호',
+      authority: '구청 건축과',
+      basis: [
+        '건축법 시행령 제34조제2항제2호 — 단독주택 중 다중주택·다가구주택, 제1종 근린생활시설 중 정신과의원(입원실이 있는 경우), 제2종 근린생활시설 중 인터넷컴퓨터게임시설제공업소(해당 용도로 쓰는 바닥면적의 합계가 300제곱미터 이상인 경우)·학원·독서실, 판매시설, …, 교육연구시설 중 학원, … 의 용도로 쓰는 3층 이상의 층으로서 그 층의 해당 용도로 쓰는 거실의 바닥면적의 합계가 200제곱미터 이상인 것 → 피난층 또는 지상으로 통하는 직통계단 2개소 이상.',
+        '건축법 시행령 제34조제2항제4호 — 제1호부터 제3호까지의 용도로 쓰지 아니하는 3층 이상의 층으로서 그 층 거실의 바닥면적의 합계가 400제곱미터 이상인 것 → 직통계단 2개소 이상.',
+        '건축법 시행령 제34조제2항제5호 — 지하층으로서 그 층 거실의 바닥면적의 합계가 200제곱미터 이상인 것 → 직통계단 2개소 이상.',
+        '국토교통부 건축정책과-3817(2017. 3. 13.) — 건축법 시행령 별표 1에서 학원과 교습소를 별도의 세부 용도로 규정하고 있으므로 교습소는 제34조제2항의 “학원”으로 볼 수 없음 → 교습소는 400㎡ 기준(제4호) 적용.',
+        '법제처 20-0472(2020. 11. 19.) — 직통계단 2개소는 해당 층으로부터 피난층 또는 지상으로 통하도록 설치하면 됨.'
+      ],
+      boundary: '3층 이상 + 학원·독서실: 199.9㎡ → 1개소 / 200㎡ → 2개소 / 200.1㎡ → 2개소. 교습소: 399.9㎡ → 1개소 / 400㎡ → 2개소. 지하층: 200㎡ 이상 → 2개소. 1~2층은 해당 없음.',
+      tips: [
+        '여기서 면적은 “그 층”의 해당 용도로 쓰는 거실 바닥면적 합계(‘해당 층 거실 바닥면적 합계’ 칸)입니다. 건물 전체의 같은 용도 바닥면적 합계(500㎡ 기준, 건축물 용도 판정)와는 다른 입력칸으로 따로 판정합니다. 여러 층에 걸쳐 있으면 층별로 따로 확인하세요.',
+        '기존 건물에 직통계단이 1개소뿐이면 그 층을 학원 용도로 변경하는 것이 제한될 수 있습니다.',
+        '2개소 모두 거실의 각 부분에서 보행거리 30미터(주요구조부가 내화구조·불연재료면 50미터) 이하가 되도록 설치해야 합니다(제34조제1항, 법제처 16-0002).'
+      ]
+    },
+    harm: {
+      name: '유해업소 — 같은 건물 제한',
+      law: '학원법 제2조의2 · 제5조제2항·제4항·제5항 · 시행령 별표 2 · 제4조의2 · 교육환경 보호에 관한 법률 제9조',
+      authority: '교육지원청 · 구청',
+      basis: [
+        '학원법 제5조제2항 — 학교교과교습학원을 설립·운영하는 자 또는 교습자는 교육환경을 해칠 우려가 있는 영업소(이하 “유해업소”라 한다)와 동일한 건축물 안에서 학교교과교습학원이나 교습소를 설립·운영하여서는 아니 된다.',
+        '학원법 제2조의2제1항 — 학교교과교습학원은 「초·중등교육법」 제23조에 따른 학교교육과정을 교습하거나 유아·장애인·초·중·고 학생을 대상으로 교습하는 학원, 평생직업교육학원은 그 밖에 평생교육이나 직업교육을 목적으로 하는 학원이다. 시행령 별표 2 — 학교교과교습학원의 국제화·외국어는 “유아 또는 초등학교·중학교·고등학교 학생을 주된 교습대상으로 하는 실용 외국어”, 독서실은 “유아 또는 초등학교·중학교·고등학교 학생을 주된 대상으로 하는 시설”이고, 평생직업교육학원의 국제화·국제는 “성인 대상 어학, 통역, 번역”, 기예는 성인 대상 예능, 독서실은 “학교교과교습학원에 속하지 않는 독서실”이다.',
+        '따라서 제5조제2항은 “학교교과교습학원을 설립·운영하는 자 또는 교습자”에만 적용되므로, 성인을 주된 대상으로 하는 외국어·예능(기예)·독서실과 직업기술 등 평생직업교육학원에는 유해업소 동일 건물 금지가 적용되지 않는다. 반대로 유아·학생을 주된 대상으로 하는 외국어·예능·독서실은 학교교과교습학원으로서 적용된다.',
+        '학원법 제5조제4항 — 유해업소는 「교육환경 보호에 관한 법률」 제9조 각 호의 어느 하나에 해당하는 행위를 하거나 시설을 갖춘 영업소. 다만 인터넷컴퓨터게임시설제공업을 하는 영업소 및 복합유통게임제공업 중 인터넷컴퓨터게임시설제공업과 음식류를 조리·판매하면서 음주행위가 허용되지 아니하는 영업(휴게음식점영업, 시행령 제4조의2)을 동일한 장소에서 함께 영위하는 영업소는 한정하여 제외한다.',
+        '학원법 제5조제5항 — 제2항 및 제3항은 연면적 1천650제곱미터 이상의 건축물에 대하여는 다음 각 호의 경우를 제외하고는 적용하지 아니한다. 1. 학원이 유해업소로부터 수평거리 20미터 이내의 같은 층에 있는 경우 2. 학원이 유해업소로부터 수평거리 6미터 이내의 바로 위층 또는 바로 아래 층에 있는 경우.',
+        '학원법 제5조제3항 — 학교교과교습학원이나 교습소와 동일한 건축물 안에 유해업소를 설치하는 경우 그 영업에 관하여 허가·인가 등을 하는 행정기관의 장은 미리 관할 교육감과 협의하여야 한다.'
+      ],
+      boundary: '연면적 1,649.9㎡ → 1,650㎡ 미만 = 같은 건물 어디든 유해업소가 있으면 불가 / 1,650㎡ → 1,650㎡ 이상 = 같은 층 20m 이내(20m 포함)·바로 위아래층 6m 이내(6m 포함)만 불가 / 평생직업교육학원(성인 대상 외국어·예능·독서실, 직업기술) → 규제 적용 없음(ok) / 교습 대상 미입력 → 확인 필요.',
+      tips: [
+        '대표 유해업소: 게임제공업·인터넷컴퓨터게임시설제공업·복합유통게임제공업, 노래연습장업, 단란주점·유흥주점, 숙박업·관광숙박업, 무도학원·무도장, 비디오물감상실업·복합영상물제공업, 청소년 출입·고용금지업, 제한상영관, 경마장·장외발매소·경륜·경정장, 사행행위영업, 카지노업, 담배자동판매기 등.',
+        '평생직업교육학원(직업기술, 성인 대상 어학·예능, 성인 대상 독서실)은 학원법 제5조제2항의 유해업소 동일 건물 금지 대상이 아닙니다. 다만 교육환경보호구역 안에서는 교육환경법 제9조의 금지행위가 별도로 적용됩니다.',
+        '외국어·예능·독서실은 ‘교습 대상’이 유아·학생이면 학교교과교습학원(규제 적용), 성인이면 평생직업교육학원(규제 미적용)입니다. 비율이 섞여 있다면 주된 교습대상을 기준으로 판단하므로 관할 교육지원청에 확인하세요(시행령 별표 2).',
+        '임대차 전에 구청·교육지원청에서 같은 건물의 유해업소 유무와 위치(층·수평거리)를 확인하고, 계약 특약에 해제 조건을 넣으세요.'
+      ]
+    },
+    fire: {
+      name: '다중이용업소 · 안전시설등 완비증명',
+      law: '다중이용업소의 안전관리에 관한 특별법 시행령 제2조제3호 · 같은 법 제9조 · 소방시설 설치 및 관리에 관한 법률 시행령 별표 7',
+      authority: '관할 소방서',
+      basis: [
+        '다중이용업소법 시행령 제2조제3호 — 「학원의 설립·운영 및 과외교습에 관한 법률」 제2조제1호에 따른 학원으로서 가. 「소방시설 설치 및 관리에 관한 법률 시행령」 별표 7에 따라 산정된 수용인원이 300명 이상인 것, 나. 수용인원 100명 이상 300명 미만으로서 (1) 하나의 건축물에 학원과 기숙사가 함께 있는 학원 (2) 하나의 건축물에 학원이 둘 이상 있는 경우로서 학원의 수용인원이 300명 이상인 학원 (3) 하나의 건축물에 다른 다중이용업과 학원이 함께 있는 경우. 다만 학원으로 사용하는 부분과 다른 용도로 사용하는 부분(운영권자를 달리하는 학원과 학원을 포함한다)이 건축법 시행령 제46조에 따른 방화구획으로 나누어진 경우는 제외한다.',
+        '소방시설 설치 및 관리에 관한 법률 시행령 별표 7 — 2. 제1호 외의 특정소방대상물: 가. 강의실·교무실·상담실·실습실·휴게실 용도로 쓰는 특정소방대상물: 해당 용도로 사용하는 바닥면적의 합계를 1.9㎡로 나누어 얻은 수 / 나. 강당, 문화 및 집회시설, 운동시설, 종교시설: 4.6㎡로 나누어 얻은 수 / 다. 그 밖의 특정소방대상물: 3㎡로 나누어 얻은 수. 비고 1: 복도(준불연재료 이상으로 바닥에서 천장까지 벽으로 구획한 것), 계단 및 화장실의 바닥면적은 포함하지 않음. 비고 2: 계산 결과 소수점 이하의 수는 반올림.',
+        '다중이용업소법 제9조 — 다중이용업주 및 다중이용업을 하려는 자는 영업장에 안전시설등을 설치·유지하여야 하고, 안전시설등을 설치하기 전에 설계도서를 첨부해 신고하고, 공사완료 신고를 받으면 소방본부장·소방서장이 안전시설등 완비증명서를 발급한다. 제8조 소방안전교육, 제13조의2 화재배상책임보험 가입 의무, 제10조 실내장식물, 제12조 피난안내도, 제13조 정기점검.',
+        '법제처 15-0561(2015. 11. 2.) — 하나의 건축물에 운영자가 다른 둘 이상의 학원이 있는 경우(방화구획으로 나누어진 경우 제외), 각 학원의 수용인원을 합산해 다중이용업 해당 여부를 판단.'
+      ],
+      boundary: '소방 수용인원 99명 → 100명 미만 = 해당 없음 / 100명 → 100~300명 미만 = ① 기숙사 함께 ② 같은 건물 학원 합산 300명 이상 ③ 다른 다중이용업 함께 중 하나면 해당 / 299명 → 해당(같은 조건) / 300명 → 무조건 해당. 환산: 1.9㎡/인 — 189.05㎡→100명·569.05㎡→300명 / 3㎡/인 — 298.5㎡→100명·898.5㎡→300명(반올림).',
+      tips: [
+        '수용인원은 ‘동시 교습 예상 인원’이 아니라 소방시설법 시행령 별표 7로 산출한 ‘소방 수용인원’입니다. 위 수용인원 환산 도우미로 강의실 등 바닥면적에서 계산해 소방 수용인원 칸에 적용하세요(동시 교습 예상 인원 칸은 바뀌지 않습니다).',
+        '다중이용업소이면 영업 시작 전에 안전시설등 완비증명서를 받아야 합니다(설계도서 신고 → 공사 → 공사완료 신고 → 발급).',
+        '수용인원 300명 이상 학원은 전기안전점검확인서 제출 대상이기도 합니다(전기안전관리법 시행령 제7조제4항제9호).',
+        '교습소는 학원법 제2조제1호의 학원이 아니어서 다중이용업소(학원) 대상이 아닙니다. 다만 건물에 다른 다중이용업이 있으면 그 영업장은 별도 기준을 적용합니다.',
+        '과태료: 소방안전교육 미이수, 안전시설등 미설치, 설치·공사완료 신고 누락, 화재배상책임보험 미가입 등 300만원 이하(다중이용업소법 제25조).'
+      ]
+    },
+    people: {
+      name: '동시 교습 인원 (학원 10명 이상 · 교습소 9명 이하)',
+      law: '학원법 제2조제1호 · 시행령 제2조제2항 · 제10조 · 제16조',
+      authority: '교육지원청 · 소방서',
+      basis: [
+        '학원법 시행령 제2조제2항 — 법 제2조제1호에서 “대통령령으로 정하는 수”란 같은 시간에 교습을 받거나 학습장소로 이용할 수 있는 인원 10명(「장애인 등에 대한 특수교육법」 제15조제1항 각 호의 어느 하나에 해당하는 장애가 있는 사람을 대상으로 하는 경우는 1명)을 말한다.',
+        '학원법 시행령 제16조 — 1. 교습소에서 같은 시간에 교습 받는 인원은 9명(피아노 교습의 경우에는 5명) 이하일 것 2. 교습소 강의실의 1제곱미터당 수용인원은 0.3명 이하일 것.',
+        '학원법 시행령 제10조제1항 — 학원설립·운영자는 같은 시간에 해당 시설의 일시 수용능력을 초과하여 교습을 하거나 학습장소로 제공해서는 아니 된다. 같은 조 제3항 — 실험·실습 또는 실기 교습이 필요한 학원에서 같은 교습과목을 같은 시간에 같은 장소에서 교습받을 수 있는 학습자의 수는 시·도의 조례로 정한다.'
+      ],
+      boundary: '동시 교습 예상 인원(소방 수용인원과 다른 칸): 학원 9명 → 10명 미만 = 학원 아님(교습소·개인과외 검토) / 10명 → 학원. 교습소: 피아노 5명 → 가능, 6명 → 초과(학원 등록) / 그 밖의 교습 9명 → 가능, 10명 → 초과. 강의실 1㎡당 0.3명 이하(9명 → 30㎡, 5명 → 16.7㎡ 이상).',
+      tips: [
+        '동시 교습 예상 인원(이 칸)과 소방 수용인원(소방서 기준)은 다릅니다. 다중이용업소 100명·300명은 소방 수용인원 칸으로 따로 판정합니다.',
+        '교습소는 교습자 1명이 1과목만 가르치고 강사를 둘 수 없습니다(법 제14조제7항, 시행령 제15조제2항).',
+        '학원은 정원과 일시 수용능력을 넘겨 교습하거나 학습장소로 제공할 수 없습니다(영 제10조제1항).',
+        '실기·실습 학원(예능·직업기술 등)의 같은 교습과목 동시 학습자 수는 시·도 조례로 정합니다(영 제10조제3항).'
+      ]
+    },
+    dorm: {
+      name: '기숙학원 (숙박시설을 갖춘 학교교과교습학원)',
+      law: '학원법 제6조제2항 · 시행령 제5조의2 · 전기안전관리법 시행령 제7조제4항제9호',
+      authority: '교육지원청',
+      basis: [
+        '학원법 시행령 제5조의2제1항 — 숙박시설을 갖춘 학교교과교습학원의 등록요건: 1. 별표 2 학원의 교습과정 중 학교교과교습학원의 보통교과계열에 속하는 교습과정을 운영하는 학원일 것 2. 시·도 조례의 학생 교습 제한기준을 충족할 것 3. 숙박시설을 학원의 시설로 하고 학원과 동일한 건물이나 학원 건물로부터 300미터 이내에 설치하며 학원 수강생만 이용할 수 있도록 할 것 4. 숙박시설에 급식시설과 수강생의 안전 및 보건·위생에 적합한 환경과 시설·설비를 갖출 것 5. 숙박시설에 영양사 면허를 받은 사람과 강사 자격기준을 갖춘 생활지도 담당인력을 배치할 것.',
+        '학원법 제6조제2항 — 숙박시설을 갖춘 학교교과교습학원의 등록은 대통령령으로 정하는 범위에서 시·도의 조례로 정하는 기준에 맞는 경우에만 할 수 있다.',
+        '전기안전관리법 시행령 제7조제4항제9호 — 숙박시설을 갖춘 학원은 전기안전점검확인서 제출 대상.'
+      ],
+      boundary: '기숙학원은 보통교과계열(입시·보습 등)만 가능 — 외국어·예능·직업기술·독서실·교습소는 숙박시설을 갖춘 학교교과교습학원 등록 대상이 아님. 숙박시설은 학원과 같은 건물 또는 300m 이내.',
+      tips: [
+        '숙박시설이 학원 건물 밖에 있으면 학원 건물로부터 300미터 이내여야 합니다.',
+        '수용인원 100명 이상 300명 미만이면서 학원과 기숙사가 함께 있으면(방화구획 제외) 다중이용업소입니다.'
+      ]
+    },
+    study: {
+      name: '스터디카페 — 학원법상 독서실 해당 여부',
+      law: '학원법 제2조제1호 · 시행령 제2조제1항제4호 · 대법원 2023. 2. 2. 선고 2021도16198',
+      authority: '교육지원청 · 구청 건축과',
+      basis: [
+        '학원법 제2조제1호 — “학원”이란 사인이 대통령령으로 정하는 수 이상의 학습자 또는 불특정다수의 학습자에게 30일 이상의 교습과정에 따라 지식·기술·예능을 교습하거나 30일 이상 학습장소로 제공되는 시설을 말한다.',
+        '학원법 시행령 제2조제1항제4호 — “독서실”이란 학습장소로 제공되는 학원인 시설을 말한다.',
+        '대법원 2023. 2. 2. 선고 2021도16198 — “30일 이상 학습장소로 제공되는 시설인 독서실”이 학원법상 등록 대상인 학원에 해당하는지는 그 기능이나 목적이 “지식·기술·예능을 교습하는 시설”에 준할 정도에 이르러야 하는바, ① 당해 시설의 이용 목적이 학습으로 제한되거나 관리자가 학습 이외의 목적을 위한 이용을 금지하는지 ② 구조·비품 등이 주로 학습 환경 조성에 맞추어져 있는지 ③ 학습 이외의 목적으로 이용되는 공간·시설의 존부와 면적 ④ 제공되는 서비스의 내용 ⑤ 이용자들의 대금 지급 방식과 이용 목적, 그 밖의 이용 실태 등을 종합적으로 고려하여 엄격하게 해석하여야 한다.',
+        '건축법 시행령 별표 1 제4호타목 — 독서실 → 제2종 근린생활시설 / 같은 표 제4호하목 — 금융업소, 사무소 등 일반업무시설(500㎡ 미만) → 제2종 근린생활시설.'
+      ],
+      boundary: '30일 이상 학습장소 제공 + 10명 이상 + 학습 목적 제한·학습 외 공간 없음 → 학원법상 독서실(학원 등록 대상) / 시간제 요금·스터디룸·PC존·카페 등 공간 대여 중심 → 공간임대업(자유업, 학원법 미적용) 가능.',
+      tips: [
+        '대법원 사례(2021도16198): 스터디존 외 PC존·스터디룸·간식 공간이 있고, 시간제 요금과 4주 정기권(30일 미만)이 주를 이루며, 95석 중 고정석은 6석뿐인 스터디카페는 학원법상 독서실에 해당하지 않는다고 보았다.',
+        '상호가 “스터디카페”여도 운영 실질이 독서실이면 미등록 학원 운영으로 1년 이하 징역 또는 1천만원 이하 벌금(학원법 제22조) 대상입니다.',
+        '관할 교육지원청에 운영 방식(이용권·좌석·부대시설)을 설명하고 학원 등록 대상 여부를 사전에 검토받으세요.',
+        '학원법상 독서실이면 유해업소·다중이용업소·직통계단 기준이 함께 적용됩니다.'
+      ]
+    }
+  };
+
+  /* ============================================================
+     3. 관할 기관 확인 체크리스트 · 임대차 특약 팁
+     ============================================================ */
+  var CHECKLIST = [
+    { id: 'edu', title: '관할 교육지원청 (학원·교습소 등록·신고)', items: [
+      ['edu1', '시·도 조례 시설기준(교습과정별 강의실·실습실·열람실 최소 면적, 단위시설 면적·일시수용인원) 확인'],
+      ['edu2', '건축물대장 용도·면적 확인 — 500㎡ 미만 제2종 근생(학원·교습소) / 500㎡ 이상 교육연구시설(학원) / 독서실은 제2종 근생'],
+      ['edu3', '설립자 결격사유(학원법 제9조제1항) 없음 · 강사 자격기준(시행령 별표 3) 확인 — 교습자는 학원강사 자격기준 준용(영 제15조)'],
+      ['edu4', '원칙(정원·교습과정·교습일시·휴강일·교습비등) 작성 · 교습비 게시·영수증 발급(학원법 제15조)'],
+      ['edu5', '같은 건축물 유해업소 유무·위치 확인 — 건물 연면적 1,650㎡ 이상 여부, 같은 층 20m·위아래층 6m 거리 포함(학교교과교습학원·교습소만 적용)'],
+      ['edu5-2', '교습 대상(유아·학생/성인)에 따른 학원 종류 확인 — 외국어·예능·독서실이 유아·학생 대상이면 학교교과교습학원(유해업소 규제 적용), 성인 대상이면 평생직업교육학원(제5조제2항 미적용)· 시행령 별표 2 기준'],
+      ['edu5-3', '평생교육법상 평생교육시설(원격·사업장 부설·시민사회단체 부설 등) 신고·등록 대상인지 확인 — 평생교육시설은 학원법상 학원에서 제외(제2조제1호라목)'],
+      ['edu6', '스터디카페면 학원법상 독서실(학원) 해당 여부 사전검토'],
+      ['edu7', '기숙학원이면 숙박시설 요건(보통교과·같은 건물 또는 300m 이내·급식시설·영양사·생활지도 담당인력) 확인'],
+      ['edu8', '조건부 등록(1년 이내 시설·설비 완비, 6개월 연장) 활용 가능 여부'],
+      ['edu9', '보험·공제 가입(시·도 조례, 학원법 제4조제3항) · 명칭 표시(학원 / 교습소, 제15조의2)']
+    ]},
+    { id: 'fire', title: '관할 소방서 (다중이용업소·소방시설)', items: [
+      ['fire1', '수용인원 산정 확인 — 소방시설법 시행령 별표 7: 강의실·교무실·상담실·실습실·휴게실 ÷1.9㎡, 강당 등 ÷4.6㎡, 그 밖·독서실 ÷3㎡ (반올림, 복도·계단·화장실 제외)'],
+      ['fire2', '다중이용업소 해당 시: 안전시설등 설치 설계도서 신고 → 공사완료 신고 → 안전시설등 완비증명서 발급(다중이용업소법 제9조)'],
+      ['fire3', '소방안전교육 이수(제8조) · 화재배상책임보험 가입(제13조의2)'],
+      ['fire4', '실내장식물 불연·준불연(제10조) · 피난안내도(제12조) · 정기점검(제13조) · 비상구 추락방지(제9조의2)'],
+      ['fire5', '소화기·유도등·완강기 등 소방시설과 피난·방화시설 확인(건축물 관계인 협조 포함)']
+    ]},
+    { id: 'bldg', title: '관할 구청 건축과 (용도·면적·피난)', items: [
+      ['bldg1', '건축물대장 용도·면적 확인 — 건물 내 동일 용도 바닥면적 합계(500㎡ 기준): 부설 주차장 제외, 공용부분(복도·계단·화장실 등) 비례배분, 구분 건축물 합산 규칙(별표 1 비고)'],
+      ['bldg1-2', '직통계단 판정용 ‘해당 층 거실 바닥면적 합계’는 건물 전체 합계와 따로 확인 — 그 층의 해당 용도 거실 면적'],
+      ['bldg2', '용도변경 필요 여부·가능 여부(건축법 제19조 허가·신고) · 위반건축물 여부'],
+      ['bldg3', '직통계단 2개소 이상 설치 여부(건축법 시행령 제34조제2항 — 학원·독서실 3층 이상 해당 층 거실 200㎡ 이상, 교습소 400㎡ 이상, 지하 200㎡ 이상)'],
+      ['bldg4', '다중이용업소면 건축법상 피난·방화구획 기준 확인(건축법 시행령 제46조)'],
+      ['bldg5', '(기숙학원 등) 숙박시설 용도·시설 기준 확인']
+    ]}
+  ];
+  var LEASE_TIPS = [
+    '건축물 용도가 학원·교습소·독서실 설치에 적합하지 않아 용도변경이 불가능한 경우 계약을 해제한다.',
+    '같은 건축물에 유해업소가 확인되어 학원법 제5조에 따라 설립이 불가능한 경우 계약을 해제한다.',
+    '다중이용업소 안전시설등 완비증명서가 발급되지 않거나 소방시설 보완이 불가능한 경우 계약을 해제한다.',
+    '임대인은 건축물대장·도면을 제공하고 용도변경 신고·허가 신청에 필요한 동의와 협조를 한다.',
+    '이 계약은 학원·교습소 등록(신고) 수리 또는 안전시설등 완비증명서 발급을 조건으로 하며, 수리되지 않으면 보증금을 반환한다.',
+    '시설 공사·원상복구·철거 비용의 부담 주체와 범위, 공사 기간을 명시한다.',
+    '등록(신고) 수리 전에는 교습·모집·수강료 징수를 하지 않는다.'
+  ];
+
+  /* ============================================================
+     4. 입력 정규화 · 수용인원 계산 · 판정 (v2: 교습 대상·면적 2종·인원 2종)
+     ============================================================ */
+  function isFiniteNum(n){ return typeof n === 'number' && isFinite(n); }
+
+  function toArea(raw){
+    if (typeof raw === 'number'){
+      if (isFinite(raw) && raw >= 0) return Math.min(9999999, raw);
+      return -1;
+    }
+    if (typeof raw === 'string'){
+      var c = raw.trim().replace(/,/g, '');
+      if (c !== '' && /^\d+(\.\d+)?$/.test(c)){
+        var n = Number(c);
+        if (isFinite(n) && n >= 0) return Math.min(9999999, n);
+      }
+    }
+    return -1;
+  }
+  function toPeople(raw){
+    if (typeof raw === 'number'){
+      if (isFinite(raw) && Math.floor(raw) === raw && raw >= 0) return Math.min(999999, raw);
+      return -1;
+    }
+    if (typeof raw === 'string'){
+      var c = raw.trim().replace(/,/g, '');
+      if (/^\d+$/.test(c)){
+        var n = Number(c);
+        if (isFinite(n)) return Math.min(999999, n);
+      }
+    }
+    return -1;
+  }
+
+  function calcCapacity(area, kind){
+    var r = CAP_RATE[kind];
+    if (!r || !isFiniteNum(area) || area < 0) return -1;
+    return Math.floor(area / r + 0.5 + 1e-9);
+  }
+  function minAreaFor(n, kind){
+    var r = CAP_RATE[kind];
+    if (!r || !isFiniteNum(n) || n <= 0) return 0;
+    return Math.round((n - 0.5) * r * 100) / 100;
+  }
+  function needRoomArea(people){
+    return Math.ceil(people / 0.3 * 10 - 1e-7) / 10;
+  }
+
+  function norm(inp){
+    inp = inp || {};
+    return {
+      type: TYPE_LABEL[inp.type] ? inp.type : '',
+      audience: AUDIENCE_LABEL[inp.audience] ? inp.audience : '',
+      use: USE_LABEL[inp.use] ? inp.use : '',
+      floor: FLOOR_LABEL[inp.floor] ? inp.floor : '',
+      gross: GROSS_LABEL[inp.gross] ? inp.gross : '',
+      harm: HARM_LABEL[inp.harm] ? inp.harm : '',
+      area: toArea(inp.area == null ? '' : inp.area),
+      floorArea: toArea(inp.floorArea == null ? '' : inp.floorArea),
+      people: toPeople(inp.people == null ? '' : inp.people),
+      firePeople: toPeople(inp.firePeople == null ? '' : inp.firePeople),
+      piano: !!inp.piano,
+      dorm: !!inp.dorm,
+      otherMulti: !!inp.otherMulti
+    };
+  }
+
+  /* 학원의 종류 (학원법 제2조의2 · 같은 법 시행령 별표 2)
+     school = 학교교과교습학원(유해업소 규제 적용) / lifelong = 평생직업교육학원(미적용) */
+  function kindOf(s){
+    if (s.type === 'entrance') return 'school';
+    if (s.type === 'vocational') return 'lifelong';
+    if (s.type === 'foreign' || s.type === 'arts' || s.type === 'reading'){
+      if (s.audience === 'student') return 'school';
+      if (s.audience === 'adult') return 'lifelong';
+      return 'unknown';
+    }
+    return 'none';
+  }
+  function kindBasis(s){
+    if (s.type === 'vocational') return '직업기술';
+    if (s.type === 'reading') return '성인 대상 독서실';
+    if (s.type === 'foreign') return '성인 대상 어학';
+    if (s.type === 'arts') return '성인 대상 예능';
+    return '';
+  }
+  function lifelongHarmMsg(s){
+    return '평생직업교육학원(' + kindBasis(s) + ') — 학원법 제5조제2항 유해업소 동일 건물 금지 대상 아님(학교교과교습학원·교습소에만 적용) · 교육환경보호구역 내 제9조 금지행위는 별도';
+  }
+
+  function evalReg(s){
+    if (s.type === '') return { id: 'reg', role: 'reg', status: 'check', summary: '확인 필요 — 시설 유형 선택 필요 (학원·교습소·독서실·스터디카페)' };
+    if (s.type === 'study_cafe'){
+      return { id: 'reg', role: 'reg', status: 'check', summary: '확인 필요 — 스터디카페는 운영 실질에 따라 학원(독서실) 등록 대상 또는 공간임대업(자유업)' };
+    }
+    if (s.type === 'gyoseupso'){
+      if (s.audience === 'adult'){
+        return { id: 'reg', role: 'reg', status: 'check', summary: '확인 필요 — 교습소는 유아·학생 대상 과외교습 시설(학원법 제2조제4호) · 성인 대상이면 교습소가 아니라 학원(평생직업교육학원) 등록 대상' };
+      }
+      return { id: 'reg', role: 'reg', status: 'ok', summary: '교습소 설립·운영 신고 — 교육감(관할 교육지원청) · 접수일부터 8일 이내 통지 (학원법 제14조)' };
+    }
+    return { id: 'reg', role: 'reg', status: 'ok', summary: '학원 설립·운영 등록 — 교육감(관할 교육지원청) (학원법 제6조)' };
+  }
+
+  function evalUse(s){
+    if (s.type === '') return { id: 'use', role: 'use', status: 'check', summary: '확인 필요 — 시설 유형 선택 필요 (건축물 용도 500㎡ 기준은 학원·교습소, 독서실은 면적 제한 없음)' };
+    if (s.type === 'study_cafe'){
+      return { id: 'use', role: 'use', status: 'check', summary: '확인 필요 — 스터디카페는 운영 형태에 따라 독서실(제2종 근생) 또는 사무소·휴게음식점 등 — 구청 건축과·교육지원청 확인' };
+    }
+    if (s.use === ''){
+      return { id: 'use', role: 'use', status: 'check', summary: '확인 필요 — 건축물 용도(건축물대장) 선택 필요 (500㎡ 미만 제2종 근생 / 500㎡ 이상 교육연구시설)' };
+    }
+    if (s.use === 'unknown'){
+      return { id: 'use', role: 'use', status: 'check', summary: '확인 필요 — 건축물대장 용도 확인 (500㎡ 미만 제2종 근생 / 500㎡ 이상 교육연구시설)' };
+    }
+    if (s.type === 'reading'){
+      if (s.use === 'c2'){
+        return { id: 'use', role: 'use', status: 'ok', summary: '제2종 근린생활시설(독서실, 별표 1 제4호타목) 적합 · 면적 제한 없음' + (s.area < 0 ? '' : ' — ' + s.area + '㎡') };
+      }
+      return { id: 'use', role: 'use', status: 'cond', summary: '독서실은 제2종 근린생활시설(독서실) 용도여야 함 — 현 용도(' + USE_LABEL[s.use] + ')에서 용도변경 필요(건축법 제19조·법제처 19-0162)' };
+    }
+    if (s.area < 0){
+      return { id: 'use', role: 'use', status: 'check', summary: '확인 필요 — 건물 내 동일 용도 바닥면적 합계(㎡) 입력 필요 (500㎡ 미만 제2종 근생 / 500㎡ 이상 교육연구시설)' };
+    }
+    var req = (s.area < 500) ? 'c2' : 'edu';
+    if (s.use === req){
+      if (req === 'c2') return { id: 'use', role: 'use', status: 'ok', summary: s.area + '㎡ < 500㎡ — 제2종 근린생활시설(학원·교습소) 적합' };
+      return { id: 'use', role: 'use', status: 'ok', summary: s.area + '㎡ ≥ 500㎡ — 교육연구시설(학원) 적합' };
+    }
+    if (s.use === 'c2' && req === 'edu'){
+      return { id: 'use', role: 'use', status: 'cond', summary: s.area + '㎡ ≥ 500㎡ — 교육연구시설(학원) 대상 · 현 제2종 근생으로는 등록 불가 → 용도변경 필요' };
+    }
+    if (s.use === 'edu' && req === 'c2'){
+      return { id: 'use', role: 'use', status: 'cond', summary: s.area + '㎡ < 500㎡ — 제2종 근린생활시설(학원·교습소) 대상 · 현 교육연구시설 → 용도변경 필요 여부 구청 건축과 확인' };
+    }
+    return { id: 'use', role: 'use', status: 'cond', summary: '현 용도(' + USE_LABEL[s.use] + ')는 학원·교습소 용도 아님 → 용도변경 필요(가능 여부 구청 건축과 확인)' };
+  }
+
+  function evalStairs(s){
+    if (s.type === '') return { id: 'stairs', role: 'stairs', status: 'check', summary: '확인 필요 — 시설 유형 선택 필요 (3층 이상 학원·독서실 200㎡ 이상 / 교습소 400㎡ 이상 / 지하 200㎡ 이상)' };
+    if (s.floor === '') return { id: 'stairs', role: 'stairs', status: 'check', summary: '확인 필요 — 해당 층수 선택 필요 (3층 이상·지하 기준)' };
+    if (s.type === 'study_cafe'){
+      if (s.floor === 'low') return { id: 'stairs', role: 'stairs', status: 'ok', summary: '1~2층 — 직통계단 2개소 기준(3층 이상·지하) 해당 없음' };
+      if (s.floorArea < 0) return { id: 'stairs', role: 'stairs', status: 'check', summary: '확인 필요 — 해당 층 거실 바닥면적 합계(㎡) 입력 필요 (3층 이상 학원·독서실 200㎡ 이상 / 교습소·그 밖의 용도 400㎡ 이상 / 지하 200㎡ 이상)' };
+      if (s.floor === 'high'){
+        if (s.floorArea >= 400) return { id: 'stairs', role: 'stairs', status: 'cond', summary: '3층 이상 · ' + s.floorArea + '㎡ ≥ 400㎡ — 직통계단 2개소 이상 필요(건축법 시행령 제34조제2항제4호; 독서실이면 제2호 200㎡ 기준)' };
+        if (s.floorArea >= 200) return { id: 'stairs', role: 'stairs', status: 'check', summary: '3층 이상 · ' + s.floorArea + '㎡ — 독서실(학원)이면 200㎡ 이상 기준 해당, 그 밖의 용도면 400㎡ 미만 해당 없음 → 용도 확정 후 판정' };
+        return { id: 'stairs', role: 'stairs', status: 'ok', summary: s.floorArea + '㎡ < 200㎡ — 독서실 200㎡·그 밖의 용도 400㎡ 기준 모두 미달 → 2개소 의무 없음' };
+      }
+      if (s.floorArea >= 200) return { id: 'stairs', role: 'stairs', status: 'cond', summary: '지하층 · ' + s.floorArea + '㎡ ≥ 200㎡ — 직통계단 2개소 이상 필요(제34조제2항제5호)' };
+      return { id: 'stairs', role: 'stairs', status: 'check', summary: '지하층 — 200㎡ 미만이어도 학원·교습소 지하 사용 제한(시·도 조례) 확인 필요' };
+    }
+    if (s.type === 'gyoseupso' && s.audience === 'adult'){
+      return { id: 'stairs', role: 'stairs', status: 'check', summary: '확인 필요 — 교습소 3층 400㎡ 기준은 유아·학생 대상 · 성인 대상 학원이면 학원 기준(3층 200㎡) 적용 — 시설 유형 확인 필요' };
+    }
+    if (s.floor === 'low') return { id: 'stairs', role: 'stairs', status: 'ok', summary: '1~2층 — 직통계단 2개소 기준(3층 이상·지하) 해당 없음' };
+    if (s.floorArea < 0) return { id: 'stairs', role: 'stairs', status: 'check', summary: '확인 필요 — 해당 층 거실 바닥면적 합계(㎡) 입력 필요 (3층 이상 학원·독서실 200㎡ 이상 / 교습소·그 밖의 용도 400㎡ 이상 / 지하 200㎡ 이상)' };
+    if (s.type === 'gyoseupso'){
+      if (s.floor === 'high'){
+        if (s.floorArea >= 400) return { id: 'stairs', role: 'stairs', status: 'cond', summary: '3층 이상 · ' + s.floorArea + '㎡ ≥ 400㎡ — 교습소는 건축법상 “학원”이 아니어서 400㎡ 이상부터 직통계단 2개소 이상 필요(건축정책과-3817, 제34조제2항제4호)' };
+        return { id: 'stairs', role: 'stairs', status: 'ok', summary: s.floorArea + '㎡ < 400㎡ — 교습소는 200㎡ 기준 비적용(건축정책과-3817) · 400㎡ 미만이라 2개소 의무 없음' };
+      }
+      if (s.floorArea >= 200) return { id: 'stairs', role: 'stairs', status: 'cond', summary: '지하층 · ' + s.floorArea + '㎡ ≥ 200㎡ — 직통계단 2개소 이상 필요(제34조제2항제5호)' };
+      return { id: 'stairs', role: 'stairs', status: 'check', summary: '지하층 — 200㎡ 미만이어도 시·도 조례상 지하층 교습소 사용 제한(원칙 불가·예외) 확인 필요' };
+    }
+    // 학원 (입시·보습, 외국어, 예능, 직업기술, 독서실)
+    if (s.floor === 'high'){
+      if (s.floorArea >= 200) return { id: 'stairs', role: 'stairs', status: 'cond', summary: '3층 이상 · ' + s.floorArea + '㎡ ≥ 200㎡ — 직통계단 2개소 이상 필요(건축법 시행령 제34조제2항제2호 — 제2종 근생 학원·독서실, 교육연구시설 학원)' };
+      return { id: 'stairs', role: 'stairs', status: 'ok', summary: s.floorArea + '㎡ < 200㎡ — 직통계단 1개소 가능(제34조제2항제2호 200㎡ 미만)' };
+    }
+    if (s.floorArea >= 200) return { id: 'stairs', role: 'stairs', status: 'cond', summary: '지하층 · ' + s.floorArea + '㎡ ≥ 200㎡ — 직통계단 2개소 이상 필요(제34조제2항제5호) · 지하층 사용 가능 여부도 조례 확인' };
+    return { id: 'stairs', role: 'stairs', status: 'check', summary: '지하층 — 200㎡ 미만이어도 시·도 조례상 지하층 학원 사용 제한(원칙 불가·예외) 확인 필요' };
+  }
+
+  function evalHarm(s){
+    if (s.type === '') return { id: 'harm', role: 'harm', status: 'check', summary: '확인 필요 — 시설 유형 선택 필요 (유해업소 규제는 학교교과교습학원·교습소에 적용)' };
+    if (s.type === 'study_cafe'){
+      return { id: 'harm', role: 'harm', status: 'check', summary: '확인 필요 — 스터디카페가 학원법상 독서실이면 유해업소 규제 적용(같은 건물 1,650㎡ 미만 금지 · 1,650㎡ 이상 같은 층 20m·위아래층 6m), 공간임대업이면 미적용' };
+    }
+    if (s.type === 'gyoseupso' && s.audience === 'adult'){
+      return { id: 'harm', role: 'harm', status: 'check', summary: '확인 필요 — 교습소는 유해업소 규제 대상이나, 성인 대상이면 평생직업교육학원(학원)으로서 제5조제2항 적용 대상 아님 — 시설 유형 확인 필요' };
+    }
+    if (s.type !== 'gyoseupso'){
+      var kind = kindOf(s);
+      if (kind === 'lifelong') return { id: 'harm', role: 'harm', status: 'ok', summary: lifelongHarmMsg(s) };
+      if (kind === 'unknown') return { id: 'harm', role: 'harm', status: 'check', summary: '확인 필요 — 교습 대상(유아·학생/성인)에 따라 학교교과교습학원(유해업소 규제 적용)과 평생직업교육학원(적용 제외)으로 나뉨 · 교습 대상 선택 필요' };
+    }
+    if (s.harm === '') return { id: 'harm', role: 'harm', status: 'check', summary: '확인 필요 — 같은 건물 유해업소 유무·위치 선택 필요' };
+    if (s.harm === 'none') return { id: 'harm', role: 'harm', status: 'ok', summary: '같은 건물 유해업소 없음' };
+    if (s.harm === 'unknown') return { id: 'harm', role: 'harm', status: 'check', summary: '확인 필요 — 같은 건물 유해업소(교육환경법 제9조) 유무·위치 확인' };
+    if (s.harm === 'same20') return { id: 'harm', role: 'harm', status: 'no', summary: '유해업소 있음 — 같은 층 · 수평거리 20m 이내 → 학교교과교습학원·교습소 설립 불가(학원법 제5조제2항, 제5조제5항제1호)' };
+    if (s.harm === 'adj6') return { id: 'harm', role: 'harm', status: 'no', summary: '유해업소 있음 — 바로 위·아래층 · 수평거리 6m 이내 → 학교교과교습학원·교습소 설립 불가(학원법 제5조제2항, 제5조제5항제2호)' };
+    // far
+    if (s.gross === '') return { id: 'harm', role: 'harm', status: 'check', summary: '확인 필요 — 건물 연면적(1,650㎡ 기준) 선택 필요 (1,650㎡ 미만이면 위치 무관 금지 · 1,650㎡ 이상이면 그 밖의 위치 허용)' };
+    if (s.gross === 'unknown') return { id: 'harm', role: 'harm', status: 'check', summary: '확인 필요 — 건물 연면적 1,650㎡ 이상 여부에 따라 판정이 갈림(1,650㎡ 미만이면 위치 무관 금지 · 1,650㎡ 이상이면 그 밖의 위치 허용)' };
+    if (s.gross === 'lt1650') return { id: 'harm', role: 'harm', status: 'no', summary: '연면적 1,650㎡ 미만 · 같은 건물에 유해업소 있음 → 위치와 무관하게 설립 불가(학원법 제5조제2항·제5항)' };
+    return { id: 'harm', role: 'harm', status: 'ok', summary: '연면적 1,650㎡ 이상 — 같은 층 20m 이내·바로 위아래층 6m 이내가 아니므로 예외 적용(허용)(학원법 제5조제5항)' };
+  }
+
+  function evalFire(s){
+    if (s.type === '') return { id: 'fire', role: 'fire', status: 'check', summary: '확인 필요 — 시설 유형 선택 필요 (다중이용업소 학원 기준은 학원에 적용)' };
+    if (s.type === 'gyoseupso'){
+      if (s.audience === 'adult'){
+        return { id: 'fire', role: 'fire', status: 'check', summary: '확인 필요 — 교습소는 다중이용업소(학원) 대상 아니나, 성인 대상 학원이면 소방 수용인원 100명·300명 기준 적용 — 시설 유형 확인 필요' };
+      }
+      return { id: 'fire', role: 'fire', status: 'ok', summary: '교습소 — 다중이용업소(학원) 대상 아님(학원법 제2조제1호 학원이 아님)' };
+    }
+    if (s.type === 'study_cafe'){
+      return { id: 'fire', role: 'fire', status: 'check', summary: '확인 필요 — 학원법상 독서실(학원)이면 다중이용업소 학원 기준 적용(수용인원 300명 이상 등), 공간임대업이면 해당 없음' };
+    }
+    if (s.firePeople < 0){
+      return { id: 'fire', role: 'fire', status: 'check', summary: '확인 필요 — 소방 수용인원(명) 입력 필요 (수용인원 환산 도우미로 계산)' };
+    }
+    var p = s.firePeople;
+    if (p >= 300){
+      return { id: 'fire', role: 'fire', status: 'cond', summary: '수용인원 ' + p + '명 ≥ 300명 — 다중이용업소: 안전시설등 완비증명서(소방서)·소방안전교육·화재배상책임보험' };
+    }
+    if (p >= 100){
+      if (s.dorm || s.otherMulti){
+        var why = [];
+        if (s.dorm) why.push('학원과 기숙사 함께');
+        if (s.otherMulti) why.push('같은 건물 다른 학원 합산 300명 이상·다른 다중이용업 함께');
+        return { id: 'fire', role: 'fire', status: 'cond', summary: '수용인원 ' + p + '명(100명 이상 300명 미만) + ' + why.join(' / ') + ' → 다중이용업소(방화구획으로 나뉜 경우 제외)' };
+      }
+      return { id: 'fire', role: 'fire', status: 'ok', summary: '수용인원 ' + p + '명(100명 이상 300명 미만) — 기숙사·같은 건물 학원 합산 300명 이상·다른 다중이용업 함께 해당 없음 → 다중이용업소 아님' };
+    }
+    return { id: 'fire', role: 'fire', status: 'ok', summary: '수용인원 ' + p + '명 < 100명 — 다중이용업소 대상 아님' };
+  }
+
+  function evalPeople(s){
+    if (s.type === '') return { id: 'people', role: 'people', status: 'check', summary: '확인 필요 — 시설 유형 선택 필요 (동시 교습 인원 기준은 학원 10명 이상 / 교습소 9명 이하)' };
+    if (s.type === 'gyoseupso' && s.audience === 'adult'){
+      return { id: 'people', role: 'people', status: 'check', summary: '확인 필요 — 교습소 동시 교습 9명(피아노 5명) 기준은 유아·학생 대상 · 성인 대상 학원이면 같은 시간 10명 이상 기준' };
+    }
+    if (s.people < 0){
+      return { id: 'people', role: 'people', status: 'check', summary: '확인 필요 — 동시 교습 예상 인원(명) 입력 필요 (0 이상 정수)' };
+    }
+    if (s.type === 'gyoseupso'){
+      var limit = s.piano ? 5 : 9;
+      if (s.people > limit){
+        return { id: 'people', role: 'people', status: 'no', summary: '교습소 같은 시간 교습 인원 ' + s.people + '명 > ' + limit + '명 — 교습소 기준 초과(시행령 제16조제1호) → 학원으로 등록해야 함' };
+      }
+      return { id: 'people', role: 'people', status: 'ok', summary: '교습소 같은 시간 교습 인원 ' + s.people + '명 ≤ ' + limit + '명 충족 · 강의실 1㎡당 0.3명 이하(강의실 ' + needRoomArea(s.people) + '㎡ 이상)' };
+    }
+    if (s.type === 'study_cafe'){
+      if (s.people >= 10){
+        return { id: 'people', role: 'people', status: 'check', summary: '동시 이용 ' + s.people + '명 ≥ 10명 — 30일 이상 학습장소로 제공되면 학원법상 독서실(학원) 해당 가능' };
+      }
+      return { id: 'people', role: 'people', status: 'ok', summary: '동시 이용 ' + s.people + '명 < 10명 — 학원법상 학원(10명 이상) 인원 요건 미달(공간임대업으로는 가능)' };
+    }
+    if (s.people < 10){
+      return { id: 'people', role: 'people', status: 'check', summary: '같은 시간 교습·학습장소 이용 ' + s.people + '명 < 10명 — 학원(10명 이상) 아님 · 교습소(9명 이하) 또는 개인과외교습 검토' };
+    }
+    return { id: 'people', role: 'people', status: 'ok', summary: '학원 요건(같은 시간 10명 이상) 충족 — ' + s.people + '명(시행령 제2조제2항)' };
+  }
+
+  function evalDorm(s){
+    if (!s.dorm) return { id: 'dorm', role: 'dorm', status: 'ok', summary: '기숙학원 아님 — 해당 없음' };
+    if (s.type === '') return { id: 'dorm', role: 'dorm', status: 'check', summary: '확인 필요 — 시설 유형 선택 필요 (기숙학원은 숙박시설을 갖춘 학교교과교습학원)' };
+    if (s.type === 'study_cafe') return { id: 'dorm', role: 'dorm', status: 'check', summary: '확인 필요 — 스터디카페는 숙박시설을 갖춘 학원 요건 해당 여부 먼저 확인' };
+    if (s.type === 'entrance'){
+      return { id: 'dorm', role: 'dorm', status: 'cond', summary: '숙박시설을 갖춘 학교교과교습학원(기숙학원) 요건 확인 — 보통교과계열 · 시·도 조례 교습 제한기준 · 숙박시설 같은 건물 또는 300m 이내 · 급식시설·영양사·생활지도 담당인력 · 전기안전점검확인서(영 제5조의2)' };
+    }
+    if (s.type === 'gyoseupso'){
+      return { id: 'dorm', role: 'dorm', status: 'no', summary: '교습소는 숙박시설을 갖춘 학교교과교습학원 등록 대상 아님 — 기숙학원 요건 해당 없음' };
+    }
+    return { id: 'dorm', role: 'dorm', status: 'no', summary: '숙박시설을 갖춘 학교교과교습학원은 보통교과계열 교습과정만 등록 가능(영 제5조의2제1항제1호) — 현 시설 유형은 해당 없음' };
+  }
+
+  function evalStudy(s){
+    return { id: 'study', role: 'study', status: 'check', summary: '확인 필요 — 스터디카페는 실질 판단: 30일 이상 학습장소 제공(월 정기권·고정석·학습 외 이용 제한)이면 학원법상 독서실(학원 등록 대상), 시간제·스터디룸·카페 중심이면 공간임대업(자유업)(대법원 2021도16198)' };
+  }
+
+  function diagnose(inp){
+    var s = norm(inp);
+    var items = [ evalReg(s), evalUse(s), evalStairs(s), evalHarm(s), evalFire(s), evalPeople(s), evalDorm(s) ];
+    if (s.type === 'study_cafe') items.push(evalStudy(s));
+    items.forEach(function(it){
+      var info = ITEM_INFO[it.id];
+      it.name = info.name; it.law = info.law; it.authority = info.authority;
+    });
+    var counts = { ok: 0, cond: 0, check: 0, no: 0 };
+    items.forEach(function(it){ counts[it.status]++; });
+    var overall;
+    if (counts.no > 0) overall = 'no';
+    else if (counts.check > 0) overall = 'check';
+    else if (counts.cond > 0) overall = 'cond';
+    else overall = 'ok';
+    var top = null;
+    if (overall !== 'ok'){
+      for (var i = 0; i < items.length; i++){ if (items[i].status === overall){ top = items[i]; break; } }
+    }
+    var headline;
+    if (overall === 'no') headline = '이 조건으로는 설립이 어렵습니다 — ' + top.name;
+    else if (overall === 'check') headline = '확인 후 진행하세요 — ' + top.name;
+    else if (overall === 'cond') headline = '조건을 갖추면 가능합니다 — ' + top.name;
+    else headline = '입력 기준으로는 가능해 보입니다 — 임대차 계약 전 확인 체크리스트로 마무리하세요';
+
+    var sub = (TYPE_LABEL[s.type] || '시설 유형 미선택')
+      + ' · 교습 대상 ' + (AUDIENCE_LABEL[s.audience] || '미입력')
+      + ' · ' + (USE_LABEL[s.use] || '용도 미선택')
+      + ' · 건물 동일 용도 ' + (s.area < 0 ? '미입력' : s.area + '㎡')
+      + ' · ' + (FLOOR_LABEL[s.floor] ? '해당 층 ' + FLOOR_LABEL[s.floor] + ' 거실 ' + (s.floorArea < 0 ? '미입력' : s.floorArea + '㎡') : '해당 층 미선택')
+      + ' · 동시 교습 ' + (s.people < 0 ? '미입력' : s.people + '명')
+      + ' · 소방 수용인원 ' + (s.firePeople < 0 ? '미입력' : s.firePeople + '명')
+      + ' · 유해업소 ' + (HARM_LABEL[s.harm] || '미입력')
+      + ' · ' + (s.dorm ? '기숙학원' : '기숙학원 아님');
+    if (s.harm !== 'none') sub += ' · 연면적 ' + (GROSS_LABEL[s.gross] || '미입력');
+
+    return {
+      s: s, items: items, top: top, overall: overall,
+      headline: headline, badge: BADGE_LABEL[overall], sub: sub, counts: counts
+    };
+  }
+
+  /* ============================================================
+     5. 화면 렌더
+     ============================================================ */
+  function parseArea(v){
+    var str = String(v == null ? '' : v).trim().replace(/,/g, '');
+    if (str === '') return -1;
+    if (!/^\d+(\.\d{0,2})?$/.test(str)) return -1;
+    var n = Number(str);
+    if (!isFinite(n) || n < 0) return -1;
+    return Math.min(9999999, n);
+  }
+  function parsePeople(v){
+    var str = String(v == null ? '' : v).trim().replace(/,/g, '');
+    if (str === '') return -1;
+    if (!/^\d+$/.test(str)) return -1;
+    var n = Number(str);
+    if (!isFinite(n)) return -1;
+    return Math.min(999999, n);
+  }
+
+  function readInputs(){
+    return {
+      type: $('fType').value,
+      audience: $('fAudience').value,
+      use: $('fUse').value,
+      floor: $('fFloor').value,
+      gross: $('fGross').value,
+      harm: $('fHarm').value,
+      area: parseArea($('fArea').value),
+      floorArea: parseArea($('fFloorArea').value),
+      people: parsePeople($('fPeople').value),
+      firePeople: parsePeople($('fFirePeople').value),
+      piano: $('fPiano').checked,
+      dorm: $('fDorm').checked,
+      otherMulti: (!$('otherField').hidden) && $('fOther').checked
+    };
+  }
+
+  function setFieldError(id, msg){
+    var e = $(id);
+    if (!e) return;
+    if (msg){ e.textContent = msg; e.hidden = false; } else { e.textContent = ''; e.hidden = true; }
+  }
+
+  function validateAreaField(el, errId){
+    var raw = String(el.value || '');
+    if (raw === ''){ el.setAttribute('aria-invalid', 'false'); setFieldError(errId, ''); return; }
+    var cleaned = raw.trim().replace(/,/g, '');
+    if (/^\d+(\.\d{0,2})?$/.test(cleaned)){
+      var v = cleaned.replace(/^0+(?=\d)/, '').slice(0, 9);
+      if (v !== el.value) el.value = v;
+      el.setAttribute('aria-invalid', 'false');
+      setFieldError(errId, '');
+      return;
+    }
+    el.value = '';
+    el.setAttribute('aria-invalid', 'true');
+    setFieldError(errId, '0 이상의 숫자만 면적으로 계산합니다. 음수(-1)·글자·점이 두 번 찍힌 값은 계산하지 않습니다. 예: 499.9');
+  }
+
+  function validatePeopleField(el, errId){
+    var raw = String(el.value || '');
+    if (raw === ''){ el.setAttribute('aria-invalid', 'false'); setFieldError(errId, ''); return; }
+    if (/^\d+$/.test(raw)){
+      var v = raw.replace(/^0+(?=\d)/, '').slice(0, 6);
+      if (v !== el.value) el.value = v;
+      el.setAttribute('aria-invalid', 'false');
+      setFieldError(errId, '');
+      return;
+    }
+    el.value = '';
+    el.setAttribute('aria-invalid', 'true');
+    setFieldError(errId, '0 이상의 정수만 입력할 수 있어요. 음수(-1)·소수(12.5)·글자는 인원으로 계산하지 않습니다. 정수로 다시 입력해 주세요.');
+  }
+
+  function checklistItem(ul, mark, text){
+    var li = document.createElement('li');
+    var cb = document.createElement('span'); cb.className = 'cb'; cb.setAttribute('aria-hidden', 'true'); cb.textContent = mark;
+    var sp = document.createElement('span'); sp.textContent = text;
+    li.appendChild(cb); li.appendChild(sp); ul.appendChild(li);
+  }
+
+  function renderTiles(d){
+    var box = $('itemTiles'); box.innerHTML = '';
+    d.items.forEach(function(it){
+      var tile = document.createElement('div');
+      tile.className = 'tile ' + TILE_CLASS[it.status];
+      tile.setAttribute('data-item', it.id);
+      tile.setAttribute('data-status', it.status);
+      tile.setAttribute('data-role', it.role);
+      var tl = document.createElement('span'); tl.className = 'tl';
+      tl.textContent = STATUS_LABEL[it.status] + ' · ' + (ROLE_KICKER[it.role] || '판정');
+      var b = document.createElement('b'); b.textContent = it.name;
+      var p = document.createElement('p'); p.textContent = String(it.summary).split(' — ')[0];
+      tile.appendChild(tl); tile.appendChild(b); tile.appendChild(p);
+      box.appendChild(tile);
+    });
+  }
+
+  function fmtAreaV(v){ return v < 0 ? '미입력' : (v + '㎡'); }
+  function fmtPeopleV(v){ return v < 0 ? '미입력' : (v + '명'); }
+  function kindFact(s){
+    if (s.type === '' || s.type === 'study_cafe') return '미확인';
+    if (s.type === 'gyoseupso') return '교습소 (과외교습 — 유아·학생 대상)';
+    var k = kindOf(s);
+    if (k === 'school') return '학교교과교습학원';
+    if (k === 'lifelong') return '평생직업교육학원';
+    if (k === 'unknown') return '미확정 — 교습 대상(유아·학생/성인) 선택 필요';
+    return '미확인';
+  }
+
+  function factsFor(it, d){
+    var s = d.s, f = [];
+    if (it.id === 'reg'){
+      f.push(['시설 유형', TYPE_LABEL[s.type] || '미선택']);
+      f.push(['교습 대상', AUDIENCE_LABEL[s.audience] || '미입력']);
+      f.push(['학원 종류', kindFact(s)]);
+      f.push(['동시 교습 인원', fmtPeopleV(s.people)]);
+      if (s.type === 'gyoseupso'){
+        f.push(['교습소 기준', s.audience === 'adult' ? '교습소는 유아·학생 대상 과외교습 시설 — 성인 대상이면 학원(평생직업교육학원) 등록 대상' : '교습자 1명 · 1과목 · 강사 불가 · 같은 시간 ' + (s.piano ? '5명(피아노)' : '9명') + ' 이하']);
+      } else if (s.type === 'study_cafe') f.push(['적용 법령', '운영 실질에 따라 학원법(독서실) 또는 공간임대업(자유업)']);
+    } else if (it.id === 'use'){
+      f.push(['현재 건축물 용도', USE_LABEL[s.use] || '미선택']);
+      if (s.type !== 'study_cafe' && s.type !== ''){
+        f.push(['건물 내 동일 용도 바닥면적 합계', fmtAreaV(s.area)]);
+        if (s.type === 'reading') f.push(['독서실 기준 용도', '제2종 근린생활시설(독서실) — 면적 제한 없음']);
+        else if (s.area >= 0) f.push(['면적 기준 용도', s.area < 500 ? '제2종 근린생활시설(학원·교습소) — 500㎡ 미만' : '교육연구시설(학원) — 500㎡ 이상']);
+      }
+    } else if (it.id === 'stairs'){
+      f.push(['해당 층', FLOOR_LABEL[s.floor] || '미선택']);
+      f.push(['해당 층 거실 바닥면적 합계', fmtAreaV(s.floorArea)]);
+      if (s.type === 'gyoseupso') f.push(['적용 기준', '교습소 — 3층 이상 400㎡ 이상(제34조제2항제4호), 지하 200㎡ 이상(제5호)']);
+      else if (s.type === 'study_cafe') f.push(['적용 기준', '독서실이면 3층 이상 200㎡ 이상, 그 밖의 용도면 400㎡ 이상']);
+      else f.push(['적용 기준', '학원·독서실 — 3층 이상 200㎡ 이상(제34조제2항제2호), 지하 200㎡ 이상(제5호)']);
+    } else if (it.id === 'harm'){
+      f.push(['유해업소', HARM_LABEL[s.harm] || '미입력']);
+      f.push(['건물 연면적', GROSS_LABEL[s.gross] || '미입력']);
+      f.push(['학원 종류', kindFact(s)]);
+      var k2 = kindOf(s);
+      var applyTxt;
+      if (s.type === 'gyoseupso') applyTxt = s.audience === 'adult' ? '성인 대상이면 평생직업교육학원 · 시설 유형 확인 필요' : '교습소 — 학원법 제5조 적용';
+      else if (k2 === 'lifelong') applyTxt = '평생직업교육학원 — 학원법 제5조제2항 적용 대상 아님';
+      else if (k2 === 'school') applyTxt = '학교교과교습학원 — 학원법 제5조 적용';
+      else applyTxt = '확인 필요 — 교습 대상 선택';
+      f.push(['적용 대상', applyTxt]);
+    } else if (it.id === 'fire'){
+      f.push(['소방 수용인원', fmtPeopleV(s.firePeople)]);
+      f.push(['기숙학원', s.dorm ? '예' : '아니오']);
+      f.push(['같은 건물 다른 학원·다중이용업', s.otherMulti ? '있음' : '없음']);
+    } else if (it.id === 'people'){
+      f.push(['동시 교습 예상 인원', fmtPeopleV(s.people)]);
+      if (s.type === 'gyoseupso') f.push(['교습소 구분', s.piano ? '피아노 교습 — 5명 이하' : '그 밖의 교습 — 9명 이하']);
+      else if (s.type === 'study_cafe') f.push(['스터디카페', '10명 이상이면 학원법상 독서실 해당 가능']);
+      else f.push(['학원 기준', '같은 시간 10명 이상(시행령 제2조제2항)']);
+    } else if (it.id === 'dorm'){
+      f.push(['기숙학원 여부', s.dorm ? '예 (숙박시설을 갖춘 학교교과교습학원)' : '아니오']);
+      f.push(['시설 유형', TYPE_LABEL[s.type] || '미선택']);
+    } else if (it.id === 'study'){
+      f.push(['시설 유형', TYPE_LABEL[s.type] || '미선택']);
+      f.push(['판단 기준', '대법원 2023. 2. 2. 선고 2021도16198 — 운영 실질 종합 판단']);
+    }
+    return f;
+  }
+
+  function renderDetails(d){
+    var box = $('detailList'); box.innerHTML = '';
+    d.items.forEach(function(it){
+      var info = ITEM_INFO[it.id];
+      var card = document.createElement('article');
+      card.className = 'detail-card st-' + it.status;
+      card.setAttribute('data-item', it.id);
+      card.setAttribute('data-status', it.status);
+
+      var head = document.createElement('div'); head.className = 'dc-head';
+      var h4 = document.createElement('h4'); h4.textContent = info.name;
+      var chip = document.createElement('span'); chip.className = 'dc-chip ' + it.status; chip.textContent = STATUS_LABEL[it.status];
+      head.appendChild(h4); head.appendChild(chip); card.appendChild(head);
+
+      var sum = document.createElement('p'); sum.className = 'dc-summary'; sum.textContent = it.summary; card.appendChild(sum);
+
+      var facts = factsFor(it, d);
+      if (facts.length){
+        var dl = document.createElement('dl'); dl.className = 'dc-facts';
+        facts.forEach(function(f){
+          var div = document.createElement('div');
+          var dt = document.createElement('dt'); dt.textContent = f[0];
+          var dd = document.createElement('dd'); dd.textContent = f[1];
+          div.appendChild(dt); div.appendChild(dd); dl.appendChild(div);
+        });
+        card.appendChild(dl);
+      }
+
+      var basis = document.createElement('div'); basis.className = 'dc-block';
+      var bk = document.createElement('b'); bk.className = 'dc-k'; bk.textContent = '법령 근거 — ' + info.law;
+      basis.appendChild(bk);
+      info.basis.forEach(function(x){ var p = document.createElement('p'); p.className = 'dc-p'; p.textContent = x; basis.appendChild(p); });
+      card.appendChild(basis);
+
+      var bd = document.createElement('div'); bd.className = 'dc-block';
+      var bdk = document.createElement('b'); bdk.className = 'dc-k'; bdk.textContent = '경계 기준 (이상·초과·이하·미만)';
+      var bdp = document.createElement('p'); bdp.className = 'dc-p'; bdp.textContent = info.boundary;
+      bd.appendChild(bdk); bd.appendChild(bdp); card.appendChild(bd);
+
+      if (info.tips && info.tips.length){
+        var ul = document.createElement('ul'); ul.className = 'checklist dc-tips';
+        info.tips.forEach(function(t){ checklistItem(ul, '✓', t); });
+        card.appendChild(ul);
+      }
+      box.appendChild(card);
+    });
+  }
+
+  function renderChecklist(){
+    var box = $('checklistBox'); box.innerHTML = '';
+    CHECKLIST.forEach(function(g){
+      var sec = document.createElement('div'); sec.className = 'cl-group'; sec.setAttribute('data-group', g.id);
+      var h = document.createElement('h4'); h.className = 'cl-title'; h.textContent = g.title; sec.appendChild(h);
+      var ul = document.createElement('ul'); ul.className = 'checklist cl-list';
+      g.items.forEach(function(pair){
+        var li = document.createElement('li');
+        var lab = document.createElement('label'); lab.className = 'cl-item'; lab.setAttribute('for', pair[0]);
+        var cb = document.createElement('input'); cb.type = 'checkbox'; cb.id = pair[0]; cb.className = 'cl-cb'; cb.value = pair[0];
+        var sp = document.createElement('span'); sp.textContent = pair[1];
+        lab.appendChild(cb); lab.appendChild(sp); li.appendChild(lab); ul.appendChild(li);
+      });
+      sec.appendChild(ul); box.appendChild(sec);
+    });
+  }
+
+  function renderLease(){
+    var ul = $('leaseList'); if (!ul) return; ul.innerHTML = '';
+    LEASE_TIPS.forEach(function(t){ checklistItem(ul, '✓', t); });
+  }
+
+  function renderResult(d){
+    $('resultTop').className = 'result-top ' + TOP_CLASS[d.overall];
+    $('resBadge').textContent = d.badge;
+    $('resHeadline').textContent = d.headline;
+    $('resSub').textContent = d.sub;
+    $('resCounts').textContent = '충족 ' + d.counts.ok + '건 · 조건부 ' + d.counts.cond + '건 · 확인 필요 ' + d.counts.check + '건 · 불가 ' + d.counts.no + '건';
+    renderTiles(d);
+    renderDetails(d);
+    $('mandatoryNotice').textContent = MANDATORY;
+  }
+
+  var lastResult = null;
+  function render(){
+    lastResult = diagnose(readInputs());
+    renderResult(lastResult);
+    return lastResult;
+  }
+
+  /* ============================================================
+     6. 수용인원 환산 도우미 · 요약 복사 · 초기화
+     ============================================================ */
+  var capLast = -1;
+
+  function updateCap(){
+    var kind = $('fCapKind').value;
+    var el = $('fCapArea');
+    var raw = String(el.value || '').trim();
+    var res = $('capResult');
+    if (raw === ''){
+      el.setAttribute('aria-invalid', 'false');
+      capLast = -1;
+      res.className = 'cap-result';
+      res.textContent = '면적을 입력하면 수용인원을 계산합니다. 이 값은 소방 수용인원 칸에만 적용됩니다.';
+      return;
+    }
+    var area = parseArea(raw);
+    if (area < 0){
+      el.setAttribute('aria-invalid', 'true');
+      capLast = -1;
+      res.className = 'cap-result warn';
+      res.textContent = '0 이상의 숫자만 면적으로 계산합니다. 음수(-1)·글자는 계산하지 않습니다.';
+      return;
+    }
+    el.setAttribute('aria-invalid', 'false');
+    var n = calcCapacity(area, kind);
+    capLast = n;
+    var rate = CAP_RATE[kind];
+    var q = Math.round(area / rate * 100) / 100;
+    var tail = n >= 300 ? ' (300명 이상 — 다중이용업소)' : (n >= 100 ? ' (100명 이상 — 추가 조건 확인)' : '');
+    res.className = 'cap-result ' + (n >= 100 ? 'warn' : 'ok');
+    res.textContent = '수용인원 ' + n + '명 — ' + area + '㎡ ÷ ' + rate + '㎡ = ' + q + ' → 반올림 ' + n + '명' + tail;
+  }
+
+  function summaryText(){
+    var d = lastResult || diagnose(readInputs());
+    var L = [];
+    L.push('[학원·교습소·독서실 설립 1분 진단 v2] 참고용 · 기준일 ' + ASOF);
+    L.push('· 입력: ' + d.sub);
+    L.push('· 판정: ' + d.badge + ' / ' + d.headline);
+    L.push('· 항목별 판정 (' + '충족 ' + d.counts.ok + '건 · 조건부 ' + d.counts.cond + '건 · 확인 필요 ' + d.counts.check + '건 · 불가 ' + d.counts.no + '건):');
+    d.items.forEach(function(it){
+      L.push('  - [' + STATUS_LABEL[it.status] + '] ' + it.name + ' — ' + it.summary);
+    });
+    L.push('· 법령 기준: 건축물 용도 500㎡ 미만 제2종 근생 / 500㎡ 이상 교육연구시설 · 직통계단 2개소 3층 이상 학원·독서실 200㎡ 이상(교습소 400㎡ 이상)·지하 200㎡ 이상 · 유해업소 연면적 1,650㎡ 미만 금지·1,650㎡ 이상 같은 층 20m·위아래층 6m 이내 금지(학교교과교습학원·교습소만, 평생직업교육학원은 미적용) · 다중이용업소 소방 수용인원 300명 이상(100~300명 미만은 기숙사·다른 학원 합산 300명·다른 다중이용업) · 동시 교습 인원 교습소 9명(피아노 5명) 이하 / 학원 10명 이상.');
+    L.push('· 확인 체크리스트: 관할 교육지원청·소방서·구청 건축과 확인 항목을 함께 확인하세요.');
+    L.push('· 필수 고지: ' + MANDATORY);
+    L.push('문의: ' + CONTACT.brand + ' · ' + CONTACT.addr + ' · 이메일 ' + CONTACT.email + ' · 네이버 톡톡 ' + CONTACT.talk);
+    L.push('상담신청 폼 ' + CONTACT.form + ' · 네이버 플레이스 ' + CONTACT.place);
+    L.push('크몽 학원·교습소 설립신고 대행 ' + CONTACT.kmong + ' · 인허가 허브 ' + CONTACT.hub + ' · 자가접수 허브 ' + CONTACT.selfguide);
+    return L.join('\n');
+  }
+
+  function copyText(text){
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function(){ toast('진단 요약을 복사했어요.'); }, function(){ fallbackCopy(text); });
+    } else {
+      fallbackCopy(text);
+    }
+  }
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); toast('진단 요약을 복사했어요.'); } catch (e) { toast('복사가 되지 않았어요. 길게 눌러 선택해 주세요.'); }
+    document.body.removeChild(ta);
+  }
+
+  var toastTimer = null;
+  function toast(msg){
+    var t = $('toast'); t.textContent = msg; t.classList.add('on');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove('on'); }, 2200);
+  }
+
+  /* v2: 초기값은 모두 비움 — 입력 전에는 확인 필요 상태로 시작 */
+  var DEFAULTS = { type: '', audience: '', use: '', floor: '', gross: '', harm: '', area: '', floorArea: '', people: '', firePeople: '', piano: false, dorm: false, other: false };
+  var EXAMPLE = { type: 'entrance', audience: 'student', use: 'c2', floor: 'low', gross: 'lt1650', harm: 'none', area: '400', floorArea: '150', people: '20', firePeople: '99', piano: false, dorm: false, other: false };
+
+  function applyValues(v, msg){
+    $('fType').value = v.type;
+    $('fAudience').value = v.audience;
+    $('fUse').value = v.use;
+    $('fFloor').value = v.floor;
+    $('fGross').value = v.gross;
+    $('fHarm').value = v.harm;
+    $('fArea').value = v.area;
+    $('fFloorArea').value = v.floorArea;
+    $('fPeople').value = v.people;
+    $('fFirePeople').value = v.firePeople;
+    $('fPiano').checked = v.piano;
+    $('fDorm').checked = v.dorm;
+    $('fOther').checked = v.other;
+    ['fArea', 'fFloorArea', 'fPeople', 'fFirePeople'].forEach(function(id){ $(id).setAttribute('aria-invalid', 'false'); });
+    setFieldError('areaError', '');
+    setFieldError('floorAreaError', '');
+    setFieldError('peopleError', '');
+    setFieldError('firePeopleError', '');
+    $('fCapArea').value = '';
+    $('fCapKind').value = 'lecture';
+    updateCap();
+    syncFields();
+    render();
+    if (msg) toast(msg);
+  }
+
+  function resetInputs(){
+    applyValues(DEFAULTS, '입력을 초기화했어요.');
+  }
+  function fillExample(){
+    applyValues(EXAMPLE, '예시 값을 채웠어요.');
+  }
+
+  function syncFields(){
+    var type = $('fType').value;
+    $('pianoField').hidden = (type !== 'gyoseupso');
+    var label = $('peopleLabel');
+    if (label){
+      if (type === 'gyoseupso') label.textContent = '같은 시간에 교습받는 인원 (교습소) — 동시 교습 기준';
+      else if (type === 'study_cafe') label.textContent = '동시 이용 예상 인원 (스터디카페) — 동시 교습 기준';
+      else label.textContent = '동시 교습 예상 인원 (명) — 학원·교습소 기준';
+    }
+    var fp = parsePeople($('fFirePeople').value);
+    var academic = type !== '' && type !== 'gyoseupso' && type !== 'study_cafe';
+    var showOther = academic && fp >= 100 && fp < 300;
+    $('otherField').hidden = !showOther;
+    if (!showOther) $('fOther').checked = false;
+  }
+
+  /* ============================================================
+     7. 초기화
+     ============================================================ */
+  function init(){
+    $('mandatoryNotice').textContent = MANDATORY;
+    renderChecklist();
+    renderLease();
+    updateCap();
+
+    ['fType', 'fAudience', 'fUse', 'fFloor', 'fGross', 'fHarm'].forEach(function(id){
+      $(id).addEventListener('change', function(){ syncFields(); render(); });
+    });
+    $('fPiano').addEventListener('change', render);
+    $('fDorm').addEventListener('change', render);
+    $('fOther').addEventListener('change', render);
+    $('fArea').addEventListener('input', function(){ validateAreaField($('fArea'), 'areaError'); render(); });
+    $('fFloorArea').addEventListener('input', function(){ validateAreaField($('fFloorArea'), 'floorAreaError'); render(); });
+    $('fPeople').addEventListener('input', function(){ validatePeopleField($('fPeople'), 'peopleError'); render(); });
+    $('fFirePeople').addEventListener('input', function(){ validatePeopleField($('fFirePeople'), 'firePeopleError'); syncFields(); render(); });
+    Array.prototype.forEach.call(document.querySelectorAll('.chip[data-area]'), function(ch){
+      ch.addEventListener('click', function(){
+        $('fArea').value = ch.getAttribute('data-area');
+        $('fArea').setAttribute('aria-invalid', 'false');
+        setFieldError('areaError', '');
+        render();
+      });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.chip[data-floor-area]'), function(ch){
+      ch.addEventListener('click', function(){
+        $('fFloorArea').value = ch.getAttribute('data-floor-area');
+        $('fFloorArea').setAttribute('aria-invalid', 'false');
+        setFieldError('floorAreaError', '');
+        render();
+      });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.chip[data-people]'), function(ch){
+      ch.addEventListener('click', function(){
+        $('fPeople').value = ch.getAttribute('data-people');
+        $('fPeople').setAttribute('aria-invalid', 'false');
+        setFieldError('peopleError', '');
+        render();
+      });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.chip[data-fire-people]'), function(ch){
+      ch.addEventListener('click', function(){
+        $('fFirePeople').value = ch.getAttribute('data-fire-people');
+        $('fFirePeople').setAttribute('aria-invalid', 'false');
+        setFieldError('firePeopleError', '');
+        syncFields(); render();
+      });
+    });
+    $('fCapKind').addEventListener('change', updateCap);
+    $('fCapArea').addEventListener('input', updateCap);
+    $('btnCapApply').addEventListener('click', function(){
+      if (capLast < 0){ toast('먼저 바닥면적을 입력해 수용인원을 계산하세요.'); return; }
+      $('fFirePeople').value = String(Math.min(999999, capLast));
+      $('fFirePeople').setAttribute('aria-invalid', 'false');
+      setFieldError('firePeopleError', '');
+      syncFields(); render();
+      toast('수용인원 ' + capLast + '명을 소방 수용인원 칸에 적용했어요.');
+    });
+    $('btnPrint').addEventListener('click', function(){ if (window.print) window.print(); });
+    $('btnCopy').addEventListener('click', function(){ copyText(summaryText()); });
+    $('btnReset').addEventListener('click', resetInputs);
+    $('btnExample').addEventListener('click', fillExample);
+
+    syncFields();
+    render();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+
+  /* 테스트·검증용 API */
+  window.APP = {
+    ASOF: ASOF,
+    VERSION: 'v2 (2026-12-22 v2)',
+    MANDATORY: MANDATORY,
+    CONTACT: CONTACT,
+    ITEM_INFO: ITEM_INFO,
+    CHECKLIST: CHECKLIST,
+    LEASE_TIPS: LEASE_TIPS,
+    CAP_RATE: CAP_RATE,
+    LABELS: { TYPE_LABEL: TYPE_LABEL, AUDIENCE_LABEL: AUDIENCE_LABEL, USE_LABEL: USE_LABEL, FLOOR_LABEL: FLOOR_LABEL, GROSS_LABEL: GROSS_LABEL, HARM_LABEL: HARM_LABEL, STATUS_LABEL: STATUS_LABEL, BADGE_LABEL: BADGE_LABEL, CAP_KIND_LABEL: CAP_KIND_LABEL },
+    toArea: toArea,
+    toPeople: toPeople,
+    calcCapacity: calcCapacity,
+    minAreaFor: minAreaFor,
+    needRoomArea: needRoomArea,
+    kindOf: kindOf,
+    norm: norm,
+    diagnose: diagnose,
+    parseArea: parseArea,
+    parsePeople: parsePeople,
+    summaryText: summaryText,
+    render: render
+  };
+})();
+</script>
+
+</body>
+</html>
