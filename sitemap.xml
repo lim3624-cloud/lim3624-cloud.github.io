@@ -116,6 +116,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://lim3624-cloud.github.io/dui-check/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://lim3624-cloud.github.io/visa-score/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
