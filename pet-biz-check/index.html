@@ -1,0 +1,1295 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#1d4ed8">
+<meta name="version" content="v2 (2026-12-26)">
+<title>반려동물 영업 등록 1분 진단기 | 임채호 행정사 사무소</title>
+<meta name="description" content="[v2 · 2026-12-26] 반려동물 영업(동물미용업·동물위탁관리업·동물운송업·동물전시업·동물판매업·동물생산업·동물수입업·동물장묘업)을 준비하는 분을 위한 참고용 자가진단. 업종, 건축물 용도, 건축물 용도용 면적, CCTV 경과조치용 영업장 규모, 시작 시점, CCTV 설치, 영업자 교육, 시설·인력 준비를 입력하면 동물보호법(시행 2026. 10. 27., 법률 제22119호) 제69조·제73조, 시행령 제26조 [별표 3], 시행규칙 제42조·제43조·제44조([별표 11])의 공개 기준을 대조해 신호등(가능·조건부 주의·입지·업종 불가·확인 필요)으로 보여 줍니다. 초기값은 비어 있고 서버 전송 없음 — 임채호 행정사 사무소.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4ed8'/%3E%3Cg fill='%23dbeafe'%3E%3Cellipse cx='32' cy='41' rx='12' ry='10'/%3E%3Ccircle cx='18' cy='29' r='5'/%3E%3Ccircle cx='27' cy='21' r='5'/%3E%3Ccircle cx='37' cy='21' r='5'/%3E%3Ccircle cx='46' cy='29' r='5'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#f4f6fa; --bg-grad:#e9f0ff; --panel:#ffffff; --panel-2:#f8fafd;
+    --ink:#0f172a; --ink-2:#334155; --muted:#64748b;
+    --line:#e3e8f0; --line-2:#cfd8e6;
+    --accent:#2563eb; --accent-2:#1d4ed8; --accent-weak:#eff4ff; --accent-line:#c7d7fe;
+    --green:#16a34a; --green-ink:#15803d; --green-bg:#eaf7ef; --green-line:#bbe6c9;
+    --red:#dc2626; --red-ink:#b91c1c; --red-bg:#fdeeee; --red-line:#f5c2c2;
+    --amber:#b45309; --amber-ink:#92400e; --amber-bg:#fff8e8; --amber-line:#f5d899;
+    --slate-ink:#334155; --slate-bg:#eef2f7; --slate-line:#cbd5e1;
+    --radius:20px; --radius-sm:14px;
+    --shadow:0 1px 2px rgba(15,23,42,.04), 0 10px 30px rgba(15,23,42,.055);
+    --shadow-soft:0 1px 2px rgba(15,23,42,.05);
+    --ease:cubic-bezier(.22,.61,.36,1);
+    --font:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink); font-family:var(--font);
+    font-size:16px; line-height:1.56; letter-spacing:-.01em; word-break:keep-all; overflow-wrap:break-word;
+    -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  }
+  body::before{
+    content:""; position:fixed; inset:0 0 auto 0; height:360px; z-index:0; pointer-events:none;
+    background:linear-gradient(180deg,var(--bg-grad) 0%, rgba(244,246,250,0) 100%);
+  }
+  .app{position:relative; z-index:1; display:flex; flex-direction:column; min-height:100vh; min-height:100dvh}
+  .app>main{flex:1 0 auto}
+  button{font-family:inherit; font-size:inherit; color:inherit; border:0; background:none; cursor:pointer}
+  a{color:var(--accent-2); text-decoration:none}
+  a:hover{text-decoration:underline}
+  :focus-visible{outline:2.5px solid var(--accent); outline-offset:2px}
+  .wrap{width:100%; max-width:1080px; margin:0 auto; padding:0 20px}
+  .num{font-variant-numeric:tabular-nums; font-feature-settings:"tnum" 1}
+
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:7px;
+    min-height:46px; padding:11px 18px; border-radius:12px; background:var(--panel); color:var(--ink-2);
+    border:1px solid var(--line-2); font-weight:700; font-size:14.5px; white-space:nowrap;
+    transition:transform .12s var(--ease), background-color .18s var(--ease), border-color .18s var(--ease), box-shadow .18s var(--ease);
+    touch-action:manipulation; -webkit-tap-highlight-color:transparent; text-decoration:none;
+  }
+  .btn:hover{background:#fafbfc; border-color:#bcc7d8; text-decoration:none}
+  .btn:active{transform:scale(.965); transition-duration:.06s}
+  .btn.small{min-height:44px; padding:9px 13px; font-size:13.5px; border-radius:10px}
+  .btn.primary{background:var(--accent-2); border-color:var(--accent-2); color:#fff}
+  .btn.primary:hover{background:#1a43b8}
+
+  .topbar{
+    position:sticky; top:0; z-index:40;
+    backdrop-filter:saturate(180%) blur(16px); -webkit-backdrop-filter:saturate(180%) blur(16px);
+    background:rgba(255,255,255,.84); border-bottom:1px solid rgba(227,232,240,.95);
+  }
+  .topbar-in{max-width:1080px; margin:0 auto; padding:11px 20px; display:flex; align-items:center; gap:12px}
+  .brand{display:flex; align-items:center; gap:10px; min-width:0}
+  .brand-mark{
+    width:36px; height:36px; border-radius:11px; flex:none; display:grid; place-items:center;
+    background:linear-gradient(160deg,#2563eb,#4f46e5); color:#fff;
+    box-shadow:0 4px 12px rgba(37,99,235,.28), inset 0 1px 0 rgba(255,255,255,.25);
+  }
+  .brand-mark svg{width:20px; height:20px}
+  .brand-name{font-size:17px; font-weight:800; letter-spacing:-.02em; line-height:1.15}
+  .brand-sub{font-size:11.5px; color:var(--muted); line-height:1.2}
+  .topbar-spacer{flex:1}
+  .topbar-note{flex:none; font-size:11.5px; font-weight:800; color:#42526b; background:#eef2f8; border:1px solid var(--line); border-radius:999px; padding:5px 10px; white-space:nowrap}
+
+  .hero{padding:30px 0 14px; text-align:center}
+  .kicker{display:inline-flex; align-items:center; gap:7px; font-size:12px; font-weight:800; color:var(--accent-2); background:var(--accent-weak); border:1px solid var(--accent-line); padding:5px 12px; border-radius:999px}
+  .hero h1{font-size:clamp(24px,4.5vw,36px); font-weight:850; line-height:1.24; margin:14px auto 10px; max-width:900px; letter-spacing:-.03em}
+  .hero p.lead{color:var(--ink-2); max-width:840px; margin:0 auto; font-size:15.5px; line-height:1.62}
+  .stats{display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:16px}
+  .stat{background:#fff; border:1px solid var(--line); border-radius:999px; padding:6px 12px; font-size:12px; font-weight:700; color:#44516a; box-shadow:var(--shadow-soft)}
+  .disclaimer{margin:16px auto 0; max-width:900px; display:flex; gap:10px; text-align:left; background:var(--amber-bg); border:1px solid var(--amber-line); color:var(--amber-ink); border-radius:14px; padding:12px 14px; font-size:13px; line-height:1.55}
+  .disclaimer svg{width:19px; height:19px; flex:none; margin-top:1px}
+  .disclaimer b{font-weight:850}
+
+  .law-banner{display:flex; align-items:flex-start; gap:10px; max-width:900px; margin:12px auto 14px; padding:12px 15px; border-radius:16px; background:linear-gradient(135deg,#eef4ff 0%,#f5f2ff 100%); border:1.5px solid #b8cdf8; border-left:6px solid var(--accent); box-shadow:0 2px 12px rgba(37,99,235,.10); text-align:left}
+  .law-banner .lb-ico{flex:none; width:22px; height:22px; margin-top:2px; color:var(--accent-2)}
+  .law-banner .lb-body{flex:1; min-width:0}
+  .law-banner .lb-kicker{display:inline-block; font-size:11px; font-weight:850; color:#fff; background:var(--accent-2); border-radius:10px; padding:3px 9px; margin-bottom:5px; line-height:1.5}
+  .law-banner .lb-main{margin:0; font-size:13.6px; font-weight:750; color:#16305e; line-height:1.58; letter-spacing:-.01em}
+  .law-banner .lb-sub{margin:4px 0 0; font-size:12.2px; color:#3f5170; line-height:1.5}
+
+  .card{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow)}
+  section{margin-top:16px}
+  .sec-title{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin:0 0 12px}
+  .sec-title h2{font-size:19px; font-weight:820; margin:0; letter-spacing:-.02em}
+  .sec-title p{margin:0; color:var(--muted); font-size:13px}
+
+  .form-card{padding:18px 20px 20px}
+  .field{margin-bottom:14px}
+  .field:last-child{margin-bottom:0}
+  .field-label{display:block; font-size:13.5px; font-weight:800; color:var(--ink-2); margin-bottom:6px}
+  .field-hint{font-size:12.2px; color:var(--muted); margin:6px 0 0; line-height:1.5}
+  .select, .input{
+    width:100%; min-height:48px; padding:11px 13px; border-radius:12px; border:1.5px solid var(--line-2);
+    background:#fff; color:var(--ink); font-family:inherit; font-size:16px; line-height:1.4;
+    transition:border-color .18s var(--ease), box-shadow .18s var(--ease);
+    -webkit-appearance:none; appearance:none;
+  }
+  .select{
+    padding-right:38px;
+    background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat:no-repeat; background-position:right 13px center;
+  }
+  .select:focus, .input:focus{border-color:var(--accent); outline:none; box-shadow:0 0 0 4px rgba(37,99,235,.13)}
+  .input::placeholder{color:#a5afbe}
+  .grid-2{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+  .grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:12px}
+  .hint-box{margin-top:12px; padding:10px 12px; border-radius:12px; background:#f7f9fd; border:1px solid var(--line); font-size:12.2px; color:var(--muted); line-height:1.55}
+  .hint-box b{color:var(--ink-2); font-weight:800}
+  .form-tools{display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; margin:-2px 0 14px}
+  .form-tools .btn.small{white-space:normal; text-align:left; line-height:1.35}
+
+  .result{margin-top:14px; overflow:hidden; scroll-margin-top:74px}
+  .result-top{padding:20px 22px 16px; border-bottom:1px solid var(--line); background:linear-gradient(135deg,#f5f8ff,#ffffff 70%)}
+  .result-top.s-check{background:linear-gradient(135deg,#e8f0ff,#ffffff 70%)}
+  .result-top.s-caution{background:linear-gradient(135deg,#fff4e0,#ffffff 70%)}
+  .result-top.s-possible{background:linear-gradient(135deg,#e9f8ef,#ffffff 70%)}
+  .result-top.s-blocked{background:linear-gradient(135deg,#fdeeee,#ffffff 70%)}
+  .status-badge{display:inline-flex; align-items:center; gap:6px; padding:5px 10px; border-radius:999px; font-size:12px; font-weight:850; background:var(--slate-bg); color:var(--slate-ink); border:1px solid var(--slate-line)}
+  .s-check .status-badge{background:var(--accent-weak); color:var(--accent-2); border-color:var(--accent-line)}
+  .s-caution .status-badge{background:var(--amber-bg); color:var(--amber-ink); border-color:var(--amber-line)}
+  .s-possible .status-badge{background:var(--green-bg); color:var(--green-ink); border-color:var(--green-line)}
+  .s-blocked .status-badge{background:var(--red-bg); color:var(--red-ink); border-color:var(--red-line)}
+  .result-headline{font-size:clamp(20px,3.3vw,26px); font-weight:850; margin:10px 0 4px; letter-spacing:-.025em; line-height:1.28}
+  .result-sub{font-size:13.4px; color:var(--ink-2); margin:0; font-weight:650; line-height:1.5}
+  .result-counts{margin:8px 0 0; font-size:12.5px; font-weight:750; color:var(--muted)}
+  .result-body{padding:16px 22px 22px}
+  .h3{font-size:13px; font-weight:850; color:var(--accent-2); margin:18px 0 8px; letter-spacing:.01em}
+  .h3:first-child{margin-top:0}
+  .h3-sub{font-size:11.5px; font-weight:700; color:var(--muted); margin-left:8px}
+  .note{font-size:12px; color:var(--muted); line-height:1.55; margin:6px 0 0}
+
+  .tiles{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  .tile{border:1.5px solid var(--line); border-radius:14px; padding:12px 13px; background:var(--panel-2); min-width:0}
+  .tile.s-possible{border-color:var(--green-line); background:var(--green-bg)}
+  .tile.s-caution{border-color:var(--amber-line); background:var(--amber-bg)}
+  .tile.s-blocked{border-color:var(--red-line); background:var(--red-bg)}
+  .tile.s-check{border-color:var(--accent-line); background:var(--accent-weak)}
+  .tile.s-na{opacity:.86}
+  .tile-head{display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap}
+  .tile-name{font-size:12.6px; font-weight:850; color:var(--ink-2); line-height:1.35}
+  .tile-badge{flex:none; font-size:11.4px; font-weight:850; border-radius:999px; padding:2px 9px; border:1px solid var(--line-2); background:#fff; color:var(--ink-2); white-space:nowrap}
+  .tile.s-possible .tile-badge{color:var(--green-ink); border-color:var(--green-line)}
+  .tile.s-caution .tile-badge{color:var(--amber-ink); border-color:var(--amber-line)}
+  .tile.s-blocked .tile-badge{color:var(--red-ink); border-color:var(--red-line)}
+  .tile.s-check .tile-badge{color:var(--accent-2); border-color:var(--accent-line)}
+  .tile-sum{font-size:12.3px; color:var(--ink-2); margin:6px 0 0; line-height:1.5; font-weight:600}
+
+  .public-lines{list-style:none; margin:0; padding:0; display:grid; gap:8px; counter-reset:pl}
+  .public-lines li{position:relative; padding:11px 13px 11px 40px; border:1px solid var(--line); border-radius:13px; background:#fff; font-size:13.4px; font-weight:650; color:var(--ink-2); line-height:1.55}
+  .public-lines li::before{counter-increment:pl; content:counter(pl); position:absolute; left:12px; top:11px; width:20px; height:20px; border-radius:50%; background:var(--accent-weak); border:1px solid var(--accent-line); color:var(--accent-2); font-size:11.5px; font-weight:900; display:grid; place-items:center; line-height:1}
+
+  .risk-list{list-style:none; margin:0; padding:0; border:1px solid var(--red-line); border-radius:14px; overflow:hidden; background:#fff}
+  .risk-list li{display:flex; gap:8px; padding:10px 12px; border-bottom:1px solid #f3dede; font-size:12.8px; color:var(--ink-2); line-height:1.5}
+  .risk-list li:last-child{border-bottom:0}
+  .risk-list li::before{content:"!"; flex:none; width:18px; height:18px; border-radius:6px; margin-top:1px; display:grid; place-items:center; background:var(--red-bg); border:1px solid var(--red-line); color:var(--red-ink); font-size:11.5px; font-weight:900; line-height:1}
+
+  .consult-box{margin-top:14px; padding:13px 14px; border-radius:14px; border:1.5px solid var(--accent-line); background:var(--accent-weak)}
+  .consult-box b{display:block; font-size:13.2px; font-weight:850; color:var(--accent-2); margin-bottom:4px}
+  .consult-box p{margin:0; font-size:13px; color:var(--ink-2); line-height:1.55; font-weight:650}
+  .consult-box .chrow{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px}
+  .consult-box .ch{display:flex; align-items:center; justify-content:center; min-height:46px; padding:9px 12px; border-radius:10px; background:#fff; border:1px solid var(--accent-line); color:var(--accent-2); font-size:13px; font-weight:800; text-decoration:none; text-align:center; line-height:1.3; touch-action:manipulation}
+  .consult-box .ch:hover{text-decoration:none; background:#e3edff}
+  .consult-box .ch.primary{background:var(--accent-2); border-color:var(--accent-2); color:#fff}
+  .consult-box .ch.primary:hover{background:#1a43b8}
+
+  .mandatory{margin:14px 0 0; padding:12px 14px; border-radius:14px; background:var(--amber-bg); border:1px solid var(--amber-line); color:var(--amber-ink); font-size:13px; font-weight:750; line-height:1.55}
+  .actions{display:flex; flex-wrap:wrap; gap:8px; margin-top:16px}
+
+  .law-card, .info-card, .boundary-card{padding:18px 20px 20px}
+  .law-chips{display:flex; flex-wrap:wrap; gap:6px; margin:0 0 10px}
+  .law-chip{font-size:11.5px; font-weight:800; color:#345b9e; background:#fff; border:1px solid var(--accent-line); border-radius:999px; padding:3px 9px}
+  .track-block{border:1px solid var(--line); border-radius:14px; background:#fff; padding:13px 14px; margin-top:10px}
+  .track-block:first-of-type{margin-top:0}
+  .track-block h3{margin:0 0 6px; font-size:14.5px; font-weight:850; color:var(--ink); letter-spacing:-.01em; line-height:1.4}
+  .track-block h3 .chip{display:inline-block; vertical-align:2px; margin-left:6px; font-size:10.8px; font-weight:850; color:var(--accent-2); background:var(--accent-weak); border:1px solid var(--accent-line); border-radius:999px; padding:1px 8px}
+  .track-block p{margin:0 0 5px; font-size:12.8px; color:var(--ink-2); line-height:1.55}
+  .track-block p:last-child{margin-bottom:0}
+  .ord-wrap{overflow-x:auto; margin:8px 0 6px}
+  .ord-table{width:100%; border-collapse:collapse; font-size:12.3px; table-layout:fixed}
+  .ord-table th, .ord-table td{border:1px solid var(--line); padding:7px 8px; text-align:left; vertical-align:top; line-height:1.45; word-break:keep-all; overflow-wrap:break-word}
+  .ord-table th{background:#f3f7ff; font-weight:850; color:var(--ink-2)}
+  .ord-table.col4 th:nth-child(1), .ord-table.col4 td:nth-child(1){width:26%}
+  .ord-table.col4 th:nth-child(2), .ord-table.col4 td:nth-child(2){width:22%}
+  .ord-table.col4 th:nth-child(3), .ord-table.col4 td:nth-child(3){width:22%}
+  .ord-table.col4 th:nth-child(4), .ord-table.col4 td:nth-child(4){width:30%}
+  .ord-table.col3 th:nth-child(1), .ord-table.col3 td:nth-child(1){width:27%}
+  .ord-table.col3 th:nth-child(2), .ord-table.col3 td:nth-child(2){width:38%}
+  .ord-table.col3 th:nth-child(3), .ord-table.col3 td:nth-child(3){width:35%}
+
+  .checklist{list-style:none; margin:0; padding:0; border:1px solid var(--line); border-radius:14px; overflow:hidden; background:#fff}
+  .checklist li{display:flex; gap:9px; align-items:flex-start; padding:10px 13px; border-bottom:1px solid #eef1f6; font-size:13.2px; color:var(--ink-2); line-height:1.5}
+  .checklist li:last-child{border-bottom:0}
+  .checklist .cb{flex:none; width:19px; height:19px; border-radius:6px; margin-top:1px; display:grid; place-items:center; background:var(--accent-weak); border:1px solid var(--accent-line); color:var(--accent-2); font-size:11px; font-weight:900; line-height:1}
+  .checklist.reject .cb{background:var(--red-bg); border-color:var(--red-line); color:var(--red-ink)}
+  .checklist.plain .cb{background:var(--green-bg); border-color:var(--green-line); color:var(--green-ink)}
+
+  .notes{display:grid; gap:8px; margin-top:14px}
+  .note-item{display:flex; gap:9px; align-items:flex-start; padding:11px 12px; border-radius:12px; font-size:12.8px; line-height:1.55; border:1px solid var(--line); background:var(--panel-2); color:var(--ink-2)}
+  .note-item b{font-weight:800}
+  .note-item.warn{background:var(--amber-bg); border-color:var(--amber-line); color:var(--amber-ink)}
+  .note-item .nt{flex:1; min-width:0}
+
+  .cta{margin-top:16px; padding:18px 18px 16px; border-radius:18px; background:linear-gradient(135deg,#f2f7ff,#f7f4ff 60%,#ffffff); border:1px solid #d5e2fb; box-shadow:var(--shadow-soft)}
+  .cta h2{font-size:17px; font-weight:850; margin:0 0 4px; color:#142b55; letter-spacing:-.02em}
+  .cta .lead{font-size:13px; color:#45546c; margin:0 0 12px; line-height:1.55}
+  .cta-cards{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  .cta-card{display:block; padding:14px 14px 13px; border-radius:14px; background:#fff; border:1.5px solid #cfdcf5; color:inherit; text-decoration:none; min-height:44px; transition:transform .12s var(--ease), border-color .18s var(--ease), box-shadow .18s var(--ease); touch-action:manipulation}
+  .cta-card.wide{grid-column:1 / -1}
+  .cta-card:hover{text-decoration:none; border-color:#9bbaf8; box-shadow:0 4px 14px rgba(37,99,235,.10)}
+  .cta-card:active{transform:scale(.99)}
+  .cta-card .k{display:inline-block; font-size:11.2px; font-weight:850; color:var(--accent-2); background:var(--accent-weak); border:1px solid var(--accent-line); border-radius:999px; padding:2px 8px}
+  .cta-card b{display:block; font-size:14.6px; font-weight:850; color:#142b55; margin-top:7px; line-height:1.35}
+  .cta-card span.d{display:block; font-size:12.4px; color:#45546c; margin-top:4px; line-height:1.5}
+  .cta-card .contact-lines{margin-top:8px; display:grid; gap:2px}
+  .cta-card .contact-lines span{display:block; font-size:12.4px; color:#45546c; line-height:1.5}
+  .cta-card em{display:inline-block; font-style:normal; font-weight:800; color:var(--accent-2); font-size:12.8px; margin-top:8px}
+  .cta-card .chrow{display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:10px}
+  .cta-card .ch{display:flex; align-items:center; justify-content:center; min-height:44px; padding:9px 12px; border-radius:10px; background:var(--accent-weak); border:1px solid var(--accent-line); color:var(--accent-2); font-size:12.8px; font-weight:800; line-height:1.3; text-align:center; text-decoration:none; touch-action:manipulation; transition:transform .12s var(--ease), background-color .18s var(--ease)}
+  .cta-card .ch:hover{background:#e3edff; text-decoration:none}
+  .cta-card .ch:active{transform:scale(.98)}
+  .cta-card .ch.primary{background:var(--accent-2); border-color:var(--accent-2); color:#fff}
+  .cta-card .ch.primary:hover{background:#1a43b8}
+  .cta .hubline{margin:11px 0 0; font-size:12.4px; color:#45546c; line-height:1.5}
+  .cta .hubline a{display:inline-flex; align-items:center; min-height:44px; font-weight:800; color:var(--accent-2)}
+  .cta .fine{font-size:11.5px; color:var(--muted); margin:11px 0 0; line-height:1.5}
+
+  .sources{padding:18px 20px 20px}
+  .source-list{display:grid; gap:9px; margin-top:12px}
+  .source-card{display:block; padding:12px 13px; border-radius:13px; background:#fff; border:1px solid var(--line); text-decoration:none; color:inherit; transition:border-color .18s var(--ease), background-color .18s var(--ease), transform .12s var(--ease)}
+  .source-card:hover{border-color:#b9c9e2; background:#fbfdff; text-decoration:none}
+  .source-card:active{transform:scale(.995)}
+  .source-card b{display:block; font-size:13.6px; font-weight:820; color:var(--ink-2)}
+  .source-card span{display:block; font-size:12.3px; color:var(--muted); margin-top:2px; line-height:1.5}
+  .source-card em{display:inline-block; margin-top:5px; font-style:normal; font-size:11.2px; font-weight:750; color:var(--accent-2); background:var(--accent-weak); border-radius:6px; padding:2px 6px}
+  .source-card .url{display:block; font-size:11.4px; color:#7c8aa0; margin-top:4px; word-break:break-all}
+
+  footer{padding:22px 0 34px; margin-top:26px; border-top:1px solid var(--line); background:rgba(255,255,255,.6)}
+  footer p{margin:0; font-size:12px; color:var(--muted); text-align:center; line-height:1.6}
+
+  #toast{position:fixed; left:50%; bottom:24px; transform:translate(-50%,14px); background:#0f172a; color:#fff; font-size:13px; font-weight:700; padding:11px 16px; border-radius:12px; opacity:0; pointer-events:none; transition:opacity .18s var(--ease), transform .18s var(--ease); z-index:60; max-width:calc(100% - 32px); text-align:center}
+  #toast.on{opacity:1; transform:translate(-50%,0)}
+
+  @media (max-width:760px){
+    .grid-3{grid-template-columns:1fr}
+  }
+  @media (max-width:640px){
+    .wrap{padding:0 16px}
+    .topbar-in{padding:10px 16px; gap:8px}
+    .brand-sub{display:none}
+    .brand-name{font-size:15.5px}
+    .topbar-note{font-size:10.5px; padding:4px 8px}
+    .hero{padding:22px 0 12px}
+    .hero p.lead{font-size:14.5px}
+    .law-banner{margin:12px auto 14px; padding:11px 12px; gap:8px}
+    .law-banner .lb-main{font-size:13px}
+    .law-banner .lb-sub{font-size:11.8px}
+    .form-card{padding:15px 15px 17px}
+    .law-card, .info-card, .boundary-card{padding:16px 15px 18px}
+    .result-top,.result-body{padding-left:16px; padding-right:16px}
+    .grid-2, .tiles, .cta-cards, .consult-box .chrow{grid-template-columns:1fr}
+    .track-block{padding:12px 12px}
+    .sources{padding:16px 15px 18px}
+    .cta{padding:16px 15px 15px}
+    .cta-card .chrow{grid-template-columns:1fr}
+  }
+  @media (max-width:360px){
+    .wrap{padding:0 12px}
+    .law-banner .lb-main{font-size:12.6px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; scroll-behavior:auto !important}
+  }
+  @media print{
+    body{background:#fff}
+    body::before{display:none}
+    .topbar, .form-card, .cta, .sources, .actions, #toast, .hero .stats, .hero .kicker, .hero .disclaimer, .no-print{display:none !important}
+    .wrap{max-width:100%; padding:0}
+    .card{box-shadow:none; border-color:#8a8a8a; break-inside:avoid}
+    .tile, .track-block, .risk-list li{break-inside:avoid}
+    .result{margin-top:0}
+    .hero{padding-top:0}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="topbar-in">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5"/><path d="M7 18c1.6-2.2 3.3-3.3 5-3.3s3.4 1.1 5 3.3"/></svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-name">반려동물 영업 진단</div>
+          <div class="brand-sub">v2 (2026-12-26) · 등록·허가 사전 자가진단 · 확인일 2026-12-26</div>
+        </div>
+      </div>
+      <div class="topbar-spacer"></div>
+      <span class="topbar-note">참고용 · 무설치</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="kicker">반려동물 영업 등록·허가 자가진단 · v2 (2026-12-26)</span>
+      <h1>반려동물 영업, 등록·허가<br>가능한지 1분 진단</h1>
+      <div class="law-banner" id="lawBanner" role="note" aria-label="동물보호법 시행일과 시설·인력 기준 안내">
+        <svg class="lb-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 20h18L12 3Z"/><path d="M12 10v4M12 17v.01"/></svg>
+        <div class="lb-body">
+          <span class="lb-kicker">2026-12-26 현행 · 동물보호법(시행 2026. 10. 27., 법률 제22119호) · 시행령·시행규칙(시행 2026. 6. 3.)</span>
+          <p class="lb-main">반려동물 영업은 <b>허가영업 4종</b>(동물생산업·동물수입업·동물판매업·동물장묘업 — <b>제69조</b>)과 <b>등록영업 4종</b>(동물전시업·동물위탁관리업·동물미용업·동물운송업 — <b>제73조</b>)으로 나뉩니다. 시설·인력 기준은 <b>동물보호법 시행규칙 제44조([별표 11])</b>(등록영업)과 <b>제39조([별표 10])</b>(허가영업), 세부 범위는 <b>제43조</b>·<b>제38조</b>이고, 시행령(대통령령 제35570호)과 시행규칙(농림축산식품부령 제731호)이 기준입니다.</p>
+          <p class="lb-sub"><b>CCTV(고정형 영상정보처리기기)</b>는 모든 반려동물 영업장이 의무 대상입니다(법 제87조, 시행령 제26조 [별표 3]). <b>2026-12-31 경과조치(300㎡ 미만)</b>는 개정으로 새로 의무 대상이 된 기존 동물생산업·동물수입업·동물판매업·동물전시업에만 적용됩니다. 동물위탁관리업·동물미용업·동물운송업·동물장묘업은 개정 전부터 의무 대상이고, 신규 허가·등록 영업장은 면적·시점과 무관하게 처음부터 설치해야 합니다. 이 진단기는 공개 기준을 대조하는 참고용 자가진단이며 등록·허가 가능 여부를 단정하지 않습니다.</p>
+        </div>
+      </div>
+      <p class="lead">반려동물 영업(애견미용·호텔·유치원·펫택시·전시·펫숍·브리더·장묘)을 준비하는 분을 위한 1분 자가진단입니다. <b>업종 · 건축물 용도 · 건축물 용도용 면적 · CCTV 경과조치용 면적(영업장 규모) · 시작 시점 · CCTV 설치 · 영업자 교육 · 시설·인력 준비</b>를 입력하면 ① 업종·등록/허가 구분 ② 건축물 용도 ③ CCTV ④ 시설·인력 기준 ⑤ 영업자 교육 ⑥ 입지 제한(장묘업) 여섯 항목의 공개 기준을 대조해 신호등으로 보여 드립니다. 처음에는 모든 입력이 비어 <b>확인 필요</b>로 시작하며, 입력값은 이 기기 안에서만 계산하고 서버로 전송하지 않습니다.</p>
+      <div class="stats">
+        <span class="stat">동물보호법 제69조·제72조·제73조·제78조·제82조·제87조·제97조·제101조 · 시행령 제26조 [별표 3] · 시행규칙 제42조·제43조·제44조([별표 11]) · 제51조</span>
+        <span class="stat">v2 (2026-12-26) · 확인일 2026-12-26</span>
+        <span class="stat">외부 전송 0건</span>
+      </div>
+      <div class="disclaimer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01M12 11v5"/></svg>
+        <p><b>참고용 안내</b> — 이 진단기는 국가법령정보센터 원문과 농림축산식품부 안내(2026-12-26 확인)를 정리한 <b>참고용 1분 자가진단입니다. 실제 등록·허가 여부는 관할 시·군·구의 시설 기준·현장 조사와 건축물 용도·토지이용계획 확인으로 정해지며, 이 화면은 결과를 단정하지 않습니다.</b></p>
+      </div>
+    </section>
+
+    <section class="card form-card" id="formCard" aria-labelledby="formTitle">
+      <div class="sec-title">
+        <h2 id="formTitle">영업 계획을 입력하세요</h2>
+        <p>입력 즉시 자동 대조 · 초기값 없음(미입력 = 확인 필요)</p>
+      </div>
+      <div class="form-tools">
+        <button type="button" class="btn small" id="btnExample">예시로 채우기 — 동물미용업 · 제1종 근린생활시설 · 건축물 용도용 면적 300㎡ 미만 · CCTV 경과조치용 영업장 규모 300㎡ 미만 · 신규 · CCTV 설치 · 교육 이수 · 시설 기준 갖춤</button>
+        <button type="button" class="btn small" id="btnReset">입력 초기화</button>
+        <span class="field-hint" style="margin:0">처음에는 모든 칸이 비어 있어 <b>확인 필요</b>로 시작합니다. 예시는 화면 확인용 가상 사례입니다.</span>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="fBiz">1. 업종 (동물보호법상 반려동물 영업 8종)</label>
+        <select id="fBiz" class="select">
+          <option value="" selected>선택하세요 — 미입력(확인 필요)</option>
+          <option value="grooming">동물미용업 (애견미용) — 등록영업</option>
+          <option value="care">동물위탁관리업 (호텔·유치원) — 등록영업</option>
+          <option value="transport">동물운송업 (펫택시) — 등록영업</option>
+          <option value="exhibition">동물전시업 (5마리 이상 전시·동물카페) — 등록영업</option>
+          <option value="sale">동물판매업 (펫숍) — 허가영업</option>
+          <option value="breeding">동물생산업 (브리더) — 허가영업</option>
+          <option value="import">동물수입업 — 허가영업</option>
+          <option value="funeral">동물장묘업 — 허가영업</option>
+        </select>
+        <p class="field-hint">동물보호법 제69조(허가영업 4종) · 제73조(등록영업 4종). 세부 범위는 시행규칙 제43조(등록)·제38조(허가)에 있습니다.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label class="field-label" for="fUse">2. 건축물 용도 (건축물대장 기준)</label>
+          <select id="fUse" class="select">
+            <option value="" selected>선택하세요 — 미입력(확인 필요)</option>
+            <option value="n1">제1종 근린생활시설</option>
+            <option value="n2">제2종 근린생활시설</option>
+            <option value="res">주거용(공동주택·주거용 오피스텔 등)</option>
+            <option value="house">단독주택(다중·다가구 제외)</option>
+            <option value="other">그 밖(업무·상업시설 등) · 모름</option>
+          </select>
+          <p class="field-hint">동물미용업·동물위탁관리업은 같은 건축물 해당 용도 바닥면적 합계 <b>300㎡ 미만이면 제1종, 300㎡ 이상이면 제2종 근린생활시설</b>입니다(건축법 시행령 [별표 1] 제3호카목·제4호차목). 동물운송업은 자동차가 영업장이어서 건축물대장·토지이용계획정보 확인 대상에서 제외됩니다(시행규칙 제42조제2항). 토지이용계획(용도지역)과 위반건축물 여부도 함께 확인하세요.</p>
+        </div>
+        <div class="field">
+          <label class="field-label" for="fUseArea">3. 건축물 용도용 면적 (같은 건축물 해당 용도 바닥면적 합계)</label>
+          <select id="fUseArea" class="select">
+            <option value="" selected>선택하세요 — 미입력(확인 필요)</option>
+            <option value="under">300㎡ 미만</option>
+            <option value="over">300㎡ 이상</option>
+            <option value="unknown">모름</option>
+          </select>
+          <p class="field-hint">제1종·제2종 근린생활시설 구분에 쓰는 면적입니다. 부설 주차장은 제외하고 실 사용면적과 공용부분(복도·계단·화장실 등)을 비례 배분해 합산합니다(건축법 시행령 [별표 1] 비고). 동물미용업·동물위탁관리업이 제1종·제2종 근린생활시설일 때 판정에 사용합니다.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label class="field-label" for="fCctvArea">4. CCTV 경과조치용 면적 (영업장 규모)</label>
+          <select id="fCctvArea" class="select">
+            <option value="" selected>선택하세요 — 미입력(확인 필요)</option>
+            <option value="under">300㎡ 미만</option>
+            <option value="over">300㎡ 이상</option>
+            <option value="unknown">모름</option>
+          </select>
+          <p class="field-hint">기존 영업장의 CCTV 경과조치 기한(<b>300㎡ 이상 2025-12-31 / 300㎡ 미만 2026-12-31</b>)에만 쓰는 <b>영업장 규모</b>입니다(시행령 부칙 제4조). 위 3번 건축물 용도용 면적과 다를 수 있어 따로 입력합니다.</p>
+        </div>
+        <div class="field">
+          <label class="field-label" for="fTiming">5. 시작 시점</label>
+          <select id="fTiming" class="select">
+            <option value="" selected>선택하세요 — 미입력(확인 필요)</option>
+            <option value="new">신규 허가·등록 신청 또는 2025. 6. 3. 이후 허가·등록</option>
+            <option value="existing">2025. 6. 2. 이전부터 허가·등록 운영 중</option>
+          </select>
+          <p class="field-hint">CCTV 2026-12-31 경과조치는 2025. 6. 2. 당시 이미 영업 중이던 기존 영업장에만 적용되므로, 신규 허가·등록 신청 또는 2025. 6. 3. 이후 허가·등록은 경과조치 대상이 아닙니다(시행령 부칙 제4조).</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label class="field-label" for="fCctv">6. CCTV(고정형 영상정보처리기기) 설치</label>
+          <select id="fCctv" class="select">
+            <option value="" selected>선택하세요 — 미입력(확인 필요)</option>
+            <option value="installed">설치·운영 중</option>
+            <option value="none">미설치</option>
+            <option value="unknown">확인 전</option>
+          </select>
+          <p class="field-hint">모든 반려동물 영업장이 의무 대상입니다(법 제87조, 시행령 제26조 [별표 3]). 설치 장소는 업종마다 다릅니다.</p>
+        </div>
+        <div class="field">
+          <label class="field-label" for="fEdu">7. 영업자 교육 (신청일 이전 1년 이내 3시간)</label>
+          <select id="fEdu" class="select">
+            <option value="" selected>선택하세요 — 미입력(확인 필요)</option>
+            <option value="done">이수</option>
+            <option value="no">미이수</option>
+            <option value="unknown">확인 전</option>
+          </select>
+          <p class="field-hint">허가·등록 신청 전 3시간 교육을 이수해야 하고, 영업 후에는 매년 3시간 정기교육을 받습니다(제82조, 시행규칙 제51조).</p>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="fFacility">8. 시설·인력 기준 준비 ([별표 11]·[별표 10])</label>
+        <select id="fFacility" class="select">
+          <option value="" selected>선택하세요 — 미입력(확인 필요)</option>
+          <option value="ready">기준에 맞게 갖춤</option>
+          <option value="partial">일부 미비</option>
+          <option value="unknown">확인 전</option>
+        </select>
+        <p class="field-hint">등록영업은 시행규칙 제44조([별표 11]), 허가영업은 제39조([별표 10])의 시설·인력 기준을 갖춰야 합니다.</p>
+      </div>
+
+      <div class="field" id="siteField" hidden>
+        <label class="field-label" for="fSite">9. 장묘시설 입지 (동물장묘업만)</label>
+        <select id="fSite" class="select">
+          <option value="" selected>선택하세요 — 미입력(확인 필요)</option>
+          <option value="clear">300m 밖 (설치 제한 지역 아님)</option>
+          <option value="near">300m 이내 (학교·20호 이상 인가밀집지역 등)</option>
+          <option value="unknown">확인 전</option>
+        </select>
+        <p class="field-hint">「장사 등에 관한 법률」 제17조 지역과 20호 이상 인가밀집지역·학교 등 공중이 수시로 집합하는 시설·장소로부터 300m 이내에는 동물장묘시설을 설치할 수 없습니다(동물보호법 제72조).</p>
+      </div>
+
+      <p class="hint-box"><b>경계값 요약</b> — 건축물 용도용 면적(같은 건축물 해당 용도 바닥면적 합계): 동물미용업·동물위탁관리업 <b>300㎡ 미만 → 제1종</b>, <b>300㎡ 이상 → 제2종 근린생활시설</b> · CCTV 경과조치용 면적(영업장 규모, 기존 영업장): <b>300㎡ 이상 2025-12-31 / 300㎡ 미만 2026-12-31</b> · 단독주택(다중·다가구 제외) 소규모 동물생산업: <b>체중 5kg 미만 20마리 · 5kg 이상 15kg 미만 10마리 · 15kg 이상 5마리 이하</b> + 소음방지설비 등 특례 · 동물전시업: 영업자 소유 동물 <b>5마리 이상</b> · 관리인력: 개·고양이 <b>20마리당 1명 이상</b>(등록) / <b>50마리당 1명 이상</b>(허가) · 동물운송업 운전경력 <b>2년 이상</b> · 동물장묘업: 학교·인가밀집지역 등 <b>300m 이내</b> 설치 불가(제72조) · 영업자 교육 <b>3시간</b>(신청 전 1년 이내, 매년 3시간).</p>
+    </section>
+
+    <section class="card result" id="resultCard" aria-live="polite">
+      <div class="result-top s-check" id="resultTop">
+        <span class="status-badge" id="resBadge">확인 필요</span>
+        <h2 class="result-headline" id="resHeadline">—</h2>
+        <p class="result-sub" id="resSub">—</p>
+        <p class="result-counts" id="resCounts">—</p>
+      </div>
+      <div class="result-body">
+        <h3 class="h3">① 항목별 판정 요약 <span class="h3-sub">6개 항목</span></h3>
+        <div class="tiles" id="itemTiles"></div>
+
+        <h3 class="h3">② 핵심 공개 기준 <span class="h3-sub">2~3줄 요약 · 확인일 2026-12-26</span></h3>
+        <ul class="public-lines" id="publicLines"></ul>
+
+        <h3 class="h3">③ 핵심 리스크 <span class="h3-sub">법령 원문 기준</span></h3>
+        <ul class="risk-list" id="riskList"></ul>
+
+        <div class="consult-box" id="consultBox">
+          <b>사전 검토가 필요한 부분</b>
+          <p id="consultText">전체 구비서류 목록·시설 배치도 작성법·예외 특례·전자민원 접수 절차는 업종과 영업장 형태에 따라 달라지므로 개별 사안은 사전 검토가 필요합니다.</p>
+          <div class="chrow">
+            <a class="ch primary" id="resTalk" href="https://talk.naver.com/WOWSLVB" target="_blank" rel="noopener noreferrer">네이버 톡톡 상담</a>
+            <a class="ch" id="resForm" href="https://docs.google.com/forms/d/e/1FAIpQLSdI0DRCPJbvC1js0IuEgbtodC9U3HBQOlnOAqL7fgtotkR0VA/viewform" target="_blank" rel="noopener noreferrer">상담신청 폼 · 구글폼</a>
+          </div>
+        </div>
+
+        <p class="mandatory" id="mandatoryNotice">본 결과는 참고용 1분 자가진단입니다. 실제 등록·허가 여부는 관할 시·군·구의 시설 기준·현장 조사와 건축물 용도·토지이용계획 확인으로 정해지며, 최종 확인이 필요합니다.</p>
+        <div class="actions no-print">
+          <button type="button" class="btn primary" id="btnCopy">진단 요약 복사</button>
+          <button type="button" class="btn" id="btnReset2">입력 초기화</button>
+        </div>
+        <div class="notes">
+          <div class="note-item"><span class="nt"><b>기준일 2026-12-26 · v2 (2026-12-26)</b> — 국가법령정보센터 원문(동물보호법·시행령·시행규칙, 건축법 시행령 [별표 1])과 농림축산식품부 보도자료를 확인해 정리했습니다. 법령·기준은 바뀔 수 있으므로 접수 전에 원문을 다시 확인하세요.</span></div>
+          <div class="note-item warn"><span class="nt"><b>단정하지 않습니다</b> — 이 결과는 공개된 기준과 입력값을 대조한 참고 결과이며, 등록·허가 여부는 관할 시·군·구의 시설·현장 조사와 건축물 용도·토지이용계획 확인으로 정해집니다. 개별 사안은 사전 검토가 필요합니다.</span></div>
+          <div class="note-item"><span class="nt"><b>업역 안내</b> — 임채호 행정사 사무소는 일반행정사 사무소입니다. 동물 진료·마취 판단(수의사법)과 건축물 용도변경 설계·도면 설계(건축사법)는 대행하지 않습니다.</span></div>
+          <div class="note-item warn"><span class="nt">허위 정보나 위변조 서류를 제출하는 경우 상담 및 대행 진행을 거절하거나 중단할 수 있습니다.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card info-card" id="trackCard" aria-labelledby="trackTitle">
+      <div class="sec-title">
+        <h2 id="trackTitle">영업 8종 공개 기준 — 법령 원문 요약</h2>
+        <p>확인일 2026-12-26 · 동물보호법 제69조·제73조 · 시행규칙 제42조·제43조·제44조([별표 11])</p>
+      </div>
+      <div class="law-chips">
+        <span class="law-chip">동물보호법 제69조·제72조·제73조·제74조·제78조·제82조·제83조·제87조</span>
+        <span class="law-chip">동물보호법 시행령 제26조 [별표 3] · 부칙 제4조</span>
+        <span class="law-chip">동물보호법 시행규칙 제42조·제43조·제44조([별표 11])</span>
+        <span class="law-chip">시행규칙 제37조·제38조·제39조([별표 10]) · 제51조</span>
+        <span class="law-chip">건축법 시행령 [별표 1] 제3호카목·제4호차목</span>
+      </div>
+
+      <div class="track-block" id="trackRegister">
+        <h3>등록영업 4종 — 시·군·구청 등록 <span class="chip">제73조 · 시행규칙 제42조·제43조·제44조([별표 11])</span></h3>
+        <div class="ord-wrap">
+          <table class="ord-table col3" aria-label="등록영업 4종 세부 범위와 시설·인력 기준">
+            <thead>
+              <tr><th>업종</th><th>세부 범위 (시행규칙 제43조)</th><th>시설·인력 기준 핵심 (제44조 [별표 11])</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>동물전시업</td><td>반려동물을 보여주거나 접촉하게 할 목적으로 영업자 소유의 동물을 5마리 이상 전시하는 영업(동물원 제외)</td><td>전시실·휴식실 구분, 출입구 이중문·잠금장치, 손 소독장비, 개·고양이 20마리당 관리인력 1명 이상</td></tr>
+              <tr><td>동물위탁관리업</td><td>반려동물 소유자의 위탁을 받아 영업장 내에서 일시적으로 사육·훈련·보호하는 영업(호텔·유치원)</td><td>위탁관리실·고객응대실 분리·구획, 개별 휴식실, 이중문·잠금장치, 개·고양이 20마리당 관리인력 1명 이상</td></tr>
+              <tr><td>동물미용업</td><td>반려동물의 털·피부·발톱 등을 손질하거나 위생적으로 관리하는 영업(애견미용)</td><td>고정 장소 — 미용작업실·동물대기실·고객응대실 분리·구획, 작업대 고정장치, 미용기구 소독장비, 욕조·급배수·냉온수·건조기 · 자동차 이용 — 자동차를 영업장으로 봄(시행규칙 [별표 11] 2.다.2))</td></tr>
+              <tr><td>동물운송업</td><td>「자동차관리법」 제2조제1호의 자동차를 이용하여 반려동물을 운송하는 영업(펫택시)</td><td>승용·승합(일반형) 또는 경형·소형 밴형 화물차, 냉·난방, 이동장 고정장치, 운전경력 2년 이상 · 자동차가 영업장이므로 건축물대장·토지이용계획정보 확인에서 제외(시행규칙 제42조제2항)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><b>공통 기준</b> — 영업장 분리(동물병원 등 예외), 채광·환기·온습도 조절, 급·배수시설, 방서·소독설비, 소방시설(소방시설법 제12조), 고정형 영상정보처리기기(시행령 [별표 3]).</p>
+        <p><b>건축물 용도</b> — 동물미용업·동물위탁관리업 시설은 건축법 시행령 [별표 1]에 따라 같은 건축물 해당 용도 바닥면적 합계 300㎡ 미만이면 제1종, 300㎡ 이상이면 제2종 근린생활시설입니다. 동물운송업과 자동차를 이용한 동물미용업은 자동차가 영업장이므로 건축물대장·토지이용계획정보 확인에서 제외되고 자동차등록증을 확인합니다(시행규칙 제42조제2항).</p>
+        <p><b>변경</b> — 등록사항을 바꾸면 변경등록, 경미한 사항은 변경신고입니다(제73조 제4항).</p>
+      </div>
+
+      <div class="track-block" id="trackPermit">
+        <h3>허가영업 4종 — 시·군·구청 허가 <span class="chip">제69조 · 시행규칙 제37조·제38조·제39조([별표 10])</span></h3>
+        <div class="ord-wrap">
+          <table class="ord-table col3" aria-label="허가영업 4종 세부 범위와 시설·인력 기준">
+            <thead>
+              <tr><th>업종</th><th>세부 범위 (시행규칙 제38조)</th><th>시설·인력 기준 핵심 (제39조 [별표 10])</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>동물생산업</td><td>반려동물을 번식시켜 판매하는 영업(브리더)</td><td>사육실·분만실·격리실 구분, 12개월 이상 개·고양이 50마리당 사육·관리인력 1명 이상 · 단독주택(다중·다가구 제외) 소규모 생산(체중 5kg 미만 20마리·5kg 이상 15kg 미만 10마리·15kg 이상 5마리 이하)은 소음방지설비 등 특례 요건</td></tr>
+              <tr><td>동물수입업</td><td>반려동물을 수입하여 판매하는 영업</td><td>사육실·격리실 구분, 개·고양이 50마리당 사육·관리인력 1명 이상, 수입 내역 신고</td></tr>
+              <tr><td>동물판매업</td><td>반려동물을 구입하여 판매하거나 판매를 알선·중개하는 영업(펫숍)</td><td>사육실·격리실 분리, 개·고양이 50마리당 사육·관리인력 1명 이상(경매는 접수실·준비실·경매실·격리실 분리, 운영인력 3명 이상)</td></tr>
+              <tr><td>동물장묘업</td><td>동물 전용 장례식장·화장시설·건조장시설·수분해장시설·봉안시설 중 하나 이상 설치·운영</td><td>화장로·건조·수분해·냉동 보관설비, 소음·매연·분진·폐수·악취 방지시설, 제72조 설치 제한 지역</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><b>맹견</b> — 맹견을 생산·수입·판매하려면 영업 허가 외에 시·도지사의 맹견취급허가가 별도로 필요합니다(제70조).</p>
+        <p><b>변경</b> — 허가사항을 바꾸면 변경허가, 경미한 사항은 변경신고입니다(제69조 제4항).</p>
+      </div>
+
+      <div class="track-block" id="trackCctv">
+        <h3>CCTV(고정형 영상정보처리기기) — 설치 의무·경과조치 <span class="chip">법 제87조 · 시행령 제26조 [별표 3] · 부칙 제4조</span></h3>
+        <div class="ord-wrap">
+          <table class="ord-table col3" aria-label="CCTV 설치 대상·장소·경과조치">
+            <thead>
+              <tr><th>구분</th><th>설치 장소 (시행령 [별표 3])</th><th>적용 시점</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>동물미용업 · 동물위탁관리업 · 동물운송업 · 동물장묘업</td><td>미용작업실 · 위탁관리실 · 차량 내 동물이 위치하는 공간 · 화장시설 등 사체·유골 처리시설</td><td><b>개정 전부터 의무 대상</b> — 경과조치 없음(면적·시점 무관)</td></tr>
+              <tr><td>동물전시업 · 동물생산업 · 동물수입업 · 동물판매업(펫숍)</td><td>전시실·휴식실 / 사육실·분만실·격리실 / 사육실·격리실 / 사육실·격리실(경매는 격리실·경매실·준비실)</td><td>2026. 6. 3. 시행 개정으로 의무 대상 추가 — 2025. 6. 2. 당시 기존 영업장은 300㎡ 이상 2025-12-31까지, 300㎡ 미만 2026-12-31까지 경과조치</td></tr>
+              <tr><td>신규 허가·등록 영업장</td><td>업종별 같은 장소</td><td><b>면적·시점과 무관하게 처음부터 설치 필수</b></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><b>면적 기준</b> — CCTV 경과조치의 300㎡는 <b>영업장 규모</b> 기준이며, 건축물 용도(제1종·제2종 근린생활시설) 판정의 300㎡(같은 건축물 해당 용도 바닥면적 합계)와 다른 값일 수 있습니다.</p>
+        <p><b>보관·관리</b> — 촬영·녹화한 영상은 30일간(동물운송업은 3일간) 보관(시행규칙 [별표 12]). 사각지대 최소화, 고장 시 지체 없이 수리, 안내판 설치(개인정보 보호법 제25조 제4항), 녹음기능 사용·목적 외 조작·제공 금지(법 제87조 제3항·제4항).</p>
+      </div>
+
+      <div class="track-block" id="trackEdu">
+        <h3>영업자 교육 · 결격사유 · 행정처분 <span class="chip">제74조 · 제82조 · 제83조 · 시행규칙 제51조</span></h3>
+        <p><b>교육</b> — 허가·등록 신청일 이전 1년 이내 3시간(신청 전 교육), 영업자 정기교육은 매년 3시간입니다(시행규칙 제51조). 교육을 받지 않은 사람은 결격사유에 해당합니다(제74조 제4호).</p>
+        <p><b>결격사유</b> — 미성년자, 피성년후견인, 파산선고 후 복권되지 않은 사람, 교육 미이수자, 허가·등록 취소 후 1년 미경과자, 이 법 위반 벌금 이상 실형 후 3년 미경과자, 집행유예 기간 중인 사람입니다(제74조).</p>
+        <p><b>행정처분</b> — 시설·인력 기준 미달, 변경허가·변경등록 미이행, 준수사항 위반 등은 허가·등록 취소 또는 6개월 이내 영업정지 사유입니다(제83조).</p>
+      </div>
+    </section>
+
+    <section class="card info-card" id="riskCard" aria-labelledby="riskTitle">
+      <div class="sec-title">
+        <h2 id="riskTitle">핵심 리스크 — 벌칙·과태료·행정처분</h2>
+        <p>2026-12-26 현행 법령 원문 기준</p>
+      </div>
+      <ul class="checklist reject">
+        <li><span class="cb" aria-hidden="true">!</span><span><b>무허가 영업</b> — 동물생산업·동물수입업·동물판매업·동물장묘업을 허가 없이 운영하면 2년 이하의 징역 또는 2천만원 이하의 벌금 (동물보호법 제69조 제1항·제97조 제2항 제9호)</span></li>
+        <li><span class="cb" aria-hidden="true">!</span><span><b>무등록 영업</b> — 동물전시업·동물위탁관리업·동물미용업·동물운송업을 등록 없이 운영하면 1년 이하의 징역 또는 1천만원 이하의 벌금 (제73조 제1항·제97조 제3항 제5호)</span></li>
+        <li><span class="cb" aria-hidden="true">!</span><span><b>시설·인력 기준 미준수</b> — 500만원 이하의 과태료, 영업정지·등록취소 사유 (제78조 제1항 제7호·제101조 제1항 제9호·제83조 제1항 제6호)</span></li>
+        <li><span class="cb" aria-hidden="true">!</span><span><b>CCTV 미설치·관리 소홀</b> — 시설기준 위반으로 500만원 이하의 과태료·행정처분 대상. 기존 영업장 300㎡ 미만 경과조치 기한은 2026-12-31 (법 제87조, 시행령 제26조 [별표 3]·부칙 제4조)</span></li>
+        <li><span class="cb" aria-hidden="true">!</span><span><b>영업자 교육 미이수</b> — 결격사유에 해당하고, 정기교육을 받지 않으면 100만원 이하의 과태료 (제74조 제4호·제82조·제101조 제3항 제21호)</span></li>
+        <li><span class="cb" aria-hidden="true">!</span><span><b>건축물 용도 위반</b> — 건축물대장 용도와 맞지 않으면 등록·허가가 거절되거나 용도변경이 필요합니다 (건축법 시행령 [별표 1])</span></li>
+        <li><span class="cb" aria-hidden="true">!</span><span><b>표시·광고 위반</b> — 동물에 관한 사항을 표시·광고할 때 영업허가번호·영업등록번호와 거래금액을 함께 표시하지 않으면 300만원 이하의 과태료 (제78조 제1항 제5호·제101조 제2항 제17호)</span></li>
+        <li><span class="cb" aria-hidden="true">!</span><span><b>휴업·폐업 신고 미이행</b> — 300만원 이하의 과태료, 동물처리계획서 미제출 시 추가 제재 (제76조 제1항·제101조 제2항 제13호)</span></li>
+        <li><span class="cb" aria-hidden="true">!</span><span><b>동물판매·생산·수입 제한</b> — 월령 2개월 미만 개·고양이 판매 금지, 12개월 미만 교배·출산 금지 위반 시 벌금·과태료 (제78조 제2항·제4항·제97조 제5항)</span></li>
+        <li><span class="cb" aria-hidden="true">!</span><span><b>자격·면허 경계</b> — 동물 진료·마취·진정 약품 사용은 수의사법 영역, 건축물 용도변경 설계·도면 설계는 건축사 영역입니다</span></li>
+      </ul>
+      <div class="notes">
+        <div class="note-item warn"><span class="nt"><b>용도변경·현장조사 비용</b> — 계약과 인테리어 공사를 먼저 하면 용도가 맞지 않을 때 비용이 커집니다. 계약 전에 건축물대장·토지이용계획(용도지역)과 위반건축물 여부부터 확인하세요.</span></div>
+        <div class="note-item"><span class="nt"><b>확인 방법</b> — 건축물대장·토지이용계획은 정부24·토지이음 등에서 먼저 확인하고, 계약 전에 관할 시·군·구 담당 부서와 건축과에 주소·도면·서비스 내용을 제시해 확인하세요.</span></div>
+      </div>
+    </section>
+
+    <section class="card boundary-card" id="boundary" aria-labelledby="boundaryTitle">
+      <div class="sec-title">
+        <h2 id="boundaryTitle">업무 범위 안내 (업역 경계)</h2>
+        <p>행정사법 제2조 · 수의사법 · 건축사법 · 동물보호법</p>
+      </div>
+      <ul class="checklist plain">
+        <li><span class="cb" aria-hidden="true">✓</span><span><b>행정사 업무</b> — 임채호 행정사 사무소는 일반행정사 사무소로서 동물보호법상 영업 등록·허가 신청의 사전 검토와 서류 작성을 상담합니다. 건축물 용도·토지이용계획·현장 조사 결과에 따른 최종 판단은 관할 시·군·구가 합니다.</span></li>
+        <li><span class="cb" aria-hidden="true">×</span><span><b>수의사 영역</b> — 동물의 진료·처방·예방접종, 마취·진정 약품의 판단과 사용은 수의사법 영역입니다. 진료·처방 대행은 하지 않습니다.</span></li>
+        <li><span class="cb" aria-hidden="true">×</span><span><b>건축사 영역</b> — 건축물 용도변경 설계, 시설 배치도·도면 설계는 건축사 영역입니다. 도면 설계 대행은 하지 않습니다.</span></li>
+        <li><span class="cb" aria-hidden="true">×</span><span><b>다른 자격사 영역</b> — 법률 자문·소송 대리(변호사법), 세무·노무 등 다른 자격사의 업무는 다루지 않습니다.</span></li>
+        <li><span class="cb" aria-hidden="true">×</span><span><b>단정 금지</b> — 이 진단기는 일반 정보와 공개 기준 대조 참고용이며, 등록·허가 가능 여부와 결과를 단정하지 않습니다. 개별 사안은 전문가·관할 기관 확인이 필요합니다.</span></li>
+      </ul>
+      <p class="note">※ 이 진단기는 참고용 안내 도구이며, 최종 등록·허가 여부는 관할 시·군·구의 시설 기준·현장 조사와 건축물 용도·토지이용계획 확인에 따릅니다.</p>
+    </section>
+
+    <!-- ================= CTA ================= -->
+    <section class="cta" id="cta" aria-labelledby="ctaTitle">
+      <h2 id="ctaTitle">도움이 필요할 때</h2>
+      <p class="lead">이 진단기는 참고용입니다. 반려동물 영업 등록·허가 상담과 사전 검토는 아래 창구에서 확인하세요.</p>
+      <div class="cta-cards">
+        <div class="cta-card wide" id="ctaExpert">
+          <span class="k">상담 연결 · 일반행정사 사무소</span>
+          <b>반려동물 영업 등록·허가 사전 검토 상담</b>
+          <span class="d">임채호 행정사 사무소 · 인천광역시 계양구 아나지로 199</span>
+          <div class="contact-lines">
+            <span>전국 어디든 비대면 상담 가능</span>
+          </div>
+          <div class="chrow">
+            <a class="ch primary" id="ctaTalk" href="https://talk.naver.com/WOWSLVB" target="_blank" rel="noopener noreferrer">네이버 톡톡 상담</a>
+            <a class="ch" id="ctaForm" href="https://docs.google.com/forms/d/e/1FAIpQLSdI0DRCPJbvC1js0IuEgbtodC9U3HBQOlnOAqL7fgtotkR0VA/viewform" target="_blank" rel="noopener noreferrer">상담신청 폼 · 구글폼</a>
+            <a class="ch" id="ctaMail" href="mailto:lim3624@naver.com">이메일 · lim3624@naver.com</a>
+            <a class="ch" id="ctaPlace" href="https://pcmap.place.naver.com/place/3406616719/home" target="_blank" rel="noopener noreferrer">네이버 플레이스</a>
+            <a class="ch" id="ctaHub" href="https://lim3624-cloud.github.io/inhuga-hub/" target="_blank" rel="noopener noreferrer">무료 자가진단·인허가 허브</a>
+          </div>
+        </div>
+        <a class="cta-card" id="ctaKmong" href="https://kmong.com/gig/870758" target="_blank" rel="noopener noreferrer">
+          <span class="k">크몽 · 인허가·영업신고·등록 대행</span>
+          <b>인허가 서류 작성·접수 대행 상담</b>
+          <span class="d">업종별 적용 가능 여부는 상담에서 확인합니다</span>
+          <em>크몽 상품 보기 →</em>
+        </a>
+        <a class="cta-card" id="ctaNaverExpert" href="https://m.expert.naver.com/mobile/expert/product/detail?productId=100194445&amp;storeId=100062088" target="_blank" rel="noopener noreferrer">
+          <span class="k">네이버 eXpert · 1:1 서면 검토</span>
+          <b>유료 상담 — 등록·허가 서류 사전 검토</b>
+          <span class="d">네이버 지식iN eXpert에서 1:1 서면 검토로 상담하세요</span>
+          <em>네이버 eXpert 열기 →</em>
+        </a>
+        <a class="cta-card" id="ctaHubCard" href="https://lim3624-cloud.github.io/inhuga-hub/" target="_blank" rel="noopener noreferrer">
+          <span class="k">인허가 허브</span>
+          <b>무료 진단 · 인허가 도구 모음</b>
+          <span class="d">분야별 인허가 진단과 서류 안내를 한곳에서</span>
+          <em>인허가 허브 열기 →</em>
+        </a>
+      </div>
+      <p class="hubline">공식 창구 · <a id="ctaHubLine" href="https://lim3624-cloud.github.io/inhuga-hub/" target="_blank" rel="noopener noreferrer">무료 자가진단·인허가 허브 →</a></p>
+      <p class="fine">외부 링크는 클릭할 때만 이동합니다. 이 진단기는 참고용 안내 도구이며, 등록·허가 결과를 단정하지 않습니다.</p>
+    </section>
+
+    <section class="card sources" id="sources">
+      <div class="sec-title">
+        <h2>공식 출처 · 기준일</h2>
+        <p>확인일 2026-12-26</p>
+      </div>
+      <p class="field-hint">아래 1차 자료를 직접 확인해 수치를 옮겼습니다(2026-12-26 재대조). 법령·기준은 바뀔 수 있으므로 접수 전에 원문을 다시 확인하세요.</p>
+      <div class="source-list">
+        <a class="source-card" href="https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=291441" target="_blank" rel="noopener noreferrer">
+          <b>동물보호법 [시행 2026. 10. 27.] [법률 제22119호]</b>
+          <span>제69조(영업의 허가 — 동물생산업·동물수입업·동물판매업·동물장묘업) · 제72조(동물장묘시설의 설치 제한) · 제73조(영업의 등록 — 동물전시업·동물위탁관리업·동물미용업·동물운송업) · 제74조(결격사유) · 제78조(영업자 등의 준수사항) · 제82조(교육) · 제83조(허가 또는 등록의 취소 등) · 제87조(고정형 영상정보처리기기의 설치 등) · 제97조(벌칙) · 제101조(과태료).</span>
+          <em>국가법령정보센터</em>
+          <span class="url">https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=291441</span>
+        </a>
+        <a class="source-card" href="https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=271385" target="_blank" rel="noopener noreferrer">
+          <b>동물보호법 시행령 [시행 2026. 6. 3.] [대통령령 제35570호]</b>
+          <span>제26조(고정형 영상정보처리기기의 설치 등) 및 [별표 3] 설치 대상·장소·관리기준 · 부칙 제4조(설치에 관한 경과조치 — 300㎡ 이상 2025-12-31, 300㎡ 미만 2026-12-31) · [별표 4] 과태료의 부과기준.</span>
+          <em>국가법령정보센터</em>
+          <span class="url">https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=271385</span>
+        </a>
+        <a class="source-card" href="https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=273181" target="_blank" rel="noopener noreferrer">
+          <b>동물보호법 시행규칙 [시행 2026. 6. 3.] [농림축산식품부령 제731호]</b>
+          <span>제37조(영업의 허가) · 제38조(허가영업의 세부 범위) · 제39조(허가영업의 시설 및 인력 기준 = [별표 10]) · 제42조(영업의 등록 — 신청·첨부서류) · 제43조(등록영업의 세부 범위) · 제44조(등록영업의 시설 및 인력 기준 = [별표 11]) · 제51조(영업자 교육) · [별표 12] 영업자의 준수사항.</span>
+          <em>국가법령정보센터</em>
+          <span class="url">https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=273181</span>
+        </a>
+        <a class="source-card" href="https://www.law.go.kr/LSW/flDownload.do?flSeq=159546855" target="_blank" rel="noopener noreferrer">
+          <b>동물보호법 시행규칙 [별표 11] &lt;개정 2025. 8. 7.&gt; 등록영업의 시설 및 인력 기준(제44조 관련)</b>
+          <span>공통 기준(분리, 채광·환기, 급·배수, 방서·소독, 소방시설, CCTV)과 업종별 기준(동물전시업·동물위탁관리업·동물미용업·동물운송업).</span>
+          <em>국가법령정보센터</em>
+          <span class="url">https://www.law.go.kr/LSW/flDownload.do?flSeq=159546855</span>
+        </a>
+        <a class="source-card" href="https://www.law.go.kr/LSW/flDownload.do?bylClsCd=110201&amp;flSeq=159546837" target="_blank" rel="noopener noreferrer">
+          <b>동물보호법 시행규칙 [별표 10] &lt;개정 2025. 8. 7.&gt; 허가영업의 시설 및 인력 기준(제39조 관련)</b>
+          <span>동물생산업·동물수입업·동물판매업·동물장묘업의 시설·인력 기준.</span>
+          <em>국가법령정보센터</em>
+          <span class="url">https://www.law.go.kr/LSW/flDownload.do?bylClsCd=110201&flSeq=159546837</span>
+        </a>
+        <a class="source-card" href="https://www.law.go.kr/LSW/flDownload.do?bylClsCd=110201&amp;flSeq=163619527" target="_blank" rel="noopener noreferrer">
+          <b>동물보호법 시행령 [별표 3] &lt;개정 2025. 6. 2.&gt; 고정형 영상정보처리기기의 설치 대상, 장소 및 관리기준(제26조 관련)</b>
+          <span>업종별 설치 장소와 관리기준(사각지대 최소화, 선명한 화질, 고장 시 수리, 안내판).</span>
+          <em>국가법령정보센터</em>
+          <span class="url">https://www.law.go.kr/LSW/flDownload.do?bylClsCd=110201&flSeq=163619527</span>
+        </a>
+        <a class="source-card" href="https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=291715" target="_blank" rel="noopener noreferrer">
+          <b>건축법 시행령 [시행 2026. 11. 12.] [대통령령 제36817호]</b>
+          <span>제3조의5 및 [별표 1] 제3호카목(300㎡ 미만 → 제1종 근린생활시설) · 제4호차목(제2종 근린생활시설 — 장의사, 동물병원, 동물미용실, 동물위탁관리업을 위한 시설).</span>
+          <em>국가법령정보센터</em>
+          <span class="url">https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=291715</span>
+        </a>
+        <a class="source-card" href="https://www.law.go.kr/LSW/flDownload.do?bylClsCd=110201&amp;flSeq=171205713" target="_blank" rel="noopener noreferrer">
+          <b>건축법 시행령 [별표 1] &lt;개정 2026. 11. 10.&gt; 용도별 건축물의 종류(제3조의5 관련)</b>
+          <span>동물병원·동물미용실·동물위탁관리업 시설의 300㎡ 기준 제1종·제2종 근린생활시설 분류.</span>
+          <em>국가법령정보센터</em>
+          <span class="url">https://www.law.go.kr/LSW/flDownload.do?bylClsCd=110201&flSeq=171205713</span>
+        </a>
+        <a class="source-card" href="https://www.mafra.go.kr/bbs/home/792/588181/download.do" target="_blank" rel="noopener noreferrer">
+          <b>농림축산식품부 보도자료 — 반려동물 영업 관리 강화를 위한 동물보호법 시행령 일부개정령 공포·시행(2025. 6. 4.)</b>
+          <span>CCTV 설치 대상 영업장 확대(동물판매업 일반 펫숍·동물생산업·동물수입업·동물전시업 추가)와 2026-12-31 경과조치 설명.</span>
+          <em>농림축산식품부</em>
+          <span class="url">https://www.mafra.go.kr/bbs/home/792/588181/download.do</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap"><p>참고용 1분 자가진단 · v2 (2026-12-26) · 확인일 2026-12-26 · 등록·허가를 단정하지 않음 · 동물보호법 제69조·제72조·제73조·제74조·제78조·제82조·제83조·제87조·제97조·제101조 · 시행령 제26조 [별표 3] · 시행규칙 제42조·제43조·제44조([별표 11]) 원문 반영 · 서버 전송 없음</p></div>
+  </footer>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ============================================================
+     0. 기준일 · 상수 · 고지
+     ============================================================ */
+  var ASOF = '2026-12-26';
+  var VERSION = 'v2 (2026-12-26)';
+  var MANDATORY = '본 결과는 참고용 1분 자가진단입니다. 실제 등록·허가 여부는 관할 시·군·구의 시설 기준·현장 조사와 건축물 용도·토지이용계획 확인으로 정해지며, 최종 확인이 필요합니다.';
+  var CONSULT_LINE = '전체 구비서류 목록·시설 배치도 작성법·예외 특례·전자민원 접수 절차는 업종과 영업장 형태에 따라 달라지므로 개별 사안은 사전 검토가 필요합니다.';
+  var CONTACT = {
+    brand: '임채호 행정사 사무소',
+    addr: '인천광역시 계양구 아나지로 199',
+    form: 'https://docs.google.com/forms/d/e/1FAIpQLSdI0DRCPJbvC1js0IuEgbtodC9U3HBQOlnOAqL7fgtotkR0VA/viewform',
+    place: 'https://pcmap.place.naver.com/place/3406616719/home',
+    email: 'lim3624@naver.com',
+    emailHref: 'mailto:lim3624@naver.com',
+    talk: 'https://talk.naver.com/WOWSLVB',
+    hub: 'https://lim3624-cloud.github.io/inhuga-hub/',
+    expert: 'https://m.expert.naver.com/mobile/expert/product/detail?productId=100194445&storeId=100062088',
+    kmong: 'https://kmong.com/gig/870758'
+  };
+
+  var STATUS_LABEL = { possible: '가능', caution: '조건부 주의', blocked: '입지·업종 불가', check: '확인 필요', na: '해당 없음' };
+  var STATUS_CLASS = { possible: 's-possible', caution: 's-caution', blocked: 's-blocked', check: 's-check', na: 's-na' };
+  var ITEM_ORDER = ['reg', 'use', 'cctv', 'facility', 'edu', 'site'];
+  var ITEM_NAME = {
+    reg: '업종 · 등록/허가 구분',
+    use: '건축물 용도',
+    cctv: 'CCTV 설치',
+    facility: '시설·인력 기준',
+    edu: '영업자 교육',
+    site: '입지 제한(장묘업)'
+  };
+  var BIZ_LABEL = {
+    grooming: '동물미용업(애견미용)',
+    care: '동물위탁관리업(호텔·유치원)',
+    transport: '동물운송업(펫택시)',
+    exhibition: '동물전시업(5마리 이상 전시)',
+    sale: '동물판매업(펫숍)',
+    breeding: '동물생산업(브리더)',
+    import: '동물수입업',
+    funeral: '동물장묘업'
+  };
+  var BIZ_KIND = {
+    grooming: 'register', care: 'register', transport: 'register', exhibition: 'register',
+    sale: 'permit', breeding: 'permit', import: 'permit', funeral: 'permit'
+  };
+  var OLD_CCTV = { grooming: true, care: true, transport: true, funeral: true };
+  var CCTV_PLACE = {
+    grooming: '미용작업실',
+    care: '위탁관리실',
+    transport: '차량 내 동물이 위치하는 공간',
+    exhibition: '전시실 및 휴식실',
+    sale: '사육실·격리실(경매 거래는 격리실·경매실·준비실)',
+    breeding: '사육실·분만실·격리실',
+    import: '사육실·격리실',
+    funeral: '화장시설 등 사체·유골 처리시설'
+  };
+  var USE_LABEL = { n1: '제1종 근린생활시설', n2: '제2종 근린생활시설', res: '주거용(공동주택·주거용 오피스텔 등)', house: '단독주택(다중·다가구 제외)', other: '그 밖(업무·상업시설 등)·모름' };
+  var AREA_LABEL = { under: '300㎡ 미만', over: '300㎡ 이상', unknown: '모름' };
+  var TIMING_LABEL = { 'new': '신규 허가·등록 신청 또는 2025. 6. 3. 이후 허가·등록', existing: '2025. 6. 2. 이전부터 허가·등록 운영 중' };
+  var CCTV_LABEL = { installed: '설치·운영 중', none: '미설치', unknown: '확인 전' };
+  var EDU_LABEL = { done: '이수', no: '미이수', unknown: '확인 전' };
+  var FACILITY_LABEL = { ready: '기준에 맞게 갖춤', partial: '일부 미비', unknown: '확인 전' };
+  var SITE_LABEL = { clear: '300m 밖', near: '300m 이내', unknown: '확인 전' };
+
+  var DEFAULT_LINES = [
+    '동물보호법(시행 2026. 10. 27., 법률 제22119호) — 제69조 허가영업 4종(동물생산업·동물수입업·동물판매업·동물장묘업), 제73조 등록영업 4종(동물전시업·동물위탁관리업·동물미용업·동물운송업).',
+    '시설·인력 기준 — 등록영업은 시행규칙 제44조([별표 11]), 허가영업은 제39조([별표 10]). 시행규칙 제42조(등록 신청·서류), 제43조(등록영업의 세부 범위)도 함께 확인합니다.',
+    'CCTV — 모든 반려동물 영업장 의무(법 제87조, 시행령 제26조 [별표 3]). 2026-12-31 경과조치(300㎡ 미만)는 새로 의무 대상이 된 기존 동물생산업·동물수입업·동물판매업·동물전시업에만 적용됩니다.'
+  ];
+
+  var BIZ_LINES = {
+    grooming: [
+      '동물미용업(애견미용) — 등록영업: 시·군·구청 등록 (동물보호법 제73조 제1항, 시행규칙 제43조·제44조([별표 11])).',
+      '시설 — 미용작업실·동물대기실·고객응대실 분리 또는 구획, 미용작업대 고정장치, 미용기구 소독장비, 욕조·급·배수·냉온수·건조기 (시행규칙 제44조([별표 11])).',
+      'CCTV — 미용작업실에 설치, 촬영일부터 30일 보관 (법 제87조, 시행령 제26조 [별표 3]). 개정 전부터 의무 대상이라 면적·시점과 무관하게 적용됩니다.'
+    ],
+    care: [
+      '동물위탁관리업(호텔·유치원) — 등록영업: 시·군·구청 등록 (동물보호법 제73조 제1항, 시행규칙 제43조·제44조([별표 11])).',
+      '시설·인력 — 위탁관리실과 고객응대실 분리·구획, 개별 휴식실, 이중문·잠금장치, 개·고양이 20마리당 관리인력 1명 이상 (시행규칙 제44조([별표 11])).',
+      'CCTV — 위탁관리실에 설치, 촬영일부터 30일 보관 (법 제87조, 시행령 제26조 [별표 3]). 개정 전부터 의무 대상입니다.'
+    ],
+    transport: [
+      '동물운송업(펫택시) — 등록영업: 시·군·구청 등록 (동물보호법 제73조 제1항, 시행규칙 제43조·제44조([별표 11])).',
+      '차량 — 승용·승합(일반형) 또는 경형·소형 밴형 화물차, 냉·난방 설비, 이동장 고정장치, 운전경력 2년 이상 (시행규칙 제44조([별표 11])).',
+      'CCTV — 차량 내 동물이 위치하는 공간에 설치, 촬영일부터 3일 보관 (법 제87조, 시행령 제26조 [별표 3]·시행규칙 [별표 12]). 개정 전부터 의무 대상입니다.'
+    ],
+    exhibition: [
+      '동물전시업 — 등록영업: 영업자 소유 동물 5마리 이상을 보여주거나 접촉하게 하는 영업(동물원 제외) (동물보호법 제73조, 시행규칙 제43조).',
+      '시설·인력 — 전시실·휴식실 구분, 이중문·잠금장치, 개·고양이 20마리당 관리인력 1명 이상 (시행규칙 제44조([별표 11])).',
+      'CCTV — 전시실·휴식실에 설치, 30일 보관 (법 제87조, 시행령 제26조 [별표 3]). 2026-12-31 경과조치는 개정 전부터 운영 중인 영업장(300㎡ 미만)에만 적용됩니다 (시행령 부칙 제4조).'
+    ],
+    sale: [
+      '동물판매업(펫숍) — 허가영업: 시·군·구청 허가 (동물보호법 제69조 제1항, 시행규칙 제38조·제39조([별표 10])).',
+      '주요 기준 — 사육실·격리실 분리, 개·고양이 50마리당 사육·관리인력 1명 이상, 월령 2개월 미만 판매 금지 (시행규칙 제39조([별표 10]), 법 제78조 제4항).',
+      'CCTV — 사육실·격리실(경매 거래는 격리실·경매실·준비실)에 설치, 30일 보관. 2026-12-31 경과조치는 개정 전부터 운영 중인 영업장(300㎡ 미만)에만 적용됩니다 (시행령 부칙 제4조).'
+    ],
+    breeding: [
+      '동물생산업 — 허가영업: 시·군·구청 허가 (동물보호법 제69조 제1항, 시행규칙 제38조·제39조([별표 10])). 맹견 취급은 시·도지사 맹견취급허가 별도(제70조).',
+      '주요 기준 — 사육실·분만실·격리실 구분, 12개월 이상 개·고양이 50마리당 사육·관리인력 1명 이상, 12개월 미만 교배·출산 금지 (시행규칙 제39조([별표 10]), 법 제78조 제2항).',
+      'CCTV — 사육실·분만실·격리실에 설치, 30일 보관. 2026-12-31 경과조치는 개정 전부터 운영 중인 영업장(300㎡ 미만)에만 적용됩니다 (시행령 부칙 제4조).'
+    ],
+    import: [
+      '동물수입업 — 허가영업: 시·군·구청 허가 (동물보호법 제69조 제1항, 시행규칙 제38조·제39조([별표 10])).',
+      '주요 기준 — 사육실·격리실 구분, 개·고양이 50마리당 사육·관리인력 1명 이상, 수입 내역 신고 (시행규칙 제39조([별표 10]), 법 제78조 제3항).',
+      'CCTV — 사육실·격리실에 설치, 30일 보관. 2026-12-31 경과조치는 개정 전부터 운영 중인 영업장(300㎡ 미만)에만 적용됩니다 (시행령 부칙 제4조).'
+    ],
+    funeral: [
+      '동물장묘업 — 허가영업: 시·군·구청 허가 (동물보호법 제69조 제1항, 시행규칙 제38조·제39조([별표 10])).',
+      '입지 제한 — 「장사 등에 관한 법률」 제17조 지역, 20호 이상 인가밀집지역·학교 등 공중이 수시로 집합하는 시설·장소에서 300m 이내 설치 불가 (법 제72조).',
+      'CCTV — 화장시설 등 사체·유골 처리시설에 설치, 30일 보관 (법 제87조, 시행령 제26조 [별표 3]). 개정 전부터 의무 대상입니다.'
+    ]
+  };
+
+  var RISKS = [
+    '무허가 영업(동물생산업·동물수입업·동물판매업·동물장묘업) — 2년 이하의 징역 또는 2천만원 이하의 벌금 (동물보호법 제69조 제1항·제97조 제2항 제9호)',
+    '무등록 영업(동물전시업·동물위탁관리업·동물미용업·동물운송업) — 1년 이하의 징역 또는 1천만원 이하의 벌금 (제73조 제1항·제97조 제3항 제5호)',
+    '시설·인력 기준 미준수 — 500만원 이하의 과태료, 영업정지·등록취소 사유 (제78조 제1항 제7호·제101조 제1항 제9호·제83조 제1항 제6호)',
+    'CCTV 미설치·관리 소홀 — 시설기준 위반으로 500만원 이하의 과태료·행정처분 대상. 기존 영업장 300㎡ 미만 경과조치 기한은 2026-12-31 (법 제87조, 시행령 제26조 [별표 3]·부칙 제4조)',
+    '영업자 교육 미이수 — 결격사유에 해당하고, 정기교육을 받지 않으면 100만원 이하의 과태료 (제74조 제4호·제82조·제101조 제3항 제21호)',
+    '건축물 용도 위반 — 건축물대장 용도와 맞지 않으면 등록·허가가 거절되거나 용도변경이 필요합니다 (건축법 시행령 [별표 1])',
+    '표시·광고 위반 — 동물에 관한 사항을 표시·광고할 때 영업허가번호·영업등록번호와 거래금액을 함께 표시하지 않으면 300만원 이하의 과태료 (제78조 제1항 제5호·제101조 제2항 제17호)',
+    '휴업·폐업 신고 미이행 — 300만원 이하의 과태료, 동물처리계획서 미제출 시 추가 제재 (제76조 제1항·제101조 제2항 제13호)',
+    '동물판매·생산·수입 제한 — 월령 2개월 미만 개·고양이 판매 금지, 12개월 미만 교배·출산 금지 위반 시 벌금·과태료 (제78조 제2항·제4항·제97조 제5항)',
+    '자격·면허 경계 — 동물 진료·마취·진정 약품 사용은 수의사법 영역, 건축물 용도변경 설계·도면 설계는 건축사 영역입니다'
+  ];
+  var RISK_INDEXES = [0, 1, 2, 3, 4, 5];
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+  /* ============================================================
+     1. 입력 정규화 · 판정 로직
+     ============================================================ */
+  function normState(raw){
+    raw = raw || {};
+    return {
+      biz: raw.biz || '',
+      use: raw.use || '',
+      useArea: raw.useArea || '',
+      cctvArea: raw.cctvArea || '',
+      timing: raw.timing || '',
+      cctv: raw.cctv || '',
+      edu: raw.edu || '',
+      facility: raw.facility || '',
+      site: raw.site || ''
+    };
+  }
+
+  function evalReg(s){
+    if (s.biz === '') {
+      return { status: 'check', short: '업종을 선택하세요', lines: ['업종을 선택하면 등록영업·허가영업 구분과 근거 조문을 안내합니다.'] };
+    }
+    if (BIZ_KIND[s.biz] === 'register') {
+      return { status: 'possible', short: '등록영업 — 시·군·구청 등록 (제73조)',
+        lines: ['등록영업 — 시·군·구청 등록 (동물보호법 제73조 제1항, 시행규칙 제42조·제43조·제44조([별표 11]))'] };
+    }
+    return { status: 'possible', short: '허가영업 — 시·군·구청 허가 (제69조)',
+      lines: ['허가영업 — 시·군·구청 허가 (동물보호법 제69조 제1항, 시행규칙 제37조·제38조·제39조([별표 10]))'] };
+  }
+
+  function evalUse(s){
+    if (s.biz === '') {
+      return { status: 'check', short: '업종을 먼저 선택하세요', lines: ['업종을 선택하면 건축물 용도 기준을 대조합니다.'] };
+    }
+    if (s.biz === 'transport') {
+      return { status: 'na', short: '해당 없음 — 자동차가 영업장, 건축물대장·토지이용계획정보 확인 제외(시행규칙 제42조제2항)',
+        lines: ['동물운송업은 자동차가 영업장이므로 건축물 용도·건축물대장 및 토지이용계획정보 확인 대상에서 제외됩니다(동물보호법 시행규칙 제42조제2항, 제44조 [별표 11] 2.라.1)).'] };
+    }
+    if (s.use === '') {
+      return { status: 'check', short: '건축물 용도를 선택하세요', lines: ['건축물 용도(건축물대장 기재)를 선택하면 용도 기준을 대조합니다.'] };
+    }
+    if (s.use === 'res') {
+      if (s.biz === 'grooming') {
+        return { status: 'caution', short: '고정 영업장 기준 불가 — 자동차 이용 미용은 별도 기준 확인 필요',
+          lines: ['주거용 건물(공동주택·주거용 오피스텔 등)은 고정 영업장 기준으로는 영업장으로 쓸 수 없습니다 — 자동차를 이용한 동물미용업은 자동차를 영업장으로 보고(시행규칙 제44조 [별표 11] 2.다.2)), 등록 신청 시 건축물대장·토지이용계획정보 확인에서 제외됩니다(시행규칙 제42조제2항). 자동차 이용 미용의 시설기준은 관할에 별도 확인하세요.'] };
+      }
+      return { status: 'blocked', short: '주거용 건물 — 영업장으로 쓸 수 없음',
+        lines: ['주거용 건물(공동주택·주거용 오피스텔 등)은 영업장으로 쓸 수 없습니다 — 용도가 맞는 건축물을 먼저 확인하세요 (건축법 시행령 [별표 1]).'] };
+    }
+    if (s.use === 'house') {
+      if (s.biz === 'breeding') {
+        return { status: 'caution', short: '소음방지설비 등 특례 요건 확인 필요',
+          lines: [
+            '단독주택(다중·다가구 제외)에서 개·고양이를 소규모로 생산하는 경우(체중 5kg 미만 20마리 이하 · 5kg 이상 15kg 미만 10마리 이하 · 15kg 이상 5마리 이하)에는 소음방지설비 등 특례 요건을 갖춰야 합니다 (시행규칙 제39조 [별표 10] 2.가.1)바)).',
+            '이 특례에 해당하면 사육실·분만실·격리실 분리 및 판매실 별도 설치 기준이 제외됩니다 — 시설 배치와 소음방지설비 충족 여부는 관할 시·군·구에 확인하세요.'
+          ] };
+      }
+      if (s.biz === 'grooming' || s.biz === 'care') {
+        return { status: 'caution', short: '근린생활시설 아님 — 용도변경 검토',
+          lines: ['단독주택은 근린생활시설이 아니므로 고정 영업장으로 쓰려면 용도변경 또는 다른 영업장 검토가 필요합니다 — 관할 건축과 확인 필요' + (s.biz === 'grooming' ? ' (자동차 이용 미용은 건축물대장·토지이용계획정보 확인 제외 — 시행규칙 제42조제2항)' : '')] };
+      }
+      return { status: 'caution', short: '건축물 용도·토지이용계획 — 관할 확인 필요',
+        lines: ['단독주택은 건축법상 근린생활시설이 아니므로 용도변경 가능 여부와 토지이용계획(용도지역)을 관할 건축과·등록(허가) 부서에서 확인해야 합니다'] };
+    }
+    if (s.use === 'n1' || s.use === 'n2') {
+      if (s.biz === 'grooming' || s.biz === 'care') {
+        if (s.useArea === '') {
+          return { status: 'check', short: '건축물 용도용 면적을 선택하세요', lines: ['건축물 용도용 면적(같은 건축물 해당 용도 바닥면적 합계, 300㎡ 기준)을 선택하면 제1종·제2종 근린생활시설 기준을 대조합니다.'] };
+        }
+        if (s.useArea === 'unknown') {
+          return { status: 'check', short: '건축물 용도용 면적을 확인하세요',
+            lines: ['건축물 용도용 면적(같은 건축물 해당 용도 바닥면적 합계 300㎡ 기준)을 확인해야 제1종·제2종 근린생활시설 기준을 대조할 수 있습니다.'] };
+        }
+        var expected = (s.useArea === 'under') ? 'n1' : 'n2';
+        var expName = (expected === 'n1') ? '제1종 근린생활시설' : '제2종 근린생활시설';
+        var sizeTxt = (s.useArea === 'under') ? '300㎡ 미만' : '300㎡ 이상';
+        if (s.use === expected) {
+          return { status: 'possible', short: expName + ' 기준 일치 — 대장·용도지역 확인',
+            lines: [expName + ' 대상(' + sizeTxt + ')과 입력 용도가 일치합니다 — 건축물대장·용도지역(토지이용계획)·위반건축물 여부 확인 필요'] };
+        }
+        return { status: 'caution', short: '용도와 면적 기준 불일치 — 관할 확인',
+          lines: ['건축물 용도용 면적 기준상 ' + expName + '에 해당합니다 — 입력한 건축물 용도와 다르면 용도변경·관할 건축과 확인이 필요합니다'] };
+      }
+      return { status: 'caution', short: '업종별 건축물 용도 — 관할 확인 필요',
+        lines: ['이 업종은 건축법상 용도 분류가 따로 명시되어 있지 않아 관할 건축과·등록(허가) 부서 확인이 필요합니다'] };
+    }
+    if (s.biz === 'grooming' || s.biz === 'care') {
+      return { status: 'caution', short: '근린생활시설 아님 — 용도변경 검토',
+        lines: ['근린생활시설이 아닌 용도는 용도변경 또는 다른 영업장 검토가 필요합니다 — 관할 건축과 확인 필요'] };
+    }
+    return { status: 'caution', short: '건축물 용도·토지이용계획 — 관할 확인 필요',
+      lines: ['건축물 용도와 토지이용계획(용도지역)을 관할 건축과·등록(허가) 부서에서 확인해야 합니다'] };
+  }
+
+  function evalCctv(s){
+    if (s.biz === '') {
+      return { status: 'check', short: '업종을 먼저 선택하세요', lines: ['업종을 선택하면 CCTV 의무 대상·설치 장소·경과조치 적용 여부를 안내합니다.'] };
+    }
+    var place = CCTV_PLACE[s.biz];
+    var keep = (s.biz === 'transport') ? '3일' : '30일';
+    if (s.cctv === '') {
+      return { status: 'check', short: 'CCTV 설치 여부를 선택하세요', lines: ['CCTV 설치 여부를 선택하면 의무 위반·경과조치 해당 여부를 대조합니다.'] };
+    }
+    if (s.cctv === 'installed') {
+      return { status: 'possible', short: '설치·운영 중 — ' + keep + ' 보관',
+        lines: ['설치·운영 중 — ' + place + '에 사각지대 없이 설치, 촬영일부터 ' + keep + ' 보관, 안내판 설치·녹음 금지 준수 (법 제87조, 시행령 제26조 [별표 3])'] };
+    }
+    if (s.cctv === 'unknown') {
+      return { status: 'check', short: 'CCTV 설치 여부 확인 필요',
+        lines: ['CCTV 설치 여부를 확인해야 합니다 — 모든 반려동물 영업장은 고정형 영상정보처리기기 설치 의무 대상입니다 (법 제87조)'] };
+    }
+    if (OLD_CCTV[s.biz]) {
+      return { status: 'caution', short: '미설치 — 개정 전부터 의무 대상',
+        lines: ['개정 전부터 CCTV 의무 대상입니다 — 면적·시점과 무관하게 ' + place + '에 설치해야 합니다 (시행령 제26조 [별표 3])'] };
+    }
+    if (s.timing === '') {
+      return { status: 'check', short: '시작 시점을 선택하세요', lines: ['시작 시점(신규/기존)을 선택하면 2026-12-31 경과조치 적용 여부를 대조합니다.'] };
+    }
+    if (s.timing === 'new') {
+      return { status: 'caution', short: '신규 영업장 — 처음부터 설치 필수',
+        lines: ['신규 허가·등록 영업장은 면적·시점과 무관하게 처음부터 설치 필수 — ' + place + ' (법 제87조, 시행령 [별표 3])'] };
+    }
+    if (s.cctvArea === '' || s.cctvArea === 'unknown') {
+      return { status: 'check', short: 'CCTV 경과조치용 영업장 규모를 확인하세요', lines: ['영업장 규모(CCTV 경과조치용 면적, 300㎡ 기준)를 확인하면 경과조치 기한을 대조할 수 있습니다.'] };
+    }
+    if (s.cctvArea === 'over') {
+      return { status: 'caution', short: '기존 300㎡ 이상 — 기한 경과(2025-12-31)',
+        lines: ['기존 영업장 규모 300㎡ 이상 — 경과조치 기한(2025-12-31)이 이미 지났습니다. 즉시 설치해야 합니다 (시행령 부칙 제4조)'] };
+    }
+    return { status: 'caution', short: '기존 300㎡ 미만 — 2026-12-31까지',
+      lines: ['기존 영업장 규모 300㎡ 미만 — 경과조치 기한 2026-12-31까지 설치해야 합니다 (기준일 2026-12-26 기준 5일 남음, 시행령 부칙 제4조)'] };
+  }
+
+  function evalFacility(s){
+    if (s.biz === '') {
+      return { status: 'check', short: '업종을 먼저 선택하세요', lines: ['업종을 선택하면 시설·인력 기준([별표 11]·[별표 10])과의 차이를 안내합니다.'] };
+    }
+    if (s.facility === '' || s.facility === 'unknown') {
+      return { status: 'check', short: '시설·인력 준비 확인 필요', lines: ['시설·인력 기준 준비 상태를 선택하면 기준과의 차이를 확인합니다.'] };
+    }
+    var ref = (BIZ_KIND[s.biz] === 'register') ? '시행규칙 제44조 [별표 11]' : '시행규칙 제39조 [별표 10]';
+    if (s.facility === 'ready') {
+      return { status: 'possible', short: '기준에 맞게 갖춤(입력 기준)',
+        lines: ['시설·인력 기준을 갖춘 것으로 입력됨 — ' + ref + '. 현장조사 전 최종 확인이 필요합니다'] };
+    }
+    return { status: 'caution', short: '일부 미비 — 보완 필요',
+      lines: ['일부 미비 — 시설·인력 기준 미준수는 500만원 이하의 과태료와 영업정지·등록취소 사유입니다 (제83조 제1항 제6호·제101조 제1항 제9호)'] };
+  }
+
+  function evalEdu(s){
+    if (s.biz === '') {
+      return { status: 'check', short: '업종을 먼저 선택하세요', lines: ['업종을 선택하면 영업자 교육 기준을 안내합니다.'] };
+    }
+    if (s.edu === '' || s.edu === 'unknown') {
+      return { status: 'check', short: '교육 이수 확인 필요', lines: ['영업자 교육(신청일 이전 1년 이내 3시간) 이수 여부를 확인해야 합니다 (제82조, 시행규칙 제51조).'] };
+    }
+    if (s.edu === 'done') {
+      return { status: 'possible', short: '이수 — 매년 3시간 정기교육',
+        lines: ['영업 신청일 이전 1년 이내 3시간 교육 이수 — 등록·허가 후 매년 3시간 정기교육 (제82조, 시행규칙 제51조)'] };
+    }
+    return { status: 'caution', short: '미이수 — 신청 전 3시간 교육 필요',
+      lines: ['미이수 — 등록·허가 신청 전 3시간 교육을 이수해야 합니다(제82조). 교육을 받지 않은 사람은 결격사유에 해당합니다(제74조 제4호)'] };
+  }
+
+  function evalSite(s){
+    if (s.biz === '') {
+      return { status: 'check', short: '업종을 먼저 선택하세요', lines: ['업종을 선택하면 입지 제한(동물장묘업 300m) 해당 여부를 대조합니다.'] };
+    }
+    if (s.biz !== 'funeral') {
+      return { status: 'na', short: '동물장묘업에만 적용', lines: ['동물장묘업 입지 제한(제72조)은 동물장묘업에만 적용됩니다.'] };
+    }
+    if (s.site === '' || s.site === 'unknown') {
+      return { status: 'check', short: '장묘시설 입지 확인 필요', lines: ['300m 이내 여부를 선택하면 동물장묘시설 설치 제한을 대조합니다.'] };
+    }
+    if (s.site === 'near') {
+      return { status: 'blocked', short: '300m 이내 — 설치 불가',
+        lines: ['20호 이상 인가밀집지역·학교 등 공중이 수시로 집합하는 시설·장소에서 300m 이내에는 설치할 수 없습니다 (동물보호법 제72조)'] };
+    }
+    return { status: 'possible', short: '300m 밖 — 그 밖의 제한 확인 필요',
+      lines: ['300m 밖 — 다만 「장사 등에 관한 법률」 제17조 지역 등 그 밖의 설치 제한과 토지이용계획 확인이 필요합니다 (제72조)'] };
+  }
+
+  function diagnose(raw){
+    var s = normState(raw);
+    var it = { reg: evalReg(s), use: evalUse(s), cctv: evalCctv(s), facility: evalFacility(s), edu: evalEdu(s), site: evalSite(s) };
+    var allEmpty = (s.biz === '' && s.use === '' && s.useArea === '' && s.cctvArea === '' && s.timing === '' && s.cctv === '' && s.edu === '' && s.facility === '' && s.site === '');
+    var overall, headline, sub;
+    if (allEmpty) {
+      overall = 'check';
+      headline = '입력 전입니다 — 업종부터 고르면 6개 항목을 기준과 대조합니다';
+      sub = '처음에는 모든 입력이 비어 있는 확인 필요 상태입니다. 업종·건축물 용도·건축물 용도용 면적·CCTV 경과조치용 면적·CCTV·교육·시설 준비를 입력하면 공개 기준과의 차이를 보여 드립니다.';
+    } else {
+      var sts = ITEM_ORDER.map(function(k){ return it[k].status; });
+      if (sts.indexOf('blocked') >= 0) overall = 'blocked';
+      else if (sts.indexOf('check') >= 0) overall = 'check';
+      else if (sts.indexOf('caution') >= 0) overall = 'caution';
+      else overall = 'possible';
+
+      if (overall === 'blocked') {
+        if (it.use.status === 'blocked') {
+          headline = '입지·업종 불가 — 주거용 건물은 영업장으로 쓸 수 없습니다';
+        } else if (s.biz === 'funeral' && s.site === 'near') {
+          headline = '입지·업종 불가 — 동물장묘시설 300m 이내 설치 제한';
+        } else {
+          headline = '입지·업종 불가 — 이 조건으로는 등록·허가가 어렵습니다';
+        }
+        sub = '건축물 용도·입지부터 바꾸거나 다른 영업장을 검토해야 합니다. 계약 전에 관할 시·군·구와 건축과 확인이 필요합니다.';
+      } else if (overall === 'check') {
+        if (s.biz === '') headline = '확인 필요 — 업종을 먼저 선택하세요';
+        else headline = '확인 필요 — 아직 확인하지 않은 항목이 있습니다';
+        sub = '확인 필요 항목을 입력하면 공개 기준과의 차이를 대조합니다.';
+      } else if (overall === 'caution') {
+        headline = '조건부 주의 — 보완·확인이 필요한 항목이 있습니다';
+        sub = '아래 핵심 기준과 항목별 판정을 확인하고, 관할 시·군·구 사전 확인과 사전 검토를 거치세요.';
+      } else {
+        var kindTxt = (BIZ_KIND[s.biz] === 'register') ? '등록' : '허가';
+        headline = '가능 — 입력 기준으로 ' + BIZ_LABEL[s.biz] + ' ' + kindTxt + ' 요건을 갖춘 것으로 보입니다';
+        sub = '건축물대장·토지이용계획·현장조사 등 최종 확인 전에는 단정할 수 없습니다. 임대차 계약 전 관할 시·군·구 사전 확인이 필요합니다.';
+      }
+    }
+
+    var counts = { possible: 0, caution: 0, blocked: 0, check: 0, na: 0 };
+    ITEM_ORDER.forEach(function(k){ counts[it[k].status] += 1; });
+    var countsText = '가능 ' + counts.possible + ' · 조건부 주의 ' + counts.caution + ' · 입지·업종 불가 ' + counts.blocked + ' · 확인 필요 ' + counts.check + (counts.na ? ' · 해당 없음 ' + counts.na : '');
+
+    var publicLines = (s.biz === '') ? DEFAULT_LINES : BIZ_LINES[s.biz];
+
+    return {
+      version: VERSION, asof: ASOF, state: s,
+      overall: overall, badge: STATUS_LABEL[overall], headline: headline, sub: sub,
+      counts: counts, countsText: countsText,
+      items: it, itemOrder: ITEM_ORDER, publicLines: publicLines,
+      risks: RISKS, riskIndexes: RISK_INDEXES, consult: CONSULT_LINE
+    };
+  }
+
+  /* ============================================================
+     2. 화면 렌더링
+     ============================================================ */
+  function readState(){
+    return {
+      biz: $('fBiz').value,
+      use: $('fUse').value,
+      useArea: $('fUseArea').value,
+      cctvArea: $('fCctvArea').value,
+      timing: $('fTiming').value,
+      cctv: $('fCctv').value,
+      edu: $('fEdu').value,
+      facility: $('fFacility').value,
+      site: $('fSite').value
+    };
+  }
+  function setState(st){
+    st = st || {};
+    $('fBiz').value = st.biz || '';
+    $('fUse').value = st.use || '';
+    $('fUseArea').value = st.useArea || '';
+    $('fCctvArea').value = st.cctvArea || '';
+    $('fTiming').value = st.timing || '';
+    $('fCctv').value = st.cctv || '';
+    $('fEdu').value = st.edu || '';
+    $('fFacility').value = st.facility || '';
+    $('fSite').value = st.site || '';
+    render();
+  }
+
+  function tileHtml(k, d){
+    var t = d.items[k];
+    var cls = 'tile ' + STATUS_CLASS[t.status];
+    return '<div class="' + cls + '" data-item="' + k + '" data-status="' + t.status + '">' +
+      '<div class="tile-head"><span class="tile-name">' + esc(ITEM_NAME[k]) + '</span>' +
+      '<span class="tile-badge">' + esc(STATUS_LABEL[t.status]) + '</span></div>' +
+      '<p class="tile-sum">' + esc(t.short) + '</p></div>';
+  }
+
+  function render(){
+    var raw = readState();
+    $('siteField').hidden = (raw.biz !== 'funeral');
+    var d = diagnose(raw);
+
+    $('resultTop').className = 'result-top ' + STATUS_CLASS[d.overall];
+    $('resBadge').textContent = d.badge;
+    $('resHeadline').textContent = d.headline;
+    $('resSub').textContent = d.sub;
+    $('resCounts').innerHTML = d.countsText.split(' · ').map(function(x){ return '<span style="white-space:nowrap">' + esc(x) + '</span>'; }).join(' · ');
+
+    var tiles = '';
+    ITEM_ORDER.forEach(function(k){ tiles += tileHtml(k, d); });
+    $('itemTiles').innerHTML = tiles;
+
+    var pl = '';
+    d.publicLines.forEach(function(line){ pl += '<li>' + esc(line) + '</li>'; });
+    $('publicLines').innerHTML = pl;
+
+    var rl = '';
+    d.riskIndexes.forEach(function(idx){ rl += '<li>' + esc(RISKS[idx]) + '</li>'; });
+    $('riskList').innerHTML = rl;
+
+    $('consultText').textContent = d.consult;
+    $('mandatoryNotice').textContent = MANDATORY;
+  }
+
+  /* ============================================================
+     3. 요약 복사 · 토스트
+     ============================================================ */
+  var toastT = null;
+  function toast(msg){
+    var t = $('toast');
+    t.textContent = msg;
+    t.classList.add('on');
+    if (toastT) clearTimeout(toastT);
+    toastT = setTimeout(function(){ t.classList.remove('on'); }, 2200);
+  }
+
+  function buildSummary(d){
+    var s = d.state;
+    var L = [];
+    L.push('[반려동물 영업 등록 1분 진단기 ' + VERSION + ' · 확인일 ' + ASOF + ']');
+    L.push('입력 — 업종: ' + (BIZ_LABEL[s.biz] || '미입력') +
+      ' / 건축물 용도: ' + (USE_LABEL[s.use] || '미입력') +
+      ' / 건축물 용도용 면적: ' + (AREA_LABEL[s.useArea] || '미입력') +
+      ' / CCTV 경과조치용 면적(영업장 규모): ' + (AREA_LABEL[s.cctvArea] || '미입력') +
+      ' / 시작 시점: ' + (TIMING_LABEL[s.timing] || '미입력') +
+      ' / CCTV: ' + (CCTV_LABEL[s.cctv] || '미입력') +
+      ' / 영업자 교육: ' + (EDU_LABEL[s.edu] || '미입력') +
+      ' / 시설·인력 준비: ' + (FACILITY_LABEL[s.facility] || '미입력') +
+      (s.biz === 'funeral' ? ' / 장묘 입지: ' + (SITE_LABEL[s.site] || '미입력') : ''));
+    L.push('종합 — ' + d.badge + ': ' + d.headline);
+    d.itemOrder.forEach(function(k){
+      var stLbl = STATUS_LABEL[d.items[k].status];
+      var sh = d.items[k].short;
+      L.push('- ' + ITEM_NAME[k] + ': ' + (sh.indexOf(stLbl + ' — ') === 0 ? sh : stLbl + ' — ' + sh));
+    });
+    L.push('핵심 공개 기준:');
+    d.publicLines.forEach(function(x, i){ L.push((i + 1) + '. ' + x); });
+    L.push('사전 검토: ' + d.consult);
+    L.push('참고용 자가진단 — ' + MANDATORY);
+    L.push(CONTACT.brand + ' · ' + CONTACT.addr);
+    return L.join('\n');
+  }
+
+  function legacyCopy(text){
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+
+  function copySummary(){
+    var d = diagnose(readState());
+    var text = buildSummary(d);
+    function done(ok){ toast(ok ? '진단 요약을 복사했습니다' : '복사할 수 없습니다 — 화면의 내용을 길게 눌러 복사하세요'); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ done(legacyCopy(text)); });
+    } else {
+      done(legacyCopy(text));
+    }
+  }
+
+  /* ============================================================
+     4. 이벤트 연결
+     ============================================================ */
+  function bind(){
+    ['fBiz', 'fUse', 'fUseArea', 'fCctvArea', 'fTiming', 'fCctv', 'fEdu', 'fFacility', 'fSite'].forEach(function(id){
+      var el = $(id);
+      el.addEventListener('input', render);
+      el.addEventListener('change', render);
+    });
+
+    $('btnExample').addEventListener('click', function(){
+      setState({ biz: 'grooming', use: 'n1', useArea: 'under', cctvArea: 'under', timing: 'new', cctv: 'installed', edu: 'done', facility: 'ready', site: '' });
+      toast('예시를 채웠습니다 — 동물미용업 · 제1종 근린생활시설 · 건축물 용도용 면적 300㎡ 미만 · CCTV 경과조치용 영업장 규모 300㎡ 미만 · 신규 · CCTV 설치 · 교육 이수 · 시설 기준 갖춤');
+      $('resultCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    function reset(){
+      setState({ biz: '', use: '', useArea: '', cctvArea: '', timing: '', cctv: '', edu: '', facility: '', site: '' });
+      toast('입력을 초기화했습니다');
+    }
+    $('btnReset').addEventListener('click', reset);
+    $('btnReset2').addEventListener('click', reset);
+    $('btnCopy').addEventListener('click', copySummary);
+  }
+
+  bind();
+  render();
+
+  window.APP = {
+    diagnose: diagnose,
+    readState: readState,
+    setState: setState,
+    buildSummary: buildSummary,
+    VERSION: VERSION,
+    ASOF: ASOF,
+    STATUS_LABEL: STATUS_LABEL,
+    ITEM_ORDER: ITEM_ORDER,
+    ITEM_NAME: ITEM_NAME,
+    BIZ_LABEL: BIZ_LABEL,
+    BIZ_KIND: BIZ_KIND,
+    USE_LABEL: USE_LABEL,
+    AREA_LABEL: AREA_LABEL,
+    TIMING_LABEL: TIMING_LABEL,
+    CCTV_LABEL: CCTV_LABEL,
+    EDU_LABEL: EDU_LABEL,
+    FACILITY_LABEL: FACILITY_LABEL,
+    SITE_LABEL: SITE_LABEL,
+    MANDATORY: MANDATORY,
+    CONSULT_LINE: CONSULT_LINE,
+    CONTACT: CONTACT,
+    DEFAULT_LINES: DEFAULT_LINES,
+    BIZ_LINES: BIZ_LINES,
+    RISKS: RISKS,
+    RISK_INDEXES: RISK_INDEXES
+  };
+})();
+</script>
+</body>
+</html>
