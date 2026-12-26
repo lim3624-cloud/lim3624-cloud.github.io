@@ -1,0 +1,1220 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#1d4ed8">
+<meta name="version" content="v1 (2026-12-26)">
+<title>위생용품 수입업 영업신고 1분 진단기 | 임채호 행정사 사무소</title>
+<meta name="description" content="[v1 · 2026-12-26] 위생용품수입업 영업신고를 준비하는 분을 위한 참고용 자가진단. 수입 품목(위생용품 해당 여부), 사무소 형태, 보관창고 확보, 신청 유형, 신규 위생교육, 시설 준비를 입력하면 위생용품 관리법 제2조·제3조와 시행규칙 별표 1 시설기준을 대조해 신호등으로 보여 드립니다. 입력값은 서버로 전송하지 않습니다.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4ed8'/%3E%3Cg fill='%23dbeafe'%3E%3Cellipse cx='32' cy='41' rx='12' ry='10'/%3E%3Ccircle cx='18' cy='29' r='5'/%3E%3Ccircle cx='27' cy='21' r='5'/%3E%3Ccircle cx='37' cy='21' r='5'/%3E%3Ccircle cx='46' cy='29' r='5'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#f4f6fa; --bg-grad:#e9f0ff; --panel:#ffffff; --panel-2:#f8fafd;
+    --ink:#0f172a; --ink-2:#334155; --muted:#64748b;
+    --line:#e3e8f0; --line-2:#cfd8e6;
+    --accent:#2563eb; --accent-2:#1d4ed8; --accent-weak:#eff4ff; --accent-line:#c7d7fe;
+    --green:#16a34a; --green-ink:#15803d; --green-bg:#eaf7ef; --green-line:#bbe6c9;
+    --red:#dc2626; --red-ink:#b91c1c; --red-bg:#fdeeee; --red-line:#f5c2c2;
+    --amber:#b45309; --amber-ink:#92400e; --amber-bg:#fff8e8; --amber-line:#f5d899;
+    --slate-ink:#334155; --slate-bg:#eef2f7; --slate-line:#cbd5e1;
+    --radius:20px; --radius-sm:14px;
+    --shadow:0 1px 2px rgba(15,23,42,.04), 0 10px 30px rgba(15,23,42,.055);
+    --shadow-soft:0 1px 2px rgba(15,23,42,.05);
+    --ease:cubic-bezier(.22,.61,.36,1);
+    --font:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink); font-family:var(--font);
+    font-size:16px; line-height:1.56; letter-spacing:-.01em; word-break:keep-all; overflow-wrap:break-word;
+    -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  }
+  body::before{
+    content:""; position:fixed; inset:0 0 auto 0; height:360px; z-index:0; pointer-events:none;
+    background:linear-gradient(180deg,var(--bg-grad) 0%, rgba(244,246,250,0) 100%);
+  }
+  .app{position:relative; z-index:1; display:flex; flex-direction:column; min-height:100vh; min-height:100dvh}
+  .app>main{flex:1 0 auto}
+  button{font-family:inherit; font-size:inherit; color:inherit; border:0; background:none; cursor:pointer}
+  a{color:var(--accent-2); text-decoration:none}
+  a:hover{text-decoration:underline}
+  :focus-visible{outline:2.5px solid var(--accent); outline-offset:2px}
+  .wrap{width:100%; max-width:1080px; margin:0 auto; padding:0 20px}
+  .num{font-variant-numeric:tabular-nums; font-feature-settings:"tnum" 1}
+
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:7px;
+    min-height:46px; padding:11px 18px; border-radius:12px; background:var(--panel); color:var(--ink-2);
+    border:1px solid var(--line-2); font-weight:700; font-size:14.5px; white-space:nowrap;
+    transition:transform .12s var(--ease), background-color .18s var(--ease), border-color .18s var(--ease), box-shadow .18s var(--ease);
+    touch-action:manipulation; -webkit-tap-highlight-color:transparent; text-decoration:none;
+  }
+  .btn:hover{background:#fafbfc; border-color:#bcc7d8; text-decoration:none}
+  .btn:active{transform:scale(.965); transition-duration:.06s}
+  .btn.small{min-height:44px; padding:9px 13px; font-size:13.5px; border-radius:10px}
+  .btn.primary{background:var(--accent-2); border-color:var(--accent-2); color:#fff}
+  .btn.primary:hover{background:#1a43b8}
+
+  .topbar{
+    position:sticky; top:0; z-index:40;
+    backdrop-filter:saturate(180%) blur(16px); -webkit-backdrop-filter:saturate(180%) blur(16px);
+    background:rgba(255,255,255,.84); border-bottom:1px solid rgba(227,232,240,.95);
+  }
+  .topbar-in{max-width:1080px; margin:0 auto; padding:11px 20px; display:flex; align-items:center; gap:12px}
+  .brand{display:flex; align-items:center; gap:10px; min-width:0}
+  .brand-mark{
+    width:36px; height:36px; border-radius:11px; flex:none; display:grid; place-items:center;
+    background:linear-gradient(160deg,#2563eb,#4f46e5); color:#fff;
+    box-shadow:0 4px 12px rgba(37,99,235,.28), inset 0 1px 0 rgba(255,255,255,.25);
+  }
+  .brand-mark svg{width:20px; height:20px}
+  .brand-name{font-size:17px; font-weight:800; letter-spacing:-.02em; line-height:1.15}
+  .brand-sub{font-size:11.5px; color:var(--muted); line-height:1.2}
+  .topbar-spacer{flex:1}
+  .topbar-note{flex:none; font-size:11.5px; font-weight:800; color:#42526b; background:#eef2f8; border:1px solid var(--line); border-radius:999px; padding:5px 10px; white-space:nowrap}
+
+  .hero{padding:30px 0 14px; text-align:center}
+  .kicker{display:inline-flex; align-items:center; gap:7px; font-size:12px; font-weight:800; color:var(--accent-2); background:var(--accent-weak); border:1px solid var(--accent-line); padding:5px 12px; border-radius:999px}
+  .hero h1{font-size:clamp(24px,4.5vw,36px); font-weight:850; line-height:1.24; margin:14px auto 10px; max-width:900px; letter-spacing:-.03em}
+  .hero p.lead{color:var(--ink-2); max-width:840px; margin:0 auto; font-size:15.5px; line-height:1.62}
+  .stats{display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:16px}
+  .stat{background:#fff; border:1px solid var(--line); border-radius:999px; padding:6px 12px; font-size:12px; font-weight:700; color:#44516a; box-shadow:var(--shadow-soft)}
+  .disclaimer{margin:16px auto 0; max-width:900px; display:flex; gap:10px; text-align:left; background:var(--amber-bg); border:1px solid var(--amber-line); color:var(--amber-ink); border-radius:14px; padding:12px 14px; font-size:13px; line-height:1.55}
+  .disclaimer svg{width:19px; height:19px; flex:none; margin-top:1px}
+  .disclaimer b{font-weight:850}
+
+  .law-banner{display:flex; align-items:flex-start; gap:10px; max-width:900px; margin:12px auto 14px; padding:12px 15px; border-radius:16px; background:linear-gradient(135deg,#eef4ff 0%,#f5f2ff 100%); border:1.5px solid #b8cdf8; border-left:6px solid var(--accent); box-shadow:0 2px 12px rgba(37,99,235,.10); text-align:left}
+  .law-banner .lb-ico{flex:none; width:22px; height:22px; margin-top:2px; color:var(--accent-2)}
+  .law-banner .lb-body{flex:1; min-width:0}
+  .law-banner .lb-kicker{display:inline-block; font-size:11px; font-weight:850; color:#fff; background:var(--accent-2); border-radius:10px; padding:3px 9px; margin-bottom:5px; line-height:1.5}
+  .law-banner .lb-main{margin:0; font-size:13.6px; font-weight:750; color:#16305e; line-height:1.58; letter-spacing:-.01em}
+  .law-banner .lb-sub{margin:4px 0 0; font-size:12.2px; color:#3f5170; line-height:1.5}
+
+  .card{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow)}
+  section{margin-top:16px}
+  .sec-title{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin:0 0 12px}
+  .sec-title h2{font-size:19px; font-weight:820; margin:0; letter-spacing:-.02em}
+  .sec-title p{margin:0; color:var(--muted); font-size:13px}
+
+  .form-card{padding:18px 20px 20px}
+  .field{margin-bottom:14px}
+  .field:last-child{margin-bottom:0}
+  .field-label{display:block; font-size:13.5px; font-weight:800; color:var(--ink-2); margin-bottom:6px}
+  .field-hint{font-size:12.2px; color:var(--muted); margin:6px 0 0; line-height:1.5}
+  .select, .input{
+    width:100%; min-height:48px; padding:11px 13px; border-radius:12px; border:1.5px solid var(--line-2);
+    background:#fff; color:var(--ink); font-family:inherit; font-size:16px; line-height:1.4;
+    transition:border-color .18s var(--ease), box-shadow .18s var(--ease);
+    -webkit-appearance:none; appearance:none;
+  }
+  .select{
+    padding-right:38px;
+    background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat:no-repeat; background-position:right 13px center;
+  }
+  .select:focus, .input:focus{border-color:var(--accent); outline:none; box-shadow:0 0 0 4px rgba(37,99,235,.13)}
+  .input::placeholder{color:#a5afbe}
+  .grid-2{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+  .grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:12px}
+  .hint-box{margin-top:12px; padding:10px 12px; border-radius:12px; background:#f7f9fd; border:1px solid var(--line); font-size:12.2px; color:var(--muted); line-height:1.55}
+  .hint-box b{color:var(--ink-2); font-weight:800}
+  .form-tools{display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; margin:-2px 0 14px}
+  .form-tools .btn.small{white-space:normal; text-align:left; line-height:1.35}
+
+  .result{margin-top:14px; overflow:hidden; scroll-margin-top:74px}
+  .result-top{padding:20px 22px 16px; border-bottom:1px solid var(--line); background:linear-gradient(135deg,#f5f8ff,#ffffff 70%)}
+  .result-top.s-check{background:linear-gradient(135deg,#e8f0ff,#ffffff 70%)}
+  .result-top.s-caution{background:linear-gradient(135deg,#fff4e0,#ffffff 70%)}
+  .result-top.s-possible{background:linear-gradient(135deg,#e9f8ef,#ffffff 70%)}
+  .result-top.s-blocked{background:linear-gradient(135deg,#fdeeee,#ffffff 70%)}
+  .status-badge{display:inline-flex; align-items:center; gap:6px; padding:5px 10px; border-radius:999px; font-size:12px; font-weight:850; background:var(--slate-bg); color:var(--slate-ink); border:1px solid var(--slate-line)}
+  .s-check .status-badge{background:var(--accent-weak); color:var(--accent-2); border-color:var(--accent-line)}
+  .s-caution .status-badge{background:var(--amber-bg); color:var(--amber-ink); border-color:var(--amber-line)}
+  .s-possible .status-badge{background:var(--green-bg); color:var(--green-ink); border-color:var(--green-line)}
+  .s-blocked .status-badge{background:var(--red-bg); color:var(--red-ink); border-color:var(--red-line)}
+  .result-headline{font-size:clamp(20px,3.3vw,26px); font-weight:850; margin:10px 0 4px; letter-spacing:-.025em; line-height:1.28}
+  .result-sub{font-size:13.4px; color:var(--ink-2); margin:0; font-weight:650; line-height:1.5}
+  .result-counts{margin:8px 0 0; font-size:12.5px; font-weight:750; color:var(--muted)}
+  .result-body{padding:16px 22px 22px}
+  .h3{font-size:13px; font-weight:850; color:var(--accent-2); margin:18px 0 8px; letter-spacing:.01em}
+  .h3:first-child{margin-top:0}
+  .h3-sub{font-size:11.5px; font-weight:700; color:var(--muted); margin-left:8px}
+  .note{font-size:12px; color:var(--muted); line-height:1.55; margin:6px 0 0}
+
+  .tiles{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  .tile{border:1.5px solid var(--line); border-radius:14px; padding:12px 13px; background:var(--panel-2); min-width:0}
+  .tile.s-possible{border-color:var(--green-line); background:var(--green-bg)}
+  .tile.s-caution{border-color:var(--amber-line); background:var(--amber-bg)}
+  .tile.s-blocked{border-color:var(--red-line); background:var(--red-bg)}
+  .tile.s-check{border-color:var(--accent-line); background:var(--accent-weak)}
+  .tile.s-na{opacity:.86}
+  .tile-head{display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap}
+  .tile-name{font-size:12.6px; font-weight:850; color:var(--ink-2); line-height:1.35}
+  .tile-badge{flex:none; font-size:11.4px; font-weight:850; border-radius:999px; padding:2px 9px; border:1px solid var(--line-2); background:#fff; color:var(--ink-2); white-space:nowrap}
+  .tile.s-possible .tile-badge{color:var(--green-ink); border-color:var(--green-line)}
+  .tile.s-caution .tile-badge{color:var(--amber-ink); border-color:var(--amber-line)}
+  .tile.s-blocked .tile-badge{color:var(--red-ink); border-color:var(--red-line)}
+  .tile.s-check .tile-badge{color:var(--accent-2); border-color:var(--accent-line)}
+  .tile-sum{font-size:12.3px; color:var(--ink-2); margin:6px 0 0; line-height:1.5; font-weight:600}
+
+  .public-lines{list-style:none; margin:0; padding:0; display:grid; gap:8px; counter-reset:pl}
+  .public-lines li{position:relative; padding:11px 13px 11px 40px; border:1px solid var(--line); border-radius:13px; background:#fff; font-size:13.4px; font-weight:650; color:var(--ink-2); line-height:1.55}
+  .public-lines li::before{counter-increment:pl; content:counter(pl); position:absolute; left:12px; top:11px; width:20px; height:20px; border-radius:50%; background:var(--accent-weak); border:1px solid var(--accent-line); color:var(--accent-2); font-size:11.5px; font-weight:900; display:grid; place-items:center; line-height:1}
+
+  .risk-list{list-style:none; margin:0; padding:0; border:1px solid var(--red-line); border-radius:14px; overflow:hidden; background:#fff}
+  .risk-list li{display:flex; gap:8px; padding:10px 12px; border-bottom:1px solid #f3dede; font-size:12.8px; color:var(--ink-2); line-height:1.5}
+  .risk-list li:last-child{border-bottom:0}
+  .risk-list li::before{content:"!"; flex:none; width:18px; height:18px; border-radius:6px; margin-top:1px; display:grid; place-items:center; background:var(--red-bg); border:1px solid var(--red-line); color:var(--red-ink); font-size:11.5px; font-weight:900; line-height:1}
+
+  .consult-box{margin-top:14px; padding:13px 14px; border-radius:14px; border:1.5px solid var(--accent-line); background:var(--accent-weak)}
+  .consult-box b{display:block; font-size:13.2px; font-weight:850; color:var(--accent-2); margin-bottom:4px}
+  .consult-box p{margin:0; font-size:13px; color:var(--ink-2); line-height:1.55; font-weight:650}
+  .consult-box .chrow{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px}
+  .consult-box .ch{display:flex; align-items:center; justify-content:center; min-height:46px; padding:9px 12px; border-radius:10px; background:#fff; border:1px solid var(--accent-line); color:var(--accent-2); font-size:13px; font-weight:800; text-decoration:none; text-align:center; line-height:1.3; touch-action:manipulation}
+  .consult-box .ch:hover{text-decoration:none; background:#e3edff}
+  .consult-box .ch.primary{background:var(--accent-2); border-color:var(--accent-2); color:#fff}
+  .consult-box .ch.primary:hover{background:#1a43b8}
+
+  .mandatory{margin:14px 0 0; padding:12px 14px; border-radius:14px; background:var(--amber-bg); border:1px solid var(--amber-line); color:var(--amber-ink); font-size:13px; font-weight:750; line-height:1.55}
+  .actions{display:flex; flex-wrap:wrap; gap:8px; margin-top:16px}
+
+  .law-card, .info-card, .boundary-card{padding:18px 20px 20px}
+  .law-chips{display:flex; flex-wrap:wrap; gap:6px; margin:0 0 10px}
+  .law-chip{font-size:11.5px; font-weight:800; color:#345b9e; background:#fff; border:1px solid var(--accent-line); border-radius:999px; padding:3px 9px}
+  .track-block{border:1px solid var(--line); border-radius:14px; background:#fff; padding:13px 14px; margin-top:10px}
+  .track-block:first-of-type{margin-top:0}
+  .track-block h3{margin:0 0 6px; font-size:14.5px; font-weight:850; color:var(--ink); letter-spacing:-.01em; line-height:1.4}
+  .track-block h3 .chip{display:inline-block; vertical-align:2px; margin-left:6px; font-size:10.8px; font-weight:850; color:var(--accent-2); background:var(--accent-weak); border:1px solid var(--accent-line); border-radius:999px; padding:1px 8px}
+  .track-block p{margin:0 0 5px; font-size:12.8px; color:var(--ink-2); line-height:1.55}
+  .track-block p:last-child{margin-bottom:0}
+  .ord-wrap{overflow-x:auto; margin:8px 0 6px}
+  .ord-table{width:100%; border-collapse:collapse; font-size:12.3px; table-layout:fixed}
+  .ord-table th, .ord-table td{border:1px solid var(--line); padding:7px 8px; text-align:left; vertical-align:top; line-height:1.45; word-break:keep-all; overflow-wrap:break-word}
+  .ord-table th{background:#f3f7ff; font-weight:850; color:var(--ink-2)}
+  .ord-table.col4 th:nth-child(1), .ord-table.col4 td:nth-child(1){width:26%}
+  .ord-table.col4 th:nth-child(2), .ord-table.col4 td:nth-child(2){width:22%}
+  .ord-table.col4 th:nth-child(3), .ord-table.col4 td:nth-child(3){width:22%}
+  .ord-table.col4 th:nth-child(4), .ord-table.col4 td:nth-child(4){width:30%}
+  .ord-table.col3 th:nth-child(1), .ord-table.col3 td:nth-child(1){width:27%}
+  .ord-table.col3 th:nth-child(2), .ord-table.col3 td:nth-child(2){width:38%}
+  .ord-table.col3 th:nth-child(3), .ord-table.col3 td:nth-child(3){width:35%}
+
+  .checklist{list-style:none; margin:0; padding:0; border:1px solid var(--line); border-radius:14px; overflow:hidden; background:#fff}
+  .checklist li{display:flex; gap:9px; align-items:flex-start; padding:10px 13px; border-bottom:1px solid #eef1f6; font-size:13.2px; color:var(--ink-2); line-height:1.5}
+  .checklist li:last-child{border-bottom:0}
+  .checklist .cb{flex:none; width:19px; height:19px; border-radius:6px; margin-top:1px; display:grid; place-items:center; background:var(--accent-weak); border:1px solid var(--accent-line); color:var(--accent-2); font-size:11px; font-weight:900; line-height:1}
+  .checklist.reject .cb{background:var(--red-bg); border-color:var(--red-line); color:var(--red-ink)}
+  .checklist.plain .cb{background:var(--green-bg); border-color:var(--green-line); color:var(--green-ink)}
+
+  .notes{display:grid; gap:8px; margin-top:14px}
+  .note-item{display:flex; gap:9px; align-items:flex-start; padding:11px 12px; border-radius:12px; font-size:12.8px; line-height:1.55; border:1px solid var(--line); background:var(--panel-2); color:var(--ink-2)}
+  .note-item b{font-weight:800}
+  .note-item.warn{background:var(--amber-bg); border-color:var(--amber-line); color:var(--amber-ink)}
+  .note-item .nt{flex:1; min-width:0}
+
+  .cta{margin-top:16px; padding:18px 18px 16px; border-radius:18px; background:linear-gradient(135deg,#f2f7ff,#f7f4ff 60%,#ffffff); border:1px solid #d5e2fb; box-shadow:var(--shadow-soft)}
+  .cta h2{font-size:17px; font-weight:850; margin:0 0 4px; color:#142b55; letter-spacing:-.02em}
+  .cta .lead{font-size:13px; color:#45546c; margin:0 0 12px; line-height:1.55}
+  .cta-cards{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  .cta-card{display:block; padding:14px 14px 13px; border-radius:14px; background:#fff; border:1.5px solid #cfdcf5; color:inherit; text-decoration:none; min-height:44px; transition:transform .12s var(--ease), border-color .18s var(--ease), box-shadow .18s var(--ease); touch-action:manipulation}
+  .cta-card.wide{grid-column:1 / -1}
+  .cta-card:hover{text-decoration:none; border-color:#9bbaf8; box-shadow:0 4px 14px rgba(37,99,235,.10)}
+  .cta-card:active{transform:scale(.99)}
+  .cta-card .k{display:inline-block; font-size:11.2px; font-weight:850; color:var(--accent-2); background:var(--accent-weak); border:1px solid var(--accent-line); border-radius:999px; padding:2px 8px}
+  .cta-card b{display:block; font-size:14.6px; font-weight:850; color:#142b55; margin-top:7px; line-height:1.35}
+  .cta-card span.d{display:block; font-size:12.4px; color:#45546c; margin-top:4px; line-height:1.5}
+  .cta-card .contact-lines{margin-top:8px; display:grid; gap:2px}
+  .cta-card .contact-lines span{display:block; font-size:12.4px; color:#45546c; line-height:1.5}
+  .cta-card em{display:inline-block; font-style:normal; font-weight:800; color:var(--accent-2); font-size:12.8px; margin-top:8px}
+  .cta-card .chrow{display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:10px}
+  .cta-card .ch{display:flex; align-items:center; justify-content:center; min-height:44px; padding:9px 12px; border-radius:10px; background:var(--accent-weak); border:1px solid var(--accent-line); color:var(--accent-2); font-size:12.8px; font-weight:800; line-height:1.3; text-align:center; text-decoration:none; touch-action:manipulation; transition:transform .12s var(--ease), background-color .18s var(--ease)}
+  .cta-card .ch:hover{background:#e3edff; text-decoration:none}
+  .cta-card .ch:active{transform:scale(.98)}
+  .cta-card .ch.primary{background:var(--accent-2); border-color:var(--accent-2); color:#fff}
+  .cta-card .ch.primary:hover{background:#1a43b8}
+  .cta .hubline{margin:11px 0 0; font-size:12.4px; color:#45546c; line-height:1.5}
+  .cta .hubline a{display:inline-flex; align-items:center; min-height:44px; font-weight:800; color:var(--accent-2)}
+  .cta .fine{font-size:11.5px; color:var(--muted); margin:11px 0 0; line-height:1.5}
+
+  .sources{padding:18px 20px 20px}
+  .source-list{display:grid; gap:9px; margin-top:12px}
+  .source-card{display:block; padding:12px 13px; border-radius:13px; background:#fff; border:1px solid var(--line); text-decoration:none; color:inherit; transition:border-color .18s var(--ease), background-color .18s var(--ease), transform .12s var(--ease)}
+  .source-card:hover{border-color:#b9c9e2; background:#fbfdff; text-decoration:none}
+  .source-card:active{transform:scale(.995)}
+  .source-card b{display:block; font-size:13.6px; font-weight:820; color:var(--ink-2)}
+  .source-card span{display:block; font-size:12.3px; color:var(--muted); margin-top:2px; line-height:1.5}
+  .source-card em{display:inline-block; margin-top:5px; font-style:normal; font-size:11.2px; font-weight:750; color:var(--accent-2); background:var(--accent-weak); border-radius:6px; padding:2px 6px}
+  .source-card .url{display:block; font-size:11.4px; color:#7c8aa0; margin-top:4px; word-break:break-all}
+
+  footer{padding:22px 0 34px; margin-top:26px; border-top:1px solid var(--line); background:rgba(255,255,255,.6)}
+  footer p{margin:0; font-size:12px; color:var(--muted); text-align:center; line-height:1.6}
+
+  #toast{position:fixed; left:50%; bottom:24px; transform:translate(-50%,14px); background:#0f172a; color:#fff; font-size:13px; font-weight:700; padding:11px 16px; border-radius:12px; opacity:0; pointer-events:none; transition:opacity .18s var(--ease), transform .18s var(--ease); z-index:60; max-width:calc(100% - 32px); text-align:center}
+  #toast.on{opacity:1; transform:translate(-50%,0)}
+
+  @media (max-width:760px){
+    .grid-3{grid-template-columns:1fr}
+  }
+  @media (max-width:640px){
+    .wrap{padding:0 16px}
+    .topbar-in{padding:10px 16px; gap:8px}
+    .brand-sub{display:none}
+    .brand-name{font-size:15.5px}
+    .topbar-note{font-size:10.5px; padding:4px 8px}
+    .hero{padding:22px 0 12px}
+    .hero p.lead{font-size:14.5px}
+    .law-banner{margin:12px auto 14px; padding:11px 12px; gap:8px}
+    .law-banner .lb-main{font-size:13px}
+    .law-banner .lb-sub{font-size:11.8px}
+    .form-card{padding:15px 15px 17px}
+    .law-card, .info-card, .boundary-card{padding:16px 15px 18px}
+    .result-top,.result-body{padding-left:16px; padding-right:16px}
+    .grid-2, .tiles, .cta-cards, .consult-box .chrow{grid-template-columns:1fr}
+    .track-block{padding:12px 12px}
+    .sources{padding:16px 15px 18px}
+    .cta{padding:16px 15px 15px}
+    .cta-card .chrow{grid-template-columns:1fr}
+  }
+  @media (max-width:360px){
+    .wrap{padding:0 12px}
+    .law-banner .lb-main{font-size:12.6px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; scroll-behavior:auto !important}
+  }
+  @media print{
+    body{background:#fff}
+    body::before{display:none}
+    .topbar, .form-card, .cta, .sources, .actions, #toast, .hero .stats, .hero .kicker, .hero .disclaimer, .no-print{display:none !important}
+    .wrap{max-width:100%; padding:0}
+    .card{box-shadow:none; border-color:#8a8a8a; break-inside:avoid}
+    .tile, .track-block, .risk-list li{break-inside:avoid}
+    .result{margin-top:0}
+    .hero{padding-top:0}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="topbar-in">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18v10H3z"/><path d="M7 11h10M7 14h6"/></svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-name">위생용품 수입업 진단</div>
+          <div class="brand-sub">v1 (2026-12-26) · 영업신고 사전 자가진단 · 확인일 2026-12-26</div>
+        </div>
+      </div>
+      <div class="topbar-spacer"></div>
+      <span class="topbar-note">참고용 · 무설치</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="kicker">위생용품수입업 영업신고 자가진단 · v1 (2026-12-26)</span>
+      <h1>위생용품 수입업 영업신고,<br>가능한지 1분 진단</h1>
+      <div class="law-banner" id="lawBanner" role="note" aria-label="위생용품 관리법 시행일과 위생용품수입업 영업신고 기준 안내">
+        <svg class="lb-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 20h18L12 3Z"/><path d="M12 10v4M12 17v.01"/></svg>
+        <div class="lb-body">
+          <span class="lb-kicker">2026-12-26 현행 · 위생용품 관리법(시행 2026. 5. 12.) · 시행령(시행 2026. 5. 12.) · 시행규칙(2026. 5. 11. 개정 반영 현행)</span>
+          <p class="lb-main">「위생용품 관리법」(법률 제21142호)·시행령(대통령령 제36315호)·시행규칙(총리령 제2112호) 기준입니다. <b>위생용품수입업</b>은 판매하거나 영업에 사용할 목적으로 위생물수건을 제외한 위생용품을 수입하는 영업이며(<b>법 제2조 제3호</b>), 시설을 갖추고 영업소 소재지 관할 <b>지방식품의약품안전청</b>에 <b>영업신고</b>합니다(<b>법 제3조 제2항</b>, 영업등록이 아닙니다). 처리기간 <b>3일</b>·수수료 <b>28,000원</b>(시행규칙 별표 9)입니다.</p>
+          <p class="lb-sub"><b>일회용 컵·숟가락·젓가락·포크·나이프·빨대</b>, <b>화장지·종이냅킨·식품접객업소용 물티슈</b>, <b>일회용 이쑤시개·면봉·기저귀</b>, <b>세척제·헹굼보조제</b>, <b>구강관리용품</b>, <b>문신용 염료</b> 등이 위생용품입니다. <b>다회용</b> 컵·식기는 식품용 기구·용기, <b>가정용</b> 물티슈와 다회용 행주는 위생용품 목록에 없습니다. 이 진단기는 공개 기준을 대조하는 참고용 자가진단이며 영업신고 가능 여부를 단정하지 않습니다.</p>
+        </div>
+      </div>
+      <p class="lead">위생용품을 수입해 판매하려는 분을 위한 1분 자가진단입니다. <b>수입 품목 · 사무소 형태 · 보관창고 확보 · 신청 유형 · 신규 위생교육 · 시설 준비</b>를 입력하면 ① 수입 품목 ② 사무소 요건 ③ 보관창고 요건 ④ 신고 유형·수수료 ⑤ 신규 위생교육 ⑥ 시설 기준 준비 여섯 항목의 공개 기준을 대조해 신호등으로 보여 드립니다. 처음에는 모든 입력이 비어 <b>확인 필요</b>로 시작하며, 입력값은 이 기기 안에서만 계산하고 서버로 전송하지 않습니다.</p>
+      <div class="stats">
+        <span class="stat">위생용품 관리법 제2조·제3조·제8조·제9조·제10조·제11조·제17조·제32조·제34조 · 시행령 제2조·제13조·제15조 · 시행규칙 제3조·제4조·제13조·제16조·제17조·별표 1·별표 3·별표 7·별표 9</span>
+        <span class="stat">v1 (2026-12-26) · 확인일 2026-12-26</span>
+        <span class="stat">외부 전송 0건</span>
+      </div>
+      <div class="disclaimer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01M12 11v5"/></svg>
+        <p><b>참고용 안내</b> — 이 진단기는 국가법령정보센터 원문과 식품의약품안전청 안내(2026-12-26 확인)를 정리한 <b>참고용 1분 자가진단입니다. 실제 영업신고 가능 여부는 관할 지방식품의약품안전청이 토지이용계획정보·건축물대장 등 행정정보와 제출서류로 확인해 정합니다. 이 화면은 결과를 단정하지 않습니다.</b></p>
+      </div>
+    </section>
+
+    <section class="card form-card" id="formCard" aria-labelledby="formTitle">
+      <div class="sec-title">
+        <h2 id="formTitle">영업 계획을 입력하세요</h2>
+        <p>입력 즉시 자동 대조 · 초기값 없음(미입력 = 확인 필요)</p>
+      </div>
+      <div class="form-tools">
+        <button type="button" class="btn small" id="btnExample">예시로 채우기 — 일회용 컵·숟가락 · 독립 사무실 · 자체 보관창고 · 일반 신고 · 위생교육 이수 · 시설 기준 갖춤</button>
+        <button type="button" class="btn small" id="btnReset">입력 초기화</button>
+        <span class="field-hint" style="margin:0">처음에는 모든 칸이 비어 있어 <b>확인 필요</b>로 시작합니다. 예시는 화면 확인용 가상 사례입니다.</span>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="fItem">1. 수입할 품목 — 위생용품인지 확인 (위생용품 관리법 제2조·시행령 별표 1)</label>
+        <select id="fItem" class="select">
+          <option value="" selected>선택하세요 — 미입력(확인 필요)</option>
+          <option value="disposable">위생용품 — 일회용 컵·숟가락·젓가락·포크·나이프·빨대</option>
+          <option value="paper">위생용품 — 화장지·종이냅킨·일회용 행주·타월·식품접객업소용 물티슈·마른티슈</option>
+          <option value="baby">위생용품 — 일회용 이쑤시개·면봉·기저귀·팬티라이너</option>
+          <option value="cleaner">위생용품 — 세척제·헹굼보조제</option>
+          <option value="oral">위생용품 — 구강관리용품(칫솔·치실·설태제거기)·문신용 염료</option>
+          <option value="towel">위생물수건 — 위생용품수입업 대상 제외</option>
+          <option value="foodware">식품용 기구·용기 (다회용 컵·식기 등)</option>
+          <option value="general">위생용품 목록에 없는 일반 공산품</option>
+          <option value="unknown">확인 전</option>
+        </select>
+        <p class="field-hint">위생용품은 법 제2조와 시행령 별표 1의 목록으로 정합니다. 목록에 없으면 위생용품이 아닙니다. <b>일회용</b>이면 위생용품(일회용 컵·숟가락 등), <b>다회용</b>이면 식품용 기구·용기로 구분합니다. <b>위생물수건</b>은 위생용품이지만 위생용품수입업의 정의에서 제외됩니다(법 제2조 제3호).</p>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="fOffice">2. 사무소 형태 (시설기준 별표 1 제3호가목)</label>
+        <select id="fOffice" class="select">
+          <option value="" selected>선택하세요 — 미입력(확인 필요)</option>
+          <option value="own">독립된 사무실(전용)</option>
+          <option value="shared">다른 사무소와 함께 사용(공유사무소·창업보육센터 등, 영업활동에 지장 없음)</option>
+          <option value="homeonline">주택(건축법상 주택 용도) + 전자상거래·통신판매 방식</option>
+          <option value="homevisit">주택(건축법상 주택 용도) + 소비자 방문·대면 판매</option>
+          <option value="virtual">비상주·주소만 제공(가상오피스)</option>
+          <option value="unknown">확인 전</option>
+        </select>
+        <p class="field-hint">원칙은 영업활동을 위한 <b>독립된 사무소</b>입니다(시행규칙 제2조·별표 1 제3호가목). <b>영업활동에 지장이 없는 경우</b>에는 다른 사무소를 함께 사용할 수 있고, 「전자상거래 등에서의 소비자보호에 관한 법률」에 따른 <b>전자상거래·통신판매 방식</b>의 영업이면 「건축법」상 <b>주택 용도 건축물</b>을 사무소로 사용할 수 있습니다. 지방식약청은 토지이용계획정보·건축물대장을 행정정보 공동이용으로 확인합니다(시행규칙 제3조 제2항).</p>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="fWarehouse">3. 보관창고 확보 (시설기준 별표 1 제3호나목·다목)</label>
+        <select id="fWarehouse" class="select">
+          <option value="" selected>선택하세요 — 미입력(확인 필요)</option>
+          <option value="own">직접 보관창고 보유(신고 소재지 또는 다른 곳)</option>
+          <option value="lease">보관창고 임차(임차계약서 제출)</option>
+          <option value="logistics">외부 물류회사와 보관 등 물류서비스 계약(물류이용계약서 제출)</option>
+          <option value="exempt">소비자 직접 판매 없이 보세창고에서 다른 영업자에게 바로 판매(별도 창고 면제)</option>
+          <option value="none">보관창고 없음·미확보</option>
+          <option value="unknown">확인 전</option>
+        </select>
+        <p class="field-hint">수입 위생용품을 <b>위생적으로 보관할 수 있는 창고</b>를 갖춰야 합니다. 보관창고는 영업신고 소재지와 다른 곳에 설치하거나 임차할 수 있고, <b>보관창고 임차계약서</b>(임차한 경우) 또는 <b>물류이용계약서</b>(물류회사와 계약한 경우)를 제출합니다(별표 1 제3호나목, 시행규칙 제3조 제2항 제1호). 소비자에게 직접 판매하지 않고 보세창고에서 바로 다른 영업자에게 판매하는 등 <b>별도 창고가 필요 없는 경우</b>에는 두지 않을 수 있습니다(같은 호 다목).</p>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="fType">4. 신청 유형·수수료</label>
+        <select id="fType" class="select">
+          <option value="" selected>선택하세요 — 미입력(확인 필요)</option>
+          <option value="normal">일반 신규 신고(수수료 28,000원)</option>
+          <option value="selfuse">위생용품제조업자 자사제품 원료용 수입(수수료 면제·서류 생략)</option>
+          <option value="foodreg">수입식품등 수입·판매업 등록자(수수료 면제·별도 신고)</option>
+          <option value="unknown">확인 전</option>
+        </select>
+        <p class="field-hint">일반 신고는 수수료 <b>28,000원</b>입니다(시행규칙 별표 9). <b>위생용품제조업자</b>가 자사제품의 원료로 위생용품을 수입하는 경우에는 수수료가 면제되고 신고서만 제출할 수 있습니다(시행규칙 제3조 제3항, 별표 9). 수입식품안전관리 특별법에 따른 <b>수입식품등 수입·판매업 등록을 한 자</b>도 위생용품수입업 신고 수수료가 면제되지만, 위생용품수입업 영업신고는 <b>따로</b> 해야 합니다.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label class="field-label" for="fEdu">5. 신규 위생교육 (4시간)</label>
+          <select id="fEdu" class="select">
+            <option value="" selected>선택하세요 — 미입력(확인 필요)</option>
+            <option value="done">이수(신규 4시간, 신고 전)</option>
+            <option value="no">미이수·예정</option>
+            <option value="unknown">확인 전</option>
+          </select>
+          <p class="field-hint">영업신고 전에 미리 <b>4시간</b> 위생교육을 받아야 합니다(법 제9조 제2항, 시행규칙 제16조 제2항). 천재지변·질병·국외출장, 사전교육 개설 곤란 등으로 미리 받지 못하면 영업을 시작한 뒤 <b>6개월 이내</b>에 받습니다(법 제9조 제3항, 시행규칙 제17조). 영업 후에는 <b>매년 3시간</b> 보수교육이 필요하고, 미이수 시 과태료 1차 30만원·2차 45만원·3차 이상 60만원입니다(시행령 별표 3). 수입식품안전관리 특별법에 따른 위생교육은 위생용품 위생교육으로 인정되지 않습니다.</p>
+        </div>
+        <div class="field">
+          <label class="field-label" for="fFacility" id="facilityLabel">6. 시설 기준 준비</label>
+          <select id="fFacility" class="select">
+            <option value="" selected>선택하세요 — 미입력(확인 필요)</option>
+            <option value="ready">사무소·창고 기준에 맞게 갖춤</option>
+            <option value="partial">일부 미비</option>
+            <option value="unknown">확인 전</option>
+          </select>
+          <p class="field-hint" id="facilityHint">시설을 갖춘 후 영업신고를 합니다(시행규칙 제3조 제2항). 별표 1 제3호의 시설기준을 갖추지 못하면 영업신고가 어렵거나 영업정지 등 행정처분 대상이 됩니다. 시설기준 위반은 1차 시정명령·2차 영업정지 1개월·3차 2개월입니다(별표 7).</p>
+        </div>
+      </div>
+
+      <p class="hint-box"><b>경계값 요약</b> — 처리기간 <b>3일</b>·수수료 <b>28,000원</b>(별표 9에 인터넷 신청 수수료 감경 규정 없음) · 변경신고는 사유 발생일부터 <b>30일 이내</b> · 신규 위생교육 <b>4시간</b>(신고 전)·매년 <b>3시간</b> · 미이수 과태료 1차 30만원·2차 45만원·3차 이상 60만원 · 수입신고는 반입 장소 관할 지방식약청, 도착 예정일 <b>5일 전</b>부터 제출 가능 · 무신고 영업 <b>1년 이하 징역 또는 1천만원 이하 벌금</b>(법 제32조 제2호).</p>
+    </section>
+
+    <section class="card result" id="resultCard" aria-live="polite">
+      <div class="result-top s-check" id="resultTop">
+        <span class="status-badge" id="resBadge">확인 필요</span>
+        <h2 class="result-headline" id="resHeadline">—</h2>
+        <p class="result-sub" id="resSub">—</p>
+        <p class="result-counts" id="resCounts">—</p>
+      </div>
+      <div class="result-body">
+        <h3 class="h3">① 항목별 판정 요약 <span class="h3-sub">6개 항목</span></h3>
+        <div class="tiles" id="itemTiles"></div>
+
+        <h3 class="h3">② 핵심 공개 기준 <span class="h3-sub">2~4줄 요약 · 확인일 2026-12-26</span></h3>
+        <ul class="public-lines" id="publicLines"></ul>
+
+        <h3 class="h3">③ 핵심 리스크 <span class="h3-sub">법령 원문 기준</span></h3>
+        <ul class="risk-list" id="riskList"></ul>
+
+        <div class="consult-box" id="consultBox">
+          <b>사전 검토가 필요한 부분</b>
+          <p id="consultText">전체 구비서류 목록·사업계획서와 시설 배치도 작성법·예외 특례·전자민원 접수 클릭 절차는 수입 품목과 사무소·창고 형태에 따라 달라지므로 개별 사안은 사전 검토가 필요합니다.</p>
+          <div class="chrow">
+            <a class="ch primary" id="resTalk" href="https://talk.naver.com/WOWSLVB" target="_blank" rel="noopener noreferrer">네이버 톡톡 상담</a>
+            <a class="ch" id="resForm" href="https://docs.google.com/forms/d/e/1FAIpQLSdI0DRCPJbvC1js0IuEgbtodC9U3HBQOlnOAqL7fgtotkR0VA/viewform" target="_blank" rel="noopener noreferrer">상담신청 폼 · 구글폼</a>
+          </div>
+        </div>
+
+        <p class="mandatory" id="mandatoryNotice">본 결과는 참고용 1분 자가진단입니다. 실제 영업신고 가능 여부는 관할 지방식품의약품안전청이 토지이용계획정보·건축물대장 등 행정정보와 제출서류로 확인해 정합니다. 이 화면은 결과를 단정하지 않습니다. 최종 확인이 필요합니다.</p>
+        <div class="actions no-print">
+          <button type="button" class="btn primary" id="btnCopy">진단 요약 복사</button>
+          <button type="button" class="btn" id="btnReset2">입력 초기화</button>
+        </div>
+        <div class="notes">
+          <div class="note-item"><span class="nt"><b>기준일 2026-12-26 · v1 (2026-12-26)</b> — 국가법령정보센터 원문(위생용품 관리법·시행령·시행규칙, 별표 1·3·7·9)과 정부24·식품의약품안전청 안내를 확인해 정리했습니다. 법령·기준은 바뀔 수 있으므로 접수 전에 원문을 다시 확인하세요.</span></div>
+          <div class="note-item warn"><span class="nt"><b>단정하지 않습니다</b> — 이 결과는 공개된 기준과 입력값을 대조한 참고 결과이며, 영업신고 가능 여부는 관할 지방식약청이 토지이용계획정보·건축물대장 등 행정정보와 제출서류로 확인해 정합니다. 개별 사안은 사전 검토가 필요합니다.</span></div>
+          <div class="note-item"><span class="nt"><b>업역 안내</b> — 임채호 행정사 사무소는 일반행정사 사무소입니다. 통관·관세·HS코드 품목분류(관세사 영역), 건축물 용도·도면 설계(건축사 영역), 식약처 지정 검사기관의 정밀검사·시험·검사(검사기관 영역)는 대행하지 않습니다.</span></div>
+          <div class="note-item warn"><span class="nt">허위 정보나 위변조 서류를 제출하는 경우 상담 및 대행 진행을 거절하거나 중단할 수 있습니다.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card info-card" id="trackCard" aria-labelledby="trackTitle">
+      <div class="sec-title">
+        <h2 id="trackTitle">위생용품수입업 공개 기준 — 법령 원문 요약</h2>
+        <p>확인일 2026-12-26 · 위생용품 관리법 제2조·제3조 · 시행규칙 제2조·제3조·별표 1</p>
+      </div>
+      <div class="law-chips">
+        <span class="law-chip">위생용품 관리법 제2조·제3조·제8조·제9조·제10조·제11조·제17조·제32조·제34조</span>
+        <span class="law-chip">시행령 제2조·제13조·제15조 · 별표 1·별표 3</span>
+        <span class="law-chip">시행규칙 제2조·제3조·제4조·제13조·제16조·제17조 · 별표 1·별표 3·별표 7·별표 9</span>
+      </div>
+
+      <div class="track-block" id="trackItems">
+        <h3>위생용품 범위 — 위생용품 관리법 제2조·시행령 별표 1 <span class="chip">지방식약청 영업신고 · 3일 · 28,000원</span></h3>
+        <div class="ord-wrap">
+          <table class="ord-table col3" aria-label="위생용품의 종류와 위생용품수입업 대상 여부">
+            <thead>
+              <tr><th>구분</th><th>법령에 적힌 물품</th><th>위생용품수입업 대상</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>세척제·헹굼보조제</td><td>야채·과일 등을 씻는 제제, 식품의 용기나 가공기구·조리기구 등을 씻는 제제(세척제) / 자동식기세척기 최종 헹굼과정용 제제(헹굼보조제)</td><td>대상</td></tr>
+              <tr><td>구강관리용품·문신용 염료</td><td>칫솔·치실·설태제거기 / 피부 착색 물질(「화장품법」상 화장품 제외)</td><td>대상</td></tr>
+              <tr><td>일회용 식사도구</td><td>일회용 컵·숟가락·젓가락·포크·나이프·빨대</td><td>대상 — 다회용 컵·식기는 식품용 기구·용기</td></tr>
+              <tr><td>종이·섬유·기타 위생용품</td><td>화장지, 일회용 행주·타월, 종이냅킨, 식품접객업 영업소에서 손을 닦는 용도 등으로 포장된 물티슈, 마른티슈(물티슈용), 일회용 이쑤시개·면봉·기저귀, 일회용 팬티라이너(의약외품 제외)</td><td>대상</td></tr>
+              <tr><td>위생물수건</td><td>식품접객업 영업소에서 손을 닦는 용도 등으로 사용할 수 있도록 포장된 물수건</td><td>제외 — 위생물수건처리업(시장·군수·구청장 신고)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><b>위생용품수입업</b> — 판매하거나 영업에 사용할 목적으로 위생물수건을 제외한 위생용품을 수입하는 영업입니다(법 제2조 제3호). 영업소 소재지 관할 지방식약청에 영업신고하며 처리기간 3일, 수수료 28,000원입니다(시행규칙 제3조 제4항, 별표 9). 식품의약품안전처장의 위생용품수입업 영업신고 수리 권한은 지방식품의약품안전청장에게 위임되어 있습니다(시행령 제13조 제1항 제1호).</p>
+        <p><b>식품용 기구·용기와 구분</b> — 「식품위생법」 제2조 제4호의 기구 정의는 「위생용품 관리법」 제2조 제1호에 따른 위생용품을 제외하므로, 일회용 컵·숟가락·젓가락·포크·나이프·빨대는 위생용품이고 다회용 제품은 식품용 기구·용기입니다. 후자는 수입식품안전관리 특별법에 따른 수입식품등 수입·판매업 영업등록 등 다른 절차가 필요합니다.</p>
+        <p><b>목록에 없는 물품</b> — 가정용으로 판매하는 물티슈, 다회용 행주·타월 등은 위생용품 목록에 없습니다. 안전·품질 관련 다른 법령의 적용 여부를 별도로 확인하세요.</p>
+        <p><b>변경</b> — 영업자 성명, 영업소의 명칭 또는 상호, 영업소의 소재지, 영업소의 면적이 바뀌면 변경사유가 발생한 날부터 30일 이내에 변경신고합니다(시행규칙 제4조).</p>
+      </div>
+
+      <div class="track-block" id="trackOffice">
+        <h3>사무소 요건 — 시설기준 별표 1 제3호가목 <span class="chip">시행규칙 제2조·별표 1 제3호가목</span></h3>
+        <p><b>원칙</b> — 영업활동을 위한 독립된 사무소가 있어야 합니다(시행규칙 제2조, 별표 1 제3호가목).</p>
+        <p><b>다른 사무소 함께 사용</b> — 영업활동에 지장이 없는 경우에는 다른 사무소를 함께 사용할 수 있습니다(같은 호 가목 단서). 공유사무소·창업보육센터 등도 실제 사용할 공간이 있고 영업활동에 지장이 없다면 이 범위에서 확인합니다.</p>
+        <p><b>주택 용도 건축물</b> — 「전자상거래 등에서의 소비자보호에 관한 법률」에 따른 전자상거래·통신판매 방식의 영업에 해당하는 경우에는 「건축법」에 따른 주택 용도의 건축물을 사무소로 사용할 수 있습니다(2024. 5. 20. 개정, 같은 호 가목). 주택에서 소비자가 직접 방문하는 영업은 이 예외에 해당하지 않습니다.</p>
+        <p><b>비상주 사무소</b> — 주소만 제공하는 비상주·가상오피스는 법문에 별도 예외가 없으므로, 영업활동을 위한 독립된 사무소 요건에 맞는지 관할 지방식약청에 확인하세요.</p>
+        <p><b>건축물 확인</b> — 지방식약청은 행정정보 공동이용으로 토지이용계획정보와 건축물대장을 확인합니다(시행규칙 제3조 제2항). 법문에는 영업신고 전에 시설을 확인하는 절차를 따로 두고 있지 않으며, 확인은 행정정보와 제출서류로 합니다. 신고 후에는 법 제14조에 따른 출입·검사·수거가 있을 수 있습니다.</p>
+      </div>
+
+      <div class="track-block" id="trackWarehouse">
+        <h3>보관창고 — 시설기준 별표 1 제3호나목·다목 <span class="chip">별표 1 제3호 · 시행규칙 제3조 제2항</span></h3>
+        <div class="ord-wrap">
+          <table class="ord-table col3" aria-label="위생용품수입업 보관창고 기준">
+            <thead>
+              <tr><th>구분</th><th>기준</th><th>확인 사항</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>보관창고 원칙</td><td>수입 위생용품을 위생적으로 보관할 수 있는 창고를 갖춰야 합니다. 보관창고는 영업신고를 한 소재지와 다른 곳에 설치하거나 임차하여 사용할 수 있습니다.</td><td>보관창고는 독립된 건물이거나 위생용품 외의 제품을 보관하는 시설과 분리·구획되어야 합니다. 다만 임차 등 실질적으로 분리·구획하기 어려운 경우에는 구분(선·줄 등)으로 갈음할 수 있습니다(나목).</td></tr>
+              <tr><td>임차·물류 계약</td><td>보관창고를 임차한 경우 임차계약서, 외부 물류회사와 보관 등 물류서비스 계약을 체결한 경우 물류이용계약서를 첨부합니다(시행규칙 제3조 제2항 제1호).</td><td>계약서의 사용 목적·소재지가 실제와 맞는지 확인하세요.</td></tr>
+              <tr><td>별도 창고 면제</td><td>수입 위생용품을 직접 소비자에게 판매하지 않고, 보세창고에서 바로 다른 영업자에게 판매하는 등 별도의 보관창고가 필요 없는 경우에는 별도의 보관창고를 설치하지 않을 수 있습니다(다목).</td><td>면제 사유에 해당하는지 관할 지방식약청에 확인하세요.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="track-block" id="trackImport">
+        <h3>수입신고 — 매 건, 반입 장소 관할 지방식약청 <span class="chip">법 제8조 · 시행규칙 제12조·제13조</span></h3>
+        <p><b>매 건 수입신고</b> — 영업신고와 별개로, 위생용품수입업자가 판매하거나 영업에 사용할 목적으로 위생용품을 수입할 때마다 수입 위생용품의 수입신고를 합니다(법 제8조 제1항). 신고서는 수입되는 위생용품의 반입 장소를 관할하는 지방식약청장에게 내고, 도착 예정일 5일 전부터 제출할 수 있습니다(시행규칙 제12조 제1항).</p>
+        <p><b>통관 전 검사</b> — 통관 절차가 끝나기 전에 검사를 하며(법 제8조 제2항), 검사 결과가 적합하면 신고를 수리하고 위생용품의 수입신고확인증을 발급합니다(시행규칙 제13조 제3항). 검사 종류와 대상은 별표 3에 따르며, 정밀검사·시험·검사는 식약처 지정 위생용품 시험·검사기관이 합니다(시행규칙 제13조 제2항).</p>
+        <p><b>예외·자동화</b> — 무상으로 반입하는 상품의 견본 또는 광고물품으로서 표시가 명확한 위생용품 등은 수입신고를 하지 않을 수 있습니다(법 제8조 제1항 단서, 시행규칙 제12조의2). 위해 발생 우려가 낮고 반복적으로 수입되는 위생용품은 위생용품수입정보시스템을 통한 자동화된 방식으로 수입신고를 수리할 수 있습니다(법 제8조의2, 시행규칙 제13조의2).</p>
+        <p><b>주의</b> — 수입신고를 하지 않고 위생용품을 수입하면 1년 이하의 징역 또는 1천만원 이하의 벌금에 처합니다(법 제32조 제5호). 검사수수료는 「식품·의약품분야 시험·검사 수수료에 관한 규정」 등에 따릅니다(시행규칙 별표 9).</p>
+      </div>
+
+      <div class="track-block" id="trackEdu">
+        <h3>위생교육·수수료·처리기간 <span class="chip">법 제9조 · 시행규칙 제16조·제17조·별표 9</span></h3>
+        <p><b>신규 교육</b> — 영업신고를 하려는 자는 신고 전에 미리 4시간 위생교육을 받아야 합니다(법 제9조 제2항, 시행규칙 제16조 제2항). 이 경우 그 해의 영업자 위생교육을 받은 것으로 봅니다. 천재지변·본인의 질병·사고·업무상 국외출장이나 위생교육 과정이 개설되지 않는 등 사전교육을 받기 곤란하다고 신고관청이 인정하는 경우에는 영업을 시작한 뒤 6개월 이내에 교육을 받습니다(법 제9조 제3항, 시행규칙 제17조 제1항).</p>
+        <p><b>보수 교육</b> — 영업자는 매년 3시간 위생교육을 받아야 합니다(법 제9조 제1항, 시행규칙 제16조 제1항). 미이수 시 과태료 1차 30만원·2차 45만원·3차 이상 60만원입니다(시행령 별표 3). 「수입식품안전관리 특별법」에 따른 위생교육은 위생용품 위생교육으로 인정되지 않습니다(경인지방식약청 2026년도 위생용품수입업 영업자 위생교육 안내).</p>
+        <p><b>수수료·처리기간</b> — 영업신고 수수료 28,000원, 처리기간 3일입니다(시행규칙 별표 9, 제3조 제4항, 정부24). 시행규칙 별표 9에는 인터넷(전자) 신청 수수료 감경 규정이 없습니다. 변경신고는 영업소 소재지 변경 20,000원, 영업소 소재지 외 변경 9,000원(영업자 성명 변경은 면제), 영업자 지위승계 신고 9,000원입니다. 위생용품제조업자의 자사제품 원료용 수입, 수입식품등 수입·판매업 등록자의 위생용품수입업 신고는 수수료가 면제됩니다.</p>
+        <p><b>시행 예정 개정</b> — 2026. 12. 31. 시행 위생용품 관리법 개정(법률 제21300호)으로 위생용품소분업·위생용품소비자리필판매업이 신설되지만, 두 영업은 시장·군수·구청장 신고 영업으로 위생용품수입업 영업신고 기준은 그대로입니다. 이 진단기는 2026-12-26 현행 법령을 기준으로 합니다.</p>
+      </div>
+    </section>
+
+    <section class="card info-card" id="riskCard" aria-labelledby="riskTitle">
+      <div class="sec-title">
+        <h2 id="riskTitle">핵심 리스크 — 벌칙·과태료·행정처분</h2>
+        <p>2026-12-26 현행 법령 원문 기준</p>
+      </div>
+      <ul class="checklist reject">
+        <li><span class="cb" aria-hidden="true">!</span><span><b>무신고 영업</b> — 위생용품수입업 영업신고를 하지 않고 영업하면 1년 이하의 징역 또는 1천만원 이하의 벌금 (위생용품 관리법 제32조 제2호)</span></li>
+        <li><span class="cb" aria-hidden="true">!</span><span><b>수입신고 없이 수입</b> — 수입 위생용품의 수입신고를 하지 않고 수입하면 1년 이하의 징역 또는 1천만원 이하의 벌금, 영업정지·영업소 폐쇄 대상 (제8조 제1항·제32조 제5호, 시행규칙 별표 7)</span></li>
+        <li><span class="cb" aria-hidden="true">!</span><span><b>시설기준 미갖춤</b> — 시설을 갖추지 아니하고 영업하면 1년 이하의 징역 또는 1천만원 이하의 벌금, 시설기준 위반은 1차 시정명령·2차 영업정지 1개월·3차 2개월 (제3조 제2항·제32조 제1호, 시행규칙 별표 7)</span></li>
+        <li><span class="cb" aria-hidden="true">!</span><span><b>위생교육 미이수</b> — 신고 전 4시간 교육이 필요하고, 매년 3시간 교육을 받지 않으면 과태료 1차 30만원·2차 45만원·3차 이상 60만원 (법 제9조, 시행규칙 제16조, 시행령 별표 3)</span></li>
+        <li><span class="cb" aria-hidden="true">!</span><span><b>변경신고 누락</b> — 영업자 성명·영업소 명칭·소재지·면적이 바뀌면 사유 발생일부터 30일 이내 변경신고, 무신고 이전은 영업소 폐쇄, 변경신고 미이행은 과태료 1차 30만원·2차 45만원·3차 60만원 (시행규칙 제4조, 별표 7, 시행령 별표 3)</span></li>
+        <li><span class="cb" aria-hidden="true">!</span><span><b>수입 위생용품 검사·표시</b> — 기준 및 규격에 맞지 않거나 표시기준을 위반한 제품을 수입·판매하면 영업정지·해당 제품 폐기 대상 (법 제8조·제10조·제11조·제17조)</span></li>
+        <li><span class="cb" aria-hidden="true">!</span><span><b>비상주·주택 사무소</b> — 주택 용도 건축물은 전자상거래·통신판매 방식 영업에만 사무소로 사용할 수 있고, 주소만 제공하는 비상주 사무소는 독립된 사무소 요건을 충족하지 못할 수 있습니다 (시행규칙 별표 1 제3호가목)</span></li>
+        <li><span class="cb" aria-hidden="true">!</span><span><b>보관창고</b> — 별도 보관창고 면제는 소비자에게 직접 판매하지 않고 보세창고에서 바로 다른 영업자에게 판매하는 등 별도 창고가 필요 없는 경우로 한정됩니다 (시행규칙 별표 1 제3호다목)</span></li>
+        <li><span class="cb" aria-hidden="true">!</span><span><b>위생용품 vs 식품용 기구·용기</b> — 일회용 컵·숟가락 등은 위생용품이지만 다회용은 식품용 기구·용기로 수입식품등 수입·판매업 영업등록 등이 필요합니다. 물품 분류를 먼저 확인하세요</span></li>
+        <li><span class="cb" aria-hidden="true">!</span><span><b>자격·업역 경계</b> — 통관·관세·HS코드 품목분류는 관세사 영역, 건축물 용도·도면 설계는 건축사 영역, 정밀검사·시험·검사는 식약처 지정 검사기관 영역입니다</span></li>
+      </ul>
+      <div class="notes">
+        <div class="note-item warn"><span class="nt"><b>계약 전 확인</b> — 사무소·창고 임대차 계약과 인테리어를 먼저 하면 건축물 용도나 시설기준이 맞지 않을 때 비용이 커집니다. 건축물대장·토지이용계획과 관할 지방식약청 확인을 먼저 하세요.</span></div>
+        <div class="note-item"><span class="nt"><b>확인 방법</b> — 건축물대장·토지이용계획은 정부24·토지이음 등에서 확인하고, 계약 전에 관할 지방식약청에 주소·용도·영업 형태를 제시해 확인하세요.</span></div>
+      </div>
+    </section>
+
+    <section class="card boundary-card" id="boundary" aria-labelledby="boundaryTitle">
+      <div class="sec-title">
+        <h2 id="boundaryTitle">업무 범위 안내 (업역 경계)</h2>
+        <p>행정사법 제2조 · 관세사법 · 건축사법 · 식품·의약품분야 시험·검사 등에 관한 법률</p>
+      </div>
+      <ul class="checklist plain">
+        <li><span class="cb" aria-hidden="true">✓</span><span><b>행정사 업무</b> — 임채호 행정사 사무소는 일반행정사 사무소로서 위생용품수입업 영업신고의 사전 검토와 서류 작성을 상담합니다. 시설기준·건축물 용도·토지이용계획에 따른 최종 판단은 관할 지방식약청이 행정정보와 제출서류로 확인해 정합니다.</span></li>
+        <li><span class="cb" aria-hidden="true">×</span><span><b>관세사 영역</b> — 통관, 관세, HS코드 품목분류, 품목분류 사전심사 등 통관·관세 전문 업무는 관세사 영역입니다. 해당 상담·대리는 하지 않습니다.</span></li>
+        <li><span class="cb" aria-hidden="true">×</span><span><b>건축사 영역</b> — 건축물 용도·도면 설계는 건축사 영역입니다. 도면 설계 대행은 하지 않습니다.</span></li>
+        <li><span class="cb" aria-hidden="true">×</span><span><b>검사기관 영역</b> — 식약처 지정 검사기관이 수행하는 정밀검사·시험·검사는 검사기관 영역입니다. 검사·시험을 대행하지 않습니다.</span></li>
+        <li><span class="cb" aria-hidden="true">×</span><span><b>다른 자격사 영역</b> — 법률 자문·소송 대리(변호사법), 세무·노무 등 다른 자격사의 업무는 다루지 않습니다.</span></li>
+        <li><span class="cb" aria-hidden="true">×</span><span><b>단정 금지</b> — 이 진단기는 일반 정보와 공개 기준 대조 참고용이며, 영업신고 가능 여부와 결과를 단정하지 않습니다. 개별 사안은 전문가·관할 기관 확인이 필요합니다.</span></li>
+      </ul>
+      <p class="note">※ 이 진단기는 참고용 안내 도구이며, 최종 영업신고 여부는 관할 지방식품의약품안전청이 토지이용계획정보·건축물대장 등 행정정보와 제출서류로 확인해 정합니다.</p>
+    </section>
+
+    <!-- ================= CTA ================= -->
+    <section class="cta" id="cta" aria-labelledby="ctaTitle">
+      <h2 id="ctaTitle">도움이 필요할 때</h2>
+      <p class="lead">이 진단기는 참고용입니다. 위생용품수입업 영업신고 상담과 사전 검토는 아래 창구에서 확인하세요.</p>
+      <div class="cta-cards">
+        <div class="cta-card wide" id="ctaExpert">
+          <span class="k">상담 연결 · 일반행정사 사무소</span>
+          <b>위생용품수입업 영업신고 사전 검토 상담</b>
+          <span class="d">임채호 행정사 사무소</span>
+          <div class="contact-lines">
+            <span>전국 어디든 비대면 상담 가능</span>
+          </div>
+          <div class="chrow">
+            <a class="ch primary" id="ctaTalk" href="https://talk.naver.com/WOWSLVB" target="_blank" rel="noopener noreferrer">네이버 톡톡 상담</a>
+            <a class="ch" id="ctaForm" href="https://docs.google.com/forms/d/e/1FAIpQLSdI0DRCPJbvC1js0IuEgbtodC9U3HBQOlnOAqL7fgtotkR0VA/viewform" target="_blank" rel="noopener noreferrer">상담신청 폼 · 구글폼</a>
+            <a class="ch" id="ctaMail" href="mailto:lim3624@naver.com">이메일 · lim3624@naver.com</a>
+            <a class="ch" id="ctaPlace" href="https://pcmap.place.naver.com/place/3406616719/home" target="_blank" rel="noopener noreferrer">네이버 플레이스</a>
+            <a class="ch" id="ctaHub" href="https://lim3624-cloud.github.io/inhuga-hub/" target="_blank" rel="noopener noreferrer">무료 자가진단·인허가 허브</a>
+          </div>
+        </div>
+        <a class="cta-card" id="ctaKmong" href="https://kmong.com/gig/870758" target="_blank" rel="noopener noreferrer">
+          <span class="k">크몽 · 인허가·영업신고·등록 대행</span>
+          <b>인허가 서류 작성·접수 대행 상담</b>
+          <span class="d">업종별 적용 가능 여부는 상담에서 확인합니다</span>
+          <em>크몽 상품 보기 →</em>
+        </a>
+        <a class="cta-card" id="ctaNaverExpert" href="https://m.expert.naver.com/mobile/expert/product/detail?productId=100194445&amp;storeId=100062088" target="_blank" rel="noopener noreferrer">
+          <span class="k">네이버 eXpert · 1:1 서면 검토</span>
+          <b>유료 상담 — 영업신고·등록 서류 사전 검토</b>
+          <span class="d">네이버 지식iN eXpert에서 1:1 서면 검토로 상담하세요</span>
+          <em>네이버 eXpert 열기 →</em>
+        </a>
+        <a class="cta-card" id="ctaHubCard" href="https://lim3624-cloud.github.io/inhuga-hub/" target="_blank" rel="noopener noreferrer">
+          <span class="k">인허가 허브</span>
+          <b>무료 진단 · 인허가 도구 모음</b>
+          <span class="d">분야별 인허가 진단과 서류 안내를 한곳에서</span>
+          <em>인허가 허브 열기 →</em>
+        </a>
+      </div>
+      <p class="hubline">공식 창구 · <a id="ctaHubLine" href="https://lim3624-cloud.github.io/inhuga-hub/" target="_blank" rel="noopener noreferrer">무료 자가진단·인허가 허브 →</a></p>
+      <p class="fine">외부 링크는 클릭할 때만 이동합니다. 이 진단기는 참고용 안내 도구이며, 영업신고 결과를 단정하지 않습니다.</p>
+    </section>
+
+    <section class="card sources" id="sources">
+      <div class="sec-title">
+        <h2>공식 출처 · 기준일</h2>
+        <p>확인일 2026-12-26</p>
+      </div>
+      <p class="field-hint">아래 1차 자료를 직접 확인해 수치를 옮겼습니다(2026-12-26 재대조). 법령·기준은 바뀔 수 있으므로 접수 전에 원문을 다시 확인하세요.</p>
+      <div class="source-list">
+        <a class="source-card" href="https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=279749" target="_blank" rel="noopener noreferrer">
+          <b>위생용품 관리법 [시행 2026. 5. 12.] [법률 제21142호]</b>
+          <span>제2조(정의) · 제3조(영업의 신고) · 제8조(수입 위생용품의 신고 및 검사) · 제8조의2(수입신고 수리의 자동화) · 제9조(위생교육) · 제10조(기준 및 규격) · 제11조(표시기준) · 제14조(출입·검사·수거 등) · 제17조(영업정지 또는 영업소 폐쇄) · 제32조(벌칙) · 제34조(과태료).</span>
+          <em>국가법령정보센터</em>
+          <span class="url">https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=279749</span>
+        </a>
+        <a class="source-card" href="https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=285823" target="_blank" rel="noopener noreferrer">
+          <b>위생용품 관리법 시행령 [시행 2026. 5. 12.] [대통령령 제36315호]</b>
+          <span>제2조(위생용품의 종류) · 제13조(권한 등의 위임 및 위탁) · 제15조(과태료의 부과기준) 및 [별표 1] 위생용품의 종류 · [별표 3] 과태료의 부과기준.</span>
+          <em>국가법령정보센터</em>
+          <span class="url">https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=285823</span>
+        </a>
+        <a class="source-card" href="https://www.law.go.kr/LSW/lsInfoR.do?ancYnChk=0&amp;chrClsCd=010202&amp;efYd=20260512&amp;lsiSeq=264881" target="_blank" rel="noopener noreferrer">
+          <b>위생용품 관리법 시행규칙 [총리령 제1978호, 2024. 8. 12., 일부개정(2026. 8. 13. 시행)] — 2026. 5. 11. 총리령 제2112호 개정 반영</b>
+          <span>제2조(영업의 종류별 시설기준) · 제3조(위생용품제조업 등의 신고) · 제4조(신고사항의 변경) · 제12조(수입 위생용품의 신고) · 제12조의2 · 제13조(수입 위생용품의 검사) · 제13조의2 · 제16조(위생교육시간 등) · 제17조(미리 교육을 받을 수 없는 영업자 등) · 제27조(수수료 납부) 및 별표 1·3·7·9.</span>
+          <em>국가법령정보센터</em>
+          <span class="url">https://www.law.go.kr/LSW/lsInfoR.do?ancYnChk=0&amp;chrClsCd=010202&amp;efYd=20260512&amp;lsiSeq=264881</span>
+        </a>
+        <a class="source-card" href="https://www.law.go.kr/LSW/flDownload.do?flSeq=164073599" target="_blank" rel="noopener noreferrer">
+          <b>위생용품 관리법 시행규칙 [별표 1] &lt;개정 2025. 12. 30.&gt; 영업의 종류별 시설기준(제2조 관련)</b>
+          <span>제3호 위생용품수입업의 시설기준 — 가목 독립된 사무소·다른 사무소 함께 사용·전자상거래·통신판매 주택 용도 건축물, 나목 보관창고, 다목 별도 보관창고 면제.</span>
+          <em>국가법령정보센터</em>
+          <span class="url">https://www.law.go.kr/LSW/flDownload.do?flSeq=164073599</span>
+        </a>
+        <a class="source-card" href="https://www.law.go.kr/LSW/flDownload.do?flSeq=164073655" target="_blank" rel="noopener noreferrer">
+          <b>위생용품 관리법 시행규칙 [별표 7] &lt;개정 2026. 5. 11.&gt; 행정처분 기준(제23조 관련)</b>
+          <span>위생용품수입업 — 시설기준 위반 1차 시정명령·2차 영업정지 1개월·3차 2개월, 수입신고 미신고 영업정지 2개월 등.</span>
+          <em>국가법령정보센터</em>
+          <span class="url">https://www.law.go.kr/LSW/flDownload.do?flSeq=164073655</span>
+        </a>
+        <a class="source-card" href="https://www.law.go.kr/LSW/flDownload.do?flSeq=164073693" target="_blank" rel="noopener noreferrer">
+          <b>위생용품 관리법 시행규칙 [별표 9] &lt;개정 2019. 9. 30.&gt; 수수료(제27조 관련)</b>
+          <span>영업신고 28,000원, 소재지 변경 20,000원, 소재지 외 변경 9,000원(영업자 성명 변경 면제), 영업자 지위승계 9,000원, 수수료 면제 2가지. 인터넷 신청 감경 규정 없음.</span>
+          <em>국가법령정보센터</em>
+          <span class="url">https://www.law.go.kr/LSW/flDownload.do?flSeq=164073693</span>
+        </a>
+        <a class="source-card" href="https://www.law.go.kr/LSW/flDownload.do?flSeq=164073621" target="_blank" rel="noopener noreferrer">
+          <b>위생용품 관리법 시행규칙 [별표 3] &lt;개정 2025. 12. 30.&gt; 수입 위생용품의 검사방법(제13조 관련)</b>
+          <span>서류검사·정밀검사·무작위표본검사 대상과 검사방법.</span>
+          <em>국가법령정보센터</em>
+          <span class="url">https://www.law.go.kr/LSW/flDownload.do?flSeq=164073621</span>
+        </a>
+        <a class="source-card" href="https://www.law.go.kr/LSW/flDownload.do?flSeq=164009019" target="_blank" rel="noopener noreferrer">
+          <b>위생용품 관리법 시행령 [별표 3] &lt;개정 2023. 4. 25.&gt; 과태료의 부과기준(제15조 관련)</b>
+          <span>위생교육 미이수 1차 30만원·2차 45만원·3차 이상 60만원, 변경신고 미이행 30만원·45만원·60만원.</span>
+          <em>국가법령정보센터</em>
+          <span class="url">https://www.law.go.kr/LSW/flDownload.do?flSeq=164009019</span>
+        </a>
+        <a class="source-card" href="https://www.law.go.kr/LSW/flDownload.do?flSeq=164009003" target="_blank" rel="noopener noreferrer">
+          <b>위생용품 관리법 시행령 [별표 1] &lt;개정 2024. 8. 6.&gt; 위생용품의 종류(제2조제2항 관련)</b>
+          <span>일회용 팬티라이너(의약외품 제외), 물티슈용 마른 티슈.</span>
+          <em>국가법령정보센터</em>
+          <span class="url">https://www.law.go.kr/LSW/flDownload.do?flSeq=164009003</span>
+        </a>
+        <a class="source-card" href="https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=14710000127" target="_blank" rel="noopener noreferrer">
+          <b>정부24 — 위생용품수입업 영업신고</b>
+          <span>처리기간 총 3일, 수수료 1건당 28,000원, 접수·처리기관 지방식품의약품안전청, 신청방법 인터넷·방문·우편, 첨부서류(교육수료증, 보관창고 임차계약서 또는 물류이용계약서), 담당 공무원 확인(건축물대장·토지이용계획정보).</span>
+          <em>정부24</em>
+          <span class="url">https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=14710000127</span>
+        </a>
+        <a class="source-card" href="https://www.mfds.go.kr/wpge/m_676/de010410l004.do" target="_blank" rel="noopener noreferrer">
+          <b>식품의약품안전처 — 위생용품 소개</b>
+          <span>세척제·헹굼보조제·위생물수건·기타 위생용품(16종) 등 총 19개 유형.</span>
+          <em>식품의약품안전처</em>
+          <span class="url">https://www.mfds.go.kr/wpge/m_676/de010410l004.do</span>
+        </a>
+        <a class="source-card" href="https://www.mfds.go.kr/brd/m_1060/view.do?company_cd=&amp;company_nm=&amp;multi_itm_seq=0&amp;page=1&amp;seq=15569&amp;srchFr=&amp;srchTo=&amp;srchTp=&amp;srchWord=" target="_blank" rel="noopener noreferrer">
+          <b>식품의약품안전처 — 수입 위생용품 영업 및 수입신고 안내서(안내서-1107-04)</b>
+          <span>위생용품수입업 교육·영업신고부터 통관단계 수입신고까지 민원인 안내.</span>
+          <em>식품의약품안전처</em>
+          <span class="url">https://www.mfds.go.kr/brd/m_1060/view.do?company_cd=&amp;company_nm=&amp;multi_itm_seq=0&amp;page=1&amp;seq=15569&amp;srchFr=&amp;srchTo=&amp;srchTp=&amp;srchWord=</span>
+        </a>
+        <a class="source-card" href="https://www.mfds.go.kr/brd/m_841/view.do?page=1&amp;seq=45836" target="_blank" rel="noopener noreferrer">
+          <b>경인지방식품의약품안전청 — 2026년도 위생용품수입업 영업자 대상 위생교육 안내</b>
+          <span>매년 위생교육 3시간 의무, 정기위생교육 미이수 시 과태료 1차 30만원, 수입식품안전관리 특별법에 따른 위생교육은 인정되지 않음.</span>
+          <em>식품의약품안전처</em>
+          <span class="url">https://www.mfds.go.kr/brd/m_841/view.do?page=1&amp;seq=45836</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap"><p>참고용 1분 자가진단 · v1 (2026-12-26) · 확인일 2026-12-26 · 영업신고를 단정하지 않음 · 위생용품 관리법 제2조·제3조·제8조·제9조·제32조 · 시행규칙 제3조·제4조·제16조·별표 1·별표 9 원문 반영 · 서버 전송 없음 · <a href="./privacy.html">개인정보처리방침</a></p></div>
+  </footer>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ============================================================
+     0. 기준일 · 상수 · 고지
+     ============================================================ */
+  var ASOF = '2026-12-26';
+  var VERSION = 'v1 (2026-12-26)';
+  var MANDATORY = '본 결과는 참고용 1분 자가진단입니다. 실제 영업신고 가능 여부는 관할 지방식품의약품안전청이 토지이용계획정보·건축물대장 등 행정정보와 제출서류로 확인해 정합니다. 이 화면은 결과를 단정하지 않습니다. 최종 확인이 필요합니다.';
+  var CONSULT_LINE = '전체 구비서류 목록·사업계획서와 시설 배치도 작성법·예외 특례·전자민원 접수 클릭 절차는 수입 품목과 사무소·창고 형태에 따라 달라지므로 개별 사안은 사전 검토가 필요합니다.';
+  var CONTACT = { brand: '임채호 행정사 사무소', note: '전국 어디든 비대면 상담 가능' };
+
+  var STATUS_LABEL = { possible: '가능', caution: '조건부 주의', blocked: '신고 불가', check: '확인 필요', na: '해당 없음' };
+  var STATUS_CLASS = { possible: 's-possible', caution: 's-caution', blocked: 's-blocked', check: 's-check', na: 's-na' };
+  var ITEM_ORDER = ['item', 'office', 'warehouse', 'type', 'edu', 'facility'];
+  var ITEM_NAME = {
+    item: '수입 품목 (위생용품 해당)',
+    office: '사무소 요건',
+    warehouse: '보관창고 요건',
+    type: '신고 유형·수수료',
+    edu: '신규 위생교육 4시간',
+    facility: '시설 기준 준비'
+  };
+
+  var ITEM_LABEL = {
+    disposable: '위생용품 — 일회용 컵·숟가락·젓가락·포크·나이프·빨대',
+    paper: '위생용품 — 화장지·종이냅킨·일회용 행주·타월·식품접객업소용 물티슈·마른티슈',
+    baby: '위생용품 — 일회용 이쑤시개·면봉·기저귀·팬티라이너',
+    cleaner: '위생용품 — 세척제·헹굼보조제',
+    oral: '위생용품 — 구강관리용품(칫솔·치실·설태제거기)·문신용 염료',
+    towel: '위생물수건 — 위생용품수입업 대상 제외',
+    foodware: '식품용 기구·용기 (다회용 컵·식기 등)',
+    general: '위생용품 목록에 없는 일반 공산품',
+    unknown: '확인 전'
+  };
+  var OFFICE_LABEL = {
+    own: '독립된 사무실(전용)',
+    shared: '다른 사무소와 함께 사용(공유사무소·창업보육센터 등, 영업활동에 지장 없음)',
+    homeonline: '주택(건축법상 주택 용도) + 전자상거래·통신판매 방식',
+    homevisit: '주택(건축법상 주택 용도) + 소비자 방문·대면 판매',
+    virtual: '비상주·주소만 제공(가상오피스)',
+    unknown: '확인 전'
+  };
+  var WAREHOUSE_LABEL = {
+    own: '직접 보관창고 보유(신고 소재지 또는 다른 곳)',
+    lease: '보관창고 임차(임차계약서 제출)',
+    logistics: '외부 물류회사와 보관 등 물류서비스 계약(물류이용계약서 제출)',
+    exempt: '소비자 직접 판매 없이 보세창고에서 다른 영업자에게 바로 판매(별도 창고 면제)',
+    none: '보관창고 없음·미확보',
+    unknown: '확인 전'
+  };
+  var TYPE_LABEL = {
+    normal: '일반 신규 신고(수수료 28,000원)',
+    selfuse: '위생용품제조업자 자사제품 원료용 수입(수수료 면제·서류 생략)',
+    foodreg: '수입식품등 수입·판매업 등록자(수수료 면제·별도 신고)',
+    unknown: '확인 전'
+  };
+  var EDU_LABEL = {
+    done: '이수(신규 4시간, 신고 전)',
+    no: '미이수·예정',
+    unknown: '확인 전'
+  };
+  var FACILITY_LABEL = {
+    ready: '사무소·창고 기준에 맞게 갖춤',
+    partial: '일부 미비',
+    unknown: '확인 전'
+  };
+
+  var DEFAULT_LINES = [
+    '위생용품수입업(법 제2조 제3호) — 판매하거나 영업에 사용할 목적으로 위생물수건을 제외한 위생용품을 수입하는 영업. 영업소 소재지 관할 지방식약청에 영업신고, 처리기간 3일·수수료 28,000원(법 제3조 제2항, 시행규칙 제3조 제4항·별표 9).',
+    '시설기준(시행규칙 제2조·별표 1 제3호) — 영업활동을 위한 독립된 사무소(영업활동에 지장이 없으면 다른 사무소 함께 사용 가능, 전자상거래·통신판매 방식의 영업이면 건축법상 주택 용도 건축물 사용 가능) + 위생적으로 보관할 수 있는 창고(다른 곳 설치·임차 가능, 소비자에게 직접 판매하지 않고 보세창고에서 바로 다른 영업자에게 판매하는 등이면 별도 창고 면제).',
+    '사전 요건 — 신고 전에 미리 위생교육 4시간(부득이한 사유 시 영업 시작 후 6개월 이내), 영업 후 매년 3시간(법 제9조, 시행규칙 제16조). 신고 후 제품을 수입할 때마다 반입 장소 관할 지방식약청에 수입신고·통관 전 검사(법 제8조).'
+  ];
+
+  var ITEM_LINES = {
+    disposable: [
+      '일회용 컵·숟가락·젓가락·포크·나이프·빨대 — 위생용품(법 제2조 제1호바목 1))이므로 위생용품수입업 영업신고 대상입니다. 지방식약청, 처리기간 3일·수수료 28,000원(시행규칙 별표 9).',
+      '일회용은 위생용품, 다회용 컵·식기는 식품용 기구·용기(수입식품안전관리 특별법)로 구분합니다. 컵 뚜껑만 따로 수입하는 경우 등 목록이 분명하지 않은 물품은 관할 지방식약청에 먼저 확인하세요.',
+      '시설 — 독립된 사무소(다른 사무소 함께 사용, 전자상거래·통신판매 방식의 주택 용도 건축물 가능) + 위생적 보관창고(별도 창고 면제 사유 있음)(시행규칙 별표 1 제3호).',
+      '사전 요건 — 신규 위생교육 4시간을 신고 전에 이수(법 제9조 제2항, 시행규칙 제16조 제2항). 신고 후 매 건 수입신고와 통관 전 검사(법 제8조).'
+    ],
+    paper: [
+      '화장지, 일회용 행주·타월, 종이냅킨, 식품접객업 영업소에서 손을 닦는 용도 등으로 포장된 물티슈, 물티슈용 마른 티슈 — 위생용품(법 제2조 제1호바목 2), 시행령 별표 1)이므로 위생용품수입업 영업신고 대상입니다.',
+      '가정용으로 판매하는 일반 물티슈와 다회용 행주·타월은 위생용품 목록에 없습니다. 「식품위생법」상 식품접객업 영업소용으로 포장된 물티슈만 위생용품입니다.',
+      '시설 — 독립된 사무소(다른 사무소 함께 사용, 전자상거래·통신판매 방식의 주택 용도 건축물 가능) + 위생적 보관창고(별도 창고 면제 사유 있음)(시행규칙 별표 1 제3호).',
+      '처리 — 지방식약청 영업신고, 처리기간 3일·수수료 28,000원(시행규칙 별표 9). 신고 전 신규 위생교육 4시간(법 제9조 제2항).'
+    ],
+    baby: [
+      '일회용 이쑤시개·면봉·기저귀, 일회용 팬티라이너(의약외품 제외) — 위생용품(법 제2조 제1호바목 3), 시행령 별표 1)이므로 위생용품수입업 영업신고 대상입니다.',
+      '「약사법」 제2조 제7호가목의 의약외품에 해당하는 면봉·팬티라이너 등은 위생용품에서 제외됩니다. 제품의 허가·표시 사항을 먼저 확인하세요.',
+      '시설 — 독립된 사무소(다른 사무소 함께 사용, 전자상거래·통신판매 방식의 주택 용도 건축물 가능) + 위생적 보관창고(별도 창고 면제 사유 있음)(시행규칙 별표 1 제3호).',
+      '처리 — 지방식약청 영업신고, 처리기간 3일·수수료 28,000원(시행규칙 별표 9). 신고 전 신규 위생교육 4시간(법 제9조 제2항).'
+    ],
+    cleaner: [
+      '세척제(야채·과일 등을 씻는 제제, 식품의 용기·가공기구·조리기구 등을 씻는 제제)와 헹굼보조제 — 위생용품(법 제2조 제1호가목·나목)이므로 위생용품수입업 영업신고 대상입니다.',
+      '시설 — 독립된 사무소(다른 사무소 함께 사용, 전자상거래·통신판매 방식의 주택 용도 건축물 가능) + 위생적 보관창고(별도 창고 면제 사유 있음)(시행규칙 별표 1 제3호).',
+      '처리 — 지방식약청 영업신고, 처리기간 3일·수수료 28,000원(시행규칙 별표 9). 신고 전 신규 위생교육 4시간, 영업 후 매년 3시간(법 제9조, 시행규칙 제16조).',
+      '수입 전 — 기준 및 규격, 한글 표시사항, 통관 전 검사를 확인하세요(법 제8조·제10조·제11조).'
+    ],
+    oral: [
+      '구강관리용품(칫솔·치실·설태제거기)과 문신용 염료(「화장품법」상 화장품 제외) — 위생용품(법 제2조 제1호라목·마목)이므로 위생용품수입업 영업신고 대상입니다.',
+      '시설 — 독립된 사무소(다른 사무소 함께 사용, 전자상거래·통신판매 방식의 주택 용도 건축물 가능) + 위생적 보관창고(별도 창고 면제 사유 있음)(시행규칙 별표 1 제3호).',
+      '처리 — 지방식약청 영업신고, 처리기간 3일·수수료 28,000원(시행규칙 별표 9). 신고 전 신규 위생교육 4시간(법 제9조 제2항).',
+      '수입 전 — 기준 및 규격, 한글 표시사항, 통관 전 검사를 확인하세요(법 제8조·제10조·제11조).'
+    ],
+    towel: [
+      '위생물수건 — 위생용품이지만 위생용품수입업의 정의에서 제외됩니다(법 제2조 제3호). 위생물수건은 세척·살균·소독 등 위생처리하여 포장·대여하는 위생물수건처리업(시장·군수·구청장 신고)으로 관리합니다(법 제2조 제4호·제3조 제1항).',
+      '따라서 위생용품수입업 영업신고 대상이 아닙니다. 수입하려는 물품이 다른 위생용품인지 먼저 확인하세요.'
+    ],
+    foodware: [
+      '식품용 기구·용기 — 「식품위생법」 제2조 제4호·제5호의 기구·용기·포장으로서 위생용품에서 제외됩니다(같은 조 기구 정의 단서, 법 제2조 제1호). 다회용 컵·식기 등이 여기에 해당합니다.',
+      '이 경우 위생용품수입업 영업신고가 아니라 수입식품안전관리 특별법에 따른 수입식품등 수입·판매업 영업등록과 해외제조업소 등록 등이 필요합니다.',
+      '이 진단기는 위생용품수입업 영업신고 기준만 대조합니다.'
+    ],
+    general: [
+      '위생용품 관리법 제2조와 시행령 별표 1의 목록에 없는 물품은 위생용품이 아니므로 위생용품수입업 영업신고 대상이 아닙니다.',
+      '안전·품질 관련 다른 법령(예: 전기용품 및 생활용품 안전관리법, 어린이제품 안전 특별법 등)의 적용 여부를 별도로 확인하세요.',
+      '이 진단기는 위생용품수입업 영업신고 기준만 대조합니다.'
+    ]
+  };
+
+  var RISKS = [
+    '무신고 영업 — 위생용품수입업 영업신고를 하지 않고 영업하면 1년 이하의 징역 또는 1천만원 이하의 벌금 (위생용품 관리법 제32조 제2호)',
+    '수입신고 없이 수입 — 수입 위생용품의 수입신고를 하지 않고 수입하면 1년 이하의 징역 또는 1천만원 이하의 벌금, 영업정지·영업소 폐쇄 대상 (제8조 제1항·제32조 제5호, 시행규칙 별표 7)',
+    '시설기준 미갖춤 — 시설을 갖추지 아니하고 영업하면 1년 이하의 징역 또는 1천만원 이하의 벌금, 시설기준 위반은 1차 시정명령·2차 영업정지 1개월·3차 2개월 (제3조 제2항·제32조 제1호, 시행규칙 별표 7)',
+    '위생교육 미이수 — 신고 전 4시간 교육이 필요하고, 매년 3시간 교육을 받지 않으면 과태료 1차 30만원·2차 45만원·3차 이상 60만원 (법 제9조, 시행규칙 제16조, 시행령 별표 3)',
+    '변경신고 누락 — 영업자 성명·영업소 명칭·소재지·면적이 바뀌면 사유 발생일부터 30일 이내 변경신고, 무신고 이전은 영업소 폐쇄, 변경신고 미이행은 과태료 1차 30만원·2차 45만원·3차 60만원 (시행규칙 제4조, 별표 7, 시행령 별표 3)',
+    '수입 위생용품 검사·표시 — 기준 및 규격에 맞지 않거나 표시기준을 위반한 제품을 수입·판매하면 영업정지·해당 제품 폐기 대상 (법 제8조·제10조·제11조·제17조)',
+    '비상주·주택 사무소 — 주택 용도 건축물은 전자상거래·통신판매 방식 영업에만 사무소로 사용할 수 있고, 주소만 제공하는 비상주 사무소는 독립된 사무소 요건을 충족하지 못할 수 있습니다 (시행규칙 별표 1 제3호가목)',
+    '보관창고 — 별도 보관창고 면제는 소비자에게 직접 판매하지 않고 보세창고에서 바로 다른 영업자에게 판매하는 등 별도 창고가 필요 없는 경우로 한정됩니다 (시행규칙 별표 1 제3호다목)',
+    '위생용품 vs 식품용 기구·용기 — 일회용 컵·숟가락 등은 위생용품이지만 다회용은 식품용 기구·용기로 수입식품등 수입·판매업 영업등록 등이 필요합니다. 물품 분류를 먼저 확인하세요',
+    '자격·업역 경계 — 통관·관세·HS코드 품목분류는 관세사 영역, 건축물 용도·도면 설계는 건축사 영역, 정밀검사·시험·검사는 식약처 지정 검사기관 영역입니다'
+  ];
+  var RISK_INDEXES = [0, 1, 2, 3, 4, 5];
+
+  /* ============================================================
+     1. 판정 로직
+     ============================================================ */
+  function pick(raw, map){
+    return (typeof raw === 'string' && Object.prototype.hasOwnProperty.call(map, raw)) ? raw : '';
+  }
+
+  function normState(raw){
+    var r = raw || {};
+    return {
+      item: pick(r.item, ITEM_LABEL),
+      office: pick(r.office, OFFICE_LABEL),
+      warehouse: pick(r.warehouse, WAREHOUSE_LABEL),
+      type: pick(r.type, TYPE_LABEL),
+      edu: pick(r.edu, EDU_LABEL),
+      facility: pick(r.facility, FACILITY_LABEL)
+    };
+  }
+
+  function evalItem(s){
+    if (s.item === '' || s.item === 'unknown') {
+      return { status: 'check', short: '수입할 품목을 선택하세요', lines: ['수입할 품목이 「위생용품 관리법」 제2조의 위생용품인지 먼저 확인하세요. 위생용품이면 위생용품수입업 영업신고 대상입니다(법 제2조 제3호·제3조 제2항).'] };
+    }
+    if (s.item === 'disposable') {
+      return { status: 'possible', short: '위생용품(일회용 컵·숟가락 등) — 위생용품수입업 신고 대상', lines: ['일회용 컵·숟가락·젓가락·포크·나이프·빨대는 위생용품입니다(법 제2조 제1호바목 1)). 판매하거나 영업에 사용할 목적으로 수입하려면 위생용품수입업 영업신고를 합니다(법 제2조 제3호·제3조 제2항).'] };
+    }
+    if (s.item === 'paper') {
+      return { status: 'possible', short: '위생용품(화장지·냅킨·식품접객업소용 물티슈 등) — 신고 대상', lines: ['화장지, 일회용 행주·타월, 종이냅킨, 식품접객업 영업소에서 손을 닦는 용도 등으로 포장된 물티슈, 물티슈용 마른 티슈는 위생용품입니다(법 제2조 제1호바목 2), 시행령 별표 1).'] };
+    }
+    if (s.item === 'baby') {
+      return { status: 'possible', short: '위생용품(이쑤시개·면봉·기저귀·팬티라이너) — 신고 대상', lines: ['일회용 이쑤시개·면봉·기저귀와 일회용 팬티라이너(의약외품 제외)는 위생용품입니다(법 제2조 제1호바목 3), 시행령 별표 1).'] };
+    }
+    if (s.item === 'cleaner') {
+      return { status: 'possible', short: '위생용품(세척제·헹굼보조제) — 신고 대상', lines: ['야채·과일 등을 씻는 세척제, 식품의 용기·가공기구·조리기구 등을 씻는 세척제, 자동식기세척기 최종 헹굼과정용 헹굼보조제는 위생용품입니다(법 제2조 제1호가목·나목).'] };
+    }
+    if (s.item === 'oral') {
+      return { status: 'possible', short: '위생용품(구강관리용품·문신용 염료) — 신고 대상', lines: ['칫솔·치실·설태제거기와 문신용 염료(「화장품법」상 화장품 제외)는 위생용품입니다(법 제2조 제1호라목·마목, 시행령 제2조 제1항).'] };
+    }
+    if (s.item === 'towel') {
+      return { status: 'blocked', short: '위생물수건 — 위생용품수입업 수입 대상에서 제외', lines: ['위생물수건은 위생용품이지만 위생용품수입업의 정의에서 제외됩니다(법 제2조 제3호). 위생물수건은 위생물수건처리업(시장·군수·구청장 신고)의 대상입니다(법 제2조 제4호·제3조 제1항).'] };
+    }
+    if (s.item === 'foodware') {
+      return { status: 'blocked', short: '식품용 기구·용기 — 수입식품등 수입·판매업 등록 대상', lines: ['다회용 컵·식기 등 식품용 기구·용기·포장은 「식품위생법」 제2조 제4호·제5호의 기구·용기로 위생용품에서 제외됩니다(같은 조 기구 정의 단서). 위생용품수입업 영업신고가 아니라 수입식품안전관리 특별법에 따른 수입식품등 수입·판매업 영업등록 등이 필요합니다.'] };
+    }
+    return { status: 'blocked', short: '위생용품 목록에 없는 물품 — 신고 대상 아님', lines: ['「위생용품 관리법」 제2조와 시행령 별표 1의 목록에 없는 물품은 위생용품이 아니므로 위생용품수입업 영업신고 대상이 아닙니다. 다른 법령의 안전·품질 기준 적용 여부를 확인하세요.'] };
+  }
+
+  function evalOffice(s){
+    if (s.office === '' || s.office === 'unknown') {
+      return { status: 'check', short: '사무소 형태를 선택하세요', lines: ['사무소 형태를 선택하면 시행규칙 별표 1 제3호가목의 독립된 사무소 기준을 대조합니다.'] };
+    }
+    if (s.office === 'own') {
+      return { status: 'possible', short: '독립된 사무실 — 건축물대장·사용권 확인', lines: ['영업활동을 위한 독립된 사무소에 해당할 수 있습니다. 건축물대장 용도·토지이용계획·사용권을 확인하세요(시행규칙 별표 1 제3호가목).'] };
+    }
+    if (s.office === 'shared') {
+      return { status: 'possible', short: '다른 사무소 함께 사용 — 영업활동에 지장 없어야', lines: ['영업활동에 지장이 없는 경우에는 다른 사무소를 함께 사용할 수 있습니다(시행규칙 별표 1 제3호가목 단서). 실제 사용할 공간이 있고 영업활동에 지장이 없어야 합니다.'] };
+    }
+    if (s.office === 'homeonline') {
+      return { status: 'possible', short: '주택 용도 사무소 — 전자상거래·통신판매 방식', lines: ['「전자상거래 등에서의 소비자보호에 관한 법률」에 따른 전자상거래·통신판매 방식의 영업에 해당하면 건축법상 주택 용도 건축물을 사무소로 사용할 수 있습니다(시행규칙 별표 1 제3호가목, 건축법 용도 확인 필요).'] };
+    }
+    if (s.office === 'homevisit') {
+      return { status: 'blocked', short: '주택 용도 + 방문·대면 판매 — 주택 사무소 예외 불가', lines: ['주택 용도 건축물 사무소 예외는 전자상거래·통신판매 방식의 영업에만 적용됩니다. 소비자가 사무소를 직접 방문하는 영업은 독립된 사무소를 갖춰야 합니다(시행규칙 별표 1 제3호가목).'] };
+    }
+    return { status: 'caution', short: '비상주·주소만 제공 — 독립 사무소 요건 충족 여부 확인 필요', lines: ['주소만 빌리는 비상주·가상오피스는 영업활동을 위한 독립된 사무소로 보기 어려울 수 있습니다. 법문에 별도 예외가 없으므로 관할 지방식약청에 확인하세요(시행규칙 별표 1 제3호가목).'] };
+  }
+
+  function evalWarehouse(s){
+    if (s.warehouse === '' || s.warehouse === 'unknown') {
+      return { status: 'check', short: '보관창고 확보 상황을 선택하세요', lines: ['수입 위생용품을 위생적으로 보관할 수 있는 창고를 갖춰야 합니다(시행규칙 별표 1 제3호나목).'] };
+    }
+    if (s.warehouse === 'own') {
+      return { status: 'possible', short: '보관창고 보유 — 분리·구획 기준 확인', lines: ['보관창고는 독립된 건물이거나 위생용품 외의 제품을 보관하는 시설과 분리·구획되어야 합니다(시행규칙 별표 1 제3호나목).'] };
+    }
+    if (s.warehouse === 'lease') {
+      return { status: 'possible', short: '임차 창고 — 임차계약서 제출·분리·구획', lines: ['보관창고는 영업신고를 한 소재지와 다른 곳에 설치하거나 임차할 수 있고, 임차한 경우 임차계약서를 제출합니다(시행규칙 별표 1 제3호나목, 제3조 제2항 제1호).'] };
+    }
+    if (s.warehouse === 'logistics') {
+      return { status: 'possible', short: '물류회사 계약 — 물류이용계약서 제출', lines: ['외부 물류회사와 보관 등 물류서비스 계약을 체결한 경우 물류이용계약서를 제출합니다(시행규칙 제3조 제2항 제1호). 보관창고의 분리·구획 기준도 함께 확인하세요.'] };
+    }
+    if (s.warehouse === 'exempt') {
+      return { status: 'na', short: '해당 없음 — 별도 보관창고 면제', lines: ['수입 위생용품을 직접 소비자에게 판매하지 않고, 보세창고에서 바로 다른 영업자에게 판매하는 등 별도의 보관창고가 필요 없는 경우에는 별도의 보관창고를 설치하지 않을 수 있습니다(시행규칙 별표 1 제3호다목).'] };
+    }
+    return { status: 'blocked', short: '보관창고 없음 — 별도 창고 면제 사유 없음', lines: ['수입 위생용품을 보관할 창고가 없고 별도 창고 면제 사유에도 해당하지 않으면 시설기준을 갖추지 못합니다. 창고를 확보하거나 보세창고에서 바로 다른 영업자에게 판매하는 등 면제 사유에 해당하는지 확인하세요(시행규칙 별표 1 제3호나목·다목).'] };
+  }
+
+  function evalType(s){
+    if (s.type === '' || s.type === 'unknown') {
+      return { status: 'check', short: '신청 유형을 선택하세요', lines: ['일반 신규 신고, 위생용품제조업자의 자사제품 원료용 수입, 수입식품등 수입·판매업 등록자 중 어디에 해당하는지 선택하세요.'] };
+    }
+    if (s.type === 'normal') {
+      return { status: 'possible', short: '일반 신고 — 지방식약청, 3일·수수료 28,000원', lines: ['영업소 소재지 관할 지방식약청에 영업신고합니다. 처리기간 3일, 수수료 28,000원입니다(법 제3조 제2항, 시행규칙 제3조 제4항·별표 9).'] };
+    }
+    if (s.type === 'selfuse') {
+      return { status: 'possible', short: '자사제품 원료용 — 수수료 면제·신고서만 제출', lines: ['위생용품제조업자가 자사제품의 원료로 위생용품을 수입하려는 경우에는 별지 제2호서식 신고서만 제출할 수 있고 수수료가 면제됩니다(시행규칙 제3조 제3항, 별표 9).'] };
+    }
+    return { status: 'possible', short: '수입식품 등록자 — 수수료 면제·별도 신고 필요', lines: ['수입식품안전관리 특별법에 따른 수입식품등 수입·판매업 등록을 한 자도 위생용품수입업 영업신고를 따로 해야 하며, 이 경우 수수료는 면제됩니다(시행규칙 별표 9).'] };
+  }
+
+  function evalEdu(s){
+    if (s.edu === '' || s.edu === 'unknown') {
+      return { status: 'check', short: '신규 위생교육 이수 여부를 선택하세요', lines: ['영업신고 전에 미리 위생교육 4시간을 이수해야 합니다(법 제9조 제2항, 시행규칙 제16조 제2항).'] };
+    }
+    if (s.edu === 'done') {
+      return { status: 'possible', short: '신규 위생교육 4시간 이수 — 신고 전 이수 확인', lines: ['신규 위생교육을 받은 사람은 그 해의 영업자 위생교육을 받은 것으로 봅니다(법 제9조 제2항 후단). 수료증은 신고 시 첨부 서류입니다(시행규칙 제3조 제2항 제2호).'] };
+    }
+    return { status: 'caution', short: '신규 위생교육 미이수 — 신고 전 4시간 필요', lines: ['영업신고 전에 위생교육 4시간을 이수해야 합니다. 천재지변·질병·국외출장, 사전교육 개설 곤란 등으로 미리 받지 못하면 영업을 시작한 뒤 6개월 이내에 받습니다(법 제9조 제3항, 시행규칙 제17조 제1항).'] };
+  }
+
+  function evalFacility(s){
+    if (s.facility === '' || s.facility === 'unknown') {
+      return { status: 'check', short: '시설 기준 준비 상황을 선택하세요', lines: ['시설을 갖춘 후 영업신고를 합니다. 사무소·보관창고 기준을 갖췄는지 확인하세요(시행규칙 제3조 제2항·별표 1 제3호).'] };
+    }
+    if (s.facility === 'ready') {
+      return { status: 'possible', short: '시설 기준 준비 완료 — 행정정보·제출서류로 확인', lines: ['시설기준을 갖췄다고 입력했습니다. 지방식약청이 토지이용계획정보·건축물대장 등 행정정보와 제출서류로 확인합니다.'] };
+    }
+    return { status: 'caution', short: '시설 일부 미비 — 보완 후 영업신고 필요', lines: ['시설기준을 갖추지 못하면 영업신고가 어렵고, 시설기준 위반 시 1차 시정명령·2차 영업정지 1개월·3차 영업정지 2개월 대상이 됩니다(법 제17조, 시행규칙 별표 7).'] };
+  }
+
+  function diagnose(raw){
+    var s = normState(raw);
+    var it = { item: evalItem(s), office: evalOffice(s), warehouse: evalWarehouse(s), type: evalType(s), edu: evalEdu(s), facility: evalFacility(s) };
+    var allEmpty = (s.item === '' && s.office === '' && s.warehouse === '' && s.type === '' && s.edu === '' && s.facility === '');
+    var overall, headline, sub;
+    if (allEmpty) {
+      overall = 'check';
+      headline = '입력 전입니다 — 수입할 품목부터 고르면 6개 항목을 기준과 대조합니다';
+      sub = '처음에는 모든 입력이 비어 있는 확인 필요 상태입니다. 수입할 품목을 고르면 사무소·보관창고·신청 유형·위생교육·시설 기준을 대조합니다.';
+    } else {
+      var sts = ITEM_ORDER.map(function(k){ return it[k].status; });
+      if (sts.indexOf('blocked') >= 0) overall = 'blocked';
+      else if (sts.indexOf('check') >= 0) overall = 'check';
+      else if (sts.indexOf('caution') >= 0) overall = 'caution';
+      else overall = 'possible';
+
+      if (overall === 'blocked') {
+        if (it.item.status === 'blocked') {
+          if (s.item === 'towel') headline = '신고 불가 — 위생물수건은 위생용품수입업 수입 대상에서 제외됩니다';
+          else if (s.item === 'foodware') headline = '신고 불가 — 식품용 기구·용기는 수입식품등 수입·판매업 등록 대상입니다';
+          else headline = '신고 불가 — 위생용품 목록에 없는 물품은 위생용품수입업 신고 대상이 아닙니다';
+        } else if (it.office.status === 'blocked') {
+          headline = '신고 불가 — 주택 사무소는 전자상거래·통신판매 방식 영업에만 허용됩니다';
+        } else if (it.warehouse.status === 'blocked') {
+          headline = '신고 불가 — 수입 위생용품 보관창고가 없고 별도 창고 면제 사유에도 해당하지 않습니다';
+        } else {
+          headline = '신고 불가 — 시설·입지 요건을 충족하지 못합니다';
+        }
+        sub = '아래 항목별 판정을 확인하고, 수입 품목·사무소·보관창고를 바꾸거나 조건을 보완한 뒤 관할 지방식약청에 확인하세요.';
+      } else if (overall === 'check') {
+        if (s.item === '') headline = '확인 필요 — 수입할 품목을 먼저 선택하세요';
+        else headline = '확인 필요 — 아직 확인하지 않은 항목이 있습니다';
+        sub = '확인 필요 항목을 입력하면 공개 기준과의 차이를 대조합니다.';
+      } else if (overall === 'caution') {
+        headline = '조건부 주의 — 보완·확인이 필요한 항목이 있습니다';
+        sub = '아래 핵심 기준과 항목별 판정을 확인하고, 관할 지방식약청 확인과 사전 검토를 거치세요.';
+      } else {
+        headline = '가능 — 입력 기준으로 위생용품수입업 영업신고 요건을 갖춘 것으로 보입니다';
+        sub = '입력 기준으로 공개 기준을 충족하는 것으로 보입니다. 실제 영업신고 가능 여부는 관할 지방식품의약품안전청이 토지이용계획정보·건축물대장 등 행정정보와 제출서류로 확인해 정합니다. 최종 확인 전에는 단정할 수 없습니다.';
+      }
+    }
+
+    var counts = { possible: 0, caution: 0, blocked: 0, check: 0, na: 0 };
+    ITEM_ORDER.forEach(function(k){ counts[it[k].status] += 1; });
+    var countsText = '가능 ' + counts.possible + ' · 조건부 주의 ' + counts.caution + ' · 신고 불가 ' + counts.blocked + ' · 확인 필요 ' + counts.check + (counts.na ? ' · 해당 없음 ' + counts.na : '');
+    var publicLines = ITEM_LINES[s.item] ? ITEM_LINES[s.item] : DEFAULT_LINES;
+
+    return {
+      version: VERSION, asof: ASOF, state: s,
+      overall: overall, badge: STATUS_LABEL[overall], headline: headline, sub: sub,
+      counts: counts, countsText: countsText,
+      items: it, itemOrder: ITEM_ORDER, publicLines: publicLines,
+      risks: RISKS, riskIndexes: RISK_INDEXES, consult: CONSULT_LINE
+    };
+  }
+
+  /* ============================================================
+     2. 화면 렌더링
+     ============================================================ */
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+  function readState(){
+    return {
+      item: $('fItem').value,
+      office: $('fOffice').value,
+      warehouse: $('fWarehouse').value,
+      type: $('fType').value,
+      edu: $('fEdu').value,
+      facility: $('fFacility').value
+    };
+  }
+
+  function setState(st){
+    $('fItem').value = st.item || '';
+    $('fOffice').value = st.office || '';
+    $('fWarehouse').value = st.warehouse || '';
+    $('fType').value = st.type || '';
+    $('fEdu').value = st.edu || '';
+    $('fFacility').value = st.facility || '';
+    render();
+  }
+
+  function tileHtml(k, d){
+    var t = d.items[k];
+    var cls = 'tile ' + STATUS_CLASS[t.status];
+    return '<div class="' + cls + '" data-item="' + k + '" data-status="' + t.status + '">' +
+      '<div class="tile-head"><span class="tile-name">' + esc(ITEM_NAME[k]) + '</span>' +
+      '<span class="tile-badge">' + esc(STATUS_LABEL[t.status]) + '</span></div>' +
+      '<p class="tile-sum">' + esc(t.short) + '</p></div>';
+  }
+
+  function render(){
+    var raw = readState();
+    var d = diagnose(raw);
+
+    $('resultTop').className = 'result-top ' + STATUS_CLASS[d.overall];
+    $('resBadge').textContent = d.badge;
+    $('resHeadline').textContent = d.headline;
+    $('resSub').textContent = d.sub;
+    $('resCounts').innerHTML = d.countsText.split(' · ').map(function(x){ return '<span style="white-space:nowrap">' + esc(x) + '</span>'; }).join(' · ');
+
+    var tiles = '';
+    ITEM_ORDER.forEach(function(k){ tiles += tileHtml(k, d); });
+    $('itemTiles').innerHTML = tiles;
+
+    var pl = '';
+    d.publicLines.forEach(function(line){ pl += '<li>' + esc(line) + '</li>'; });
+    $('publicLines').innerHTML = pl;
+
+    var rl = '';
+    d.riskIndexes.forEach(function(idx){ rl += '<li>' + esc(RISKS[idx]) + '</li>'; });
+    $('riskList').innerHTML = rl;
+
+    $('consultText').textContent = d.consult;
+    $('mandatoryNotice').textContent = MANDATORY;
+  }
+
+  /* ============================================================
+     3. 요약 복사 · 토스트
+     ============================================================ */
+  var toastT = null;
+  function toast(msg){
+    var t = $('toast');
+    t.textContent = msg;
+    t.classList.add('on');
+    if (toastT) clearTimeout(toastT);
+    toastT = setTimeout(function(){ t.classList.remove('on'); }, 2200);
+  }
+
+  function buildSummary(d){
+    var s = d.state;
+    var L = [];
+    L.push('[위생용품 수입업 영업신고 1분 진단기 ' + VERSION + ' · 확인일 ' + ASOF + ']');
+    var inp = '입력 — 수입 품목: ' + (ITEM_LABEL[s.item] || '미입력') +
+      ' / 사무소 형태: ' + (OFFICE_LABEL[s.office] || '미입력') +
+      ' / 보관창고: ' + (WAREHOUSE_LABEL[s.warehouse] || '미입력') +
+      ' / 신청 유형: ' + (TYPE_LABEL[s.type] || '미입력') +
+      ' / 신규 위생교육: ' + (EDU_LABEL[s.edu] || '미입력') +
+      ' / 시설 기준 준비: ' + (FACILITY_LABEL[s.facility] || '미입력');
+    L.push(inp);
+    L.push('종합 — ' + d.badge + ': ' + d.headline);
+    d.itemOrder.forEach(function(k){
+      var stLbl = STATUS_LABEL[d.items[k].status];
+      var sh = d.items[k].short;
+      L.push('- ' + ITEM_NAME[k] + ': ' + (sh.indexOf(stLbl + ' — ') === 0 ? sh : stLbl + ' — ' + sh));
+    });
+    L.push('핵심 공개 기준:');
+    d.publicLines.forEach(function(x, i){ L.push((i + 1) + '. ' + x); });
+    L.push('사전 검토: ' + d.consult);
+    L.push('참고용 자가진단 — ' + MANDATORY);
+    L.push(CONTACT.brand + ' · ' + CONTACT.note);
+    return L.join('\n');
+  }
+
+  function legacyCopy(text){
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+
+  function copySummary(){
+    var d = diagnose(readState());
+    var text = buildSummary(d);
+    function done(ok){ toast(ok ? '진단 요약을 복사했습니다' : '복사할 수 없습니다 — 화면의 내용을 길게 눌러 복사하세요'); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ done(legacyCopy(text)); });
+    } else {
+      done(legacyCopy(text));
+    }
+  }
+
+  /* ============================================================
+     4. 이벤트 연결
+     ============================================================ */
+  function bind(){
+    ['fItem', 'fOffice', 'fWarehouse', 'fType', 'fEdu', 'fFacility'].forEach(function(id){
+      var el = $(id);
+      el.addEventListener('input', render);
+      el.addEventListener('change', render);
+    });
+
+    $('btnExample').addEventListener('click', function(){
+      setState({ item: 'disposable', office: 'own', warehouse: 'own', type: 'normal', edu: 'done', facility: 'ready' });
+      toast('예시를 채웠습니다 — 일회용 컵·숟가락 · 독립 사무실 · 자체 보관창고 · 일반 신고 · 위생교육 이수 · 시설 기준 갖춤');
+      $('resultCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    function reset(){
+      setState({ item: '', office: '', warehouse: '', type: '', edu: '', facility: '' });
+      toast('입력을 초기화했습니다');
+    }
+    $('btnReset').addEventListener('click', reset);
+    $('btnReset2').addEventListener('click', reset);
+    $('btnCopy').addEventListener('click', copySummary);
+  }
+
+  bind();
+  render();
+
+  window.APP = {
+    diagnose: diagnose,
+    readState: readState,
+    setState: setState,
+    buildSummary: buildSummary,
+    VERSION: VERSION,
+    ASOF: ASOF,
+    STATUS_LABEL: STATUS_LABEL,
+    ITEM_ORDER: ITEM_ORDER,
+    ITEM_NAME: ITEM_NAME,
+    ITEM_LABEL: ITEM_LABEL,
+    OFFICE_LABEL: OFFICE_LABEL,
+    WAREHOUSE_LABEL: WAREHOUSE_LABEL,
+    TYPE_LABEL: TYPE_LABEL,
+    EDU_LABEL: EDU_LABEL,
+    FACILITY_LABEL: FACILITY_LABEL,
+    MANDATORY: MANDATORY,
+    CONSULT_LINE: CONSULT_LINE,
+    CONTACT: CONTACT,
+    DEFAULT_LINES: DEFAULT_LINES,
+    ITEM_LINES: ITEM_LINES,
+    RISKS: RISKS,
+    RISK_INDEXES: RISK_INDEXES
+  };
+})();
+</script>
+</body>
+</html>
