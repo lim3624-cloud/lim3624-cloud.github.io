@@ -1,0 +1,1299 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#1d4ed8">
+<meta name="version" content="v2 (2026-12-26)">
+<title>수입식품등 수입·판매업 등록 1분 진단기 | 임채호 행정사 사무소</title>
+<meta name="description" content="[v2 · 2026-12-26] 수입식품등 수입·판매업·신고 대행업·인터넷 구매 대행업·보관업을 준비하는 분을 위한 참고용 자가진단. 영업 종류, 사무소 형태(보관업은 보관 장소), 판매 대상, 창고 확보, 해외 제조시설 등록, 신규 위생교육, 시설 준비를 입력하면 수입식품안전관리 특별법(시행 2026. 10. 8., 법률 제21525호) 제14조·제15조와 시행령 제2조, 시행규칙 제15조·제16조·제23조·별표 7·별표 15의 공개 기준을 대조해 신호등(가능·조건부 주의·등록 불가·확인 필요·해당 없음)으로 보여 줍니다. 초기값은 비어 있고 서버 전송 없음 — 임채호 행정사 사무소.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4ed8'/%3E%3Cg fill='%23dbeafe'%3E%3Cellipse cx='32' cy='41' rx='12' ry='10'/%3E%3Ccircle cx='18' cy='29' r='5'/%3E%3Ccircle cx='27' cy='21' r='5'/%3E%3Ccircle cx='37' cy='21' r='5'/%3E%3Ccircle cx='46' cy='29' r='5'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#f4f6fa; --bg-grad:#e9f0ff; --panel:#ffffff; --panel-2:#f8fafd;
+    --ink:#0f172a; --ink-2:#334155; --muted:#64748b;
+    --line:#e3e8f0; --line-2:#cfd8e6;
+    --accent:#2563eb; --accent-2:#1d4ed8; --accent-weak:#eff4ff; --accent-line:#c7d7fe;
+    --green:#16a34a; --green-ink:#15803d; --green-bg:#eaf7ef; --green-line:#bbe6c9;
+    --red:#dc2626; --red-ink:#b91c1c; --red-bg:#fdeeee; --red-line:#f5c2c2;
+    --amber:#b45309; --amber-ink:#92400e; --amber-bg:#fff8e8; --amber-line:#f5d899;
+    --slate-ink:#334155; --slate-bg:#eef2f7; --slate-line:#cbd5e1;
+    --radius:20px; --radius-sm:14px;
+    --shadow:0 1px 2px rgba(15,23,42,.04), 0 10px 30px rgba(15,23,42,.055);
+    --shadow-soft:0 1px 2px rgba(15,23,42,.05);
+    --ease:cubic-bezier(.22,.61,.36,1);
+    --font:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink); font-family:var(--font);
+    font-size:16px; line-height:1.56; letter-spacing:-.01em; word-break:keep-all; overflow-wrap:break-word;
+    -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  }
+  body::before{
+    content:""; position:fixed; inset:0 0 auto 0; height:360px; z-index:0; pointer-events:none;
+    background:linear-gradient(180deg,var(--bg-grad) 0%, rgba(244,246,250,0) 100%);
+  }
+  .app{position:relative; z-index:1; display:flex; flex-direction:column; min-height:100vh; min-height:100dvh}
+  .app>main{flex:1 0 auto}
+  button{font-family:inherit; font-size:inherit; color:inherit; border:0; background:none; cursor:pointer}
+  a{color:var(--accent-2); text-decoration:none}
+  a:hover{text-decoration:underline}
+  :focus-visible{outline:2.5px solid var(--accent); outline-offset:2px}
+  .wrap{width:100%; max-width:1080px; margin:0 auto; padding:0 20px}
+  .num{font-variant-numeric:tabular-nums; font-feature-settings:"tnum" 1}
+
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:7px;
+    min-height:46px; padding:11px 18px; border-radius:12px; background:var(--panel); color:var(--ink-2);
+    border:1px solid var(--line-2); font-weight:700; font-size:14.5px; white-space:nowrap;
+    transition:transform .12s var(--ease), background-color .18s var(--ease), border-color .18s var(--ease), box-shadow .18s var(--ease);
+    touch-action:manipulation; -webkit-tap-highlight-color:transparent; text-decoration:none;
+  }
+  .btn:hover{background:#fafbfc; border-color:#bcc7d8; text-decoration:none}
+  .btn:active{transform:scale(.965); transition-duration:.06s}
+  .btn.small{min-height:44px; padding:9px 13px; font-size:13.5px; border-radius:10px}
+  .btn.primary{background:var(--accent-2); border-color:var(--accent-2); color:#fff}
+  .btn.primary:hover{background:#1a43b8}
+
+  .topbar{
+    position:sticky; top:0; z-index:40;
+    backdrop-filter:saturate(180%) blur(16px); -webkit-backdrop-filter:saturate(180%) blur(16px);
+    background:rgba(255,255,255,.84); border-bottom:1px solid rgba(227,232,240,.95);
+  }
+  .topbar-in{max-width:1080px; margin:0 auto; padding:11px 20px; display:flex; align-items:center; gap:12px}
+  .brand{display:flex; align-items:center; gap:10px; min-width:0}
+  .brand-mark{
+    width:36px; height:36px; border-radius:11px; flex:none; display:grid; place-items:center;
+    background:linear-gradient(160deg,#2563eb,#4f46e5); color:#fff;
+    box-shadow:0 4px 12px rgba(37,99,235,.28), inset 0 1px 0 rgba(255,255,255,.25);
+  }
+  .brand-mark svg{width:20px; height:20px}
+  .brand-name{font-size:17px; font-weight:800; letter-spacing:-.02em; line-height:1.15}
+  .brand-sub{font-size:11.5px; color:var(--muted); line-height:1.2}
+  .topbar-spacer{flex:1}
+  .topbar-note{flex:none; font-size:11.5px; font-weight:800; color:#42526b; background:#eef2f8; border:1px solid var(--line); border-radius:999px; padding:5px 10px; white-space:nowrap}
+
+  .hero{padding:30px 0 14px; text-align:center}
+  .kicker{display:inline-flex; align-items:center; gap:7px; font-size:12px; font-weight:800; color:var(--accent-2); background:var(--accent-weak); border:1px solid var(--accent-line); padding:5px 12px; border-radius:999px}
+  .hero h1{font-size:clamp(24px,4.5vw,36px); font-weight:850; line-height:1.24; margin:14px auto 10px; max-width:900px; letter-spacing:-.03em}
+  .hero p.lead{color:var(--ink-2); max-width:840px; margin:0 auto; font-size:15.5px; line-height:1.62}
+  .stats{display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:16px}
+  .stat{background:#fff; border:1px solid var(--line); border-radius:999px; padding:6px 12px; font-size:12px; font-weight:700; color:#44516a; box-shadow:var(--shadow-soft)}
+  .disclaimer{margin:16px auto 0; max-width:900px; display:flex; gap:10px; text-align:left; background:var(--amber-bg); border:1px solid var(--amber-line); color:var(--amber-ink); border-radius:14px; padding:12px 14px; font-size:13px; line-height:1.55}
+  .disclaimer svg{width:19px; height:19px; flex:none; margin-top:1px}
+  .disclaimer b{font-weight:850}
+
+  .law-banner{display:flex; align-items:flex-start; gap:10px; max-width:900px; margin:12px auto 14px; padding:12px 15px; border-radius:16px; background:linear-gradient(135deg,#eef4ff 0%,#f5f2ff 100%); border:1.5px solid #b8cdf8; border-left:6px solid var(--accent); box-shadow:0 2px 12px rgba(37,99,235,.10); text-align:left}
+  .law-banner .lb-ico{flex:none; width:22px; height:22px; margin-top:2px; color:var(--accent-2)}
+  .law-banner .lb-body{flex:1; min-width:0}
+  .law-banner .lb-kicker{display:inline-block; font-size:11px; font-weight:850; color:#fff; background:var(--accent-2); border-radius:10px; padding:3px 9px; margin-bottom:5px; line-height:1.5}
+  .law-banner .lb-main{margin:0; font-size:13.6px; font-weight:750; color:#16305e; line-height:1.58; letter-spacing:-.01em}
+  .law-banner .lb-sub{margin:4px 0 0; font-size:12.2px; color:#3f5170; line-height:1.5}
+
+  .card{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow)}
+  section{margin-top:16px}
+  .sec-title{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin:0 0 12px}
+  .sec-title h2{font-size:19px; font-weight:820; margin:0; letter-spacing:-.02em}
+  .sec-title p{margin:0; color:var(--muted); font-size:13px}
+
+  .form-card{padding:18px 20px 20px}
+  .field{margin-bottom:14px}
+  .field:last-child{margin-bottom:0}
+  .field-label{display:block; font-size:13.5px; font-weight:800; color:var(--ink-2); margin-bottom:6px}
+  .field-hint{font-size:12.2px; color:var(--muted); margin:6px 0 0; line-height:1.5}
+  .select, .input{
+    width:100%; min-height:48px; padding:11px 13px; border-radius:12px; border:1.5px solid var(--line-2);
+    background:#fff; color:var(--ink); font-family:inherit; font-size:16px; line-height:1.4;
+    transition:border-color .18s var(--ease), box-shadow .18s var(--ease);
+    -webkit-appearance:none; appearance:none;
+  }
+  .select{
+    padding-right:38px;
+    background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat:no-repeat; background-position:right 13px center;
+  }
+  .select:focus, .input:focus{border-color:var(--accent); outline:none; box-shadow:0 0 0 4px rgba(37,99,235,.13)}
+  .input::placeholder{color:#a5afbe}
+  .grid-2{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+  .grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:12px}
+  .hint-box{margin-top:12px; padding:10px 12px; border-radius:12px; background:#f7f9fd; border:1px solid var(--line); font-size:12.2px; color:var(--muted); line-height:1.55}
+  .hint-box b{color:var(--ink-2); font-weight:800}
+  .form-tools{display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; margin:-2px 0 14px}
+  .form-tools .btn.small{white-space:normal; text-align:left; line-height:1.35}
+
+  .result{margin-top:14px; overflow:hidden; scroll-margin-top:74px}
+  .result-top{padding:20px 22px 16px; border-bottom:1px solid var(--line); background:linear-gradient(135deg,#f5f8ff,#ffffff 70%)}
+  .result-top.s-check{background:linear-gradient(135deg,#e8f0ff,#ffffff 70%)}
+  .result-top.s-caution{background:linear-gradient(135deg,#fff4e0,#ffffff 70%)}
+  .result-top.s-possible{background:linear-gradient(135deg,#e9f8ef,#ffffff 70%)}
+  .result-top.s-blocked{background:linear-gradient(135deg,#fdeeee,#ffffff 70%)}
+  .status-badge{display:inline-flex; align-items:center; gap:6px; padding:5px 10px; border-radius:999px; font-size:12px; font-weight:850; background:var(--slate-bg); color:var(--slate-ink); border:1px solid var(--slate-line)}
+  .s-check .status-badge{background:var(--accent-weak); color:var(--accent-2); border-color:var(--accent-line)}
+  .s-caution .status-badge{background:var(--amber-bg); color:var(--amber-ink); border-color:var(--amber-line)}
+  .s-possible .status-badge{background:var(--green-bg); color:var(--green-ink); border-color:var(--green-line)}
+  .s-blocked .status-badge{background:var(--red-bg); color:var(--red-ink); border-color:var(--red-line)}
+  .result-headline{font-size:clamp(20px,3.3vw,26px); font-weight:850; margin:10px 0 4px; letter-spacing:-.025em; line-height:1.28}
+  .result-sub{font-size:13.4px; color:var(--ink-2); margin:0; font-weight:650; line-height:1.5}
+  .result-counts{margin:8px 0 0; font-size:12.5px; font-weight:750; color:var(--muted)}
+  .result-body{padding:16px 22px 22px}
+  .h3{font-size:13px; font-weight:850; color:var(--accent-2); margin:18px 0 8px; letter-spacing:.01em}
+  .h3:first-child{margin-top:0}
+  .h3-sub{font-size:11.5px; font-weight:700; color:var(--muted); margin-left:8px}
+  .note{font-size:12px; color:var(--muted); line-height:1.55; margin:6px 0 0}
+
+  .tiles{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  .tile{border:1.5px solid var(--line); border-radius:14px; padding:12px 13px; background:var(--panel-2); min-width:0}
+  .tile.s-possible{border-color:var(--green-line); background:var(--green-bg)}
+  .tile.s-caution{border-color:var(--amber-line); background:var(--amber-bg)}
+  .tile.s-blocked{border-color:var(--red-line); background:var(--red-bg)}
+  .tile.s-check{border-color:var(--accent-line); background:var(--accent-weak)}
+  .tile.s-na{opacity:.86}
+  .tile-head{display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap}
+  .tile-name{font-size:12.6px; font-weight:850; color:var(--ink-2); line-height:1.35}
+  .tile-badge{flex:none; font-size:11.4px; font-weight:850; border-radius:999px; padding:2px 9px; border:1px solid var(--line-2); background:#fff; color:var(--ink-2); white-space:nowrap}
+  .tile.s-possible .tile-badge{color:var(--green-ink); border-color:var(--green-line)}
+  .tile.s-caution .tile-badge{color:var(--amber-ink); border-color:var(--amber-line)}
+  .tile.s-blocked .tile-badge{color:var(--red-ink); border-color:var(--red-line)}
+  .tile.s-check .tile-badge{color:var(--accent-2); border-color:var(--accent-line)}
+  .tile-sum{font-size:12.3px; color:var(--ink-2); margin:6px 0 0; line-height:1.5; font-weight:600}
+
+  .public-lines{list-style:none; margin:0; padding:0; display:grid; gap:8px; counter-reset:pl}
+  .public-lines li{position:relative; padding:11px 13px 11px 40px; border:1px solid var(--line); border-radius:13px; background:#fff; font-size:13.4px; font-weight:650; color:var(--ink-2); line-height:1.55}
+  .public-lines li::before{counter-increment:pl; content:counter(pl); position:absolute; left:12px; top:11px; width:20px; height:20px; border-radius:50%; background:var(--accent-weak); border:1px solid var(--accent-line); color:var(--accent-2); font-size:11.5px; font-weight:900; display:grid; place-items:center; line-height:1}
+
+  .risk-list{list-style:none; margin:0; padding:0; border:1px solid var(--red-line); border-radius:14px; overflow:hidden; background:#fff}
+  .risk-list li{display:flex; gap:8px; padding:10px 12px; border-bottom:1px solid #f3dede; font-size:12.8px; color:var(--ink-2); line-height:1.5}
+  .risk-list li:last-child{border-bottom:0}
+  .risk-list li::before{content:"!"; flex:none; width:18px; height:18px; border-radius:6px; margin-top:1px; display:grid; place-items:center; background:var(--red-bg); border:1px solid var(--red-line); color:var(--red-ink); font-size:11.5px; font-weight:900; line-height:1}
+
+  .consult-box{margin-top:14px; padding:13px 14px; border-radius:14px; border:1.5px solid var(--accent-line); background:var(--accent-weak)}
+  .consult-box b{display:block; font-size:13.2px; font-weight:850; color:var(--accent-2); margin-bottom:4px}
+  .consult-box p{margin:0; font-size:13px; color:var(--ink-2); line-height:1.55; font-weight:650}
+  .consult-box .chrow{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px}
+  .consult-box .ch{display:flex; align-items:center; justify-content:center; min-height:46px; padding:9px 12px; border-radius:10px; background:#fff; border:1px solid var(--accent-line); color:var(--accent-2); font-size:13px; font-weight:800; text-decoration:none; text-align:center; line-height:1.3; touch-action:manipulation}
+  .consult-box .ch:hover{text-decoration:none; background:#e3edff}
+  .consult-box .ch.primary{background:var(--accent-2); border-color:var(--accent-2); color:#fff}
+  .consult-box .ch.primary:hover{background:#1a43b8}
+
+  .mandatory{margin:14px 0 0; padding:12px 14px; border-radius:14px; background:var(--amber-bg); border:1px solid var(--amber-line); color:var(--amber-ink); font-size:13px; font-weight:750; line-height:1.55}
+  .actions{display:flex; flex-wrap:wrap; gap:8px; margin-top:16px}
+
+  .law-card, .info-card, .boundary-card{padding:18px 20px 20px}
+  .law-chips{display:flex; flex-wrap:wrap; gap:6px; margin:0 0 10px}
+  .law-chip{font-size:11.5px; font-weight:800; color:#345b9e; background:#fff; border:1px solid var(--accent-line); border-radius:999px; padding:3px 9px}
+  .track-block{border:1px solid var(--line); border-radius:14px; background:#fff; padding:13px 14px; margin-top:10px}
+  .track-block:first-of-type{margin-top:0}
+  .track-block h3{margin:0 0 6px; font-size:14.5px; font-weight:850; color:var(--ink); letter-spacing:-.01em; line-height:1.4}
+  .track-block h3 .chip{display:inline-block; vertical-align:2px; margin-left:6px; font-size:10.8px; font-weight:850; color:var(--accent-2); background:var(--accent-weak); border:1px solid var(--accent-line); border-radius:999px; padding:1px 8px}
+  .track-block p{margin:0 0 5px; font-size:12.8px; color:var(--ink-2); line-height:1.55}
+  .track-block p:last-child{margin-bottom:0}
+  .ord-wrap{overflow-x:auto; margin:8px 0 6px}
+  .ord-table{width:100%; border-collapse:collapse; font-size:12.3px; table-layout:fixed}
+  .ord-table th, .ord-table td{border:1px solid var(--line); padding:7px 8px; text-align:left; vertical-align:top; line-height:1.45; word-break:keep-all; overflow-wrap:break-word}
+  .ord-table th{background:#f3f7ff; font-weight:850; color:var(--ink-2)}
+  .ord-table.col4 th:nth-child(1), .ord-table.col4 td:nth-child(1){width:26%}
+  .ord-table.col4 th:nth-child(2), .ord-table.col4 td:nth-child(2){width:22%}
+  .ord-table.col4 th:nth-child(3), .ord-table.col4 td:nth-child(3){width:22%}
+  .ord-table.col4 th:nth-child(4), .ord-table.col4 td:nth-child(4){width:30%}
+  .ord-table.col3 th:nth-child(1), .ord-table.col3 td:nth-child(1){width:27%}
+  .ord-table.col3 th:nth-child(2), .ord-table.col3 td:nth-child(2){width:38%}
+  .ord-table.col3 th:nth-child(3), .ord-table.col3 td:nth-child(3){width:35%}
+
+  .checklist{list-style:none; margin:0; padding:0; border:1px solid var(--line); border-radius:14px; overflow:hidden; background:#fff}
+  .checklist li{display:flex; gap:9px; align-items:flex-start; padding:10px 13px; border-bottom:1px solid #eef1f6; font-size:13.2px; color:var(--ink-2); line-height:1.5}
+  .checklist li:last-child{border-bottom:0}
+  .checklist .cb{flex:none; width:19px; height:19px; border-radius:6px; margin-top:1px; display:grid; place-items:center; background:var(--accent-weak); border:1px solid var(--accent-line); color:var(--accent-2); font-size:11px; font-weight:900; line-height:1}
+  .checklist.reject .cb{background:var(--red-bg); border-color:var(--red-line); color:var(--red-ink)}
+  .checklist.plain .cb{background:var(--green-bg); border-color:var(--green-line); color:var(--green-ink)}
+
+  .notes{display:grid; gap:8px; margin-top:14px}
+  .note-item{display:flex; gap:9px; align-items:flex-start; padding:11px 12px; border-radius:12px; font-size:12.8px; line-height:1.55; border:1px solid var(--line); background:var(--panel-2); color:var(--ink-2)}
+  .note-item b{font-weight:800}
+  .note-item.warn{background:var(--amber-bg); border-color:var(--amber-line); color:var(--amber-ink)}
+  .note-item .nt{flex:1; min-width:0}
+
+  .cta{margin-top:16px; padding:18px 18px 16px; border-radius:18px; background:linear-gradient(135deg,#f2f7ff,#f7f4ff 60%,#ffffff); border:1px solid #d5e2fb; box-shadow:var(--shadow-soft)}
+  .cta h2{font-size:17px; font-weight:850; margin:0 0 4px; color:#142b55; letter-spacing:-.02em}
+  .cta .lead{font-size:13px; color:#45546c; margin:0 0 12px; line-height:1.55}
+  .cta-cards{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  .cta-card{display:block; padding:14px 14px 13px; border-radius:14px; background:#fff; border:1.5px solid #cfdcf5; color:inherit; text-decoration:none; min-height:44px; transition:transform .12s var(--ease), border-color .18s var(--ease), box-shadow .18s var(--ease); touch-action:manipulation}
+  .cta-card.wide{grid-column:1 / -1}
+  .cta-card:hover{text-decoration:none; border-color:#9bbaf8; box-shadow:0 4px 14px rgba(37,99,235,.10)}
+  .cta-card:active{transform:scale(.99)}
+  .cta-card .k{display:inline-block; font-size:11.2px; font-weight:850; color:var(--accent-2); background:var(--accent-weak); border:1px solid var(--accent-line); border-radius:999px; padding:2px 8px}
+  .cta-card b{display:block; font-size:14.6px; font-weight:850; color:#142b55; margin-top:7px; line-height:1.35}
+  .cta-card span.d{display:block; font-size:12.4px; color:#45546c; margin-top:4px; line-height:1.5}
+  .cta-card .contact-lines{margin-top:8px; display:grid; gap:2px}
+  .cta-card .contact-lines span{display:block; font-size:12.4px; color:#45546c; line-height:1.5}
+  .cta-card em{display:inline-block; font-style:normal; font-weight:800; color:var(--accent-2); font-size:12.8px; margin-top:8px}
+  .cta-card .chrow{display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:10px}
+  .cta-card .ch{display:flex; align-items:center; justify-content:center; min-height:44px; padding:9px 12px; border-radius:10px; background:var(--accent-weak); border:1px solid var(--accent-line); color:var(--accent-2); font-size:12.8px; font-weight:800; line-height:1.3; text-align:center; text-decoration:none; touch-action:manipulation; transition:transform .12s var(--ease), background-color .18s var(--ease)}
+  .cta-card .ch:hover{background:#e3edff; text-decoration:none}
+  .cta-card .ch:active{transform:scale(.98)}
+  .cta-card .ch.primary{background:var(--accent-2); border-color:var(--accent-2); color:#fff}
+  .cta-card .ch.primary:hover{background:#1a43b8}
+  .cta .hubline{margin:11px 0 0; font-size:12.4px; color:#45546c; line-height:1.5}
+  .cta .hubline a{display:inline-flex; align-items:center; min-height:44px; font-weight:800; color:var(--accent-2)}
+  .cta .fine{font-size:11.5px; color:var(--muted); margin:11px 0 0; line-height:1.5}
+
+  .sources{padding:18px 20px 20px}
+  .source-list{display:grid; gap:9px; margin-top:12px}
+  .source-card{display:block; padding:12px 13px; border-radius:13px; background:#fff; border:1px solid var(--line); text-decoration:none; color:inherit; transition:border-color .18s var(--ease), background-color .18s var(--ease), transform .12s var(--ease)}
+  .source-card:hover{border-color:#b9c9e2; background:#fbfdff; text-decoration:none}
+  .source-card:active{transform:scale(.995)}
+  .source-card b{display:block; font-size:13.6px; font-weight:820; color:var(--ink-2)}
+  .source-card span{display:block; font-size:12.3px; color:var(--muted); margin-top:2px; line-height:1.5}
+  .source-card em{display:inline-block; margin-top:5px; font-style:normal; font-size:11.2px; font-weight:750; color:var(--accent-2); background:var(--accent-weak); border-radius:6px; padding:2px 6px}
+  .source-card .url{display:block; font-size:11.4px; color:#7c8aa0; margin-top:4px; word-break:break-all}
+
+  footer{padding:22px 0 34px; margin-top:26px; border-top:1px solid var(--line); background:rgba(255,255,255,.6)}
+  footer p{margin:0; font-size:12px; color:var(--muted); text-align:center; line-height:1.6}
+
+  #toast{position:fixed; left:50%; bottom:24px; transform:translate(-50%,14px); background:#0f172a; color:#fff; font-size:13px; font-weight:700; padding:11px 16px; border-radius:12px; opacity:0; pointer-events:none; transition:opacity .18s var(--ease), transform .18s var(--ease); z-index:60; max-width:calc(100% - 32px); text-align:center}
+  #toast.on{opacity:1; transform:translate(-50%,0)}
+
+  @media (max-width:760px){
+    .grid-3{grid-template-columns:1fr}
+  }
+  @media (max-width:640px){
+    .wrap{padding:0 16px}
+    .topbar-in{padding:10px 16px; gap:8px}
+    .brand-sub{display:none}
+    .brand-name{font-size:15.5px}
+    .topbar-note{font-size:10.5px; padding:4px 8px}
+    .hero{padding:22px 0 12px}
+    .hero p.lead{font-size:14.5px}
+    .law-banner{margin:12px auto 14px; padding:11px 12px; gap:8px}
+    .law-banner .lb-main{font-size:13px}
+    .law-banner .lb-sub{font-size:11.8px}
+    .form-card{padding:15px 15px 17px}
+    .law-card, .info-card, .boundary-card{padding:16px 15px 18px}
+    .result-top,.result-body{padding-left:16px; padding-right:16px}
+    .grid-2, .tiles, .cta-cards, .consult-box .chrow{grid-template-columns:1fr}
+    .track-block{padding:12px 12px}
+    .sources{padding:16px 15px 18px}
+    .cta{padding:16px 15px 15px}
+    .cta-card .chrow{grid-template-columns:1fr}
+  }
+  @media (max-width:360px){
+    .wrap{padding:0 12px}
+    .law-banner .lb-main{font-size:12.6px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; scroll-behavior:auto !important}
+  }
+  @media print{
+    body{background:#fff}
+    body::before{display:none}
+    .topbar, .form-card, .cta, .sources, .actions, #toast, .hero .stats, .hero .kicker, .hero .disclaimer, .no-print{display:none !important}
+    .wrap{max-width:100%; padding:0}
+    .card{box-shadow:none; border-color:#8a8a8a; break-inside:avoid}
+    .tile, .track-block, .risk-list li{break-inside:avoid}
+    .result{margin-top:0}
+    .hero{padding-top:0}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="topbar-in">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18v10H3z"/><path d="M7 11h10M7 14h6"/></svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-name">수입식품 등록 진단</div>
+          <div class="brand-sub">v2 (2026-12-26) · 영업 4종 사전 자가진단 · 확인일 2026-12-26</div>
+        </div>
+      </div>
+      <div class="topbar-spacer"></div>
+      <span class="topbar-note">참고용 · 무설치</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="kicker">수입식품등 수입·판매업 등록 자가진단 · v2 (2026-12-26)</span>
+      <h1>수입식품등 수입·판매업,<br>등록 가능한지 1분 진단</h1>
+      <div class="law-banner" id="lawBanner" role="note" aria-label="수입식품안전관리 특별법 시행일과 영업 4종 기준 안내">
+        <svg class="lb-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 20h18L12 3Z"/><path d="M12 10v4M12 17v.01"/></svg>
+        <div class="lb-body">
+          <span class="lb-kicker">2026-12-26 현행 · 수입식품안전관리 특별법(시행 2026. 10. 8.) · 시행규칙(시행 2026. 9. 30.)</span>
+          <p class="lb-main">수입식품안전관리 특별법(법률 제21525호)·시행령(대통령령 제35941호)·시행규칙(총리령 제2158호) 기준입니다. 수입식품등 영업은 <b>4종</b>입니다 — <b>수입식품등 수입·판매업</b>, <b>수입식품등 신고 대행업</b>, <b>수입식품등 인터넷 구매 대행업</b>, <b>수입식품등 보관업</b>(<b>법 제14조</b>). 영업소 소재지 관할 <b>지방식품의약품안전청</b>에 영업등록(제15조)하며 처리기간 <b>3일</b>·수수료 <b>28,000원</b>(시행규칙 별표 15)입니다. 2026. 9. 30. 개정 시행규칙으로 창업보육센터·다른 용도 사무소 공동 사용·구매자 방문 없는 주택 전자상거래 사무소 예외가 명시됐습니다.</p>
+          <p class="lb-sub"><b>창고</b>는 수입·판매업에만 필요하고, 소비자에게 직접 판매하지 않으면 별도 창고를 두지 않을 수 있습니다. <b>보관업</b>은 특허보세구역·종합보세구역 내 보세창고(컨테이너전용 제외) 또는 자유무역지역 입주계약 보관시설만 영업 범위입니다. <b>해외제조업소</b>는 수입신고 전까지 등록(유효기간 2년), <b>축산물</b>은 해외작업장(수출국 정부 경유)입니다. 이 진단기는 공개 기준을 대조하는 참고용 자가진단이며 등록 가능 여부를 단정하지 않습니다.</p>
+        </div>
+      </div>
+      <p class="lead">수입식품등(식품·식품첨가물·기구·용기·포장·건강기능식품·축산물)을 수입·판매·구매대행·보관하려는 분을 위한 1분 자가진단입니다. <b>영업 종류 · 사무소 형태(보관업은 보관 장소) · 판매 대상 · 창고 확보 · 해외 제조시설 등록 · 신규 위생교육 · 시설 준비</b>를 입력하면 ① 영업 종류·등록 구분 ② 사무소·보관 장소 ③ 보관창고 ④ 해외 제조시설 등록 ⑤ 신규 위생교육 ⑥ 시설 기준 준비 여섯 항목의 공개 기준을 대조해 신호등으로 보여 드립니다. 처음에는 모든 입력이 비어 <b>확인 필요</b>로 시작하며, 입력값은 이 기기 안에서만 계산하고 서버로 전송하지 않습니다.</p>
+      <div class="stats">
+        <span class="stat">수입식품안전관리 특별법 제5조·제12조·제14조·제15조·제17조·제20조·제21조·제42조·제43조·제46조 · 시행령 제2조 · 시행규칙 제15조·제16조·제23조·별표 7·별표 15</span>
+        <span class="stat">v2 (2026-12-26) · 확인일 2026-12-26</span>
+        <span class="stat">외부 전송 0건</span>
+      </div>
+      <div class="disclaimer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01M12 11v5"/></svg>
+        <p><b>참고용 안내</b> — 이 진단기는 국가법령정보센터 원문과 식품의약품안전처 안내(2026-12-26 확인)를 정리한 <b>참고용 1분 자가진단입니다. 실제 영업등록 가능 여부는 관할 지방식품의약품안전청이 토지이용계획확인서·건축물대장 등 행정정보와 제출서류로 확인해 정합니다. 보관업은 등록 전에 시설을 확인합니다(시행규칙 제16조 제3항). 이 화면은 결과를 단정하지 않습니다.</b></p>
+      </div>
+    </section>
+
+    <section class="card form-card" id="formCard" aria-labelledby="formTitle">
+      <div class="sec-title">
+        <h2 id="formTitle">영업 계획을 입력하세요</h2>
+        <p>입력 즉시 자동 대조 · 초기값 없음(미입력 = 확인 필요)</p>
+      </div>
+      <div class="form-tools">
+        <button type="button" class="btn small" id="btnExample">예시로 채우기 — 수입·판매업 · 독립 사무실 · 소비자 직접 판매 · 자체 창고 · 해외제조업소 등록 완료 · 위생교육 이수 · 시설 기준 갖춤</button>
+        <button type="button" class="btn small" id="btnReset">입력 초기화</button>
+        <span class="field-hint" style="margin:0">처음에는 모든 칸이 비어 있어 <b>확인 필요</b>로 시작합니다. 예시는 화면 확인용 가상 사례입니다.</span>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="fBiz">1. 영업 종류 (수입식품안전관리 특별법 제14조 4종)</label>
+        <select id="fBiz" class="select">
+          <option value="" selected>선택하세요 — 미입력(확인 필요)</option>
+          <option value="import_sale">수입식품등 수입·판매업 — 직접 수입해 판매</option>
+          <option value="decl_agent">수입식품등 신고 대행업 — 수입신고 대행</option>
+          <option value="online_agency">수입식품등 인터넷 구매 대행업 — 해외 구매 대행</option>
+          <option value="warehouse">수입식품등 보관업 — 보세창고·자유무역지역 보관</option>
+        </select>
+        <p class="field-hint">영업의 범위는 시행령 제2조에 있습니다. 직접 수입해 판매하면 <b>수입·판매업</b>, 국내 소비자 요청으로 해외 판매자 주문을 대행하면 <b>인터넷 구매 대행업</b>, 수입·판매업자를 위해 수입신고만 대행하면 <b>신고 대행업</b>, 수입신고 대상 수입식품등을 보관하면 <b>보관업</b>입니다.</p>
+      </div>
+
+      <div class="field" id="officeField">
+        <label class="field-label" for="fOffice">2. 사무소 형태 (건축물 용도·사용권)</label>
+        <select id="fOffice" class="select">
+          <option value="" selected>선택하세요 — 미입력(확인 필요)</option>
+          <option value="own">독립 사무실(업무시설·근린생활시설 등 사업용 건축물)</option>
+          <option value="shared">공유사무소(실제 사용공간 확보·시설사용계약 가능)</option>
+          <option value="withother">다른 용도 사무소와 함께 사용(영업활동 지장 없음)</option>
+          <option value="homeonline">주택 용도 + 구매자 방문 없는 전자상거래·통신판매</option>
+          <option value="homevisit">주택 용도 + 구매자 직접 방문</option>
+          <option value="bi">창업보육센터</option>
+          <option value="virtual">비상주·주소만 제공(가상오피스)</option>
+          <option value="unknown">확인 전</option>
+        </select>
+        <p class="field-hint">원칙은 영업활동을 위한 <b>독립된 사무소</b>입니다(시행규칙 제15조·별표 7 제1호가목). 공유사무소는 실제 사용공간과 <b>시설사용계약</b>이 필요하고, 다른 용도 사무소 공동 사용은 영업활동에 지장이 없어야 합니다. 주택 용도는 구매자가 사무소를 직접 방문하지 않는 전자상거래·통신판매만 예외이며, 비상주·주소만 제공 사무소는 독립된 사무소 요건에 맞지 않는 것으로 안내됩니다. 건축물대장 용도·토지이용계획·위반건축물 여부를 함께 확인하세요.</p>
+      </div>
+
+      <div class="field" id="storageField" hidden>
+        <label class="field-label" for="fStorage">2. 보관 장소 (보관업만)</label>
+        <select id="fStorage" class="select">
+          <option value="" selected>선택하세요 — 미입력(확인 필요)</option>
+          <option value="bonded">특허보세구역·종합보세구역 내 보세창고(컨테이너전용 제외)</option>
+          <option value="ftz">자유무역지역 입주계약 보관시설</option>
+          <option value="other">일반 창고 등 그 밖의 장소</option>
+          <option value="unknown">확인 전</option>
+        </select>
+        <p class="field-hint">보관업은 <b>특허보세구역·종합보세구역 내 보세창고(컨테이너전용 제외)</b> 또는 <b>자유무역지역 입주계약 보관시설</b>만 영업 범위입니다(시행규칙 제15조 제2항). 등록 전에 해당 영업소 시설을 확인합니다(시행규칙 제16조 제3항).</p>
+      </div>
+
+      <div class="field" id="salesField" hidden>
+        <label class="field-label" for="fSales">3. 판매 대상 (수입·판매업만)</label>
+        <select id="fSales" class="select">
+          <option value="" selected>선택하세요 — 미입력(확인 필요)</option>
+          <option value="direct">소비자에게 직접 판매(온라인·오프라인)</option>
+          <option value="b2b">사업자·유통업체에만 판매(소비자 직접 판매 없음)</option>
+          <option value="unknown">확인 전</option>
+        </select>
+        <p class="field-hint">소비자에게 직접 판매하지 않으면 별도 보관창고를 두지 않을 수 있습니다(시행규칙 별표 7 제1호다목). 사업자에게 판매한다는 표시만으로 면제를 단정하지 말고 실제 거래 구조와 최종 판매처를 확인하세요.</p>
+      </div>
+
+      <div class="field" id="warehouseField" hidden>
+        <label class="field-label" for="fWarehouse">4. 보관창고 확보 (수입·판매업 + 소비자 직접 판매)</label>
+        <select id="fWarehouse" class="select">
+          <option value="" selected>선택하세요 — 미입력(확인 필요)</option>
+          <option value="own">자체 창고 보유(사무소와 같은 곳 또는 다른 곳)</option>
+          <option value="lease">임차 창고(시설사용계약 가능)</option>
+          <option value="entrust">보관업자 등 제3자 창고 위탁계약</option>
+          <option value="none">없음·미확보</option>
+          <option value="unknown">확인 전</option>
+        </select>
+        <p class="field-hint">수입·판매업은 수입식품등을 위생적으로 보관할 수 있는 <b>창고</b>를 갖춰야 하며, 영업등록 소재지와 다른 곳에 설치하거나 임차할 수 있습니다(시행규칙 별표 7 제1호나목). 임차한 경우 시설사용계약이 필요하고, 제3자 위탁은 시설기준 충족 인정 여부를 관할 지방식약청에 사전 확인하세요.</p>
+      </div>
+
+      <div class="field" id="foreignField" hidden>
+        <label class="field-label" for="fForeign">5. 해외 제조시설 등록 (해외제조업소·해외작업장)</label>
+        <select id="fForeign" class="select">
+          <option value="" selected>선택하세요 — 미입력(확인 필요)</option>
+          <option value="mfds_done">해외제조업소 등록 완료(유효기간 2년 내)</option>
+          <option value="mfds_no">해외제조업소 미등록·확인 전</option>
+          <option value="livestock_done">축산물·동물성 식품 — 수출국 정부 경유 등록 완료</option>
+          <option value="livestock_no">축산물·동물성 식품 — 수출국 정부 경유 미등록·확인 전</option>
+          <option value="mixed">식품·축산물 혼합 — 두 등록 모두 확인 필요</option>
+          <option value="unknown">확인 전</option>
+        </select>
+        <p class="field-hint">해외제조업소는 수입신고 전까지 등록(유효기간 2년, 법 제5조)합니다. <b>축산물</b>은 해외작업장(법 제12조, 수출국 정부 경유), <b>동물성 식품</b>은 해외제조업소를 수출국 정부를 통해 신청(법 제5조 제8항)합니다. 수산물 위생약정국은 국가 간 약정 절차를 확인하세요.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label class="field-label" for="fEdu">6. 신규 위생교육 (4시간)</label>
+          <select id="fEdu" class="select">
+            <option value="" selected>선택하세요 — 미입력(확인 필요)</option>
+            <option value="done">이수(신규 4시간, 2년 내)</option>
+            <option value="no">미이수·예정</option>
+            <option value="unknown">확인 전</option>
+          </select>
+          <p class="field-hint">영업등록 전에 미리 4시간 이수해야 합니다(법 제17조 제2항, 시행규칙 제23조 제2항). 부득이한 사유로 미리 받지 못하면 영업 시작 후 교육할 수 있고, 신규 교육은 받은 날부터 2년 내 등록 시 인정됩니다. 영업 후에는 매년 3시간 보수교육이 필요합니다.</p>
+        </div>
+        <div class="field">
+          <label class="field-label" for="fFacility" id="facilityLabel">7. 시설 기준 준비</label>
+          <select id="fFacility" class="select">
+            <option value="" selected>선택하세요 — 미입력(확인 필요)</option>
+            <option value="ready">기준에 맞게 갖춤</option>
+            <option value="partial">일부 미비</option>
+            <option value="unknown">확인 전</option>
+          </select>
+          <p class="field-hint" id="facilityHint">사무소·창고와 건축물 용도 등 시설기준을 갖출 수 있는지 확인합니다. 일부 미비하면 등록이 어렵거나 시설개선 명령·영업정지 대상이 됩니다.</p>
+        </div>
+      </div>
+
+      <p class="hint-box"><b>경계값 요약</b> — 영업등록 처리기간 <b>3일</b>·수수료 <b>28,000원</b>(별표 15에 인터넷 신청 수수료 감경 규정 없음) · 보관업 보관 장소: <b>특허보세구역·종합보세구역 보세창고 또는 자유무역지역 입주계약 보관시설</b> · 보관시설 냉동 <b>영하 18℃ 이하</b>·냉장 <b>영상 10℃ 이하</b> · 해외제조업소 등록 유효기간 <b>2년</b>·수입신고 전까지 · 신규 위생교육 <b>4시간</b>·매년 <b>3시간</b> · 영업등록 소재지 변경은 <b>30일 이내</b> 변경등록.</p>
+    </section>
+
+    <section class="card result" id="resultCard" aria-live="polite">
+      <div class="result-top s-check" id="resultTop">
+        <span class="status-badge" id="resBadge">확인 필요</span>
+        <h2 class="result-headline" id="resHeadline">—</h2>
+        <p class="result-sub" id="resSub">—</p>
+        <p class="result-counts" id="resCounts">—</p>
+      </div>
+      <div class="result-body">
+        <h3 class="h3">① 항목별 판정 요약 <span class="h3-sub">6개 항목</span></h3>
+        <div class="tiles" id="itemTiles"></div>
+
+        <h3 class="h3">② 핵심 공개 기준 <span class="h3-sub">2~3줄 요약 · 확인일 2026-12-26</span></h3>
+        <ul class="public-lines" id="publicLines"></ul>
+
+        <h3 class="h3">③ 핵심 리스크 <span class="h3-sub">법령 원문 기준</span></h3>
+        <ul class="risk-list" id="riskList"></ul>
+
+        <div class="consult-box" id="consultBox">
+          <b>사전 검토가 필요한 부분</b>
+          <p id="consultText">전체 구비서류 목록·사업계획서와 시설 배치도 작성법·예외 특례·전자민원 접수 클릭 절차는 영업 종류와 사무소·창고 형태에 따라 달라지므로 개별 사안은 사전 검토가 필요합니다.</p>
+          <div class="chrow">
+            <a class="ch primary" id="resTalk" href="https://talk.naver.com/WOWSLVB" target="_blank" rel="noopener noreferrer">네이버 톡톡 상담</a>
+            <a class="ch" id="resForm" href="https://docs.google.com/forms/d/e/1FAIpQLSdI0DRCPJbvC1js0IuEgbtodC9U3HBQOlnOAqL7fgtotkR0VA/viewform" target="_blank" rel="noopener noreferrer">상담신청 폼 · 구글폼</a>
+          </div>
+        </div>
+
+        <p class="mandatory" id="mandatoryNotice">본 결과는 참고용 1분 자가진단입니다. 실제 영업등록 가능 여부는 관할 지방식품의약품안전청이 토지이용계획확인서·건축물대장 등 행정정보와 제출서류로 확인해 정합니다. 보관업은 등록 전에 시설을 확인합니다(시행규칙 제16조 제3항). 최종 확인이 필요합니다.</p>
+        <div class="actions no-print">
+          <button type="button" class="btn primary" id="btnCopy">진단 요약 복사</button>
+          <button type="button" class="btn" id="btnReset2">입력 초기화</button>
+        </div>
+        <div class="notes">
+          <div class="note-item"><span class="nt"><b>기준일 2026-12-26 · v2 (2026-12-26)</b> — 국가법령정보센터 원문(수입식품안전관리 특별법·시행령·시행규칙, 별표 7·15)과 정부24·식품의약품안전처 안내를 확인해 정리했습니다. 법령·기준은 바뀔 수 있으므로 접수 전에 원문을 다시 확인하세요.</span></div>
+          <div class="note-item warn"><span class="nt"><b>단정하지 않습니다</b> — 이 결과는 공개된 기준과 입력값을 대조한 참고 결과이며, 영업등록 가능 여부는 관할 지방식약청이 토지이용계획확인서·건축물대장 등 행정정보와 제출서류로 확인해 정합니다. 보관업은 등록 전에 시설을 확인합니다(시행규칙 제16조 제3항). 개별 사안은 사전 검토가 필요합니다.</span></div>
+          <div class="note-item"><span class="nt"><b>업역 안내</b> — 임채호 행정사 사무소는 일반행정사 사무소입니다. 통관·관세·HS코드 품목분류(관세사 영역), 건축물 용도변경 설계·도면 설계(건축사 영역), 식약처 지정 검사기관의 정밀검사·시험·검사(검사기관 영역)는 대행하지 않습니다.</span></div>
+          <div class="note-item warn"><span class="nt">허위 정보나 위변조 서류를 제출하는 경우 상담 및 대행 진행을 거절하거나 중단할 수 있습니다.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card info-card" id="trackCard" aria-labelledby="trackTitle">
+      <div class="sec-title">
+        <h2 id="trackTitle">영업 4종 공개 기준 — 법령 원문 요약</h2>
+        <p>확인일 2026-12-26 · 수입식품안전관리 특별법 제14조·제15조 · 시행규칙 제15조·별표 7</p>
+      </div>
+      <div class="law-chips">
+        <span class="law-chip">수입식품안전관리 특별법 제5조·제12조·제14조·제15조·제17조·제20조·제21조·제42조·제43조·제46조</span>
+        <span class="law-chip">시행령 제2조·제3조·제4조 · 별표 2</span>
+        <span class="law-chip">시행규칙 제15조·제16조·제23조 · 별표 7·별표 15</span>
+      </div>
+
+      <div class="track-block" id="trackTypes">
+        <h3>영업 4종 — 시행령 제2조 범위·별표 7 시설기준 <span class="chip">지방식약청 등록 · 3일 · 28,000원</span></h3>
+        <div class="ord-wrap">
+          <table class="ord-table col4" aria-label="수입식품등 영업 4종의 범위·시설기준·유의사항">
+            <thead>
+              <tr><th>영업 종류</th><th>영업의 범위 (시행령 제2조)</th><th>사무소·시설 기준 핵심 (별표 7)</th><th>유의사항</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>수입식품등 수입·판매업</td><td>수입식품등을 수입하여 판매하는 영업. 다만 식품등의 채취·제조·가공에 사용되는 기계 수입은 제외</td><td>독립된 사무소 원칙 + 위생적으로 보관할 수 있는 창고(소비자에게 직접 판매하지 않으면 별도 창고 면제)</td><td>창고는 다른 곳 설치·임차 가능. 소비자 직접 판매 시 창고 필수</td></tr>
+              <tr><td>수입식품등 신고 대행업</td><td>수입·판매업자(법 제15조 제6항에 따라 등록한 것으로 보는 영업자 포함)를 위하여 수입신고를 대행하는 영업</td><td>독립된 사무소 원칙. 보관창고 기준은 수입·판매업에만 적용되므로 별도 창고 기준 없음</td><td>주택 사무소 예외는 전자상거래·통신판매 영업에만 적용</td></tr>
+              <tr><td>수입식품등 인터넷 구매 대행업</td><td>국내 소비자 요청에 따라 해외 판매자 사이버몰에서 주문하거나 해외 판매자에게 직접 주문하는 방식 등으로 구매를 대행하여 수입하는 영업</td><td>독립된 사무소 원칙. 보관창고 기준 없음</td><td>재고를 미리 사입해 판매하면 수입·판매업 별도 검토</td></tr>
+              <tr><td>수입식품등 보관업</td><td>수입신고 대상 수입식품등을 총리령이 정한 시설·장소에 보관하는 영업</td><td>특허보세구역·종합보세구역 내 보세창고(컨테이너전용 제외) 또는 자유무역지역 입주계약 보관시설 + 별표 7 제2호 보관시설 기준</td><td>등록 전 시설 확인(시행규칙 제16조 제3항)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><b>간주 등록</b> — 식품제조·가공업 등 일정 영업자가 자사제품 제조용 원료 등을 수입하는 경우에는 수입·판매업 등록을 한 것으로 볼 수 있습니다(법 제15조 제6항, 시행령 제4조). 해당하면 별도 등록 필요 여부를 먼저 확인하세요.</p>
+        <p><b>공통 등록</b> — 영업소 소재지 관할 지방식약청에 영업등록. 처리기간 3일, 수수료 28,000원(시행규칙 별표 15). 등록면허세는 별도입니다.</p>
+        <p><b>변경</b> — 영업소 소재지 변경은 중요한 사항이라 30일 이내 변경등록(시행령 제3조, 시행규칙 제17조), 그 밖의 등록사항 변경은 30일 이내 변경신고입니다.</p>
+      </div>
+
+      <div class="track-block" id="trackOffice">
+        <h3>사무소·건축물 용도 — 2026. 9. 30. 시행규칙 개정 반영 <span class="chip">별표 7 제1호가목 · 제16조</span></h3>
+        <p><b>원칙</b> — 영업활동을 위한 독립된 사무소가 있어야 합니다(시행규칙 제15조, 별표 7 제1호가목).</p>
+        <p><b>독립 사무소 예외</b> — 다음 어느 하나에 해당하면 독립된 사무소를 갖추지 않을 수 있습니다. ① 영업활동에 지장이 없는 범위에서 다른 용도의 사무소를 함께 사용하는 경우, ② 전자상거래·통신판매를 통해 구매자가 직접 사무소를 방문하지 않는 영업 형태로서 건축법상 주택 용도의 건축물을 사무소로 사용하는 경우, ③ 벤처기업육성에 관한 특별법 제18조의3제1항에 따른 창업보육센터를 사무소로 사용하는 경우.</p>
+        <p><b>공유사무소</b> — 여럿이 공유하는 시설 등을 독립된 사무소로 사용하면 시설사용계약서를 제출해야 합니다(시행규칙 제16조 제1항 제2호나목). 주소만 빌리는 비상주 사무실은 독립된 사무소 요건을 충족하지 못하는 것으로 안내됩니다.</p>
+        <p><b>건축물 확인</b> — 지방식약청은 행정정보 공동이용으로 토지이용계획확인서·건축물대장을 확인합니다. 계약 전에 관할 지방식약청과 건축과에 주소·용도·도면·영업 형태를 제시해 확인하세요.</p>
+      </div>
+
+      <div class="track-block" id="trackStorage">
+        <h3>보관창고·보관시설 기준 <span class="chip">별표 7 제1호나목·다목 · 제2호</span></h3>
+        <div class="ord-wrap">
+          <table class="ord-table col3" aria-label="보관창고와 보관업 보관시설 기준">
+            <thead>
+              <tr><th>구분</th><th>기준</th><th>확인 사항</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>수입·판매업 창고</td><td>수입식품등을 위생적으로 보관할 수 있는 창고를 갖춰야 합니다. 영업등록 소재지와 다른 곳에 설치하거나 임차할 수 있습니다.</td><td>소비자에게 직접 판매하지 않으면 별도 보관창고를 두지 않을 수 있습니다. 사무소만 있고 소비자에게 직접 판매하면 창고 요건을 별도로 충족해야 합니다.</td></tr>
+              <tr><td>창고 임차·위탁</td><td>임차한 경우 시설사용계약서가 필요합니다. 제3자 창고에 보관을 위탁하는 경우에는 위생적으로 관리되는 시설이어야 하며 보관·관리 책임은 영업자에게 있습니다.</td><td>보관업자 위탁계약만으로 시설기준 충족이 인정되는지는 관할 지방식약청에 사전 확인하세요.</td></tr>
+              <tr><td>보관업 보관시설</td><td>특허보세구역·종합보세구역 내 보세창고(컨테이너전용 제외) 또는 자유무역지역 입주계약 보관시설만 영업 범위입니다. 독립 건물 또는 식품류 외 제품과 분리·구획, 내수 바닥, 내구·내부식·청소 용이, 방충·방서, 환기, 폐수 처리시설 격리, 냉동 영하 18℃ 이하·냉장 영상 10℃ 이하, 상호 오염원 분리, 양탄자 금지, 수세식 화장실·손 씻는 시설 기준이 있습니다.</td><td>등록 전에 시설을 확인합니다(시행규칙 제16조 제3항). 위치·구조·자재 기준은 별표 7 제2호가목을 함께 확인하세요.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="track-block" id="trackForeign">
+        <h3>해외제조업소·해외작업장 — 수입신고 전 확인 <span class="chip">법 제5조·제12조 · 시행규칙 제2조</span></h3>
+        <p><b>해외제조업소(축산물 제외)</b> — 수입식품등을 국내로 수입하려는 자 또는 해외제조업소 설치·운영자는 수입신고 전까지 명칭·소재지·생산 품목 등을 식약처에 등록해야 합니다(법 제5조 제1항). 등록 유효기간은 등록일부터 2년이며 연장할 수 있습니다(같은 조 제6항). 미등록·거짓등록 시 수입신고 수리를 거부할 수 있습니다(같은 조 제5항).</p>
+        <p><b>현행 규정</b> — 법 제5조 제1항은 “수입신고 전까지”로 규정하며, 별도로 몇 일 전까지 등록하라는 고정 기간을 두지 않습니다. 등록 처리기간을 고려해 미리 진행하세요.</p>
+        <p><b>축산물·동물성 식품</b> — 축산물은 해외작업장을 수출국 정부를 통해 수입신고 전 등록합니다(법 제12조). 동물성 식품은 해외제조업소 등록을 수출국 정부를 통해 신청합니다(법 제5조 제8항). 수산물 위생약정국은 국가 간 약정 절차를 확인하세요.</p>
+      </div>
+
+      <div class="track-block" id="trackEdu">
+        <h3>위생교육·수수료·처리기간 <span class="chip">법 제17조 · 시행규칙 제23조·별표 15</span></h3>
+        <p><b>신규 교육</b> — 영업을 하려는 자는 영업등록 전에 미리 4시간 위생교육을 받아야 합니다(법 제17조 제2항, 시행규칙 제23조 제2항). 부득이한 사유로 미리 받지 못하면 영업을 시작한 뒤 교육할 수 있습니다. 신규 교육을 받은 날부터 2년이 지나지 않은 자가 영업등록을 하면 해당 교육을 받은 것으로 봅니다(같은 조 제4항).</p>
+        <p><b>보수 교육</b> — 영업자는 매년 3시간 위생교육을 받아야 합니다(같은 조 제1항). 미이수 시 과태료 1차 30만원·2차 60만원·3차 이상 90만원(시행령 별표 2)입니다.</p>
+        <p><b>수수료·처리기간</b> — 영업등록 수수료 28,000원, 처리기간 3일(시행규칙 별표 15, 정부24). 별표 15에는 인터넷 신청 수수료 감경 규정이 없습니다. 변경등록(소재지 변경) 26,500원, 그 밖의 변경 9,300원(영업자 성명 변경·행정구역 개편 등 일부 면제), 재발급 5,300원, 영업자 지위승계 9,300원입니다.</p>
+      </div>
+    </section>
+
+    <section class="card info-card" id="riskCard" aria-labelledby="riskTitle">
+      <div class="sec-title">
+        <h2 id="riskTitle">핵심 리스크 — 벌칙·과태료·행정처분</h2>
+        <p>2026-12-26 현행 법령 원문 기준</p>
+      </div>
+      <ul class="checklist reject">
+        <li><span class="cb" aria-hidden="true">!</span><span><b>무등록 영업</b> — 영업등록을 하지 않고 영업하면 5년 이하의 징역 또는 5천만원 이하의 벌금 (수입식품안전관리 특별법 제15조 제1항·제42조 제1호)</span></li>
+        <li><span class="cb" aria-hidden="true">!</span><span><b>수입신고 없이 수입</b> — 수입신고를 하지 않고 수입하면 5년 이하의 징역 또는 5천만원 이하의 벌금 (제20조 제1항·제42조 제2호)</span></li>
+        <li><span class="cb" aria-hidden="true">!</span><span><b>시설기준 미비</b> — 시설기준을 갖추지 못하면 3년 이하의 징역 또는 3천만원 이하의 벌금, 시설개선 명령·영업정지·등록취소 대상 (제14조·제28조·제29조·제43조 제2호)</span></li>
+        <li><span class="cb" aria-hidden="true">!</span><span><b>영업 종류 오선택</b> — 직접 수입·판매, 인터넷 구매 대행, 수입신고 대행, 보관은 서로 다른 영업입니다. 등록한 업종이 아닌 다른 업종의 영업을 하면 영업정지 등 행정처분 대상입니다 (시행규칙 별표 13)</span></li>
+        <li><span class="cb" aria-hidden="true">!</span><span><b>비상주·건축물 용도</b> — 주택 용도는 구매자 방문 없는 전자상거래·통신판매만 예외이고, 비상주·주소만 제공 사무소는 독립 사무소 요건에 맞지 않습니다. 공유사무소는 시설사용계약서가 필요합니다 (시행규칙 별표 7 제1호가목·제16조)</span></li>
+        <li><span class="cb" aria-hidden="true">!</span><span><b>창고 계약·위탁</b> — 소비자에게 직접 판매하는 수입·판매업은 위생적 보관창고가 필요합니다. 임차·다른 곳 설치가 가능하지만, 제3자 위탁계약만으로 시설기준을 충족하는지 관할 지방식약청에 사전 확인해야 합니다</span></li>
+        <li><span class="cb" aria-hidden="true">!</span><span><b>해외제조업소·해외작업장 미등록</b> — 해외제조업소는 수입신고 전까지 등록(유효기간 2년)해야 하며, 미등록·거짓등록 시 수입신고 수리 거부 가능 (법 제5조). 축산물은 해외작업장(수출국 정부 경유), 동물성 식품은 수출국 정부를 통한 해외제조업소 등록</span></li>
+        <li><span class="cb" aria-hidden="true">!</span><span><b>신규 위생교육 미이수</b> — 영업등록 전 4시간 교육이 필요하고, 영업 후 매년 3시간 보수교육을 받지 않으면 과태료 1차 30만원·2차 60만원·3차 이상 90만원 (법 제17조, 시행규칙 제23조, 시행령 별표 2)</span></li>
+        <li><span class="cb" aria-hidden="true">!</span><span><b>등록사항 변경 누락</b> — 영업소 소재지 변경은 30일 이내 변경등록, 그 밖의 등록사항 변경은 30일 이내 변경신고입니다 (시행령 제3조, 시행규칙 제17조)</span></li>
+        <li><span class="cb" aria-hidden="true">!</span><span><b>자격·업역 경계</b> — 통관·관세·HS코드 품목분류는 관세사 영역, 건축물 용도변경 설계·도면 설계는 건축사 영역, 정밀검사·시험·검사는 식약처 지정 검사기관 영역입니다</span></li>
+      </ul>
+      <div class="notes">
+        <div class="note-item warn"><span class="nt"><b>계약 전 확인</b> — 사무소·창고 임대차 계약과 인테리어를 먼저 하면 건축물 용도나 시설기준이 맞지 않을 때 비용이 커집니다. 건축물대장·토지이용계획과 관할 지방식약청 확인을 먼저 하세요.</span></div>
+        <div class="note-item"><span class="nt"><b>확인 방법</b> — 건축물대장·토지이용계획은 정부24·토지이음 등에서 확인하고, 계약 전에 관할 지방식약청과 건축과에 주소·용도·영업 형태를 제시해 확인하세요.</span></div>
+      </div>
+    </section>
+
+    <section class="card boundary-card" id="boundary" aria-labelledby="boundaryTitle">
+      <div class="sec-title">
+        <h2 id="boundaryTitle">업무 범위 안내 (업역 경계)</h2>
+        <p>행정사법 제2조 · 관세사법 · 건축사법 · 식품·의약품분야 시험·검사 등에 관한 법률</p>
+      </div>
+      <ul class="checklist plain">
+        <li><span class="cb" aria-hidden="true">✓</span><span><b>행정사 업무</b> — 임채호 행정사 사무소는 일반행정사 사무소로서 수입식품등 영업등록 신청의 사전 검토와 서류 작성을 상담합니다. 시설기준·건축물 용도·토지이용계획에 따른 최종 판단은 관할 지방식약청이 행정정보와 제출서류로 확인해 정합니다. 보관업은 등록 전에 시설을 확인합니다(시행규칙 제16조 제3항).</span></li>
+        <li><span class="cb" aria-hidden="true">×</span><span><b>관세사 영역</b> — 통관, 관세, HS코드 품목분류, 품목분류 사전심사 등 통관·관세 전문 업무는 관세사 영역입니다. 해당 상담·대리는 하지 않습니다.</span></li>
+        <li><span class="cb" aria-hidden="true">×</span><span><b>건축사 영역</b> — 건축물 용도변경 설계, 시설 배치·도면 설계는 건축사 영역입니다. 도면 설계 대행은 하지 않습니다.</span></li>
+        <li><span class="cb" aria-hidden="true">×</span><span><b>검사기관 영역</b> — 식약처 지정 검사기관이 수행하는 정밀검사·시험·검사는 검사기관 영역입니다. 검사·시험을 대행하지 않습니다.</span></li>
+        <li><span class="cb" aria-hidden="true">×</span><span><b>다른 자격사 영역</b> — 법률 자문·소송 대리(변호사법), 세무·노무 등 다른 자격사의 업무는 다루지 않습니다.</span></li>
+        <li><span class="cb" aria-hidden="true">×</span><span><b>단정 금지</b> — 이 진단기는 일반 정보와 공개 기준 대조 참고용이며, 영업등록 가능 여부와 결과를 단정하지 않습니다. 개별 사안은 전문가·관할 기관 확인이 필요합니다.</span></li>
+      </ul>
+      <p class="note">※ 이 진단기는 참고용 안내 도구이며, 최종 영업등록 여부는 관할 지방식품의약품안전청이 토지이용계획확인서·건축물대장 등 행정정보와 제출서류로 확인해 정합니다. 보관업은 등록 전에 시설을 확인합니다(시행규칙 제16조 제3항).</p>
+    </section>
+
+    <!-- ================= CTA ================= -->
+    <section class="cta" id="cta" aria-labelledby="ctaTitle">
+      <h2 id="ctaTitle">도움이 필요할 때</h2>
+      <p class="lead">이 진단기는 참고용입니다. 수입식품등 영업등록 상담과 사전 검토는 아래 창구에서 확인하세요.</p>
+      <div class="cta-cards">
+        <div class="cta-card wide" id="ctaExpert">
+          <span class="k">상담 연결 · 일반행정사 사무소</span>
+          <b>수입식품등 영업등록 사전 검토 상담</b>
+          <span class="d">임채호 행정사 사무소</span>
+          <div class="contact-lines">
+            <span>전국 어디든 비대면 상담 가능</span>
+          </div>
+          <div class="chrow">
+            <a class="ch primary" id="ctaTalk" href="https://talk.naver.com/WOWSLVB" target="_blank" rel="noopener noreferrer">네이버 톡톡 상담</a>
+            <a class="ch" id="ctaForm" href="https://docs.google.com/forms/d/e/1FAIpQLSdI0DRCPJbvC1js0IuEgbtodC9U3HBQOlnOAqL7fgtotkR0VA/viewform" target="_blank" rel="noopener noreferrer">상담신청 폼 · 구글폼</a>
+            <a class="ch" id="ctaMail" href="mailto:lim3624@naver.com">이메일 · lim3624@naver.com</a>
+            <a class="ch" id="ctaPlace" href="https://pcmap.place.naver.com/place/3406616719/home" target="_blank" rel="noopener noreferrer">네이버 플레이스</a>
+            <a class="ch" id="ctaHub" href="https://lim3624-cloud.github.io/inhuga-hub/" target="_blank" rel="noopener noreferrer">무료 자가진단·인허가 허브</a>
+          </div>
+        </div>
+        <a class="cta-card" id="ctaKmong" href="https://kmong.com/gig/870758" target="_blank" rel="noopener noreferrer">
+          <span class="k">크몽 · 인허가·영업신고·등록 대행</span>
+          <b>인허가 서류 작성·접수 대행 상담</b>
+          <span class="d">업종별 적용 가능 여부는 상담에서 확인합니다</span>
+          <em>크몽 상품 보기 →</em>
+        </a>
+        <a class="cta-card" id="ctaNaverExpert" href="https://m.expert.naver.com/mobile/expert/product/detail?productId=100194445&amp;storeId=100062088" target="_blank" rel="noopener noreferrer">
+          <span class="k">네이버 eXpert · 1:1 서면 검토</span>
+          <b>유료 상담 — 등록·허가 서류 사전 검토</b>
+          <span class="d">네이버 지식iN eXpert에서 1:1 서면 검토로 상담하세요</span>
+          <em>네이버 eXpert 열기 →</em>
+        </a>
+        <a class="cta-card" id="ctaHubCard" href="https://lim3624-cloud.github.io/inhuga-hub/" target="_blank" rel="noopener noreferrer">
+          <span class="k">인허가 허브</span>
+          <b>무료 진단 · 인허가 도구 모음</b>
+          <span class="d">분야별 인허가 진단과 서류 안내를 한곳에서</span>
+          <em>인허가 허브 열기 →</em>
+        </a>
+      </div>
+      <p class="hubline">공식 창구 · <a id="ctaHubLine" href="https://lim3624-cloud.github.io/inhuga-hub/" target="_blank" rel="noopener noreferrer">무료 자가진단·인허가 허브 →</a></p>
+      <p class="fine">외부 링크는 클릭할 때만 이동합니다. 이 진단기는 참고용 안내 도구이며, 영업등록 결과를 단정하지 않습니다.</p>
+    </section>
+
+    <section class="card sources" id="sources">
+      <div class="sec-title">
+        <h2>공식 출처 · 기준일</h2>
+        <p>확인일 2026-12-26</p>
+      </div>
+      <p class="field-hint">아래 1차 자료를 직접 확인해 수치를 옮겼습니다(2026-12-26 재대조). 법령·기준은 바뀔 수 있으므로 접수 전에 원문을 다시 확인하세요.</p>
+      <div class="source-list">
+        <a class="source-card" href="https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=285337" target="_blank" rel="noopener noreferrer">
+          <b>수입식품안전관리 특별법 [시행 2026. 10. 8.] [법률 제21525호]</b>
+          <span>제5조(해외제조업소 등록) · 제12조(해외작업장의 등록 등) · 제14조(영업의 종류와 시설기준) · 제15조(영업의 등록 등) · 제17조(위생 교육) · 제20조(수입신고 등) · 제21조(수입검사 등) · 제42조(벌칙) · 제43조(벌칙) · 제46조(과태료).</span>
+          <em>국가법령정보센터</em>
+          <span class="url">https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=285337</span>
+        </a>
+        <a class="source-card" href="https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=280513" target="_blank" rel="noopener noreferrer">
+          <b>수입식품안전관리 특별법 시행령 [시행 2025. 12. 23.] [대통령령 제35941호]</b>
+          <span>제2조(영업의 종류와 범위) · 제3조(변경등록의 대상) · 제4조(영업등록을 한 것으로 보는 영업자) · 제16조(과태료의 부과기준) 및 [별표 2] 과태료의 부과기준.</span>
+          <em>국가법령정보센터</em>
+          <span class="url">https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=280513</span>
+        </a>
+        <a class="source-card" href="https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=290799" target="_blank" rel="noopener noreferrer">
+          <b>수입식품안전관리 특별법 시행규칙 [시행 2026. 9. 30.] [총리령 제2158호]</b>
+          <span>제2조(해외제조업소의 등록 등) · 제15조(영업의 종류별 시설기준 등) · 제16조(영업의 등록 등) · 제17조(등록사항의 변경) · 제23조(위생교육 시간 등) · 제50조(수수료) 및 [별표 7]·[별표 15].</span>
+          <em>국가법령정보센터</em>
+          <span class="url">https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=290799</span>
+        </a>
+        <a class="source-card" href="https://www.law.go.kr/LSW/flDownload.do?flSeq=170143797" target="_blank" rel="noopener noreferrer">
+          <b>수입식품안전관리 특별법 시행규칙 [별표 7] &lt;개정 2026. 9. 30.&gt; 영업의 종류별 시설기준(제15조제1항 관련)</b>
+          <span>수입·판매업·신고 대행업·인터넷 구매 대행업의 독립 사무소·예외·창고, 보관업의 보관 장소·보관시설 기준.</span>
+          <em>국가법령정보센터</em>
+          <span class="url">https://www.law.go.kr/LSW/flDownload.do?flSeq=170143797</span>
+        </a>
+        <a class="source-card" href="https://www.law.go.kr/LSW/flDownload.do?flSeq=170143917" target="_blank" rel="noopener noreferrer">
+          <b>수입식품안전관리 특별법 시행규칙 [별표 15] &lt;개정 2026. 9. 30.&gt; 수수료(제50조 관련)</b>
+          <span>영업의 등록 신청 28,000원, 소재지 변경 26,500원, 그 밖의 변경 9,300원, 재발급 5,300원, 영업자지위승계 9,300원.</span>
+          <em>국가법령정보센터</em>
+          <span class="url">https://www.law.go.kr/LSW/flDownload.do?flSeq=170143917</span>
+        </a>
+        <a class="source-card" href="https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=14710000059" target="_blank" rel="noopener noreferrer">
+          <b>정부24 — 수입식품등 영업등록 신청</b>
+          <span>처리기간 총 3일, 수수료 1건당 28,000원, 접수·처리기관 지방식품의약품안전청, 신청방법 인터넷·방문·우편.</span>
+          <em>정부24</em>
+          <span class="url">https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=14710000059</span>
+        </a>
+        <a class="source-card" href="https://www.foodsafetykorea.go.kr/portal/board/boardDetail.do?bbs_no=bbs300&amp;menu_grp=MENU_NEW01&amp;menu_no=4458" target="_blank" rel="noopener noreferrer">
+          <b>식품안전나라 — 수입식품등 영업의 종류와 시설기준</b>
+          <span>영업등록 기관·신청방법, 수입식품등 수입·판매업·신고 대행업·인터넷 구매 대행업·보관업의 시설기준 요약.</span>
+          <em>식품의약품안전처</em>
+          <span class="url">https://www.foodsafetykorea.go.kr/portal/board/boardDetail.do?bbs_no=bbs300&amp;menu_grp=MENU_NEW01&amp;menu_no=4458</span>
+        </a>
+        <a class="source-card" href="https://impfood.mfds.go.kr/CFAAA01F01?cvaaClsNo=1471000999101" target="_blank" rel="noopener noreferrer">
+          <b>식품의약품안전처 수입식품정보마루 — 해외제조업소 안내</b>
+          <span>해외제조업소 등록신청 처리기간 3일, 수수료 없음, 수입신고 전까지 등록, 축산물은 해외작업장(수출국 정부 경유) 안내.</span>
+          <em>식품의약품안전처</em>
+          <span class="url">https://impfood.mfds.go.kr/CFAAA01F01?cvaaClsNo=1471000999101</span>
+        </a>
+        <a class="source-card" href="https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=421094&amp;mode=2&amp;ofiClsCd=350123" target="_blank" rel="noopener noreferrer">
+          <b>식품의약품안전처 1차 해석 — 주거용 아파트에서 수입식품등 수입판매업 영업등록 가능 여부</b>
+          <span>전자상거래·통신판매 형태로서 구매자가 사무소를 직접 방문하지 않고 건축법상 주택 용도에 반하지 않는 경우에 한정한다는 회답.</span>
+          <em>국가법령정보센터</em>
+          <span class="url">https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=421094&amp;mode=2&amp;ofiClsCd=350123</span>
+        </a>
+        <a class="source-card" href="https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=2373029&amp;mode=2&amp;ofiClsCd=350123" target="_blank" rel="noopener noreferrer">
+          <b>식품의약품안전처 1차 해석 — 수입식품등 수입판매업 창고 소재지(2026. 2. 24.)</b>
+          <span>보관창고는 영업등록 소재지와 다른 곳에 설치하거나 임차하여 사용할 수 있다는 회답.</span>
+          <em>국가법령정보센터</em>
+          <span class="url">https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=2373029&amp;mode=2&amp;ofiClsCd=350123</span>
+        </a>
+        <a class="source-card" href="https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=2283657&amp;mode=2&amp;ofiClsCd=350123" target="_blank" rel="noopener noreferrer">
+          <b>식품의약품안전처 1차 해석 — 수입식품등 영업등록 후 위생교육(2025. 12. 9.)</b>
+          <span>신규 교육 4시간과 영업 후 매년 3시간 보수교육 의무.</span>
+          <em>국가법령정보센터</em>
+          <span class="url">https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=2283657&amp;mode=2&amp;ofiClsCd=350123</span>
+        </a>
+        <a class="source-card" href="https://www.mfds.go.kr/brd/m_841/view.do?seq=45835" target="_blank" rel="noopener noreferrer">
+          <b>식품의약품안전처 — 2026년도 수입식품등 영업자 대상 위생교육 안내</b>
+          <span>매년 위생교육 3시간, 정기교육 미이수 시 과태료 1차 30만원.</span>
+          <em>식품의약품안전처</em>
+          <span class="url">https://www.mfds.go.kr/brd/m_841/view.do?seq=45835</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap"><p>참고용 1분 자가진단 · v2 (2026-12-26) · 확인일 2026-12-26 · 영업등록을 단정하지 않음 · 수입식품안전관리 특별법 제5조·제14조·제15조·제17조·제42조·제43조·제46조 · 시행규칙 제15조·제16조·제23조·별표 7·별표 15 원문 반영 · 서버 전송 없음 · <a href="./privacy.html">개인정보처리방침</a></p></div>
+  </footer>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+
+<script>
+(function(){
+  'use strict';
+
+  /* ============================================================
+     0. 기준일 · 상수 · 고지
+     ============================================================ */
+  var ASOF = '2026-12-26';
+  var VERSION = 'v2 (2026-12-26)';
+  var MANDATORY = '본 결과는 참고용 1분 자가진단입니다. 실제 영업등록 가능 여부는 관할 지방식품의약품안전청이 토지이용계획확인서·건축물대장 등 행정정보와 제출서류로 확인해 정합니다. 보관업은 등록 전에 시설을 확인합니다(시행규칙 제16조 제3항). 최종 확인이 필요합니다.';
+  var CONSULT_LINE = '전체 구비서류 목록·사업계획서와 시설 배치도 작성법·예외 특례·전자민원 접수 클릭 절차는 영업 종류와 사무소·창고 형태에 따라 달라지므로 개별 사안은 사전 검토가 필요합니다.';
+  var CONTACT = { brand: '임채호 행정사 사무소', note: '전국 어디든 비대면 상담 가능' };
+
+  var STATUS_LABEL = { possible: '가능', caution: '조건부 주의', blocked: '등록 불가', check: '확인 필요', na: '해당 없음' };
+  var STATUS_CLASS = { possible: 's-possible', caution: 's-caution', blocked: 's-blocked', check: 's-check', na: 's-na' };
+  var ITEM_ORDER = ['reg', 'place', 'warehouse', 'foreign', 'edu', 'facility'];
+  var ITEM_NAME = {
+    reg: '영업 종류·등록 구분',
+    place: '사무소·보관 장소',
+    warehouse: '보관창고 (수입·판매업)',
+    foreign: '해외 제조시설 등록',
+    edu: '신규 위생교육 4시간',
+    facility: '시설 기준 준비'
+  };
+
+  var BIZ_LABEL = {
+    import_sale: '수입식품등 수입·판매업',
+    decl_agent: '수입식품등 신고 대행업',
+    online_agency: '수입식품등 인터넷 구매 대행업',
+    warehouse: '수입식품등 보관업'
+  };
+  var OFFICE_LABEL = {
+    own: '독립 사무실(업무시설·근린생활시설 등 사업용 건축물)',
+    shared: '공유사무소(실제 사용공간 확보·시설사용계약 가능)',
+    withother: '다른 용도 사무소와 함께 사용(영업활동 지장 없음)',
+    homeonline: '주택 용도 + 구매자 방문 없는 전자상거래·통신판매',
+    homevisit: '주택 용도 + 구매자 직접 방문',
+    bi: '창업보육센터',
+    virtual: '비상주·주소만 제공(가상오피스)',
+    unknown: '확인 전'
+  };
+  var STORAGE_LABEL = {
+    bonded: '특허보세구역·종합보세구역 내 보세창고(컨테이너전용 제외)',
+    ftz: '자유무역지역 입주계약 보관시설',
+    other: '일반 창고 등 그 밖의 장소',
+    unknown: '확인 전'
+  };
+  var SALES_LABEL = {
+    direct: '소비자에게 직접 판매(온라인·오프라인)',
+    b2b: '사업자·유통업체에만 판매(소비자 직접 판매 없음)',
+    unknown: '확인 전'
+  };
+  var WAREHOUSE_LABEL = {
+    own: '자체 창고 보유(사무소와 같은 곳 또는 다른 곳)',
+    lease: '임차 창고(시설사용계약 가능)',
+    entrust: '보관업자 등 제3자 창고 위탁계약',
+    none: '없음·미확보',
+    unknown: '확인 전'
+  };
+  var FOREIGN_LABEL = {
+    mfds_done: '해외제조업소 등록 완료(유효기간 2년 내)',
+    mfds_no: '해외제조업소 미등록·확인 전',
+    livestock_done: '축산물·동물성 식품 — 수출국 정부 경유 등록 완료',
+    livestock_no: '축산물·동물성 식품 — 수출국 정부 경유 미등록·확인 전',
+    mixed: '식품·축산물 혼합 — 두 등록 모두 확인 필요',
+    unknown: '확인 전'
+  };
+  var EDU_LABEL = {
+    done: '이수(신규 4시간, 2년 내)',
+    no: '미이수·예정',
+    unknown: '확인 전'
+  };
+  var FACILITY_LABEL = {
+    ready: '기준에 맞게 갖춤',
+    partial: '일부 미비',
+    unknown: '확인 전'
+  };
+
+  var DEFAULT_LINES = [
+    '수입식품안전관리 특별법(시행 2026. 10. 8., 법률 제21525호) 제14조 영업 4종·제15조 영업등록 — 영업소 소재지 관할 지방식약청, 처리기간 3일·수수료 28,000원(시행규칙 별표 15).',
+    '시설기준(시행규칙 제15조·별표 7) — 수입·판매업·신고 대행업·인터넷 구매 대행업은 독립 사무소(공유·다른 용도 공동 사용·창업보육센터·구매자 방문 없는 주택 전자상거래 예외), 창고는 수입·판매업만(소비자 직접 판매 없으면 별도 창고 면제).',
+    '사전 요건 — 신규 위생교육 4시간(시행규칙 제23조) 미리 이수, 해외제조업소는 수입신고 전까지 등록(법 제5조, 유효기간 2년). 축산물은 해외작업장(수출국 정부 경유).'
+  ];
+
+  var BIZ_LINES = {
+    import_sale: [
+      '수입식품등 수입·판매업 — 수입식품등을 수입하여 판매하는 영업. 지방식약청 영업등록, 처리기간 3일·수수료 28,000원(법 제14조·제15조, 시행규칙 별표 15).',
+      '사무소·창고 — 독립 사무소 원칙(공유사무소·다른 용도 공동 사용·창업보육센터, 구매자 방문 없는 주택 전자상거래는 예외). 위생적 보관창고는 원칙이되 소비자에게 직접 판매하지 않으면 별도 창고를 두지 않을 수 있음(별표 7 제1호).',
+      '사전 요건 — 신규 위생교육 4시간, 해외제조업소 등록(수입신고 전까지, 유효기간 2년)·축산물은 해외작업장(법 제5조·제17조, 시행규칙 제23조).',
+      '간주등록 — 식품제조·가공업 등 일정 영업자가 자사제품 제조용 원료 등을 수입하는 경우에는 수입·판매업 등록을 한 것으로 볼 수 있습니다(법 제15조 제6항, 시행령 제4조). 해당하면 별도 등록 필요 여부를 먼저 확인하세요.'
+    ],
+    decl_agent: [
+      '수입식품등 신고 대행업 — 수입식품등 수입·판매업자를 위하여 수입신고를 대행하는 영업(시행령 제2조 제2호). 지방식약청 영업등록, 3일·28,000원.',
+      '시설 — 독립된 사무소(공유·다른 용도 공동 사용·창업보육센터 예외). 보관창고 기준은 수입·판매업에만 적용되므로 신고 대행업에는 별도 창고 기준이 없음(별표 7 제1호·제2호).',
+      '사전 요건 — 신규 위생교육 4시간. 해외제조업소 등록은 신고 대행업자에게 적용되지 않음(법 제5조·제17조).'
+    ],
+    online_agency: [
+      '수입식품등 인터넷 구매 대행업 — 국내 소비자 요청에 따라 해외 판매자 사이버몰 주문 등으로 수입식품등 구매를 대행하는 영업(시행령 제2조 제3호). 지방식약청 영업등록, 3일·28,000원.',
+      '시설 — 독립 사무소(공유·다른 용도 공동 사용·창업보육센터, 구매자 방문 없는 주택 전자상거래·통신판매 예외). 보관창고 기준은 수입·판매업에만 적용(별표 7 제1호).',
+      '사전 요건 — 신규 위생교육 4시간, 수입하는 해외제조업소 등록(수입신고 전까지, 2년)·축산물은 해외작업장 확인. 재고를 미리 사입해 판매하면 수입·판매업 별도 검토(법 제5조·제17조).'
+    ],
+    warehouse: [
+      '수입식품등 보관업 — 수입신고 대상 수입식품등을 총리령이 정한 시설·장소에 보관하는 영업(시행령 제2조 제4호). 지방식약청 영업등록, 3일·28,000원, 등록 전 시설 확인(시행규칙 제16조 제3항).',
+      '보관 장소 — 특허보세구역·종합보세구역 내 보세창고(컨테이너전용 제외) 또는 자유무역지역 입주계약 보관시설만 영업 범위(시행규칙 제15조 제2항).',
+      '보관시설 — 독립 건물 또는 다른 제품과 분리·구획, 내수 바닥, 환기·방충·방서, 냉동 영하 18℃ 이하·냉장 영상 10℃ 이하, 폐수 처리시설 격리, 수세식 화장실·손 씻는 시설(별표 7 제2호).'
+    ]
+  };
+
+  var RISKS = [
+    '무등록 영업 — 영업등록을 하지 않고 영업하면 5년 이하의 징역 또는 5천만원 이하의 벌금 (수입식품안전관리 특별법 제15조 제1항·제42조 제1호)',
+    '수입신고 없이 수입 — 수입신고를 하지 않고 수입하면 5년 이하의 징역 또는 5천만원 이하의 벌금 (제20조 제1항·제42조 제2호)',
+    '시설기준 미비 — 시설기준을 갖추지 못하면 3년 이하의 징역 또는 3천만원 이하의 벌금, 시설개선 명령·영업정지·등록취소 대상 (제14조·제28조·제29조·제43조 제2호)',
+    '영업 종류 오선택 — 직접 수입·판매, 인터넷 구매 대행, 수입신고 대행, 보관은 서로 다른 영업입니다. 등록한 업종이 아닌 다른 업종의 영업을 하면 영업정지 등 행정처분 대상입니다 (시행규칙 별표 13)',
+    '비상주·건축물 용도 — 주택 용도는 구매자 방문 없는 전자상거래·통신판매만 예외이고, 비상주·주소만 제공 사무소는 독립 사무소 요건에 맞지 않습니다. 공유사무소는 시설사용계약서가 필요합니다 (시행규칙 별표 7 제1호가목·제16조)',
+    '창고 계약·위탁 — 소비자에게 직접 판매하는 수입·판매업은 위생적 보관창고가 필요합니다. 임차·다른 곳 설치가 가능하지만, 제3자 위탁계약만으로 시설기준을 충족하는지 관할 지방식약청에 사전 확인해야 합니다',
+    '해외제조업소·해외작업장 미등록 — 해외제조업소는 수입신고 전까지 등록(유효기간 2년)해야 하며, 미등록·거짓등록 시 수입신고 수리 거부 가능 (법 제5조). 축산물은 해외작업장(수출국 정부 경유), 동물성 식품은 수출국 정부를 통한 해외제조업소 등록',
+    '신규 위생교육 미이수 — 영업등록 전 4시간 교육이 필요하고, 영업 후 매년 3시간 보수교육을 받지 않으면 과태료 1차 30만원·2차 60만원·3차 이상 90만원 (법 제17조, 시행규칙 제23조, 시행령 별표 2)',
+    '등록사항 변경 누락 — 영업소 소재지 변경은 30일 이내 변경등록, 그 밖의 등록사항 변경은 30일 이내 변경신고입니다 (시행령 제3조, 시행규칙 제17조)',
+    '자격·업역 경계 — 통관·관세·HS코드 품목분류는 관세사 영역, 건축물 용도변경 설계·도면 설계는 건축사 영역, 정밀검사·시험·검사는 식약처 지정 검사기관 영역입니다'
+  ];
+  var RISK_INDEXES = [0, 1, 2, 3, 4, 5];
+
+  /* ============================================================
+     1. 판정 로직
+     ============================================================ */
+  function pick(raw, map){
+    return (typeof raw === 'string' && Object.prototype.hasOwnProperty.call(map, raw)) ? raw : '';
+  }
+
+  function normState(raw){
+    var r = raw || {};
+    return {
+      biz: pick(r.biz, BIZ_LABEL),
+      office: pick(r.office, OFFICE_LABEL),
+      storage: pick(r.storage, STORAGE_LABEL),
+      sales: pick(r.sales, SALES_LABEL),
+      warehouse: pick(r.warehouse, WAREHOUSE_LABEL),
+      foreign: pick(r.foreign, FOREIGN_LABEL),
+      edu: pick(r.edu, EDU_LABEL),
+      facility: pick(r.facility, FACILITY_LABEL)
+    };
+  }
+
+  function evalReg(s){
+    if (s.biz === '') {
+      return { status: 'check', short: '영업 종류를 선택하세요', lines: ['영업 종류를 선택하면 지방식약청 등록 기준과 근거 조문을 안내합니다.'] };
+    }
+    if (s.biz === 'import_sale') {
+      return { status: 'possible', short: '수입·판매업 — 지방식약청 등록(3일·28,000원)', lines: ['수입식품등 수입·판매업 — 지방식약청 영업등록(법 제14조·제15조, 시행규칙 별표 15).', '식품제조·가공업 등 일정 영업자가 자사제품 제조용 원료 등을 수입하는 경우에는 수입·판매업 등록을 한 것으로 볼 수 있습니다(법 제15조 제6항, 시행령 제4조). 해당하면 별도 등록 필요 여부를 먼저 확인하세요.'] };
+    }
+    if (s.biz === 'decl_agent') {
+      return { status: 'possible', short: '신고 대행업 — 지방식약청 등록(3일·28,000원)', lines: ['수입식품등 신고 대행업 — 지방식약청 영업등록(시행령 제2조 제2호, 법 제15조).'] };
+    }
+    if (s.biz === 'online_agency') {
+      return { status: 'possible', short: '인터넷 구매 대행업 — 지방식약청 등록(3일·28,000원)', lines: ['수입식품등 인터넷 구매 대행업 — 지방식약청 영업등록(시행령 제2조 제3호, 법 제15조).'] };
+    }
+    return { status: 'possible', short: '보관업 — 지방식약청 등록(3일·28,000원)·등록 전 시설 확인', lines: ['수입식품등 보관업 — 지방식약청 영업등록, 등록 전 시설 확인(시행령 제2조 제4호, 시행규칙 제16조 제3항).'] };
+  }
+
+  function evalPlace(s){
+    if (s.biz === '') {
+      return { status: 'check', short: '영업 종류를 먼저 선택하세요', lines: ['영업 종류를 선택하면 사무소·보관 장소 기준을 대조합니다.'] };
+    }
+    if (s.biz === 'warehouse') {
+      if (s.storage === '' || s.storage === 'unknown') {
+        return { status: 'check', short: '보관 장소를 선택하세요', lines: ['보관업은 특허보세구역·종합보세구역 내 보세창고(컨테이너전용 제외) 또는 자유무역지역 입주계약 보관시설만 영업 범위입니다(시행규칙 제15조 제2항).'] };
+      }
+      if (s.storage === 'bonded') {
+        return { status: 'possible', short: '특허보세구역·종합보세구역 보세창고 — 등록 전 시설 확인', lines: ['특허보세구역·종합보세구역 내 보세창고(컨테이너전용 제외)는 보관업 영업 범위에 해당합니다. 등록 전 시설을 확인합니다(시행규칙 제16조 제3항).'] };
+      }
+      if (s.storage === 'ftz') {
+        return { status: 'possible', short: '자유무역지역 입주계약 보관시설 — 등록 전 시설 확인', lines: ['자유무역지역 관리권자와 입주계약을 체결한 자의 보관시설은 보관업 영업 범위에 해당합니다(시행규칙 제15조 제2항).'] };
+      }
+      return { status: 'blocked', short: '일반 창고 등은 보관업 영업 범위 아님', lines: ['일반 창고 등 그 밖의 장소는 수입식품등 보관업의 영업 범위에 해당하지 않습니다. 특허보세구역·종합보세구역 보세창고 또는 자유무역지역 입주계약 보관시설을 확인하세요(시행규칙 제15조 제2항).'] };
+    }
+    if (s.office === '' || s.office === 'unknown') {
+      return { status: 'check', short: '사무소 형태를 선택하세요', lines: ['사무소 형태를 선택하면 독립 사무소·건축물 용도 기준을 대조합니다.'] };
+    }
+    if (s.office === 'own') {
+      return { status: 'possible', short: '독립 사무실 — 건축물 용도·사용권 확인', lines: ['영업활동을 위한 독립된 사무소에 해당할 수 있습니다. 건축물대장 용도·토지이용계획·사용권을 확인하세요(시행규칙 별표 7 제1호가목).'] };
+    }
+    if (s.office === 'shared') {
+      return { status: 'possible', short: '공유사무소 — 실제 사용공간·시설사용계약 확인', lines: ['여럿이 공유하는 시설을 독립된 사무소로 사용하는 경우 시설사용계약서를 제출해야 합니다(시행규칙 제16조 제1항 제2호나목).'] };
+    }
+    if (s.office === 'withother') {
+      return { status: 'possible', short: '다른 용도 사무소 공동 사용 — 영업활동 지장 여부 확인', lines: ['영업활동에 지장이 없는 범위에서 다른 용도의 사무소를 함께 사용할 수 있습니다(시행규칙 별표 7 제1호가목1)).'] };
+    }
+    if (s.office === 'bi') {
+      return { status: 'possible', short: '창업보육센터 — 입주·사용 가능 공간 확인', lines: ['벤처기업육성에 관한 특별법 제18조의3제1항에 따른 창업보육센터를 사무소로 사용할 수 있습니다(시행규칙 별표 7 제1호가목3)).'] };
+    }
+    if (s.office === 'homeonline') {
+      if (s.biz === 'decl_agent') {
+        return { status: 'blocked', short: '주택 사무소 예외는 전자상거래·통신판매 영업에만 적용', lines: ['주택 용도 사무소 예외는 전자상거래·통신판매를 통해 구매자가 직접 사무소를 방문하지 않는 영업 형태에 적용됩니다. 신고 대행업은 이 예외에 해당하지 않습니다(시행규칙 별표 7 제1호가목2)).'] };
+      }
+      return { status: 'possible', short: '주택 용도 사무소 — 구매자 방문 없는 전자상거래·통신판매', lines: ['전자상거래·통신판매를 통해 구매자가 직접 사무소를 방문하지 않는 영업 형태라면 건축법상 주택 용도 건축물을 사무소로 사용할 수 있습니다(시행규칙 별표 7 제1호가목2), 건축법 용도 확인 필요).'] };
+    }
+    if (s.office === 'homevisit') {
+      return { status: 'blocked', short: '주택 용도 + 구매자 직접 방문 — 독립 사무소 예외 불가', lines: ['구매자가 사무소를 직접 방문하는 영업은 주택 용도 사무소 예외에 해당하지 않습니다. 독립된 사무소를 갖춰야 합니다(시행규칙 별표 7 제1호가목).'] };
+    }
+    return { status: 'blocked', short: '비상주·주소만 제공 사무소 — 독립된 사무소 요건 미충족', lines: ['주소만 빌리는 비상주·가상오피스는 영업활동을 위한 독립된 사무소 요건을 충족하지 못하는 것으로 안내됩니다. 실제 사용할 수 있는 독립 사무소를 확보하세요(시행규칙 별표 7 제1호가목).'] };
+  }
+
+  function evalWarehouse(s){
+    if (s.biz === '') {
+      return { status: 'check', short: '영업 종류를 먼저 선택하세요', lines: ['영업 종류를 선택하면 보관창고 기준 해당 여부를 대조합니다.'] };
+    }
+    if (s.biz !== 'import_sale') {
+      return { status: 'na', short: '해당 없음 — 보관창고 기준은 수입·판매업에만 적용', lines: ['별표 7 제1호나목의 보관창고 기준은 수입식품등 수입·판매업에만 적용됩니다.'] };
+    }
+    if (s.sales === '' || s.sales === 'unknown') {
+      return { status: 'check', short: '판매 대상을 선택하세요', lines: ['소비자에게 직접 판매하는지에 따라 보관창고 필요 여부가 달라집니다.'] };
+    }
+    if (s.sales === 'b2b') {
+      return { status: 'na', short: '해당 없음 — 소비자 직접 판매 없음, 별도 창고 면제', lines: ['수입식품등을 직접 소비자에게 판매하지 아니하는 경우에는 별도의 보관창고를 설치하지 않을 수 있습니다(시행규칙 별표 7 제1호다목).'] };
+    }
+    if (s.warehouse === '' || s.warehouse === 'unknown') {
+      return { status: 'check', short: '창고 확보 상황을 선택하세요', lines: ['소비자에게 직접 판매하는 수입·판매업은 위생적으로 보관할 수 있는 창고를 갖춰야 합니다(시행규칙 별표 7 제1호나목).'] };
+    }
+    if (s.warehouse === 'own') {
+      return { status: 'possible', short: '자체 창고 보유 — 위생적 보관 기준 충족 필요', lines: ['자체 창고를 갖추고 있으면 보관창고 요건을 충족할 수 있습니다. 위생적 보관과 임대차·건축물 용도를 확인하세요.'] };
+    }
+    if (s.warehouse === 'lease') {
+      return { status: 'possible', short: '임차 창고 — 시설사용계약·위생 기준 확인', lines: ['보관창고는 영업등록 소재지와 다른 곳에 설치하거나 임차할 수 있습니다(시행규칙 별표 7 제1호나목, 제16조 제1항 제2호가목).'] };
+    }
+    if (s.warehouse === 'entrust') {
+      return { status: 'caution', short: '제3자 위탁계약 — 관할 지방식약청 사전 확인 필요', lines: ['보관업자 등 제3자 창고에 위탁하는 경우 시설기준을 충족하는지 관할 지방식약청에 사전 확인하세요. 위탁한 물품의 보관·관리 책임은 영업자에게 있습니다.'] };
+    }
+    return { status: 'blocked', short: '소비자 직접 판매 + 창고 미확보 — 창고 필수', lines: ['소비자에게 직접 판매하는 수입·판매업은 위생적으로 보관할 수 있는 창고가 필요합니다. 창고를 확보하거나 판매 구조를 바꿔야 합니다(시행규칙 별표 7 제1호나목).'] };
+  }
+
+  function evalForeign(s){
+    if (s.biz === '') {
+      return { status: 'check', short: '영업 종류를 먼저 선택하세요', lines: ['영업 종류를 선택하면 해외 제조시설 등록 대상 여부를 대조합니다.'] };
+    }
+    if (s.biz === 'decl_agent' || s.biz === 'warehouse') {
+      return { status: 'na', short: '해당 없음 — 신고 대행업·보관업은 해외제조업소 등록 대상 아님', lines: ['신고 대행업·보관업은 해외제조업소 등록 의무 대상이 아닙니다.'] };
+    }
+    if (s.foreign === '' || s.foreign === 'unknown') {
+      return { status: 'check', short: '해외 제조시설 등록 상황을 선택하세요', lines: ['해외제조업소는 수입신고 전까지 등록(유효기간 2년)해야 합니다(법 제5조).'] };
+    }
+    if (s.foreign === 'mfds_done') {
+      return { status: 'possible', short: '해외제조업소 등록 완료 — 유효기간 2년', lines: ['해외제조업소 등록을 마쳤다면 수입신고 전 등록 여부와 유효기간을 확인하세요(법 제5조).'] };
+    }
+    if (s.foreign === 'mfds_no') {
+      return { status: 'caution', short: '해외제조업소 미등록 — 수입신고 전까지 등록 필요', lines: ['해외제조업소는 수입신고 전까지 등록해야 하며, 미등록·거짓등록 시 수입신고 수리를 거부할 수 있습니다(법 제5조 제5항).'] };
+    }
+    if (s.foreign === 'livestock_done') {
+      return { status: 'possible', short: '축산물·동물성 식품 등록 완료 — 수출국 정부 경유', lines: ['축산물은 해외작업장(법 제12조), 동물성 식품은 해외제조업소 등록을 수출국 정부를 통해 신청합니다(법 제5조 제8항).'] };
+    }
+    if (s.foreign === 'livestock_no') {
+      return { status: 'caution', short: '축산물·동물성 식품 미등록 — 수출국 정부 경유 등록 필요', lines: ['축산물은 해외작업장(법 제12조), 동물성 식품은 해외제조업소 등록을 수출국 정부를 통해 수입신고 전까지 등록해야 합니다(법 제5조 제8항).'] };
+    }
+    if (s.foreign === 'mixed') {
+      return { status: 'caution', short: '식품·축산물 혼합 — 해외제조업소·해외작업장 각각 확인', lines: ['일반 식품은 해외제조업소, 축산물은 해외작업장으로 각각 등록 상태를 확인해야 합니다(법 제5조·제12조).'] };
+    }
+    return { status: 'check', short: '해외 제조시설 등록 대상 — 등록 여부 확인 필요', lines: ['수입하는 식품의 해외 제조시설 등록 여부를 확인하세요.'] };
+  }
+
+  function evalEdu(s){
+    if (s.edu === '' || s.edu === 'unknown') {
+      return { status: 'check', short: '신규 위생교육 이수 여부를 선택하세요', lines: ['영업등록 전에 신규 위생교육 4시간을 미리 이수해야 합니다(법 제17조 제2항, 시행규칙 제23조 제2항).'] };
+    }
+    if (s.edu === 'done') {
+      return { status: 'possible', short: '신규 위생교육 4시간 이수 — 2년 내 등록 인정', lines: ['신규 위생교육을 받은 날부터 2년이 지나지 않은 자가 영업등록을 하면 해당 영업에 대하여 신규 교육을 받은 것으로 봅니다(시행규칙 제23조 제4항).'] };
+    }
+    return { status: 'caution', short: '신규 위생교육 미이수 — 영업등록 전 4시간 필요', lines: ['영업등록 전에 신규 위생교육 4시간을 이수해야 합니다. 부득이한 사유로 미리 받지 못하면 영업 시작 후 교육할 수 있습니다(법 제17조 제2항).'] };
+  }
+
+  function evalFacility(s){
+    if (s.facility === '' || s.facility === 'unknown') {
+      return { status: 'check', short: '시설 기준 준비 상황을 선택하세요', lines: ['영업에 필요한 시설기준을 갖췄는지 확인하세요(시행규칙 제15조·별표 7).'] };
+    }
+    if (s.facility === 'ready') {
+      if (s.biz === 'warehouse') {
+        return { status: 'possible', short: '보관업 시설기준 준비 — 등록 전 시설 확인', lines: ['보관업 시설기준을 갖췄다고 입력했습니다. 등록 전에 시설을 확인합니다(시행규칙 제16조 제3항).'] };
+      }
+      return { status: 'possible', short: '시설 기준 준비 완료 — 사무소·창고·건축물 용도 확인', lines: ['시설기준을 갖췄다고 입력했습니다. 지방식약청이 토지이용계획확인서·건축물대장 등 행정정보로 확인합니다. 보관업은 등록 전 시설 확인 대상입니다.'] };
+    }
+    if (s.facility === 'partial') {
+      if (s.biz === 'warehouse') {
+        return { status: 'caution', short: '보관시설 일부 미비 — 시설개선 명령·영업정지 대상', lines: ['시설기준을 갖추지 못하면 시설개선 명령·영업정지·등록취소 대상이 되고, 3년 이하의 징역 또는 3천만원 이하의 벌금에 처할 수 있습니다(법 제28조·제29조·제43조 제2호).'] };
+      }
+      return { status: 'caution', short: '시설 일부 미비 — 보완 후 등록 신청 필요', lines: ['시설기준을 갖추지 못하면 등록이 어렵고, 시설기준 위반 시 시설개선 명령·영업정지·등록취소 대상이 됩니다(법 제14조·제28조·제29조·제43조 제2호).'] };
+    }
+    return { status: 'check', short: '시설 기준 준비 상황을 확인하세요', lines: ['영업에 필요한 시설기준 준비 여부를 확인하세요.'] };
+  }
+
+  function diagnose(raw){
+    var s = normState(raw);
+    var it = { reg: evalReg(s), place: evalPlace(s), warehouse: evalWarehouse(s), foreign: evalForeign(s), edu: evalEdu(s), facility: evalFacility(s) };
+    var allEmpty = (s.biz === '' && s.office === '' && s.storage === '' && s.sales === '' && s.warehouse === '' && s.foreign === '' && s.edu === '' && s.facility === '');
+    var overall, headline, sub;
+    if (allEmpty) {
+      overall = 'check';
+      headline = '입력 전입니다 — 영업 종류부터 고르면 6개 항목을 기준과 대조합니다';
+      sub = '처음에는 모든 입력이 비어 있는 확인 필요 상태입니다. 영업 종류를 고르면 사무소·창고·해외 제조시설·위생교육·시설 기준을 대조합니다.';
+    } else {
+      var sts = ITEM_ORDER.map(function(k){ return it[k].status; });
+      if (sts.indexOf('blocked') >= 0) overall = 'blocked';
+      else if (sts.indexOf('check') >= 0) overall = 'check';
+      else if (sts.indexOf('caution') >= 0) overall = 'caution';
+      else overall = 'possible';
+
+      if (overall === 'blocked') {
+        if (it.place.status === 'blocked') {
+          if (s.biz === 'warehouse') {
+            headline = '등록 불가 — 보관업은 특허보세구역·종합보세구역 보세창고 또는 자유무역지역 보관시설만 영업 범위입니다';
+          } else if (s.office === 'virtual') {
+            headline = '등록 불가 — 비상주·주소만 제공 사무소는 독립된 사무소 요건을 충족하지 못합니다';
+          } else if (s.office === 'homevisit') {
+            headline = '등록 불가 — 주택 사무소는 구매자 방문 없는 전자상거래·통신판매만 허용됩니다';
+          } else {
+            headline = '등록 불가 — 주택 사무소 예외는 전자상거래·통신판매 영업에만 적용됩니다';
+          }
+        } else if (it.warehouse.status === 'blocked') {
+          headline = '등록 불가 — 소비자 직접 판매 시 위생적 보관창고가 필수입니다';
+        } else {
+          headline = '등록 불가 — 시설·입지 요건을 충족하지 못합니다';
+        }
+        sub = '아래 항목별 판정을 확인하고, 사무소·보관 장소나 창고를 바꾸거나 조건을 보완한 뒤 관할 지방식약청에 확인하세요.';
+      } else if (overall === 'check') {
+        if (s.biz === '') headline = '확인 필요 — 영업 종류를 먼저 선택하세요';
+        else headline = '확인 필요 — 아직 확인하지 않은 항목이 있습니다';
+        sub = '확인 필요 항목을 입력하면 공개 기준과의 차이를 대조합니다.';
+      } else if (overall === 'caution') {
+        headline = '조건부 주의 — 보완·확인이 필요한 항목이 있습니다';
+        sub = '아래 핵심 기준과 항목별 판정을 확인하고, 관할 지방식약청 사전 확인과 사전 검토를 거치세요.';
+      } else {
+        headline = '가능 — 입력 기준으로 ' + BIZ_LABEL[s.biz] + ' 등록 요건을 갖춘 것으로 보입니다';
+        sub = '입력 기준으로 공개 기준을 충족하는 것으로 보입니다. 지방식약청이 토지이용계획확인서·건축물대장 등 행정정보와 제출서류로 확인해 정합니다. 보관업은 등록 전에 시설을 확인합니다(시행규칙 제16조 제3항). 최종 확인 전에는 단정할 수 없습니다.';
+      }
+    }
+
+    var counts = { possible: 0, caution: 0, blocked: 0, check: 0, na: 0 };
+    ITEM_ORDER.forEach(function(k){ counts[it[k].status] += 1; });
+    var countsText = '가능 ' + counts.possible + ' · 조건부 주의 ' + counts.caution + ' · 등록 불가 ' + counts.blocked + ' · 확인 필요 ' + counts.check + (counts.na ? ' · 해당 없음 ' + counts.na : '');
+    var publicLines = (s.biz === '') ? DEFAULT_LINES : BIZ_LINES[s.biz];
+
+    return {
+      version: VERSION, asof: ASOF, state: s,
+      overall: overall, badge: STATUS_LABEL[overall], headline: headline, sub: sub,
+      counts: counts, countsText: countsText,
+      items: it, itemOrder: ITEM_ORDER, publicLines: publicLines,
+      risks: RISKS, riskIndexes: RISK_INDEXES, consult: CONSULT_LINE
+    };
+  }
+
+  /* ============================================================
+     2. 화면 렌더링
+     ============================================================ */
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+  function readState(){
+    return {
+      biz: $('fBiz').value,
+      office: $('fOffice').value,
+      storage: $('fStorage').value,
+      sales: $('fSales').value,
+      warehouse: $('fWarehouse').value,
+      foreign: $('fForeign').value,
+      edu: $('fEdu').value,
+      facility: $('fFacility').value
+    };
+  }
+
+  function setState(st){
+    $('fBiz').value = st.biz || '';
+    $('fOffice').value = st.office || '';
+    $('fStorage').value = st.storage || '';
+    $('fSales').value = st.sales || '';
+    $('fWarehouse').value = st.warehouse || '';
+    $('fForeign').value = st.foreign || '';
+    $('fEdu').value = st.edu || '';
+    $('fFacility').value = st.facility || '';
+    render();
+  }
+
+  function updateVisibility(raw){
+    var isWh = raw.biz === 'warehouse';
+    $('officeField').hidden = isWh;
+    $('storageField').hidden = !isWh;
+    $('salesField').hidden = raw.biz !== 'import_sale';
+    $('warehouseField').hidden = !(raw.biz === 'import_sale' && raw.sales === 'direct');
+    $('foreignField').hidden = !(raw.biz === 'import_sale' || raw.biz === 'online_agency');
+    if (isWh) {
+      $('facilityLabel').textContent = '7. 보관업 시설기준 준비';
+      $('facilityHint').textContent = '시행규칙 별표 7 제2호 — 위치·구조·자재, 독립 건물 또는 분리·구획, 내수 바닥, 환기·방충·방서, 냉동 영하 18℃ 이하·냉장 영상 10℃ 이하, 폐수 처리시설 격리, 수세식 화장실·손 씻는 시설 등 보관시설 기준을 확인합니다.';
+    } else {
+      $('facilityLabel').textContent = '7. 시설 기준 준비';
+      $('facilityHint').textContent = '사무소·창고와 건축물 용도 등 시설기준을 갖출 수 있는지 확인합니다. 일부 미비하면 등록이 어렵거나 시설개선 명령·영업정지 대상이 됩니다.';
+    }
+  }
+
+  function tileHtml(k, d){
+    var t = d.items[k];
+    var cls = 'tile ' + STATUS_CLASS[t.status];
+    return '<div class="' + cls + '" data-item="' + k + '" data-status="' + t.status + '">' +
+      '<div class="tile-head"><span class="tile-name">' + esc(ITEM_NAME[k]) + '</span>' +
+      '<span class="tile-badge">' + esc(STATUS_LABEL[t.status]) + '</span></div>' +
+      '<p class="tile-sum">' + esc(t.short) + '</p></div>';
+  }
+
+  function render(){
+    var raw = readState();
+    updateVisibility(raw);
+    var d = diagnose(raw);
+
+    $('resultTop').className = 'result-top ' + STATUS_CLASS[d.overall];
+    $('resBadge').textContent = d.badge;
+    $('resHeadline').textContent = d.headline;
+    $('resSub').textContent = d.sub;
+    $('resCounts').innerHTML = d.countsText.split(' · ').map(function(x){ return '<span style="white-space:nowrap">' + esc(x) + '</span>'; }).join(' · ');
+
+    var tiles = '';
+    ITEM_ORDER.forEach(function(k){ tiles += tileHtml(k, d); });
+    $('itemTiles').innerHTML = tiles;
+
+    var pl = '';
+    d.publicLines.forEach(function(line){ pl += '<li>' + esc(line) + '</li>'; });
+    $('publicLines').innerHTML = pl;
+
+    var rl = '';
+    d.riskIndexes.forEach(function(idx){ rl += '<li>' + esc(RISKS[idx]) + '</li>'; });
+    $('riskList').innerHTML = rl;
+
+    $('consultText').textContent = d.consult;
+    $('mandatoryNotice').textContent = MANDATORY;
+  }
+
+  /* ============================================================
+     3. 요약 복사 · 토스트
+     ============================================================ */
+  var toastT = null;
+  function toast(msg){
+    var t = $('toast');
+    t.textContent = msg;
+    t.classList.add('on');
+    if (toastT) clearTimeout(toastT);
+    toastT = setTimeout(function(){ t.classList.remove('on'); }, 2200);
+  }
+
+  function buildSummary(d){
+    var s = d.state;
+    var L = [];
+    L.push('[수입식품등 수입·판매업 등록 1분 진단기 ' + VERSION + ' · 확인일 ' + ASOF + ']');
+    var inp = '입력 — 영업 종류: ' + (BIZ_LABEL[s.biz] || '미입력');
+    if (s.biz === 'warehouse') {
+      inp += ' / 보관 장소: ' + (STORAGE_LABEL[s.storage] || '미입력');
+    } else {
+      inp += ' / 사무소 형태: ' + (OFFICE_LABEL[s.office] || '미입력');
+    }
+    if (s.biz === 'import_sale') {
+      inp += ' / 판매 대상: ' + (SALES_LABEL[s.sales] || '미입력');
+      if (s.sales === 'direct') inp += ' / 보관창고: ' + (WAREHOUSE_LABEL[s.warehouse] || '미입력');
+    }
+    if (s.biz === 'import_sale' || s.biz === 'online_agency') {
+      inp += ' / 해외 제조시설 등록: ' + (FOREIGN_LABEL[s.foreign] || '미입력');
+    }
+    inp += ' / 신규 위생교육: ' + (EDU_LABEL[s.edu] || '미입력') + ' / 시설 기준 준비: ' + (FACILITY_LABEL[s.facility] || '미입력');
+    L.push(inp);
+    L.push('종합 — ' + d.badge + ': ' + d.headline);
+    d.itemOrder.forEach(function(k){
+      var stLbl = STATUS_LABEL[d.items[k].status];
+      var sh = d.items[k].short;
+      L.push('- ' + ITEM_NAME[k] + ': ' + (sh.indexOf(stLbl + ' — ') === 0 ? sh : stLbl + ' — ' + sh));
+    });
+    L.push('핵심 공개 기준:');
+    d.publicLines.forEach(function(x, i){ L.push((i + 1) + '. ' + x); });
+    L.push('사전 검토: ' + d.consult);
+    L.push('참고용 자가진단 — ' + MANDATORY);
+    L.push(CONTACT.brand + ' · ' + CONTACT.note);
+    return L.join('\n');
+  }
+
+  function legacyCopy(text){
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+
+  function copySummary(){
+    var d = diagnose(readState());
+    var text = buildSummary(d);
+    function done(ok){ toast(ok ? '진단 요약을 복사했습니다' : '복사할 수 없습니다 — 화면의 내용을 길게 눌러 복사하세요'); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ done(legacyCopy(text)); });
+    } else {
+      done(legacyCopy(text));
+    }
+  }
+
+  /* ============================================================
+     4. 이벤트 연결
+     ============================================================ */
+  function bind(){
+    ['fBiz', 'fOffice', 'fStorage', 'fSales', 'fWarehouse', 'fForeign', 'fEdu', 'fFacility'].forEach(function(id){
+      var el = $(id);
+      el.addEventListener('input', render);
+      el.addEventListener('change', render);
+    });
+
+    $('btnExample').addEventListener('click', function(){
+      setState({ biz: 'import_sale', office: 'own', storage: '', sales: 'direct', warehouse: 'own', foreign: 'mfds_done', edu: 'done', facility: 'ready' });
+      toast('예시를 채웠습니다 — 수입·판매업 · 독립 사무실 · 소비자 직접 판매 · 자체 창고 · 해외제조업소 등록 완료 · 위생교육 이수 · 시설 기준 갖춤');
+      $('resultCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    function reset(){
+      setState({ biz: '', office: '', storage: '', sales: '', warehouse: '', foreign: '', edu: '', facility: '' });
+      toast('입력을 초기화했습니다');
+    }
+    $('btnReset').addEventListener('click', reset);
+    $('btnReset2').addEventListener('click', reset);
+    $('btnCopy').addEventListener('click', copySummary);
+  }
+
+  bind();
+  render();
+
+  window.APP = {
+    diagnose: diagnose,
+    readState: readState,
+    setState: setState,
+    buildSummary: buildSummary,
+    VERSION: VERSION,
+    ASOF: ASOF,
+    STATUS_LABEL: STATUS_LABEL,
+    ITEM_ORDER: ITEM_ORDER,
+    ITEM_NAME: ITEM_NAME,
+    BIZ_LABEL: BIZ_LABEL,
+    OFFICE_LABEL: OFFICE_LABEL,
+    STORAGE_LABEL: STORAGE_LABEL,
+    SALES_LABEL: SALES_LABEL,
+    WAREHOUSE_LABEL: WAREHOUSE_LABEL,
+    FOREIGN_LABEL: FOREIGN_LABEL,
+    EDU_LABEL: EDU_LABEL,
+    FACILITY_LABEL: FACILITY_LABEL,
+    MANDATORY: MANDATORY,
+    CONSULT_LINE: CONSULT_LINE,
+    CONTACT: CONTACT,
+    DEFAULT_LINES: DEFAULT_LINES,
+    BIZ_LINES: BIZ_LINES,
+    RISKS: RISKS,
+    RISK_INDEXES: RISK_INDEXES
+  };
+})();
+</script>
+</body>
+</html>
