@@ -57,6 +57,8 @@
   .disclaimer{margin:18px 0 4px; display:flex; gap:10px; background:var(--amber-soft); border:1px solid #f0dcb6; color:#6a4a12; border-radius:14px; padding:12px 14px; font-size:13px; line-height:1.55}
   .disclaimer strong{color:#5a3d08}
   .disclaimer svg{width:18px;height:18px;flex:0 0 auto;margin-top:2px}
+  .reg-notice{margin:10px 0 4px; display:flex; gap:10px; background:var(--brand-soft); border:1px solid #cfdffd; color:#1c3a6e; border-radius:14px; padding:12px 14px; font-size:13px; line-height:1.55}
+  .reg-notice svg{width:18px;height:18px;flex:0 0 auto;margin-top:2px;color:var(--brand-dark)}
 
   /* panels */
   main{padding-bottom:60px}
@@ -175,6 +177,7 @@
   .contact-btn:hover{border-color:var(--brand); background:#f2f7ff}
   .contact-btn--hub{background:#eef4ff}
   .contact-hubnote{margin:9px 0 0; font-size:12px; color:var(--muted)}
+  .contact-regnote{margin:10px 0 0; padding:8px 10px; border-radius:9px; background:#fff; border:1px solid #cfdffd; font-size:12.2px; color:#2b3f63; font-weight:650; line-height:1.55}
 
   .src-list{display:grid; gap:8px}
   .src{display:flex; gap:11px; align-items:flex-start; background:#fff; border:1px solid var(--line); border-radius:12px; padding:12px 14px}
@@ -317,6 +320,10 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01M12 11v5"/></svg>
       <p id="disclaimer"></p>
     </div>
+    <div class="reg-notice" role="note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.4-2.9 7.7-7 9-4.1-1.3-7-4.6-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+      <p id="regNoticeText"></p>
+    </div>
   </section>
 
   <section class="pdf-strip" id="pdfStrip" aria-labelledby="pdfStripTitle" hidden>
@@ -380,6 +387,7 @@
       <div class="contact contact--office" id="officeContact">
         <h3 id="ocTitle"></h3>
         <p id="ocBody"></p>
+        <p class="contact-regnote" id="ocReg"></p>
         <div class="contact-links">
           <a class="contact-btn" id="ocTalk" href="https://talk.naver.com/WOWSLVB" target="_blank" rel="noopener"></a>
           <a class="contact-btn" id="ocForm" href="https://docs.google.com/forms/d/e/1FAIpQLSdI0DRCPJbvC1js0IuEgbtodC9U3HBQOlnOAqL7fgtotkR0VA/viewform" target="_blank" rel="noopener"></a>
@@ -466,7 +474,7 @@ var PAYMENT_LINKS = {
   },
   /* 상품별 결제 링크 — 비어 있으면 "판매 준비 중"
      · 2026-12-04 포스타입 발행분(15,000P, PDF 25쪽) 연결.
-     · 비자 관련 개별 서비스(맞춤 리포트·서면 검토)는 출입국 대행기관 등록 전이라 싣지 않습니다. */
+     · 비자 관련 개별 서비스(맞춤 리포트·서면 검토)는 하이코리아 대행 회원가입 승인 뒤에 싣습니다. */
   products: {
     ebook:  "https://www.postype.com/@chaeho-admin/post/23778459"
   }
@@ -531,6 +539,7 @@ var UI = {
     checkMeta: "3개 비자 · 한국어·English·Tiếng Việt · 입력값 서버 전송 없음",
     checkCta: "자가진단 열기",
     disclaimer: "<strong>본 가이드는 하이코리아 공개 안내를 바탕으로 한 일반 정보 제공용 자료이며, 법률 자문이 아닙니다.</strong> 신청과 제출은 신청인 본인이 직접 합니다. 최종 요건과 서류는 관할 출입국·외국인관서 또는 외국인종합안내센터(1345)에서 확인하세요.",
+    regNotice: "출입국민원 대행기관 등록번호 26-IC-RG-056 (등록일 2026-12-11) · 임채호 행정사 사무소는 출입국민원 대행기관으로 등록되어 있습니다. 전자민원 대행은 대행기관 등록 후 3개월이 지나 하이코리아 대행 회원가입이 승인된 뒤 가능합니다. 그 전 신청 대행은 관할 출입국 방문 제출 등 신청 방식에 따라 안내합니다. (출입국민원 대행기관 관리지침(법무부고시 제2021-447호) 제25조제1항)",
     hVisas: "서류 체크리스트",
     hVisasSub: "체류기간 연장허가 기준 · 체류자격을 선택하세요",
     groupCommon: "공통 서류",
@@ -569,6 +578,7 @@ var UI = {
     ocPlace: "네이버 플레이스에서 보기",
     ocHub: "인허가 허브 보기",
     ocHubNote: "창업 인허가·행정처분 구제·일용직 정산 등 무료 행정 도구는 인허가 허브에서 볼 수 있습니다.",
+    ocReg: "출입국민원 대행기관 등록번호 26-IC-RG-056 (등록일 2026-12-11) · 임채호 행정사 사무소",
     footerContactTitle: "문의 창구",
     footerTalk: "네이버 톡톡",
     footerForm: "상담신청 폼",
@@ -578,7 +588,7 @@ var UI = {
     hSources: "공식 출처",
     sourcesIntro: "이 가이드의 내용을 확인한 공식 자료입니다. 제도와 서류는 바뀔 수 있으므로 신청 전에 원문을 다시 확인하세요.",
     sourcesVerified: "확인일 2026-12-04",
-    footerText: "일반 정보 제공용 자료입니다. 공식 안내와 다를 경우 공식 안내가 우선합니다.",
+    footerText: "일반 정보 제공용 자료입니다. 공식 안내와 다를 경우 공식 안내가 우선합니다. · 출입국민원 대행기관 등록번호 26-IC-RG-056 (등록일 2026-12-11)",
     pdfKicker: "영문판 PDF",
     pdfTitle: "영문 27쪽 PDF 안내서 — $9",
     pdfBody: "E-7·F-2·F-4·D-2·E-9·F-6 6종의 서류, 통합신청서, 수수료, 방문예약을 정리한 영문판입니다.",
@@ -627,6 +637,7 @@ var UI = {
     checkMeta: "3 visas · Korean·English·Tiếng Việt · nothing sent to a server",
     checkCta: "Open self-check",
     disclaimer: "<strong>This guide is for general information only, based on publicly available guidance from HiKorea. It is not legal advice.</strong> You file and submit the application yourself. Confirm final requirements and documents with your local immigration office or the Foreigner Information Center (1345).",
+    regNotice: "Immigration civil-petition agency registration No. 26-IC-RG-056 (registered 2026-12-11) · Lim Chae-ho Administrative Office is registered as an immigration civil-petition agency. Electronic filing on your behalf is available only after three months from the agency registration and once the HiKorea agency account is approved; until then, we guide application methods such as in-person submission at the competent immigration office. (Immigration Civil-Petition Agency Management Guidelines, Ministry of Justice Public Notice No. 2021-447, Article 25(1))",
     hVisas: "Document checklist",
     hVisasSub: "For extension of stay · Choose your status",
     groupCommon: "Common documents",
@@ -665,6 +676,7 @@ var UI = {
     ocPlace: "View on Naver Place",
     ocHub: "Open Inhuga Hub (free tools)",
     ocHubNote: "Inhuga Hub has free administrative tools for business permits, administrative dispositions and daily-wage settlement.",
+    ocReg: "Immigration civil-petition agency registration No. 26-IC-RG-056 (registered 2026-12-11) · Lim Chae-ho Administrative Office",
     footerContactTitle: "Contact",
     footerTalk: "Naver TalkTalk",
     footerForm: "Request form",
@@ -674,7 +686,7 @@ var UI = {
     hSources: "Official sources",
     sourcesIntro: "Official materials used to check this guide. Rules and documents change, so re-check the original before you apply.",
     sourcesVerified: "Checked 2026-12-04",
-    footerText: "General information only. If it differs from official guidance, the official guidance applies.",
+    footerText: "General information only. If it differs from official guidance, the official guidance applies. · Immigration civil-petition agency registration No. 26-IC-RG-056 (registered 2026-12-11)",
     pdfKicker: "English edition PDF",
     pdfTitle: "Need the full guide?",
     pdfBody: "Get the 27-page PDF (E-7, F-2, F-4, D-2, E-9, F-6) — $9",
@@ -723,6 +735,7 @@ var UI = {
     checkMeta: "3 loại visa · Hàn·Anh·Tiếng Việt · không gửi dữ liệu lên máy chủ",
     checkCta: "Mở tự kiểm tra",
     disclaimer: "<strong>Hướng dẫn này chỉ nhằm cung cấp thông tin chung dựa trên hướng dẫn công khai của HiKorea, không phải tư vấn pháp lý.</strong> Bạn tự nộp và tự gửi hồ sơ. Hãy xác nhận yêu cầu và giấy tờ cuối cùng với cơ quan xuất nhập cảnh nơi bạn cư trú hoặc Trung tâm thông tin người nước ngoài (1345).",
+    regNotice: "Số đăng ký đại lý thực hiện thủ tục xuất nhập cảnh 26-IC-RG-056 (đăng ký ngày 2026-12-11) · Văn phòng hành chính Lim Chae-ho đã đăng ký là đại lý thực hiện thủ tục xuất nhập cảnh. Việc đại diện nộp hồ sơ điện tử chỉ khả thi sau 3 tháng kể từ ngày đăng ký đại lý và sau khi đăng ký tài khoản đại lý HiKorea được duyệt; trước thời điểm đó, việc đại diện nộp hồ sơ được hướng dẫn theo phương thức nộp như nộp trực tiếp tại cơ quan xuất nhập cảnh có thẩm quyền. (Quy chế quản lý đại lý thực hiện thủ tục xuất nhập cảnh, Công báo Bộ Tư pháp số 2021-447, Khoản 1 Điều 25)",
     hVisas: "Danh mục giấy tờ",
     hVisasSub: "Theo trường hợp gia hạn thời gian lưu trú · Chọn tư cách lưu trú",
     groupCommon: "Giấy tờ chung",
@@ -761,6 +774,7 @@ var UI = {
     ocPlace: "Xem trên Naver Place",
     ocHub: "Mở Inhuga Hub (công cụ miễn phí)",
     ocHubNote: "Inhuga Hub có công cụ hành chính miễn phí về giấy phép kinh doanh, xử lý vi phạm hành chính và tính lương theo ngày.",
+    ocReg: "Số đăng ký đại lý thực hiện thủ tục xuất nhập cảnh 26-IC-RG-056 (đăng ký ngày 2026-12-11) · Văn phòng hành chính Lim Chae-ho",
     footerContactTitle: "Liên hệ",
     footerTalk: "Naver TalkTalk",
     footerForm: "Biểu mẫu tư vấn",
@@ -770,7 +784,7 @@ var UI = {
     hSources: "Nguồn chính thức",
     sourcesIntro: "Các tài liệu chính thức đã dùng để kiểm tra nội dung này. Quy định và giấy tờ có thể thay đổi, hãy xem lại bản gốc trước khi nộp.",
     sourcesVerified: "Kiểm tra ngày 2026-12-04",
-    footerText: "Tài liệu thông tin chung. Nếu khác với hướng dẫn chính thức, hướng dẫn chính thức được áp dụng.",
+    footerText: "Tài liệu thông tin chung. Nếu khác với hướng dẫn chính thức, hướng dẫn chính thức được áp dụng. · Số đăng ký đại lý thực hiện thủ tục xuất nhập cảnh 26-IC-RG-056 (đăng ký ngày 2026-12-11)",
     pdfKicker: "Ấn bản tiếng Việt · PDF",
     pdfTitle: "Cẩm nang đầy đủ — 27 trang, $5",
     pdfBody: "Giấy tờ, Mẫu số 34 từng ô, lệ phí và đặt lịch HiKorea cho E-9, F-6, D-2, E-7, F-2, F-4 — bản tiếng Việt.",
@@ -819,6 +833,7 @@ var UI = {
     checkMeta: "3种签证 · 韩语·English·Tiếng Việt · 不上传服务器",
     checkCta: "打开自测",
     disclaimer: "<strong>本指南基于HiKorea公开指南编写，仅供一般信息参考，不构成法律咨询。</strong>申请与提交由申请人本人办理。最终要求和材料请向管辖出入境机关或外国人综合咨询中心（1345）确认。",
+    regNotice: "出入境民愿代办机构注册号 26-IC-RG-056（注册日 2026-12-11）· 林采浩行政士事务所已注册为出入境民愿代办机构。电子民愿代办须在代办机构注册满3个月且HiKorea代办会员注册获批后方可进行；在此之前，申请代办将根据管辖出入境机关现场提交等申请方式予以指引。（《出入境民愿代办机构管理指南》法务部告示第2021-447号第25条第1款）",
     hVisas: "材料清单",
     hVisasSub: "以停留期限延长许可为准 · 请选择停留资格",
     groupCommon: "共同材料",
@@ -857,6 +872,7 @@ var UI = {
     ocPlace: "在 Naver Place 查看",
     ocHub: "打开 Inhuga Hub（免费工具）",
     ocHubNote: "Inhuga Hub 还提供创业许可、行政处分救济、日薪结算等免费行政工具。",
+    ocReg: "出入境民愿代办机构注册号 26-IC-RG-056（注册日 2026-12-11）· 林采浩行政士事务所",
     footerContactTitle: "联系渠道",
     footerTalk: "Naver TalkTalk",
     footerForm: "咨询申请表",
@@ -866,7 +882,7 @@ var UI = {
     hSources: "官方来源",
     sourcesIntro: "用于核对本指南内容的官方资料。制度与材料可能变动，申请前请重新查看原文。",
     sourcesVerified: "核对日 2026-12-04",
-    footerText: "一般信息资料。如与官方指南不同，以官方指南为准。",
+    footerText: "一般信息资料。如与官方指南不同，以官方指南为准。 · 出入境民愿代办机构注册号 26-IC-RG-056（注册日 2026-12-11）",
     pdfKicker: "英文版 PDF",
     pdfTitle: "需要完整指南？",
     pdfBody: "27页 PDF（E-7、F-2、F-4、D-2、E-9、F-6）— $9",
@@ -1801,6 +1817,7 @@ function renderChrome() {
   document.getElementById("statLangs").innerHTML = t("statLangs");
   document.getElementById("statOffline").innerHTML = t("statOffline");
   document.getElementById("disclaimer").innerHTML = t("disclaimer");
+  document.getElementById("regNoticeText").textContent = t("regNotice");
   document.getElementById("hVisas").textContent = t("hVisas");
   document.getElementById("hVisasSub").textContent = t("hVisasSub");
   document.getElementById("hForm").textContent = t("hForm");
@@ -1815,6 +1832,7 @@ function renderChrome() {
   document.getElementById("contactBody").textContent = t("contactBody");
   document.getElementById("ocTitle").textContent = t("ocTitle");
   document.getElementById("ocBody").textContent = t("ocBody");
+  document.getElementById("ocReg").textContent = t("ocReg");
   document.getElementById("ocTalk").textContent = t("ocTalk");
   document.getElementById("ocForm").textContent = t("ocForm");
   document.getElementById("ocMail").textContent = t("ocMail");
