@@ -1,0 +1,1498 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#1d4ed8">
+<meta name="version" content="v2 (2026-12-28)">
+<title>여행업(종합·국내외·국내) 등록 1분 진단기 | 임채호 행정사 사무소</title>
+<meta name="description" content="[v2 · 2026-12-28] 여행업(종합·국내외·국내) 등록을 준비하는 분을 위한 참고용 자가진단. 업종, 자본금·자산평가액, 사무실, 직전 사업연도 매출액 구간, 매출액 산정 특례(간편장부대상자·병행사업·관광알선용역 대가 제외), 기본 보증보험등·영업보증금, 기획여행 실시 여부, 기획여행 추가 보증보험등, 관광통역안내 자격 인력을 입력하면 관광진흥법 제4조·제9조, 시행령 제5조·별표 1, 시행규칙 제18조·별표 3 기준을 대조해 신호등으로 보여 드립니다. 입력값은 서버로 전송하지 않습니다.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4ed8'/%3E%3Cg fill='none' stroke='%23dbeafe' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 44V26l24-10 24 10v18'/%3E%3Cpath d='M20 44V32h24v12'/%3E%3Cpath d='M28 44v-8h8v8'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#f4f6fa; --bg-grad:#e9f0ff; --panel:#ffffff; --panel-2:#f8fafd;
+    --ink:#0f172a; --ink-2:#334155; --muted:#64748b;
+    --line:#e3e8f0; --line-2:#cfd8e6;
+    --accent:#2563eb; --accent-2:#1d4ed8; --accent-weak:#eff4ff; --accent-line:#c7d7fe;
+    --green:#16a34a; --green-ink:#15803d; --green-bg:#eaf7ef; --green-line:#bbe6c9;
+    --red:#dc2626; --red-ink:#b91c1c; --red-bg:#fdeeee; --red-line:#f5c2c2;
+    --amber:#b45309; --amber-ink:#92400e; --amber-bg:#fff8e8; --amber-line:#f5d899;
+    --slate-ink:#334155; --slate-bg:#eef2f7; --slate-line:#cbd5e1;
+    --radius:20px; --radius-sm:14px;
+    --shadow:0 1px 2px rgba(15,23,42,.04), 0 10px 30px rgba(15,23,42,.055);
+    --shadow-soft:0 1px 2px rgba(15,23,42,.05);
+    --ease:cubic-bezier(.22,.61,.36,1);
+    --font:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink); font-family:var(--font);
+    font-size:16px; line-height:1.56; letter-spacing:-.01em; word-break:keep-all; overflow-wrap:break-word;
+    -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  }
+  body::before{
+    content:""; position:fixed; inset:0 0 auto 0; height:360px; z-index:0; pointer-events:none;
+    background:linear-gradient(180deg,var(--bg-grad) 0%, rgba(244,246,250,0) 100%);
+  }
+  .app{position:relative; z-index:1; display:flex; flex-direction:column; min-height:100vh; min-height:100dvh}
+  .app>main{flex:1 0 auto}
+  button{font-family:inherit; font-size:inherit; color:inherit; border:0; background:none; cursor:pointer}
+  a{color:var(--accent-2); text-decoration:none}
+  a:hover{text-decoration:underline}
+  :focus-visible{outline:2.5px solid var(--accent); outline-offset:2px}
+  .wrap{width:100%; max-width:1080px; margin:0 auto; padding:0 20px}
+  .num{font-variant-numeric:tabular-nums; font-feature-settings:"tnum" 1}
+
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:7px;
+    min-height:46px; padding:11px 18px; border-radius:12px; background:var(--panel); color:var(--ink-2);
+    border:1px solid var(--line-2); font-weight:700; font-size:14.5px; white-space:nowrap;
+    transition:transform .12s var(--ease), background-color .18s var(--ease), border-color .18s var(--ease), box-shadow .18s var(--ease);
+    touch-action:manipulation; -webkit-tap-highlight-color:transparent; text-decoration:none;
+  }
+  .btn:hover{background:#fafbfc; border-color:#bcc7d8; text-decoration:none}
+  .btn:active{transform:scale(.965); transition-duration:.06s}
+  .btn.small{min-height:44px; padding:9px 13px; font-size:13.5px; border-radius:10px}
+  .btn.primary{background:var(--accent-2); border-color:var(--accent-2); color:#fff}
+  .btn.primary:hover{background:#1a43b8}
+
+  .topbar{
+    position:sticky; top:0; z-index:40;
+    backdrop-filter:saturate(180%) blur(16px); -webkit-backdrop-filter:saturate(180%) blur(16px);
+    background:rgba(255,255,255,.84); border-bottom:1px solid rgba(227,232,240,.95);
+  }
+  .topbar-in{max-width:1080px; margin:0 auto; padding:11px 20px; display:flex; align-items:center; gap:12px}
+  .brand{display:flex; align-items:center; gap:10px; min-width:0}
+  .brand-mark{
+    width:36px; height:36px; border-radius:11px; flex:none; display:grid; place-items:center;
+    background:linear-gradient(160deg,#2563eb,#4f46e5); color:#fff;
+    box-shadow:0 4px 12px rgba(37,99,235,.28), inset 0 1px 0 rgba(255,255,255,.25);
+  }
+  .brand-mark svg{width:20px; height:20px}
+  .brand-name{font-size:17px; font-weight:800; letter-spacing:-.02em; line-height:1.15}
+  .brand-sub{font-size:11.5px; color:var(--muted); line-height:1.2}
+  .topbar-spacer{flex:1}
+  .topbar-note{flex:none; font-size:11.5px; font-weight:800; color:#42526b; background:#eef2f8; border:1px solid var(--line); border-radius:999px; padding:5px 10px; white-space:nowrap}
+
+  .hero{padding:30px 0 14px; text-align:center}
+  .kicker{display:inline-flex; align-items:center; gap:7px; font-size:12px; font-weight:800; color:var(--accent-2); background:var(--accent-weak); border:1px solid var(--accent-line); padding:5px 12px; border-radius:999px}
+  .hero h1{font-size:clamp(24px,4.5vw,36px); font-weight:850; line-height:1.24; margin:14px auto 10px; max-width:900px; letter-spacing:-.03em}
+  .hero p.lead{color:var(--ink-2); max-width:840px; margin:0 auto; font-size:15.5px; line-height:1.62}
+  .stats{display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:16px}
+  .stat{background:#fff; border:1px solid var(--line); border-radius:999px; padding:6px 12px; font-size:12px; font-weight:700; color:#44516a; box-shadow:var(--shadow-soft)}
+  .disclaimer{margin:16px auto 0; max-width:900px; display:flex; gap:10px; text-align:left; background:var(--amber-bg); border:1px solid var(--amber-line); color:var(--amber-ink); border-radius:14px; padding:12px 14px; font-size:13px; line-height:1.55}
+  .disclaimer svg{width:19px; height:19px; flex:none; margin-top:1px}
+  .disclaimer b{font-weight:850}
+
+  .law-banner{display:flex; align-items:flex-start; gap:10px; max-width:900px; margin:12px auto 14px; padding:12px 15px; border-radius:16px; background:linear-gradient(135deg,#eef4ff 0%,#f5f2ff 100%); border:1.5px solid #b8cdf8; border-left:6px solid var(--accent); box-shadow:0 2px 12px rgba(37,99,235,.10); text-align:left}
+  .law-banner .lb-ico{flex:none; width:22px; height:22px; margin-top:2px; color:var(--accent-2)}
+  .law-banner .lb-body{flex:1; min-width:0}
+  .law-banner .lb-kicker{display:inline-block; font-size:11px; font-weight:850; color:#fff; background:var(--accent-2); border-radius:10px; padding:3px 9px; margin-bottom:5px; line-height:1.5}
+  .law-banner .lb-main{margin:0; font-size:13.6px; font-weight:750; color:#16305e; line-height:1.58; letter-spacing:-.01em}
+  .law-banner .lb-sub{margin:4px 0 0; font-size:12.2px; color:#3f5170; line-height:1.5}
+
+  .card{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow)}
+  section{margin-top:16px}
+  .sec-title{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin:0 0 12px}
+  .sec-title h2{font-size:19px; font-weight:820; margin:0; letter-spacing:-.02em}
+  .sec-title p{margin:0; color:var(--muted); font-size:13px}
+
+  .form-card{padding:18px 20px 20px}
+  .field{margin-bottom:14px}
+  .field:last-child{margin-bottom:0}
+  .field-label{display:block; font-size:13.5px; font-weight:800; color:var(--ink-2); margin-bottom:6px}
+  .field-hint{font-size:12.2px; color:var(--muted); margin:6px 0 0; line-height:1.5}
+  .select, .input{
+    width:100%; min-height:48px; padding:11px 13px; border-radius:12px; border:1.5px solid var(--line-2);
+    background:#fff; color:var(--ink); font-family:inherit; font-size:16px; line-height:1.4;
+    transition:border-color .18s var(--ease), box-shadow .18s var(--ease);
+    -webkit-appearance:none; appearance:none;
+  }
+  .select{
+    padding-right:38px;
+    background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat:no-repeat; background-position:right 13px center;
+  }
+  .select:focus, .input:focus{border-color:var(--accent); outline:none; box-shadow:0 0 0 4px rgba(37,99,235,.13)}
+  .input::placeholder{color:#a5afbe}
+  .grid-2{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+  .grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:12px}
+  .hint-box{margin-top:12px; padding:10px 12px; border-radius:12px; background:#f7f9fd; border:1px solid var(--line); font-size:12.2px; color:var(--muted); line-height:1.55}
+  .hint-box b{color:var(--ink-2); font-weight:800}
+  .form-tools{display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; margin:-2px 0 14px}
+  .form-tools .btn.small{white-space:normal; text-align:left; line-height:1.35}
+
+  .result{margin-top:14px; overflow:hidden; scroll-margin-top:74px}
+  .result-top{padding:20px 22px 16px; border-bottom:1px solid var(--line); background:linear-gradient(135deg,#f5f8ff,#ffffff 70%)}
+  .result-top.s-check{background:linear-gradient(135deg,#e8f0ff,#ffffff 70%)}
+  .result-top.s-caution{background:linear-gradient(135deg,#fff4e0,#ffffff 70%)}
+  .result-top.s-possible{background:linear-gradient(135deg,#e9f8ef,#ffffff 70%)}
+  .result-top.s-blocked{background:linear-gradient(135deg,#fdeeee,#ffffff 70%)}
+  .result-top.s-na{background:linear-gradient(135deg,#eef2f7,#ffffff 70%)}
+  .status-badge{display:inline-flex; align-items:center; gap:6px; padding:5px 10px; border-radius:999px; font-size:12px; font-weight:850; background:var(--slate-bg); color:var(--slate-ink); border:1px solid var(--slate-line)}
+  .s-check .status-badge{background:var(--accent-weak); color:var(--accent-2); border-color:var(--accent-line)}
+  .s-caution .status-badge{background:var(--amber-bg); color:var(--amber-ink); border-color:var(--amber-line)}
+  .s-possible .status-badge{background:var(--green-bg); color:var(--green-ink); border-color:var(--green-line)}
+  .s-blocked .status-badge{background:var(--red-bg); color:var(--red-ink); border-color:var(--red-line)}
+  .s-na .status-badge{background:var(--slate-bg); color:var(--slate-ink); border-color:var(--slate-line)}
+  .result-headline{font-size:clamp(20px,3.3vw,26px); font-weight:850; margin:10px 0 4px; letter-spacing:-.025em; line-height:1.28}
+  .result-sub{font-size:13.4px; color:var(--ink-2); margin:0; font-weight:650; line-height:1.5}
+  .result-counts{margin:8px 0 0; font-size:12.5px; font-weight:750; color:var(--muted)}
+  .result-body{padding:16px 22px 22px}
+  .h3{font-size:13px; font-weight:850; color:var(--accent-2); margin:18px 0 8px; letter-spacing:.01em}
+  .h3:first-child{margin-top:0}
+  .h3-sub{font-size:11.5px; font-weight:700; color:var(--muted); margin-left:8px}
+  .note{font-size:12px; color:var(--muted); line-height:1.55; margin:6px 0 0}
+
+  .tiles{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  .tile{border:1.5px solid var(--line); border-radius:14px; padding:12px 13px; background:var(--panel-2); min-width:0}
+  .tile.s-possible{border-color:var(--green-line); background:var(--green-bg)}
+  .tile.s-caution{border-color:var(--amber-line); background:var(--amber-bg)}
+  .tile.s-blocked{border-color:var(--red-line); background:var(--red-bg)}
+  .tile.s-check{border-color:var(--accent-line); background:var(--accent-weak)}
+  .tile.s-na{opacity:.86}
+  .tile-head{display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap}
+  .tile-name{font-size:12.6px; font-weight:850; color:var(--ink-2); line-height:1.35}
+  .tile-badge{flex:none; font-size:11.4px; font-weight:850; border-radius:999px; padding:2px 9px; border:1px solid var(--line-2); background:#fff; color:var(--ink-2); white-space:nowrap}
+  .tile.s-possible .tile-badge{color:var(--green-ink); border-color:var(--green-line)}
+  .tile.s-caution .tile-badge{color:var(--amber-ink); border-color:var(--amber-line)}
+  .tile.s-blocked .tile-badge{color:var(--red-ink); border-color:var(--red-line)}
+  .tile.s-check .tile-badge{color:var(--accent-2); border-color:var(--accent-line)}
+  .tile-sum{font-size:12.3px; color:var(--ink-2); margin:6px 0 0; line-height:1.5; font-weight:600}
+
+  .public-lines{list-style:none; margin:0; padding:0; display:grid; gap:8px; counter-reset:pl}
+  .public-lines li{position:relative; padding:11px 13px 11px 40px; border:1px solid var(--line); border-radius:13px; background:#fff; font-size:13.4px; font-weight:650; color:var(--ink-2); line-height:1.55}
+  .public-lines li::before{counter-increment:pl; content:counter(pl); position:absolute; left:12px; top:11px; width:20px; height:20px; border-radius:50%; background:var(--accent-weak); border:1px solid var(--accent-line); color:var(--accent-2); font-size:11.5px; font-weight:900; display:grid; place-items:center; line-height:1}
+
+  .risk-list{list-style:none; margin:0; padding:0; border:1px solid var(--red-line); border-radius:14px; overflow:hidden; background:#fff}
+  .risk-list li{display:flex; gap:8px; padding:10px 12px; border-bottom:1px solid #f3dede; font-size:12.8px; color:var(--ink-2); line-height:1.5}
+  .risk-list li:last-child{border-bottom:0}
+  .risk-list li::before{content:"!"; flex:none; width:18px; height:18px; border-radius:6px; margin-top:1px; display:grid; place-items:center; background:var(--red-bg); border:1px solid var(--red-line); color:var(--red-ink); font-size:11.5px; font-weight:900; line-height:1}
+
+  .consult-box{margin-top:14px; padding:13px 14px; border-radius:14px; border:1.5px solid var(--accent-line); background:var(--accent-weak)}
+  .consult-box b{display:block; font-size:13.2px; font-weight:850; color:var(--accent-2); margin-bottom:4px}
+  .consult-box p{margin:0; font-size:13px; color:var(--ink-2); line-height:1.55; font-weight:650}
+  .consult-box .chrow{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px}
+  .consult-box .ch{display:flex; align-items:center; justify-content:center; min-height:46px; padding:9px 12px; border-radius:10px; background:#fff; border:1px solid var(--accent-line); color:var(--accent-2); font-size:13px; font-weight:800; text-decoration:none; text-align:center; line-height:1.3; touch-action:manipulation}
+  .consult-box .ch:hover{text-decoration:none; background:#e3edff}
+  .consult-box .ch.primary{background:var(--accent-2); border-color:var(--accent-2); color:#fff}
+  .consult-box .ch.primary:hover{background:#1a43b8}
+
+  .mandatory{margin:14px 0 0; padding:12px 14px; border-radius:14px; background:var(--amber-bg); border:1px solid var(--amber-line); color:var(--amber-ink); font-size:13px; font-weight:750; line-height:1.55}
+  .actions{display:flex; flex-wrap:wrap; gap:8px; margin-top:16px}
+
+  .law-card, .info-card, .boundary-card{padding:18px 20px 20px}
+  .law-chips{display:flex; flex-wrap:wrap; gap:6px; margin:0 0 10px}
+  .law-chip{font-size:11.5px; font-weight:800; color:#345b9e; background:#fff; border:1px solid var(--accent-line); border-radius:999px; padding:3px 9px}
+  .track-block{border:1px solid var(--line); border-radius:14px; background:#fff; padding:13px 14px; margin-top:10px}
+  .track-block:first-of-type{margin-top:0}
+  .track-block h3{margin:0 0 6px; font-size:14.5px; font-weight:850; color:var(--ink); letter-spacing:-.01em; line-height:1.4}
+  .track-block h3 .chip{display:inline-block; vertical-align:2px; margin-left:6px; font-size:10.8px; font-weight:850; color:var(--accent-2); background:var(--accent-weak); border:1px solid var(--accent-line); border-radius:999px; padding:1px 8px}
+  .track-block p{margin:0 0 5px; font-size:12.8px; color:var(--ink-2); line-height:1.55}
+  .track-block p:last-child{margin-bottom:0}
+  .track-block ul{margin:4px 0 6px; padding-left:19px; font-size:12.8px; color:var(--ink-2); line-height:1.55}
+  .track-block li{margin:3px 0}
+  .ord-wrap{overflow-x:auto; margin:8px 0 6px}
+  .ord-table{width:100%; border-collapse:collapse; font-size:12.3px; table-layout:fixed}
+  .ord-table th, .ord-table td{border:1px solid var(--line); padding:7px 8px; text-align:left; vertical-align:top; line-height:1.45; word-break:keep-all; overflow-wrap:break-word}
+  .ord-table th{background:#f3f7ff; font-weight:850; color:var(--ink-2)}
+  .ord-table.col4 th:nth-child(1), .ord-table.col4 td:nth-child(1){width:26%}
+  .ord-table.col4 th:nth-child(2), .ord-table.col4 td:nth-child(2){width:22%}
+  .ord-table.col4 th:nth-child(3), .ord-table.col4 td:nth-child(3){width:22%}
+  .ord-table.col4 th:nth-child(4), .ord-table.col4 td:nth-child(4){width:30%}
+  .ord-table.col3 th:nth-child(1), .ord-table.col3 td:nth-child(1){width:27%}
+  .ord-table.col3 th:nth-child(2), .ord-table.col3 td:nth-child(2){width:38%}
+  .ord-table.col3 th:nth-child(3), .ord-table.col3 td:nth-child(3){width:35%}
+
+  .checklist{list-style:none; margin:0; padding:0; border:1px solid var(--line); border-radius:14px; overflow:hidden; background:#fff}
+  .checklist li{display:flex; gap:9px; align-items:flex-start; padding:10px 13px; border-bottom:1px solid #eef1f6; font-size:13.2px; color:var(--ink-2); line-height:1.5}
+  .checklist li:last-child{border-bottom:0}
+  .checklist .cb{flex:none; width:19px; height:19px; border-radius:6px; margin-top:1px; display:grid; place-items:center; background:var(--accent-weak); border:1px solid var(--accent-line); color:var(--accent-2); font-size:11px; font-weight:900; line-height:1}
+  .checklist.reject .cb{background:var(--red-bg); border-color:var(--red-line); color:var(--red-ink)}
+  .checklist.plain .cb{background:var(--green-bg); border-color:var(--green-line); color:var(--green-ink)}
+
+  .notes{display:grid; gap:8px; margin-top:14px}
+  .note-item{display:flex; gap:9px; align-items:flex-start; padding:11px 12px; border-radius:12px; font-size:12.8px; line-height:1.55; border:1px solid var(--line); background:var(--panel-2); color:var(--ink-2)}
+  .note-item b{font-weight:800}
+  .note-item.warn{background:var(--amber-bg); border-color:var(--amber-line); color:var(--amber-ink)}
+  .note-item .nt{flex:1; min-width:0}
+
+  .cta{margin-top:16px; padding:18px 18px 16px; border-radius:18px; background:linear-gradient(135deg,#f2f7ff,#f7f4ff 60%,#ffffff); border:1px solid #d5e2fb; box-shadow:var(--shadow-soft)}
+  .cta h2{font-size:17px; font-weight:850; margin:0 0 4px; color:#142b55; letter-spacing:-.02em}
+  .cta .lead{font-size:13px; color:#45546c; margin:0 0 12px; line-height:1.55}
+  .cta-cards{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  .cta-card{display:block; padding:14px 14px 13px; border-radius:14px; background:#fff; border:1.5px solid #cfdcf5; color:inherit; text-decoration:none; min-height:44px; transition:transform .12s var(--ease), border-color .18s var(--ease), box-shadow .18s var(--ease); touch-action:manipulation}
+  .cta-card.wide{grid-column:1 / -1}
+  .cta-card:hover{text-decoration:none; border-color:#9bbaf8; box-shadow:0 4px 14px rgba(37,99,235,.10)}
+  .cta-card:active{transform:scale(.99)}
+  .cta-card .k{display:inline-block; font-size:11.2px; font-weight:850; color:var(--accent-2); background:var(--accent-weak); border:1px solid var(--accent-line); border-radius:999px; padding:2px 8px}
+  .cta-card b{display:block; font-size:14.6px; font-weight:850; color:#142b55; margin-top:7px; line-height:1.35}
+  .cta-card span.d{display:block; font-size:12.4px; color:#45546c; margin-top:4px; line-height:1.5}
+  .cta-card .contact-lines{margin-top:8px; display:grid; gap:2px}
+  .cta-card .contact-lines span{display:block; font-size:12.4px; color:#45546c; line-height:1.5}
+  .cta-card em{display:inline-block; font-style:normal; font-weight:800; color:var(--accent-2); font-size:12.8px; margin-top:8px}
+  .cta-card .chrow{display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:10px}
+  .cta-card .ch{display:flex; align-items:center; justify-content:center; min-height:44px; padding:9px 12px; border-radius:10px; background:var(--accent-weak); border:1px solid var(--accent-line); color:var(--accent-2); font-size:12.8px; font-weight:800; line-height:1.3; text-align:center; text-decoration:none; touch-action:manipulation; transition:transform .12s var(--ease), background-color .18s var(--ease)}
+  .cta-card .ch:hover{background:#e3edff; text-decoration:none}
+  .cta-card .ch:active{transform:scale(.98)}
+  .cta-card .ch.primary{background:var(--accent-2); border-color:var(--accent-2); color:#fff}
+  .cta-card .ch.primary:hover{background:#1a43b8}
+  .cta .hubline{margin:11px 0 0; font-size:12.4px; color:#45546c; line-height:1.5}
+  .cta .hubline a{display:inline-flex; align-items:center; min-height:44px; font-weight:800; color:var(--accent-2)}
+  .cta .fine{font-size:11.5px; color:var(--muted); margin:11px 0 0; line-height:1.5}
+
+  .sources{padding:18px 20px 20px}
+  .source-list{display:grid; gap:9px; margin-top:12px}
+  .source-card{display:block; padding:12px 13px; border-radius:13px; background:#fff; border:1px solid var(--line); text-decoration:none; color:inherit; transition:border-color .18s var(--ease), background-color .18s var(--ease), transform .12s var(--ease)}
+  .source-card:hover{border-color:#b9c9e2; background:#fbfdff; text-decoration:none}
+  .source-card:active{transform:scale(.995)}
+  .source-card b{display:block; font-size:13.6px; font-weight:820; color:var(--ink-2)}
+  .source-card span{display:block; font-size:12.3px; color:var(--muted); margin-top:2px; line-height:1.5}
+  .source-card em{display:inline-block; margin-top:5px; font-style:normal; font-size:11.2px; font-weight:750; color:var(--accent-2); background:var(--accent-weak); border-radius:6px; padding:2px 6px}
+  .source-card .url{display:block; font-size:11.4px; color:#7c8aa0; margin-top:4px; word-break:break-all}
+
+  footer{padding:22px 0 34px; margin-top:26px; border-top:1px solid var(--line); background:rgba(255,255,255,.6)}
+  footer p{margin:0; font-size:12px; color:var(--muted); text-align:center; line-height:1.6}
+
+  #toast{position:fixed; left:50%; bottom:24px; transform:translate(-50%,14px); background:#0f172a; color:#fff; font-size:13px; font-weight:700; padding:11px 16px; border-radius:12px; opacity:0; pointer-events:none; transition:opacity .18s var(--ease), transform .18s var(--ease); z-index:60; max-width:calc(100% - 32px); text-align:center}
+  #toast.on{opacity:1; transform:translate(-50%,0)}
+
+  .consult-box .consult-visa{margin:10px 0 0; padding:8px 10px; border-radius:9px; background:#fff; border:1px solid var(--accent-line); font-size:12px; color:var(--ink-2); font-weight:650; line-height:1.5}
+  .cta-visa{margin:10px 0 0; padding:9px 11px; border-radius:10px; background:#fff; border:1px solid #cfdcf5; font-size:12px; color:#2b3f63; line-height:1.55}
+  .cta-visa strong{font-weight:850; color:var(--accent-2)}
+  .field[hidden]{display:none !important}
+
+  @media (max-width:760px){
+    .grid-3{grid-template-columns:1fr}
+  }
+  @media (max-width:640px){
+    .wrap{padding:0 16px}
+    .topbar-in{padding:10px 16px; gap:8px}
+    .brand-sub{display:none}
+    .brand-name{font-size:15.5px}
+    .topbar-note{font-size:10.5px; padding:4px 8px}
+    .hero{padding:22px 0 12px}
+    .hero p.lead{font-size:14.5px}
+    .law-banner{margin:12px auto 14px; padding:11px 12px; gap:8px}
+    .law-banner .lb-main{font-size:13px}
+    .law-banner .lb-sub{font-size:11.8px}
+    .form-card{padding:15px 15px 17px}
+    .law-card, .info-card, .boundary-card{padding:16px 15px 18px}
+    .result-top,.result-body{padding-left:16px; padding-right:16px}
+    .grid-2, .tiles, .cta-cards, .consult-box .chrow{grid-template-columns:1fr}
+    .track-block{padding:12px 12px}
+    .sources{padding:16px 15px 18px}
+    .cta{padding:16px 15px 15px}
+    .cta-card .chrow{grid-template-columns:1fr}
+  }
+  @media (max-width:360px){
+    .wrap{padding:0 12px}
+    .law-banner .lb-main{font-size:12.6px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; scroll-behavior:auto !important}
+  }
+  @media print{
+    body{background:#fff}
+    body::before{display:none}
+    .topbar, .form-card, .cta, .sources, .actions, #toast, .hero .stats, .hero .kicker, .hero .disclaimer, .no-print{display:none !important}
+    .wrap{max-width:100%; padding:0}
+    .card{box-shadow:none; border-color:#8a8a8a; break-inside:avoid}
+    .tile, .track-block, .risk-list li{break-inside:avoid}
+    .result{margin-top:0}
+    .hero{padding-top:0}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="topbar-in">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13h18l-2-7a2 2 0 0 0-2-1.5H7A2 2 0 0 0 5 6L3 13z"/><path d="M3 13v4h18v-4"/><circle cx="8" cy="19" r="1.6"/><circle cx="16" cy="19" r="1.6"/></svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-name">여행업 등록 진단</div>
+          <div class="brand-sub">v2 (2026-12-28) · 여행업(종합·국내외·국내) 등록 사전 자가진단 · 법령 확인일 2026-12-27</div>
+        </div>
+      </div>
+      <div class="topbar-spacer"></div>
+      <span class="topbar-note">참고용 · 무설치</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="kicker">여행업(종합·국내외·국내) 등록 자가진단 · v2 (2026-12-28)</span>
+      <h1>여행업 등록,<br>내 조건으로 준비되는지 1분 진단</h1>
+      <div class="law-banner" id="lawBanner" role="note" aria-label="관광진흥법 시행일과 여행업 등록 기준 안내">
+        <svg class="lb-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 20h18L12 3Z"/><path d="M12 10v4M12 17v.01"/></svg>
+        <div class="lb-body">
+          <span class="lb-kicker">2026-12-27 현행 · 관광진흥법(시행 2026. 12. 3.) · 시행령(시행 2026. 12. 3.) · 시행규칙(시행 2026. 12. 23.)</span>
+          <p class="lb-main">여행자 또는 운송·숙박시설 등의 경영자 등을 위하여 <b>시설 이용 알선·계약 체결의 대리·여행 안내 등 여행 편의를 제공하는 업</b>이 관광진흥법상 여행업입니다(제3조제1항제1호). <b>종합여행업(국내외 내국인·외국인 대상, 자본금 5천만원) · 국내외여행업(국내외 내국인 대상, 3천만원) · 국내여행업(국내 내국인 대상, 1,500만원)</b>으로 나뉘고(시행령 제2조제1항제1호, 별표 1), 자본금·자산평가액과 사무실의 소유권·사용권을 갖춰 <b>특별자치시장·특별자치도지사·시장·군수·구청장</b>에게 등록합니다(법 제4조).</p>
+          <p class="lb-sub">관광진흥법 [시행 2026. 12. 3.] [법률 제21741호] · 시행령 [시행 2026. 12. 3.] [대통령령 제36884호] · 시행규칙 [시행 2026. 12. 23.] [문화체육관광부령 제662호] 기준입니다. 등록 처리기간 7일·수수료 30,000원(시행규칙 별지 제1호서식), 기획여행은 국내외여행업·종합여행업만 실시할 수 있고(시행규칙 별표 3 비고 제1호), 보증보험등 가입금액(영업보증금 예치금액)은 직전 사업연도 매출액에 따라 별표 3과 같습니다(시행규칙 제18조). 이 진단기는 공개 기준을 대조하는 참고용 자가진단이며 등록 가능 여부를 단정하지 않습니다.</p>
+        </div>
+      </div>
+            <p class="lead">여행업(종합·국내외·국내) 등록을 준비하는 분을 위한 1분 자가진단입니다. <b>업종 · 자본금·자산평가액 · 사무실 · 직전 사업연도 매출액 구간(매출액 산정 특례) · 기본 보증보험등·영업보증금 · 기획여행 실시 여부 · 기획여행 추가 보증보험등 · 관광통역안내 자격 인력</b>을 입력하면 여덟 항목의 공개 기준을 대조해 신호등으로 보여 드립니다. 처음에는 모든 입력이 비어 <b>확인 필요</b>로 시작하며, 입력값은 이 기기 안에서만 계산하고 서버로 전송하지 않습니다.</p>
+      <div class="stats">
+        <span class="stat">관광진흥법 제2조~제4조·제7조~제10조·제11조의2~제14조·제35조·제37조·제38조·제43조·제45조·제82조·제84조·제86조 · 시행령 제2조~제6조·제39조 · 별표 1</span>
+        <span class="stat">시행규칙 제2조·제3조·제17조·제18조·제21조 · 별표 3 · 별표 23 · 별지 제1호서식</span>
+        <span class="stat">v2 (2026-12-28) · 법령 확인일 2026-12-27</span>
+        <span class="stat">외부 전송 0건</span>
+      </div>
+      <div class="disclaimer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01M12 11v5"/></svg>
+        <p><b>참고용 안내</b> — 이 진단기는 국가법령정보센터 원문(2026-12-27 확인)을 정리한 <b>참고용 1분 자가진단입니다. 실제 등록 여부는 특별자치시장·특별자치도지사·시장·군수·구청장이 제출서류와 등록기준 충족 여부, 대표자·임원의 결격사유를 심사해 정합니다. 이 화면은 결과를 단정하지 않습니다.</b></p>
+      </div>
+    </section>
+
+    <section class="card form-card" id="formCard" aria-labelledby="formTitle">
+      <div class="sec-title">
+        <h2 id="formTitle">여행업 준비 상황을 입력하세요</h2>
+        <p>입력 즉시 자동 대조 · 초기값 없음(미입력 = 확인 필요)</p>
+      </div>
+      <div class="form-tools">
+        <button type="button" class="btn small" id="btnExample">예시로 채우기 — 종합여행업 · 자본금 5,000만원 이상 · 사무실 임차(근린생활시설 등 용도 확인 완료) · 신규 개업(매출 없음) · 매출액 산정 특례 해당 없음 · 기본 보증보험 5,000만원 완료 · 기획여행 미실시 · 관광통역안내 자격자 확보(재직·계약 완료)</button>
+        <button type="button" class="btn small" id="btnReset">입력 초기화</button>
+        <span class="field-hint" style="margin:0">처음에는 모든 칸이 비어 있어 <b>확인 필요</b>로 시작합니다. 예시는 화면 확인용 가상 사례입니다.</span>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="fBiz">1. 업종 — 종합여행업·국내외여행업·국내여행업 (관광진흥법 제3조제1항제1호, 시행령 제2조제1항제1호)</label>
+        <select id="fBiz" class="select">
+          <option value="" selected>선택하세요 — 미입력(확인 필요)</option>
+          <option value="total">종합여행업 — 국내외 내국인 및 외국인 대상(사증 대행 포함)</option>
+          <option value="domintl">국내외여행업 — 국내외 내국인 대상(사증 대행 포함)</option>
+          <option value="domestic">국내여행업 — 국내 내국인 대상</option>
+          <option value="unknown">확인 전</option>
+        </select>
+        <p class="field-hint"><b>종합여행업</b>은 국내외를 여행하는 내국인 및 외국인을 대상으로 하는 여행업, <b>국내외여행업</b>은 국내외를 여행하는 내국인을 대상으로 하는 여행업이며, 두 업종 모두 <b>사증(비자)을 받는 절차를 대행하는 행위를 포함</b>합니다(시행령 제2조제1항제1호가목·나목). <b>국내여행업</b>은 국내를 여행하는 내국인을 대상으로 하는 여행업입니다(같은 호 다목). 업종마다 자본금 기준(5천만원·3천만원·1,500만원)과 기획여행 실시 가능 여부가 달라집니다. 사증 관련 개별 절차는 사증(비자) 관련 법령과 관할 기관 안내 확인이 필요합니다.</p>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="fCapital">2. 자본금·자산평가액 — 업종별 기준 이상인지 (법 제4조제3항, 시행령 별표 1 제1호)</label>
+        <select id="fCapital" class="select">
+          <option value="" selected>선택하세요 — 미입력(확인 필요)</option>
+          <option value="lt1500">1,500만원 미만</option>
+          <option value="ge1500">1,500만원 이상 ~ 3,000만원 미만</option>
+          <option value="ge3000">3,000만원 이상 ~ 5,000만원 미만</option>
+          <option value="ge5000">5,000만원 이상</option>
+          <option value="unknown">확인 전</option>
+        </select>
+        <p class="field-hint">법인은 <b>납입자본금</b>, 개인은 등록하려는 사업에 제공되는 <b>자산의 평가액</b>이 기준입니다(법 제4조제3항). 기준은 <b>종합여행업 5천만원, 국내외여행업 3천만원, 국내여행업 1,500만원 이상</b>입니다(시행령 별표 1 제1호, 개정 2026. 8. 4.). 국내여행업 <b>750만원 한시 특례(2024. 7. 1.부터 2026. 6. 30.까지 등록 신청)</b>는 종료되었습니다. 등록 신청 시 자본금의 납입을 증명하는 서류(개인의 경우 영업용 자산명세서 및 그 증명서류)를 첨부합니다(시행규칙 제2조제3항).</p>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="fOffice">3. 사무실 — 소유권 또는 사용권 및 건축물 용도 확인 (시행령 별표 1 제1호 각 목 (2))</label>
+        <select id="fOffice" class="select">
+          <option value="" selected>선택하세요 — 미입력(확인 필요)</option>
+          <option value="own">소유 — 사무실 소유권 있음(건축물 용도 확인 전)</option>
+          <option value="rented">임차 등 — 사무실 사용권 있음(건축물 용도·공유오피스 인정 확인 전)</option>
+          <option value="zoning">근린생활시설 등 용도 확인 완료 — 소유 또는 임차(사용권) 있음</option>
+          <option value="none">없음 — 아직 사무실 미확보</option>
+          <option value="unknown">확인 전</option>
+        </select>
+        <p class="field-hint">등록기준은 <b>사무실의 소유권이나 사용권이 있을 것</b>입니다(시행령 별표 1 제1호 각 목 (2)). 시행령 별표 1은 면적·건축물 용도 기준을 두고 있지 않지만, 임차 사무실·공유오피스·소호 등의 실제 인정 여부와 건축물 용도(근린생활시설 등)는 관할 지자체 확인이 필요합니다. 지자체 민원편람에는 건축물 용도가 주택인 경우 사무실로 인정되지 않는다고 안내하는 사례가 있습니다. <b>소유·임차 선택만으로는 가능으로 표시하지 않으며, 건축물 용도 확인 전에는 조건부 주의로 표시합니다. 근린생활시설 등 용도 확인을 마친 경우에만 「근린생활시설 등 용도 확인 완료」를 선택하세요.</b></p>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="fSales">4. 직전 사업연도 매출액 구간 — 보증보험등 기준 금액 산정 (시행규칙 제18조제3항, 별표 3)</label>
+        <select id="fSales" class="select">
+          <option value="" selected>선택하세요 — 미입력(확인 필요)</option>
+          <option value="new">신규 개업 — 직전 사업연도 매출액 없음</option>
+          <option value="under1">1억원 미만</option>
+          <option value="b1_5">1억원 이상 ~ 5억원 미만</option>
+          <option value="b5_10">5억원 이상 ~ 10억원 미만</option>
+          <option value="b10_50">10억원 이상 ~ 50억원 미만</option>
+          <option value="b50_100">50억원 이상 ~ 100억원 미만</option>
+          <option value="b100_1000">100억원 이상 ~ 1,000억원 미만</option>
+          <option value="over1000">1,000억원 이상</option>
+          <option value="unknown">확인 전</option>
+        </select>
+        <p class="field-hint"><b>보증보험등 가입금액(영업보증금 예치금액)은 직전 사업연도 매출액(손익계산서에 표시된 매출액) 규모에 따라 별표 3과 같이 정해집니다</b>(시행규칙 제18조제3항). <b>신규 사업개시 연도(매출액 없음)</b>와 <b>간편장부대상자(손익계산서를 작성하지 않은 자)</b>는 직전 사업연도 매출액 1억원 미만에 해당하는 금액을 적용합니다(별표 3 비고 제2호·제3호). 여행업과 다른 사업을 병행하면 여행업에서 발생한 매출액만으로 산정하고(같은 표 비고 제4호), 종합여행업은 외국인관광객에게 공급하는 관광알선용역의 대가를 매출액에서 제외합니다(같은 표 비고 제5호). 매출 구간만으로 금액을 확정하지 않으므로, 아래 <b>4-1 매출액 산정 특례</b> 해당 여부를 함께 확인해 주세요.</p>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="fSalesBasis">4-1. 매출액 산정 특례 해당 여부 — 간편장부대상자·병행사업·외국인관광객 관광알선용역 대가 제외 (시행규칙 별표 3 비고 제2호·제4호·제5호)</label>
+        <select id="fSalesBasis" class="select">
+          <option value="" selected>선택하세요 — 미입력(확인 필요)</option>
+          <option value="none">해당 없음 확인 — 손익계산서 매출액 그대로 적용</option>
+          <option value="simple">간편장부대상자(손익계산서 미작성) — 매출과 무관하게 1억원 미만 금액 적용</option>
+          <option value="side">병행사업 — 여행업에서 발생한 매출액만으로 산정(확인 완료)</option>
+          <option value="exclude">종합여행업 — 외국인관광객 관광알선용역 대가 제외(확인 완료)</option>
+          <option value="unknown">확인 전(미확인)</option>
+        </select>
+        <p class="field-hint"><b>별표 3 비고가 적용되는지 확인하는 항목입니다.</b> ① <b>간편장부대상자(손익계산서를 작성하지 않은 자만 해당)</b>는 직전 사업연도 매출액과 무관하게 <b>1억원 미만</b>에 해당하는 금액을 적용합니다(별표 3 비고 제2호). ② 다른 사업을 <b>병행</b>하면 여행업에서 발생한 매출액만으로 산정합니다(비고 제4호). ③ <b>종합여행업</b>은 「부가가치세법 시행령」 제33조제2항제7호에 따른 <b>외국인관광객 관광알선용역의 대가</b>를 매출액에서 제외합니다(비고 제5호). 확인 전(미확인)으로 두면 <b>조건부 주의</b>로 표시하며, 위 전제가 확인된 경우에만 가능으로 표시합니다. 간편장부대상자를 고르면 매출액 구간과 무관하게 1억원 미만 금액을 적용합니다.</p>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="fBondBase">5. 기본 보증보험등·영업보증금 — 기본 기준 금액 가입·예치 상태 (법 제9조, 시행규칙 제18조제1항·제3항)</label>
+        <select id="fBondBase" class="select">
+          <option value="" selected>선택하세요 — 미입력(확인 필요)</option>
+          <option value="done">완료 — 기준 금액 이상 가입(예치) 완료</option>
+          <option value="plan">예정 — 기준 금액 이상 가입(예치) 예정(미완료)</option>
+          <option value="short">미달 — 기준 금액 미달 또는 금액 미확인</option>
+          <option value="none">없음 — 아직 가입·예치 계획 없음</option>
+          <option value="unknown">확인 전</option>
+        </select>
+        <p class="field-hint">여행업자는 <b>그 사업을 시작하기 전에</b> 여행계약의 이행과 관련한 사고로 관광객에게 피해를 준 경우 손해를 배상할 것을 내용으로 하는 <b>보증보험 또는 시행령 제39조에 따른 공제</b>에 가입하거나, <b>법 제45조에 따른 업종별 관광협회(한국관광협회중앙회 등)에 영업보증금을 예치</b>하고 사업을 하는 동안(휴업기간 포함) 계속 유지해야 합니다(시행규칙 제18조제1항). 여기에는 <b>업종·매출 구간 기준의 기본 보증보험등 금액</b>을 입력하고, 기획여행을 실시하면 아래 6-1의 <b>기획여행 추가 보증보험등</b>을 별도로 입력합니다. 가입·예치 사실을 증명하는 서류는 지체 없이 시장·군수·구청장에게 제출합니다(같은 조 제4항). 가입·예치 없이 사업하면 등록취소 또는 6개월 이내 사업정지 사유입니다(법 제35조제1항제4호). <b>「예정」은 아직 완료되지 않은 상태이므로 조건부 주의로 표시합니다.</b></p>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="fPackage">6. 기획여행 실시 여부 — 국내외·종합여행업만 가능 (법 제2조제3호·제12조, 시행규칙 제18조제2항)</label>
+        <select id="fPackage" class="select">
+          <option value="" selected>선택하세요 — 미입력(확인 필요)</option>
+          <option value="no">실시 안 함</option>
+          <option value="yes">국외 기획여행 실시 예정(또는 실시 중)</option>
+          <option value="unknown">확인 전</option>
+        </select>
+        <p class="field-hint"><b>기획여행</b>은 여행업자가 <b>국외여행</b>을 하려는 여행자를 위하여 여행의 목적지·일정, 운송·숙박 등 서비스 내용과 요금을 미리 정하고 참가자를 모집해 실시하는 여행입니다(법 제2조제3호). <b>국내외여행업 또는 종합여행업을 하는 여행업자만</b> 기획여행을 실시할 수 있고(시행규칙 별표 3 비고 제1호), 실시하려면 기획여행에 따른 보증보험등에 <b>추가로</b> 가입하거나 영업보증금을 예치해야 합니다(시행규칙 제18조제2항). 추가 금액은 직전 사업연도 매출액 50억원 미만(신규 포함) 2억원, 50억원 이상 100억원 미만 3억원, 100억원 이상 1,000억원 미만 5억원, 1,000억원 이상 7억원입니다(별표 3). <b>「국외 기획여행 실시 예정(또는 실시 중)」을 고르면 아래 6-1에서 기획여행 추가 보증보험등 준비 상태를 입력합니다.</b></p>
+      </div>
+
+      <div class="field" id="packBondField" hidden>
+        <label class="field-label" for="fBondPack">6-1. 기획여행 추가 보증보험등 — 기획여행 추가 기준 금액 가입·예치 상태 (시행규칙 제18조제2항, 별표 3 비고 제1호)</label>
+        <select id="fBondPack" class="select">
+          <option value="" selected>선택하세요 — 미입력(확인 필요)</option>
+          <option value="done">완료 — 기준 금액 이상 가입(예치) 완료</option>
+          <option value="plan">예정 — 기준 금액 이상 가입(예치) 예정(미완료)</option>
+          <option value="short">미달 — 기준 금액 미달 또는 금액 미확인</option>
+          <option value="none">없음 — 아직 가입·예치 계획 없음</option>
+          <option value="unknown">확인 전</option>
+        </select>
+        <p class="field-hint"><b>기획여행 실시 여부를 「실시 예정(또는 실시 중)」으로 고른 경우에만 표시됩니다. 국내외여행업·종합여행업만 해당합니다.</b> 기본 보증보험등에 <b>추가로</b> 기획여행에 따른 보증보험등에 가입하거나 영업보증금을 예치·유지해야 합니다(시행규칙 제18조제2항, 별표 3 비고 제1호). 추가 금액은 직전 사업연도 매출액 50억원 미만(신규 포함) 2억원, 50억원 이상 100억원 미만 3억원, 100억원 이상 1,000억원 미만 5억원, 1,000억원 이상 7억원입니다(별표 3). 예: 종합여행업 신규 — 기본 5,000만원 + 기획여행 추가 2억원 = <b>2억 5,000만원</b>. 추가 보증보험등이 미달·없음·예정이면 <b>조건부 주의</b>로 표시하며, 완료인 경우에만 가능으로 표시합니다. 국내여행업은 기획여행 실시 대상이 아닙니다(별표 3 비고 제1호).</p>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="fGuide">7. 관광통역안내 자격 인력 — 외국인 관광객 대상 여행업 (법 제38조제1항 단서)</label>
+        <select id="fGuide" class="select">
+          <option value="" selected>선택하세요 — 미입력(확인 필요)</option>
+          <option value="have">있음 — 관광통역안내 자격자 확보(재직·계약 완료)</option>
+          <option value="hirable">채용 가능(예정) — 자격자 채용 예정, 아직 미확보</option>
+          <option value="none">없음 — 자격자 미확보</option>
+          <option value="unknown">확인 전</option>
+        </select>
+        <p class="field-hint"><b>외국인 관광객을 대상으로 하는 여행업자</b>는 <b>관광통역안내의 자격을 가진 사람</b>을 관광안내에 종사하게 해야 합니다(법 제38조제1항 단서). 관광통역안내의 자격이 없는 사람은 외국인 관광객을 대상으로 하는 관광안내를 할 수 없습니다(제38조제6항). 위반 시 500만원 이하의 과태료를 부과합니다(제86조제1항제2호). 종합여행업(외국인 대상 포함)에 적용되며, 내국인 대상인 국내외여행업·국내여행업은 해당 없음으로 판정합니다. <b>채용 가능(예정)만으로는 조건부 주의로 표시하며, 실제 확보(재직·계약 완료)한 경우에만 가능으로 표시합니다.</b></p>
+      </div>
+
+      <p class="hint-box">      <p class="hint-box"><b>경계값 요약</b> — 자본금 종합 5천만원 · 국내외 3천만원 · 국내 1,500만원(750만원 한시 특례 2026. 6. 30. 종료) · 보증보험등 1억원 미만 기준 국내 2,000만원·국내외 3,000만원·종합 5,000만원 · 간편장부대상자(손익계산서 미작성)·신규 사업개시 연도 → 1억원 미만 금액 · 병행사업 → 여행업 매출만 산정 · 종합여행업 → 외국인관광객 관광알선용역 대가 제외 · 기본 보증보험등과 기획여행 추가 보증보험등은 분리 준비 · 기획여행 추가 2억원(50억원 미만)/3억원(50억~100억원)/5억원(100억~1,000억원)/7억원(1,000억원 이상) · 사무실은 근린생활시설 등 건축물 용도 확인 완료 시 가능 · 처리기간 7일 · 수수료 30,000원 · 변경등록 30일 이내(처리기간 4일·수수료 15,000원) · 휴업·폐업 통보 30일 이내</p>
+    </section>
+
+    <section class="card result" id="resultCard" aria-live="polite">
+      <div class="result-top s-check" id="resultTop">
+        <span class="status-badge" id="resBadge">확인 필요</span>
+        <h2 class="result-headline" id="resHeadline">—</h2>
+        <p class="result-sub" id="resSub">—</p>
+        <p class="result-counts" id="resCounts">—</p>
+      </div>
+      <div class="result-body">
+        <h3 class="h3">① 항목별 판정 요약 <span class="h3-sub">8개 항목</span></h3>
+        <div class="tiles" id="itemTiles"></div>
+
+        <h3 class="h3">② 핵심 공개 기준 <span class="h3-sub">3~4줄 요약 · 확인일 2026-12-27</span></h3>
+        <ul class="public-lines" id="publicLines"></ul>
+
+        <h3 class="h3">③ 핵심 리스크 <span class="h3-sub">법령 원문 기준</span></h3>
+        <ul class="risk-list" id="riskList"></ul>
+
+        <div class="consult-box" id="consultBox">
+          <b>사전 검토가 필요한 부분</b>
+          <p id="consultText">전체 구비서류 목록·사업계획서 작성법·외국인 대표·임원이 있는 경우의 추가 서류·사증(비자) 관련 구체 절차는 개별 사안에 따라 달라지므로 사전 검토가 필요합니다.</p>
+          <div class="chrow">
+            <a class="ch primary" id="resTalk" href="https://talk.naver.com/WOWSLVB" target="_blank" rel="noopener noreferrer">네이버 톡톡 상담</a>
+            <a class="ch" id="resForm" href="https://docs.google.com/forms/d/e/1FAIpQLSdI0DRCPJbvC1js0IuEgbtodC9U3HBQOlnOAqL7fgtotkR0VA/viewform" target="_blank" rel="noopener noreferrer">상담신청 폼 · 구글폼</a>
+          </div>
+          <p class="consult-visa" id="consultVisa">사증(비자) 안내 — 출입국민원 대행기관 등록번호 26-IC-RG-056 (등록일 2026-12-11 · 임채호 행정사 사무소). 전자민원 대행은 대행기관 등록 후 3개월이 지나 하이코리아 대행 회원가입이 승인된 뒤 가능합니다(법무부고시 제2021-447호 제25조제1항).</p>
+        </div>
+
+        <p class="mandatory" id="mandatoryNotice">본 결과는 참고용 1분 자가진단입니다. 실제 등록 여부는 특별자치시장·특별자치도지사·시장·군수·구청장이 제출서류와 등록기준 충족 여부, 대표자·임원의 결격사유를 심사해 정합니다. 이 화면은 결과를 단정하지 않습니다. 최종 확인이 필요합니다.</p>
+        <div class="actions no-print">
+          <button type="button" class="btn primary" id="btnCopy">진단 요약 복사</button>
+          <button type="button" class="btn" id="btnReset2">입력 초기화</button>
+        </div>
+        <div class="notes">
+          <div class="note-item"><span class="nt"><b>법령 기준일 2026-12-27 · v2 (2026-12-28)</b> — 국가법령정보센터 원문(관광진흥법·시행령·시행규칙, 시행령 별표 1, 시행규칙 별표 3·별지 제1호서식)과 정부24 민원안내를 확인해 정리했습니다. 법령·기준은 바뀔 수 있으므로 신청 전에 원문을 다시 확인하세요.</span></div>
+          <div class="note-item warn"><span class="nt"><b>단정하지 않습니다</b> — 이 결과는 공개된 기준과 입력값을 대조한 참고 결과이며, 등록 여부는 특별자치시장·특별자치도지사·시장·군수·구청장이 제출서류와 등록기준, 대표자·임원의 결격사유를 심사해 정합니다. 개별 사안은 사전 검토가 필요합니다.</span></div>
+          <div class="note-item"><span class="nt"><b>업역 안내</b> — 임채호 행정사 사무소는 일반행정사 사무소입니다. 법무사(등기), 세무사(세무·회계), 변호사(법률 자문·소송 대리) 영역은 다루지 않으며, 보증보험·공제 상품 가입과 영업보증금 예치는 보험회사·공제사업자·관광협회 소관입니다.</span></div>
+          <div class="note-item warn"><span class="nt">허위 정보나 위변조 서류를 제출하는 경우 상담 및 대행 진행을 거절하거나 중단할 수 있습니다.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card info-card" id="trackCard" aria-labelledby="trackTitle">
+      <div class="sec-title">
+        <h2 id="trackTitle">여행업 등록 공개 기준 — 법령 원문 요약</h2>
+        <p>확인일 2026-12-27 · 관광진흥법 제4조·제9조·제35조 · 시행령 제2조·제5조·별표 1 · 시행규칙 제2조·제3조·제17조·제18조·별표 3</p>
+      </div>
+      <div class="law-chips">
+        <span class="law-chip">관광진흥법 제2조~제4조·제7조~제10조·제11조의2~제14조·제35조·제37조·제38조·제43조·제45조·제82조·제84조·제86조</span>
+        <span class="law-chip">관광진흥법 시행령 제2조~제6조·제39조 · 별표 1(개정 2026. 8. 4.)</span>
+        <span class="law-chip">관광진흥법 시행규칙 제2조·제3조·제17조·제18조·제21조 · 별표 3 · 별표 23 · 별지 제1호서식</span>
+      </div>
+
+      <div class="track-block" id="trackBasic">
+        <h3>여행업이란 — 정의와 세 가지 업종 <span class="chip">관광진흥법 제3조제1항제1호 · 시행령 제2조제1항제1호</span></h3>
+        <div class="ord-wrap">
+          <table class="ord-table col3" aria-label="여행업의 종류와 대상">
+            <thead>
+              <tr><th>업종(시행령 제2조제1항제1호)</th><th>대상과 내용</th><th>자본금(개인 자산평가액)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>가. 종합여행업</td><td>국내외를 여행하는 <b>내국인 및 외국인</b>을 대상으로 하는 여행업[<b>사증(査證)을 받는 절차를 대행하는 행위를 포함</b>]</td><td><b>5천만원 이상</b></td></tr>
+              <tr><td>나. 국내외여행업</td><td>국내외를 여행하는 <b>내국인</b>을 대상으로 하는 여행업(<b>사증을 받는 절차를 대행하는 행위를 포함</b>)</td><td><b>3천만원 이상</b></td></tr>
+              <tr><td>다. 국내여행업</td><td>국내를 여행하는 <b>내국인</b>을 대상으로 하는 여행업</td><td><b>1,500만원 이상</b></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><b>정의</b> — “여행업”이란 여행자 또는 운송시설·숙박시설, 그 밖에 여행에 딸리는 시설의 경영자 등을 위하여 그 시설 이용 알선이나 계약 체결의 대리, 여행에 관한 안내, 그 밖의 여행 편의를 제공하는 업입니다(법 제3조제1항제1호).</p>
+        <p><b>사증(비자) 대행 포함</b> — 종합여행업은 국내외를 여행하는 내국인 및 외국인을 대상으로 하는 여행업으로, 국내외여행업은 국내외를 여행하는 내국인을 대상으로 하는 여행업으로 각각 사증을 받는 절차를 대행하는 행위가 여행업의 정의에 포함되어 있습니다(시행령 제2조제1항제1호가목·나목). 다만 개별 사증 신청·대행의 요건과 절차는 사증(비자) 관련 법령과 관할 기관 안내에 따릅니다.</p>
+        <p><b>기획여행</b> — “기획여행”이란 여행업을 경영하는 자가 <b>국외여행</b>을 하려는 여행자를 위하여 여행의 목적지·일정, 여행자가 제공받을 운송 또는 숙박 등의 서비스 내용과 그 요금 등에 관한 사항을 미리 정하고 이에 참가하는 여행자를 모집하여 실시하는 여행입니다(법 제2조제3호). 여행업자는 문화체육관광부령으로 정하는 요건을 갖추어 기획여행을 실시할 수 있습니다(법 제12조).</p>
+      </div>
+
+      <div class="track-block" id="trackReq">
+        <h3>등록기준 — 자본금·사무실 <span class="chip">법 제4조 · 시행령 제5조 · 별표 1(개정 2026. 8. 4.)</span></h3>
+        <div class="ord-wrap">
+          <table class="ord-table col3" aria-label="여행업 등록기준">
+            <thead>
+              <tr><th>구분(시행령 별표 1 제1호)</th><th>등록기준</th><th>비고</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>가. 종합여행업</td><td>(1) 자본금(개인의 경우 자산평가액) <b>5천만원 이상</b><br>(2) 사무실: 소유권이나 사용권이 있을 것</td><td>2018. 7. 2. 개정으로 1억원 → 5천만원</td></tr>
+              <tr><td>나. 국내외여행업</td><td>(1) 자본금(개인의 경우 자산평가액) <b>3천만원 이상</b><br>(2) 사무실: 소유권이나 사용권이 있을 것</td><td>국내외 내국인 대상</td></tr>
+              <tr><td>다. 국내여행업</td><td>(1) 자본금(개인의 경우 자산평가액) <b>1,500만원 이상</b><br>(2) 사무실: 소유권이나 사용권이 있을 것</td><td>750만원 이상 한시 특례는 2024. 7. 1.~<b>2026. 6. 30.</b> 등록 신청분까지로 <b>종료</b></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><b>등록 관청</b> — 여행업을 경영하려는 자는 특별자치시장·특별자치도지사·시장·군수·구청장(자치구의 구청장)에게 등록합니다(법 제4조제1항, 시행령 제3조). 자본금은 법인인 경우 납입자본금, 개인인 경우 등록하려는 사업에 제공되는 자산의 평가액입니다(법 제4조제3항).</p>
+        <p><b>사무실</b> — 시행령 별표 1 제1호 각 목 (2)는 사무실의 소유권이나 사용권이 있을 것만 정하고 면적·건축물 용도 기준은 두지 않습니다. 임차 사무실·공유오피스 등의 인정 여부와 건축물 용도(근린생활시설 등)는 관할 지자체 확인이 필요합니다(지자체 민원편람에 건축물 용도가 주택이면 사무실로 인정되지 않는다고 안내하는 사례가 있음).</p>
+        <p><b>결격사유</b> — 「관광진흥법」 제7조제1항 각 호(피성년후견인·피한정후견인, 파산선고를 받고 복권되지 않은 사람, 이 법에 따라 등록등 또는 사업계획 승인이 취소되거나 영업소가 폐쇄된 후 2년이 지나지 않은 사람, 이 법을 위반하여 징역 이상의 실형을 선고받고 집행이 끝난 후 2년이 지나지 않았거나 집행유예 기간 중인 사람)에 해당하면 등록할 수 없고, 법인의 임원 중 그 사유에 해당하는 사람이 있는 경우에도 같습니다. 여행업은 별도로 법 제11조의2제1항의 결격사유(형법 제347조·제347조의2·제348조·제355조·제356조 위반으로 금고 이상의 실형 후 2년 미경과 또는 집행유예 기간 중)를 적용합니다. <b>대표자·임원의 결격 여부는 이 진단에서 자동 판정하지 않으니 확인이 필요합니다.</b></p>
+      </div>
+
+      <div class="track-block" id="trackBond">
+        <h3>보증보험등·영업보증금 — 매출액 구간별 기준 <span class="chip">법 제9조 · 시행규칙 제18조 · 별표 3</span></h3>
+        <p><b>가입·예치 의무</b> — 여행업자는 그 사업을 시작하기 전에 보증보험 또는 시행령 제39조에 따른 공제(이하 “보증보험등”)에 가입하거나 법 제45조에 따른 업종별 관광협회(구성되지 않은 경우 지역별 관광협회, 그 경우도 없으면 제48조의9에 따른 광역 단위 지역관광협의회)에 <b>영업보증금을 예치</b>하고, 사업을 하는 동안(휴업기간 포함) 계속 유지해야 합니다(시행규칙 제18조제1항). 가입·예치 사실을 증명하는 서류는 지체 없이 시장·군수·구청장에게 제출합니다(같은 조 제4항). <b>기본 보증보험등과 기획여행 추가 보증보험등은 서로 별도로 가입·예치·유지해야 하며, 기획여행을 실시할 때는 두 금액을 합산해 준비해야 합니다</b>(예: 종합여행업 신규 — 기본 5,000만원 + 기획여행 추가 2억원 = 2억 5,000만원).</p>
+        <div class="ord-wrap">
+          <table class="ord-table col4" aria-label="별표 3 보증보험등 가입금액 기본 기준">
+            <thead>
+              <tr><th>직전 사업연도 매출액</th><th>국내여행업</th><th>국내외여행업</th><th>종합여행업</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1억원 미만</td><td>2,000만원</td><td>3,000만원</td><td>5,000만원</td></tr>
+              <tr><td>1억원 이상 5억원 미만</td><td>3,000만원</td><td>4,000만원</td><td>6,500만원</td></tr>
+              <tr><td>5억원 이상 10억원 미만</td><td>4,500만원</td><td>5,500만원</td><td>8,500만원</td></tr>
+              <tr><td>10억원 이상 50억원 미만</td><td>8,500만원</td><td>1억원</td><td>1억 5,000만원</td></tr>
+              <tr><td>50억원 이상 100억원 미만</td><td>1억 4,000만원</td><td>1억 8,000만원</td><td>2억 5,000만원</td></tr>
+              <tr><td>100억원 이상 1,000억원 미만</td><td>4억 5,000만원</td><td>7억 5,000만원</td><td>10억원</td></tr>
+              <tr><td>1,000억원 이상</td><td>7억 5,000만원</td><td>12억 5,000만원</td><td>15억 1,000만원</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="ord-wrap">
+          <table class="ord-table col3" aria-label="별표 3 기획여행 추가 보증보험등 기준">
+            <thead>
+              <tr><th>직전 사업연도 매출액</th><th>국내외여행업의 기획여행</th><th>종합여행업의 기획여행</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>50억원 미만(1억원 미만·신규 포함)</td><td>2억원</td><td>2억원</td></tr>
+              <tr><td>50억원 이상 100억원 미만</td><td>3억원</td><td>3억원</td></tr>
+              <tr><td>100억원 이상 1,000억원 미만</td><td>5억원</td><td>5억원</td></tr>
+              <tr><td>1,000억원 이상</td><td>7억원</td><td>7억원</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><b>비고</b> — ① 국내외여행업 또는 종합여행업을 하는 여행업자 중 기획여행을 실시하려는 자는 기존 보증보험등에 추가로 기획여행에 따른 보증보험등에 가입하거나 영업보증금을 예치·유지해야 합니다(별표 3 비고 제1호, 시행규칙 제18조제2항). <b>국내여행업은 기획여행 실시 대상이 아닙니다.</b> ② 「소득세법」 제160조제3항 및 같은 법 시행령 제208조제5항에 따른 간편장부대상자(손익계산서를 작성하지 않은 자만 해당)는 직전 사업연도 매출액 1억원 미만에 해당하는 금액으로 합니다(비고 제2호). ③ 직전 사업연도 매출액이 없는 사업개시 연도(기획여행 사업개시 연도 포함)는 1억원 미만에 해당하는 금액으로 합니다(비고 제3호). ④ 다른 사업을 병행하면 여행업에서 발생한 매출액만으로 산정합니다(비고 제4호). ⑤ 종합여행업은 「부가가치세법 시행령」 제33조제2항제7호에 따라 외국인관광객에게 공급하는 관광알선용역의 대가는 매출액에서 제외합니다(비고 제5호).</p>
+        <p><b>공제사업</b> — 한국관광협회중앙회는 회원의 공제사업을 수행하며, 공제사업은 문화체육관광부장관의 허가를 받아야 합니다(법 제43조제1항제5호·제2항, 시행령 제39조). 영업보증금은 업종별 관광협회에 예치합니다(시행규칙 제18조제1항).</p>
+      </div>
+
+      <div class="track-block" id="trackProc">
+        <h3>등록·변경등록·휴폐업 — 접수처·기한·수수료 <span class="chip">시행규칙 제2조·제3조·제17조 · 별표 23 · 별지 제1호서식</span></h3>
+        <div class="ord-wrap">
+          <table class="ord-table col3" aria-label="등록·변경등록·휴폐업 비교">
+            <thead>
+              <tr><th>구분</th><th>등록</th><th>변경등록·휴폐업 통보</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>근거</td><td>법 제4조제1항, 시행규칙 제2조</td><td>변경등록: 법 제4조제4항, 시행령 제6조, 시행규칙 제3조<br>휴폐업: 법 제8조제8항, 시행규칙 제17조</td></tr>
+              <tr><td>접수·처리</td><td>특별자치시장·특별자치도지사·시장·군수·구청장</td><td>특별자치시장·특별자치도지사·시장·군수·구청장</td></tr>
+              <tr><td>서식</td><td>별지 제1호서식 관광사업 등록신청서</td><td>변경등록: 별지 제6호서식<br>휴폐업: 별지 제24호서식</td></tr>
+              <tr><td>기한</td><td>등록 후 영업 개시(등록 전 영업 불가)</td><td>변경등록: 변경사유 발생일부터 <b>30일 이내</b><br>휴폐업: 휴업·폐업한 날부터 <b>30일 이내</b></td></tr>
+              <tr><td>처리기간</td><td><b>7일</b>(별지 제1호서식·정부24)</td><td>변경등록 <b>4일</b>(정부24 민원안내)</td></tr>
+              <tr><td>수수료</td><td><b>30,000원</b>(별지 제1호서식. 숙박시설이 있는 경우 매 실당 700원 가산)</td><td>변경등록 <b>15,000원</b>(정부24 민원안내)</td></tr>
+              <tr><td>제출서류</td><td>사업계획서, 신청인(법인은 대표자·임원) 성명·주민등록번호 기재 서류(외국인은 결격사유 증명 서류), 부동산 소유권·사용권 증명 서류, 자본금 납입 증명 서류(개인은 영업용 자산명세서 및 증명서류) 등(시행규칙 제2조)</td><td>변경등록: 변경사실을 증명하는 서류(시행규칙 제3조제1항)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><b>변경등록 사항</b> — 상호 또는 대표자의 변경, 여행업의 경우 사무실 소재지의 변경 및 영업소의 신설이 변경등록 사항입니다(시행령 제6조제1항제2호·제5호). 사무실 소재지를 변경한 경우에는 변경등록신청서를 새로운 소재지의 관할 시장·군수·구청장에게 제출할 수 있습니다(같은 조 제2항).</p>
+        <p><b>준비 항목 개요</b> — ① 사업계획서 ② 신청인(법인은 대표자 및 임원)의 성명 및 주민등록번호를 기재한 서류 ③ 사무실 소유권 또는 사용권을 증명하는 서류(등기사항증명서로 확인할 수 없는 경우) ④ 자본금의 납입을 증명하는 서류(개인의 경우 영업용 자산명세서 및 그 증명서류) ⑤ 법인 등기사항증명서(법인, 담당 공무원 확인사항) ⑥ 사무실 소재지 등록면허세는 지자체 안내를 확인하세요.</p>
+        <p class="note">※ 위 항목은 법령에 정한 항목의 개요입니다. 개별 서류의 작성 방법과 첨부 방식, 외국인 대표·임원의 추가 서류는 개별 사안에 따라 달라 사전 검토가 필요합니다.</p>
+      </div>
+
+      <div class="track-block" id="trackDuty">
+        <h3>등록 후 운영 의무 — 계약·통역안내·인솔·기획여행 <span class="chip">법 제10조·제13조·제14조·제38조 · 시행규칙 제21조</span></h3>
+        <p><b>여행계약</b> — 여행업자는 여행자와 계약을 체결할 때 해당 여행지에 대한 안전정보를 서면으로 제공해야 하고(변경된 경우에도 같음), 여행계약서(여행일정표 및 약관 포함)와 보험 가입 등을 증명할 수 있는 서류를 여행자에게 내주어야 하며, 여행일정(선택관광 일정 포함)을 변경하려면 여행자의 사전 동의를 받아야 합니다(법 제14조).</p>
+        <p><b>관광통역안내</b> — 외국인 관광객을 대상으로 하는 여행업자는 관광통역안내의 자격을 가진 사람을 관광안내에 종사하게 해야 합니다(법 제38조제1항 단서). 관광통역안내의 자격이 없는 사람은 외국인 관광객을 대상으로 관광안내를 할 수 없습니다(제38조제6항).</p>
+        <p><b>국외여행 인솔자</b> — 여행업자가 내국인의 국외여행을 실시할 경우 그 여행을 인솔하는 사람을 둘 때에는 문화체육관광부령으로 정하는 자격요건에 맞는 사람을 두어야 하며, 그 자격요건을 갖춘 사람이 인솔하려면 문화체육관광부장관에게 등록해야 합니다(법 제13조).</p>
+        <p><b>기획여행 광고</b> — 기획여행을 실시하는 자가 광고를 하려면 등록번호·상호·소재지·등록관청, 기획여행명·일정·주요 여행지, 여행경비, 교통·숙박·식사 등 서비스 내용, 최저 여행인원, 보증보험등 가입·영업보증금 예치 내용, 여행일정 변경 시 사전 동의 규정, 여행목적지의 여행경보단계를 표시해야 합니다(시행규칙 제21조).</p>
+        <p><b>관광표지·상호</b> — 관광사업자가 아니면 관광표지를 붙이거나 관광사업 명칭이 포함된 상호를 사용할 수 없고(법 제10조제3항), 사실과 다르게 관광표지를 붙이거나 표시·광고할 수 없습니다(법 제10조제2항).</p>
+        <p><b>휴업·폐업</b> — 사업의 전부 또는 일부를 1개월 이상 휴업하거나 폐업한 때에는 등록기관등의 장에게 알려야 하고(법 제8조제8항), 휴업 또는 폐업한 날부터 30일 이내에 별지 제24호서식으로 통보합니다(시행규칙 제17조).</p>
+      </div>
+
+      <div class="track-block" id="trackLaw">
+        <h3>벌칙·과태료·행정처분 <span class="chip">관광진흥법 제35조·제37조·제82조·제84조·제86조</span></h3>
+        <div class="ord-wrap">
+          <table class="ord-table col3" aria-label="주요 위반행위와 제재">
+            <thead>
+              <tr><th>위반행위</th><th>제재</th><th>근거</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>등록 없이 여행업 경영</td><td>3년 이하의 징역 또는 3천만원 이하의 벌금(병과 가능)</td><td>법 제82조제1호</td></tr>
+              <tr><td>보험·공제 미가입 또는 영업보증금 미예치</td><td>등록취소 또는 6개월 이내 사업정지</td><td>법 제35조제1항제4호</td></tr>
+              <tr><td>기획여행 실시요건·실시방법 위반</td><td>등록취소 또는 6개월 이내 사업정지</td><td>법 제35조제1항제6호</td></tr>
+              <tr><td>변경등록 미이행·영업범위 벗어난 영업</td><td>등록취소 또는 6개월 이내 사업정지</td><td>법 제35조제1항제1호</td></tr>
+              <tr><td>휴업·폐업을 알리지 않거나 미리 신고하지 않음</td><td>등록취소 또는 6개월 이내 사업정지</td><td>법 제35조제1항제3호의2</td></tr>
+              <tr><td>안전정보·계약서 등 미제공, 동의 없는 일정 변경</td><td>등록취소 또는 6개월 이내 사업정지</td><td>법 제35조제1항제7호</td></tr>
+              <tr><td>고의로 여행계약 위반 후 개선명령 미이행</td><td>1년 이하의 징역 또는 1천만원 이하의 벌금</td><td>법 제35조제1항제20호, 제84조제5호</td></tr>
+              <tr><td>미등록자에게 국외여행 인솔하게 함</td><td>6개월 이내 사업정지</td><td>법 제35조제2항제1호</td></tr>
+              <tr><td>자격 없는 사람이 외국인 관광객 대상 관광안내</td><td>500만원 이하의 과태료</td><td>법 제38조제6항, 제86조제1항제2호</td></tr>
+              <tr><td>관광사업자가 아닌 자의 관광표지 부착·유사 상호 사용</td><td>100만원 이하의 과태료</td><td>법 제10조제3항, 제86조제2항제2호</td></tr>
+              <tr><td>사실과 다른 관광표지 부착·표시·광고</td><td>등록취소 또는 6개월 이내 사업정지</td><td>법 제10조제2항, 제35조제1항제4호의2</td></tr>
+              <tr><td>등록취소·사업정지를 갈음하는 과징금</td><td>2천만원 이하의 과징금</td><td>법 제37조</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><b>개정 이력</b> — 관광진흥법은 2026. 6. 2. 법률 제21741호(시행 2026. 12. 3.)로 전담여행사 지정·취소·업무정지 등이 개정되었고, 시행령은 2026. 12. 1. 대통령령 제36884호(시행 2026. 12. 3.)로 일부개정되었습니다. 시행규칙은 2026. 12. 23. 문화체육관광부령 제662호(시행 2026. 12. 23.)로 일부개정(관광통역안내사 자격시험 면제 대상 확대 등)되었으며, 이 진단기가 쓰는 제18조·별표 3·별지 제1호서식은 그 개정의 영향을 받지 않음을 원문 대조로 확인했습니다. 시행령 별표 1은 2026. 8. 4. 개정본입니다. 이 진단기는 2026-12-27 현행 법령을 기준으로 합니다.</p>
+      </div>
+    </section>
+
+    <section class="card info-card" id="riskCard" aria-labelledby="riskTitle">
+      <div class="sec-title">
+        <h2 id="riskTitle">핵심 리스크 — 벌칙·과태료·행정처분</h2>
+        <p>2026-12-27 현행 법령 원문 기준</p>
+      </div>
+      <ul class="checklist reject">
+        <li><span class="cb" aria-hidden="true">!</span><span><b>무등록 영업</b> — 법 제4조제1항에 따른 등록 없이 여행업을 경영하면 3년 이하의 징역 또는 3천만원 이하의 벌금에 처합니다(관광진흥법 제82조제1호)</span></li>
+        <li><span class="cb" aria-hidden="true">!</span><span><b>보증보험등 미가입·미예치</b> — 법 제9조에 따른 보험·공제 가입이나 영업보증금 예치 없이 사업하면 등록취소 또는 6개월 이내 사업정지 사유가 됩니다(제35조제1항제4호). 등록 후 사업을 시작하기 전에 가입·예치해야 합니다</span></li>
+        <li><span class="cb" aria-hidden="true">!</span><span><b>기획여행 요건 위반</b> — 제12조에 따른 기획여행의 실시요건·실시방법을 위반하면 등록취소 또는 6개월 이내 사업정지 사유가 됩니다(제35조제1항제6호). 기획여행 광고에는 등록번호·상호·소재지·등록관청, 일정·경비·서비스 내용·최저 여행인원 등의 표시가 필요합니다(시행규칙 제21조)</span></li>
+        <li><span class="cb" aria-hidden="true">!</span><span><b>변경등록 미이행</b> — 상호·대표자 변경, 사무실 소재지 변경, 영업소 신설은 사유가 발생한 날부터 30일 이내에 변경등록을 해야 합니다(법 제4조제4항, 시행령 제6조, 시행규칙 제3조). 미이행 시 등록취소 또는 6개월 이내 사업정지 사유가 됩니다(제35조제1항제1호)</span></li>
+        <li><span class="cb" aria-hidden="true">!</span><span><b>여행계약·안전정보</b> — 여행계약을 체결할 때 안전정보를 서면으로 제공하고, 여행계약서 및 보험 가입 등 증명서류를 여행자에게 내주어야 하며, 여행일정(선택관광 포함)을 변경하려면 사전 동의를 받아야 합니다(법 제14조). 위반 시 등록취소·사업정지 사유(제35조제1항제7호)이고, 고의로 여행계약을 위반해 개선명령을 받고도 이행하지 않으면 1년 이하의 징역 또는 1천만원 이하의 벌금에 처합니다(제35조제1항제20호, 제84조제5호)</span></li>
+        <li><span class="cb" aria-hidden="true">!</span><span><b>결격사유</b> — 법 제7조제1항 각 호(피성년후견인·피한정후견인, 파산선고를 받고 복권되지 않은 사람, 이 법에 따라 등록등이 취소되거나 영업소가 폐쇄된 후 2년이 지나지 않은 사람, 이 법을 위반하여 징역 이상의 실형을 선고받고 집행이 끝난 후 2년이 지나지 않았거나 집행유예 기간 중인 사람)와 법 제11조의2제1항(형법 제347조·제347조의2·제348조·제355조·제356조 위반으로 금고 이상의 실형 후 2년 미경과 또는 집행유예 기간 중인 사람)에 해당하면 여행업 등록을 할 수 없습니다. 법인의 임원에 해당하는 사람이 있는 경우도 같습니다. 이 진단기는 대표자·임원의 결격사유를 자동 판정하지 않습니다</span></li>
+        <li><span class="cb" aria-hidden="true">!</span><span><b>휴업·폐업 통보</b> — 사업의 전부 또는 일부를 1개월 이상 휴업하거나 폐업하면 등록기관등의 장에게 알려야 하고(법 제8조제8항), 휴업 또는 폐업한 날부터 30일 이내에 통보서를 제출합니다(시행규칙 제17조). 이행하지 않으면 등록취소 또는 사업정지 사유가 됩니다(제35조제1항제3호의2)</span></li>
+        <li><span class="cb" aria-hidden="true">!</span><span><b>관광표지·상호</b> — 관광사업자가 아니면 관광표지를 붙이거나 관광사업 명칭이 포함된 상호를 사용할 수 없습니다(법 제10조제3항). 위반 시 100만원 이하의 과태료를 부과합니다(제86조제2항제2호). 사실과 다르게 관광표지를 붙이거나 표시·광고하면 등록취소 또는 사업정지 사유가 됩니다(제10조제2항, 제35조제1항제4호의2)</span></li>
+        <li><span class="cb" aria-hidden="true">!</span><span><b>관광통역안내</b> — 관광통역안내의 자격이 없는 사람이 외국인 관광객을 대상으로 관광안내를 하면 500만원 이하의 과태료를 부과합니다(법 제38조제6항, 제86조제1항제2호)</span></li>
+        <li><span class="cb" aria-hidden="true">!</span><span><b>과징금·행정처분</b> — 등록취소·사업정지 대신 2천만원 이하의 과징금을 부과할 수 있고(법 제37조), 사업정지는 6개월 이내 기간을 정해 명합니다(법 제35조제1항)</span></li>
+        <li><span class="cb" aria-hidden="true">!</span><span><b>국외여행 인솔자</b> — 내국인의 국외여행을 인솔하는 사람을 둘 때에는 자격요건을 갖추어 문화체육관광부장관에게 등록한 사람이어야 합니다(법 제13조). 등록하지 않은 사람에게 국외여행을 인솔하게 하면 6개월 이내 사업정지 사유가 됩니다(제35조제2항제1호)</span></li>
+        <li><span class="cb" aria-hidden="true">!</span><span><b>사증(비자) 대행</b> — 종합여행업·국내외여행업의 여행업 정의에는 사증을 받는 절차를 대행하는 행위가 포함됩니다(시행령 제2조제1항제1호가목·나목). 개별 사증 신청·대행의 요건과 절차는 사증(비자) 관련 법령과 관할 기관 안내에 따라 달라지므로 관할 확인이 필요합니다</span></li>
+      </ul>
+      <div class="notes">
+        <div class="note-item warn"><span class="nt"><b>계약 전 확인</b> — 사무실을 먼저 계약하거나 보증보험·공제에 가입하기 전에 등록기준(자본금·사무실)과 결격사유, 매출액 구간별 보증보험등 기준 금액을 먼저 확인하세요.</span></div>
+        <div class="note-item"><span class="nt"><b>확인 방법</b> — 법령 원문은 국가법령정보센터에서 확인하고, 등록·변경등록 절차와 구비서류는 관할 특별자치시·특별자치도·시·군·구 관광 담당 부서와 정부24 민원안내에서 확인하세요.</span></div>
+      </div>
+    </section>
+
+    <section class="card boundary-card" id="boundary" aria-labelledby="boundaryTitle">
+      <div class="sec-title">
+        <h2 id="boundaryTitle">업무 범위 안내 (업역 경계)</h2>
+        <p>행정사법 제2조 · 관광진흥법 · 변호사법 · 세무사법 · 공인중개사법</p>
+      </div>
+      <ul class="checklist plain">
+        <li><span class="cb" aria-hidden="true">✓</span><span><b>행정사 업무</b> — 임채호 행정사 사무소는 일반행정사 사무소로서 여행업 등록·변경등록의 사전 검토와 서류 작성을 상담합니다. 등록기준 충족과 등록 여부의 최종 판단은 특별자치시장·특별자치도지사·시장·군수·구청장이 제출서류와 등록기준, 대표자·임원의 결격사유를 심사해 정합니다.</span></li>
+        <li><span class="cb" aria-hidden="true">×</span><span><b>보험·공제·영업보증금</b> — 보증보험·공제 상품의 인수·가입과 영업보증금 예치 업무는 보험회사·공제사업자·관광협회 소관이며, 상품 가입을 대행하지 않습니다.</span></li>
+        <li><span class="cb" aria-hidden="true">×</span><span><b>사증(비자) 대행</b> — 개별 사증 신청·대행의 요건과 절차는 사증(비자) 관련 법령과 관할 기관 소관입니다. 사증 발급 여부를 단정하지 않습니다.</span></li>
+        <li><span class="cb" aria-hidden="true">×</span><span><b>다른 자격사 영역</b> — 법인 등기(법무사), 세무·회계(세무사·공인회계사), 법률 자문·소송 대리(변호사), 상가·사무실 임대차 중개(공인중개사)는 해당 자격사의 업무입니다.</span></li>
+        <li><span class="cb" aria-hidden="true">×</span><span><b>단정 금지</b> — 이 진단기는 일반 정보와 공개 기준 대조 참고용이며, 등록 가능 여부와 결과를 단정하지 않습니다. 개별 사안은 전문가·관할 기관 확인이 필요합니다.</span></li>
+      </ul>
+      <p class="note">※ 이 진단기는 참고용 안내 도구이며, 최종 등록 여부는 특별자치시장·특별자치도지사·시장·군수·구청장이 제출서류와 등록기준 충족 여부, 대표자·임원의 결격사유를 심사해 정합니다.</p>
+    </section>
+
+    <!-- ================= CTA ================= -->
+    <section class="cta" id="cta" aria-labelledby="ctaTitle">
+      <h2 id="ctaTitle">도움이 필요할 때</h2>
+      <p class="lead">이 진단기는 참고용입니다. 여행업 등록 상담과 사전 검토는 아래 창구에서 확인하세요.</p>
+      <div class="cta-cards">
+        <div class="cta-card wide" id="ctaExpert">
+          <span class="k">상담 연결 · 일반행정사 사무소</span>
+          <b>여행업(종합·국내외·국내) 등록 사전 검토 상담</b>
+          <span class="d">임채호 행정사 사무소</span>
+          <div class="contact-lines">
+            <span>전국 어디든 비대면 상담 가능</span>
+            <span>출입국민원 대행기관 등록번호 26-IC-RG-056 (등록일 2026-12-11)</span>
+          </div>
+          <div class="chrow">
+            <a class="ch primary" id="ctaTalk" href="https://talk.naver.com/WOWSLVB" target="_blank" rel="noopener noreferrer">네이버 톡톡 상담</a>
+            <a class="ch" id="ctaForm" href="https://docs.google.com/forms/d/e/1FAIpQLSdI0DRCPJbvC1js0IuEgbtodC9U3HBQOlnOAqL7fgtotkR0VA/viewform" target="_blank" rel="noopener noreferrer">상담신청 폼 · 구글폼</a>
+            <a class="ch" id="ctaMail" href="mailto:lim3624@naver.com">이메일 · lim3624@naver.com</a>
+            <a class="ch" id="ctaPlace" href="https://pcmap.place.naver.com/place/3406616719/home" target="_blank" rel="noopener noreferrer">네이버 플레이스</a>
+            <a class="ch" id="ctaHub" href="https://lim3624-cloud.github.io/inhuga-hub/" target="_blank" rel="noopener noreferrer">무료 자가진단·인허가 허브</a>
+          </div>
+          <p class="cta-visa" id="ctaVisa"><strong>사증(비자) 안내</strong> — 임채호 행정사 사무소는 출입국민원 대행기관 등록번호 26-IC-RG-056(등록일 2026-12-11)으로 등록되어 있습니다. 전자민원 대행은 대행기관 등록 후 3개월이 지나 하이코리아 대행 회원가입이 승인된 뒤 가능합니다(법무부고시 제2021-447호 제25조제1항). 방문 대행은 의뢰 외국인 기준 관할 청·사무소에서 처리하며(같은 고시 제29조제1항), 개별 사증 신청·대행의 요건과 절차는 사증(비자) 관련 법령과 관할 기관 안내에 따릅니다.</p>
+        </div>
+        <a class="cta-card" id="ctaKmong" href="https://kmong.com/gig/870758" target="_blank" rel="noopener noreferrer">
+          <span class="k">크몽 · 인허가·영업신고·등록 대행</span>
+          <b>인허가 서류 작성·접수 대행 상담</b>
+          <span class="d">업종별 적용 가능 여부는 상담에서 확인합니다</span>
+          <em>크몽 상품 보기 →</em>
+        </a>
+        <a class="cta-card" id="ctaNaverExpert" href="https://m.expert.naver.com/mobile/expert/product/detail?productId=100194445&amp;storeId=100062088" target="_blank" rel="noopener noreferrer">
+          <span class="k">네이버 eXpert · 1:1 서면 검토</span>
+          <b>유료 상담 — 영업신고·등록 서류 사전 검토</b>
+          <span class="d">네이버 지식iN eXpert에서 1:1 서면 검토로 상담하세요</span>
+          <em>네이버 eXpert 열기 →</em>
+        </a>
+        <a class="cta-card" id="ctaHubCard" href="https://lim3624-cloud.github.io/inhuga-hub/" target="_blank" rel="noopener noreferrer">
+          <span class="k">인허가 허브</span>
+          <b>무료 진단 · 인허가 도구 모음</b>
+          <span class="d">분야별 인허가 진단과 서류 안내를 한곳에서</span>
+          <em>인허가 허브 열기 →</em>
+        </a>
+      </div>
+      <p class="hubline">공식 창구 · <a id="ctaHubLine" href="https://lim3624-cloud.github.io/inhuga-hub/" target="_blank" rel="noopener noreferrer">무료 자가진단·인허가 허브 →</a></p>
+      <p class="fine">외부 링크는 클릭할 때만 이동합니다. 이 진단기는 참고용 안내 도구이며, 등록 결과를 단정하지 않습니다.</p>
+    </section>
+
+    <section class="card sources" id="sources">
+      <div class="sec-title">
+        <h2>공식 출처 · 기준일</h2>
+        <p>확인일 2026-12-27</p>
+      </div>
+      <p class="field-hint">아래 1차 자료를 직접 확인해 수치를 옮겼습니다(2026-12-27 대조). 법령·기준은 바뀔 수 있으므로 신청 전에 원문을 다시 확인하세요.</p>
+      <div class="source-list">
+        <a class="source-card" href="https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=286465" target="_blank" rel="noopener noreferrer">
+          <b>관광진흥법 [시행 2026. 12. 3.] [법률 제21741호, 2026. 6. 2., 일부개정]</b>
+          <span>제2조(정의 — 기획여행) · 제3조(관광사업의 종류) · 제4조(등록) · 제7조(결격사유) · 제8조(양수·휴폐업) · 제9조(보험 가입 등) · 제10조(관광표지) · 제11조의2(여행업 결격사유) · 제12조(기획여행) · 제13조(국외여행 인솔자) · 제14조(여행계약) · 제35조(등록취소 등) · 제37조(과징금) · 제38조(관광종사원) · 제43조·제45조(협회) · 제82조·제84조(벌칙) · 제86조(과태료).</span>
+          <em>국가법령정보센터</em>
+          <span class="url">https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=286465</span>
+        </a>
+        <a class="source-card" href="https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=292193" target="_blank" rel="noopener noreferrer">
+          <b>관광진흥법 시행령 [시행 2026. 12. 3.] [대통령령 제36884호, 2026. 12. 1., 일부개정]</b>
+          <span>제2조(관광사업의 종류 — 종합·국내외·국내여행업, 사증 대행 포함) · 제3조(등록절차) · 제4조(등록증 발급) · 제5조(등록기준 — 별표 1) · 제6조(변경등록) · 제39조(공제사업의 허가 등) · 제40조(공제사업의 내용).</span>
+          <em>국가법령정보센터</em>
+          <span class="url">https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=292193</span>
+        </a>
+        <a class="source-card" href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B4%80%EA%B4%91%EC%A7%84%ED%9D%A5%EB%B2%95%EC%8B%9C%ED%96%89%EA%B7%9C%EC%B9%99" target="_blank" rel="noopener noreferrer">
+          <b>관광진흥법 시행규칙 [시행 2026. 12. 23.] [문화체육관광부령 제662호, 2026. 12. 23., 일부개정]</b>
+          <span>제2조(관광사업의 등록신청) · 제3조(관광사업의 변경등록) · 제17조(휴업 또는 폐업의 통보) · 제18조(보험의 가입 등) · 제21조(기획여행의 광고) · 별표 3 · 별표 23 · 별지 제1호서식·별지 제6호서식·별지 제24호서식.</span>
+          <em>국가법령정보센터</em>
+          <span class="url">https://www.law.go.kr/법령/관광진흥법시행규칙</span>
+        </a>
+        <a class="source-card" href="https://www.law.go.kr/LSW/flDownload.do?bylClsCd=110201&amp;flSeq=167555295&amp;gubun=" target="_blank" rel="noopener noreferrer">
+          <b>관광진흥법 시행령 [별표 1] &lt;개정 2026. 8. 4.&gt; 관광사업의 등록기준(제5조 관련)</b>
+          <span>1. 여행업 — 가. 종합여행업: 자본금(개인의 경우 자산평가액) 5천만원 이상, 사무실의 소유권이나 사용권 / 나. 국내외여행업: 3천만원 이상, 사무실 / 다. 국내여행업: 1,500만원 이상(2024. 7. 1.~2026. 6. 30. 등록 신청은 750만원 이상), 사무실.</span>
+          <em>국가법령정보센터</em>
+          <span class="url">https://www.law.go.kr/LSW/flDownload.do?bylClsCd=110201&amp;flSeq=167555295&amp;gubun=</span>
+        </a>
+        <a class="source-card" href="https://www.law.go.kr/LSW/flDownload.do?bylClsCd=110201&amp;flSeq=170970511&amp;gubun=" target="_blank" rel="noopener noreferrer">
+          <b>관광진흥법 시행규칙 [별표 3] &lt;개정 2021. 9. 24.&gt; 보증보험등 가입금액(영업보증금 예치금액) 기준(제18조 관련)</b>
+          <span>국내여행업·국내외여행업·종합여행업 매출액 7구간별 금액(1억원 미만 20,000 / 30,000 / 50,000천원), 기획여행 추가 금액(2억·3억·5억·7억원) 및 비고 제1호~제5호.</span>
+          <em>국가법령정보센터</em>
+          <span class="url">https://www.law.go.kr/LSW/flDownload.do?bylClsCd=110201&amp;flSeq=170970511&amp;gubun=</span>
+        </a>
+        <a class="source-card" href="https://www.law.go.kr/LSW/flDownload.do?flSeq=170989597" target="_blank" rel="noopener noreferrer">
+          <b>관광진흥법 시행규칙 [별지 제1호서식] &lt;개정 2024. 11. 7.&gt; 관광사업 등록신청서</b>
+          <span>처리기간 — 여행업, 관광숙박업 및 야영장업: 7일 / 종합휴양업: 12일 / 외국인관광 도시민박업 및 한옥체험업: 14일 / 그 밖의 관광사업: 5일. 수수료 — 그 밖의 관광사업: 30,000원(숙박시설이 있는 경우 매 실당 700원 가산).</span>
+          <em>국가법령정보센터</em>
+          <span class="url">https://www.law.go.kr/LSW/flDownload.do?flSeq=170989597</span>
+        </a>
+        <a class="source-card" href="https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=13700000163" target="_blank" rel="noopener noreferrer">
+          <b>정부24 — 관광사업 등록</b>
+          <span>처리기간 총 7일(여행업 및 관광숙박업), 수수료 그 밖의 관광사업 30,000원, 신청서 별지 제1호서식, 근거 관광진흥법 제4조·시행규칙 제2조.</span>
+          <em>정부24</em>
+          <span class="url">https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=13700000163</span>
+        </a>
+        <a class="source-card" href="https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=13700000164" target="_blank" rel="noopener noreferrer">
+          <b>정부24 — 관광사업 변경등록</b>
+          <span>처리기간 총 4일, 수수료 15,000원(숙박시설 중 객실변경등록은 매 실당 600원 가산), 신청서 별지 제6호서식, 근거 관광진흥법 제4조·시행규칙 제3조.</span>
+          <em>정부24</em>
+          <span class="url">https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=13700000164</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap"><p>참고용 1분 자가진단 · v2 (2026-12-28) · 법령 확인일 2026-12-27 · 등록 결과를 단정하지 않음 · 관광진흥법 제3조·제4조·제9조·제12조·제35조·제38조·제82조·제86조 · 시행령 제2조·제5조·별표 1 · 시행규칙 제2조·제3조·제17조·제18조·별표 3·별지 제1호서식 원문 반영 · 서버 전송 없음 · <a href="./privacy.html">개인정보처리방침</a></p></div>
+  </footer>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ============================================================
+     0. 기준일 · 상수 · 고지
+     ============================================================ */
+  var ASOF = '2026-12-27';
+  var VERSION = 'v2 (2026-12-28)';
+  var MANDATORY = '본 결과는 참고용 1분 자가진단입니다. 실제 등록 여부는 특별자치시장·특별자치도지사·시장·군수·구청장이 제출서류와 등록기준 충족 여부, 대표자·임원의 결격사유를 심사해 정합니다. 이 화면은 결과를 단정하지 않습니다. 최종 확인이 필요합니다.';
+  var CONSULT = '전체 구비서류 목록·사업계획서 작성법·외국인 대표·임원이 있는 경우의 추가 서류·사증(비자) 관련 구체 절차는 개별 사안에 따라 달라지므로 사전 검토가 필요합니다.';
+  var CONTACT = { brand: '임채호 행정사 사무소', note: '전국 어디든 비대면 상담 가능' };
+
+  var STATUS_LABEL = { possible: '가능', caution: '조건부 주의', blocked: '등록 불가', check: '확인 필요', na: '해당 없음' };
+  var STATUS_CLASS = { possible: 's-possible', caution: 's-caution', blocked: 's-blocked', check: 's-check', na: 's-na' };
+
+  var ITEM_ORDER = ['biz', 'capital', 'office', 'sales', 'bondBase', 'pack', 'bondPack', 'guide'];
+  var ITEM_NAME = {
+    biz: '업종',
+    capital: '자본금·자산평가액',
+    office: '사무실',
+    sales: '직전 사업연도 매출액 구간',
+    bondBase: '기본 보증보험등·영업보증금',
+    pack: '기획여행 실시 여부',
+    bondPack: '기획여행 추가 보증보험등',
+    guide: '관광통역안내 자격 인력'
+  };
+
+  var BIZ_LABEL = {
+    total: '종합여행업 — 국내외 내국인 및 외국인 대상(사증 대행 포함)',
+    domintl: '국내외여행업 — 국내외 내국인 대상(사증 대행 포함)',
+    domestic: '국내여행업 — 국내 내국인 대상',
+    unknown: '확인 전'
+  };
+  var BIZ_NAME = { total: '종합여행업', domintl: '국내외여행업', domestic: '국내여행업' };
+  var BIZ_SHORT = {
+    total: '종합여행업 — 등록 대상(자본금 5천만원)',
+    domintl: '국내외여행업 — 등록 대상(자본금 3천만원)',
+    domestic: '국내여행업 — 등록 대상(자본금 1,500만원)'
+  };
+  var BIZ_CAP = { total: 5000, domintl: 3000, domestic: 1500 };
+  var BIZ_CAP_TEXT = { total: '5천만원', domintl: '3천만원', domestic: '1,500만원' };
+
+  var CAPITAL_LABEL = {
+    lt1500: '1,500만원 미만',
+    ge1500: '1,500만원 이상 ~ 3,000만원 미만',
+    ge3000: '3,000만원 이상 ~ 5,000만원 미만',
+    ge5000: '5,000만원 이상',
+    unknown: '확인 전'
+  };
+  var CAPITAL_VAL = { lt1500: 0, ge1500: 1500, ge3000: 3000, ge5000: 5000 };
+
+  var OFFICE_LABEL = {
+    own: '소유 — 사무실 소유권 있음(건축물 용도 확인 전)',
+    rented: '임차 등 — 사무실 사용권 있음(건축물 용도·공유오피스 인정 확인 전)',
+    zoning: '근린생활시설 등 용도 확인 완료 — 소유 또는 임차(사용권) 있음',
+    none: '없음 — 아직 사무실 미확보',
+    unknown: '확인 전'
+  };
+
+  var SALES_LABEL = {
+    'new': '신규 개업 — 직전 사업연도 매출액 없음',
+    under1: '1억원 미만',
+    b1_5: '1억원 이상 ~ 5억원 미만',
+    b5_10: '5억원 이상 ~ 10억원 미만',
+    b10_50: '10억원 이상 ~ 50억원 미만',
+    b50_100: '50억원 이상 ~ 100억원 미만',
+    b100_1000: '100억원 이상 ~ 1,000억원 미만',
+    over1000: '1,000억원 이상',
+    unknown: '확인 전'
+  };
+  var SALES_ROW = { 'new': 0, under1: 0, b1_5: 1, b5_10: 2, b10_50: 3, b50_100: 4, b100_1000: 5, over1000: 6 };
+  var SALES_ROW_NAME = {
+    'new': '1억원 미만(신규)',
+    under1: '1억원 미만',
+    b1_5: '1억원 이상 5억원 미만',
+    b5_10: '5억원 이상 10억원 미만',
+    b10_50: '10억원 이상 50억원 미만',
+    b50_100: '50억원 이상 100억원 미만',
+    b100_1000: '100억원 이상 1,000억원 미만',
+    over1000: '1,000억원 이상',
+    unknown: '확인 전'
+  };
+  var SALES_BASIS_LABEL = {
+    none: '해당 없음 확인 — 손익계산서 매출액 그대로 적용',
+    simple: '간편장부대상자(손익계산서 미작성) — 매출과 무관하게 1억원 미만 금액 적용',
+    side: '병행사업 — 여행업에서 발생한 매출액만으로 산정(확인 완료)',
+    exclude: '종합여행업 — 외국인관광객 관광알선용역 대가 제외(확인 완료)',
+    unknown: '확인 전'
+  };
+  /* 별표 3 기본 가입금액(단위: 천원) [매출구간][국내, 국내외, 종합] */
+  var BOND_BASE = [
+    [20000, 30000, 50000],
+    [30000, 40000, 65000],
+    [45000, 55000, 85000],
+    [85000, 100000, 150000],
+    [140000, 180000, 250000],
+    [450000, 750000, 1000000],
+    [750000, 1250000, 1510000]
+  ];
+  /* 별표 3 기획여행 추가 가입금액(단위: 천원) — 50억원 미만 2억원 */
+  var BOND_PACK = [200000, 200000, 200000, 200000, 300000, 500000, 700000];
+  var BOND_BIZ_COL = { domestic: 0, domintl: 1, total: 2 };
+
+  var BOND_LABEL = {
+    done: '완료 — 기준 금액 이상 가입(예치) 완료',
+    plan: '예정 — 기준 금액 이상 가입(예치) 예정(미완료)',
+    short: '미달 — 기준 금액 미달 또는 금액 미확인',
+    none: '없음 — 아직 가입·예치 계획 없음',
+    unknown: '확인 전'
+  };
+  var PACK_LABEL = {
+    no: '실시 안 함',
+    yes: '국외 기획여행 실시 예정(또는 실시 중)',
+    unknown: '확인 전'
+  };
+  var GUIDE_LABEL = {
+    have: '있음 — 관광통역안내 자격자 확보(재직·계약 완료)',
+    hirable: '채용 가능(예정) — 자격자 채용 예정, 아직 미확보',
+    none: '없음 — 자격자 미확보',
+    unknown: '확인 전'
+  };
+
+  function manText(cheon){
+    var man = cheon / 10;
+    var eok = Math.floor(man / 10000);
+    var rest = man % 10000;
+    function comma(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+    if (eok > 0 && rest > 0) return eok + '억 ' + comma(rest) + '만원';
+    if (eok > 0) return eok + '억원';
+    return comma(rest) + '만원';
+  }
+
+  /* 매출액 산정 특례 반영 유효 구간: 간편장부대상자는 매출과 무관하게 1억원 미만(0구간) */
+  function effRow(s){
+    if (s.salesBasis === 'simple') return 0;
+    if (!s.sales || s.sales === 'unknown') return null;
+    return SALES_ROW[s.sales];
+  }
+  function baseBond(s){
+    if (!s.biz || s.biz === 'unknown') return null;
+    var r = effRow(s);
+    if (r === null) return null;
+    return BOND_BASE[r][BOND_BIZ_COL[s.biz]];
+  }
+  function packBond(s){
+    if (!s.biz || s.biz === 'unknown') return null;
+    if (s.biz !== 'total' && s.biz !== 'domintl') return null;
+    var r = effRow(s);
+    if (r === null) return null;
+    return BOND_PACK[r];
+  }
+
+  /* ============================================================
+     1. 공개 기준 문구 · 리스크
+     ============================================================ */
+  var DEFAULT_LINES = [
+    '여행업 — 여행자 또는 운송시설·숙박시설, 그 밖에 여행에 딸리는 시설의 경영자 등을 위하여 그 시설 이용 알선이나 계약 체결의 대리, 여행에 관한 안내, 그 밖의 여행 편의를 제공하는 업입니다(관광진흥법 제3조제1항제1호). 종합여행업·국내외여행업·국내여행업으로 나뉩니다(시행령 제2조제1항제1호).',
+    '등록 — 특별자치시장·특별자치도지사·시장·군수·구청장에게 등록하고(법 제4조제1항), 자본금(개인의 경우 자산평가액) 종합 5천만원·국내외 3천만원·국내 1,500만원 이상과 사무실의 소유권 또는 사용권이 등록기준입니다(시행령 제5조·별표 1 제1호). 처리기간 7일·수수료 30,000원(시행규칙 별지 제1호서식).',
+    '보증보험등 — 등록 후 사업을 시작하기 전에 보증보험 또는 공제(시행령 제39조)에 가입하거나 업종별 관광협회에 영업보증금을 예치하고 사업하는 동안 계속 유지해야 합니다(법 제9조, 시행규칙 제18조제1항). 기준 금액은 직전 사업연도 매출액에 따라 별표 3과 같습니다.'
+  ];
+  var BOND_LINE_COMMON = '보증보험등 — 등록 후 사업을 시작하기 전에 보증보험 또는 공제(시행령 제39조)에 가입하거나 업종별 관광협회에 영업보증금을 예치하고 계속 유지해야 하며, 기준 금액은 직전 사업연도 매출액에 따라 별표 3과 같습니다(법 제9조, 시행규칙 제18조제1항·제3항).';
+  var BIZ_LINES = {
+    total: [
+      '종합여행업 — 국내외를 여행하는 내국인 및 외국인을 대상으로 하는 여행업이며, 사증(비자)을 받는 절차를 대행하는 행위를 포함합니다(관광진흥법 시행령 제2조제1항제1호가목).',
+      '등록기준 — 자본금(개인의 경우 자산평가액) 5천만원 이상, 사무실의 소유권 또는 사용권(시행령 제5조·별표 1 제1호가목). 특별자치시장·특별자치도지사·시장·군수·구청장에게 등록합니다(법 제4조제1항). 처리기간 7일·수수료 30,000원(시행규칙 별지 제1호서식).',
+      BOND_LINE_COMMON,
+      '기획여행·통역안내 — 국외 기획여행을 실시하려면 기획여행에 따른 보증보험등을 추가로 가입·예치하고(법 제12조, 시행규칙 제18조제2항), 외국인 관광객을 대상으로 하는 여행업자는 관광통역안내 자격을 가진 사람을 관광안내에 종사하게 해야 합니다(법 제38조제1항 단서).'
+    ],
+    domintl: [
+      '국내외여행업 — 국내외를 여행하는 내국인을 대상으로 하는 여행업이며, 사증(비자)을 받는 절차를 대행하는 행위를 포함합니다(관광진흥법 시행령 제2조제1항제1호나목).',
+      '등록기준 — 자본금(개인의 경우 자산평가액) 3천만원 이상, 사무실의 소유권 또는 사용권(시행령 제5조·별표 1 제1호나목). 특별자치시장·특별자치도지사·시장·군수·구청장에게 등록합니다(법 제4조제1항). 처리기간 7일·수수료 30,000원(시행규칙 별지 제1호서식).',
+      BOND_LINE_COMMON,
+      '기획여행 — 국외 기획여행을 실시할 수 있고, 실시하려면 기획여행에 따른 보증보험등을 추가로 가입·예치해야 합니다(법 제12조, 시행규칙 제18조제2항, 별표 3 비고 제1호).'
+    ],
+    domestic: [
+      '국내여행업 — 국내를 여행하는 내국인을 대상으로 하는 여행업입니다(관광진흥법 시행령 제2조제1항제1호다목).',
+      '등록기준 — 자본금(개인의 경우 자산평가액) 1,500만원 이상, 사무실의 소유권 또는 사용권(시행령 제5조·별표 1 제1호다목). 750만원 한시 특례(2024. 7. 1.부터 2026. 6. 30.까지 등록 신청)는 종료되었습니다. 처리기간 7일·수수료 30,000원(시행규칙 별지 제1호서식).',
+      BOND_LINE_COMMON,
+      '기획여행 제외 — 기획여행은 국외여행을 대상으로 하고(법 제2조제3호), 국내외여행업·종합여행업만 실시할 수 있으므로 국내여행업은 기획여행 대상이 아닙니다(시행규칙 별표 3 비고 제1호).'
+    ]
+  };
+
+  var RISKS = [
+    '무등록 영업 — 법 제4조제1항에 따른 등록 없이 여행업을 경영하면 3년 이하의 징역 또는 3천만원 이하의 벌금에 처합니다(관광진흥법 제82조제1호).',
+    '보증보험등 미가입·미예치 — 법 제9조에 따른 보험·공제 가입이나 영업보증금 예치 없이 사업하면 등록취소 또는 6개월 이내 사업정지 사유가 됩니다(제35조제1항제4호). 등록 후 사업을 시작하기 전에 가입·예치해야 합니다.',
+    '기획여행 요건 위반 — 제12조에 따른 기획여행의 실시요건·실시방법을 위반하면 등록취소 또는 6개월 이내 사업정지 사유가 됩니다(제35조제1항제6호). 기획여행 광고에는 등록번호·상호·소재지·등록관청, 일정·경비·서비스 내용·최저 여행인원 등의 표시가 필요합니다(시행규칙 제21조).',
+    '변경등록 미이행 — 상호·대표자 변경, 사무실 소재지 변경, 영업소 신설은 사유가 발생한 날부터 30일 이내에 변경등록을 해야 합니다(법 제4조제4항, 시행령 제6조, 시행규칙 제3조). 미이행 시 등록취소 또는 6개월 이내 사업정지 사유가 됩니다(제35조제1항제1호).',
+    '여행계약·안전정보 — 여행계약을 체결할 때 안전정보를 서면으로 제공하고, 여행계약서 및 보험 가입 등 증명서류를 여행자에게 내주어야 하며, 여행일정(선택관광 포함)을 변경하려면 사전 동의를 받아야 합니다(법 제14조). 위반 시 등록취소·사업정지 사유(제35조제1항제7호)이고, 고의로 여행계약을 위반해 개선명령을 받고도 이행하지 않으면 1년 이하의 징역 또는 1천만원 이하의 벌금에 처합니다(제35조제1항제20호, 제84조제5호).',
+    '결격사유 — 법 제7조제1항 각 호(피성년후견인·피한정후견인, 파산선고를 받고 복권되지 않은 사람, 이 법에 따라 등록등이 취소되거나 영업소가 폐쇄된 후 2년이 지나지 않은 사람, 이 법을 위반하여 징역 이상의 실형을 선고받고 집행이 끝난 후 2년이 지나지 않았거나 집행유예 기간 중인 사람)와 법 제11조의2제1항(형법 제347조·제347조의2·제348조·제355조·제356조 위반으로 금고 이상의 실형 후 2년 미경과 또는 집행유예 기간 중인 사람)에 해당하면 여행업 등록을 할 수 없습니다. 법인의 임원에 해당하는 사람이 있는 경우도 같습니다. 이 진단기는 대표자·임원의 결격사유를 자동 판정하지 않습니다.',
+    '휴업·폐업 통보 — 사업의 전부 또는 일부를 1개월 이상 휴업하거나 폐업하면 등록기관등의 장에게 알려야 하고(법 제8조제8항), 휴업 또는 폐업한 날부터 30일 이내에 통보서를 제출합니다(시행규칙 제17조). 이행하지 않으면 등록취소 또는 사업정지 사유가 됩니다(제35조제1항제3호의2).',
+    '관광표지·상호 — 관광사업자가 아니면 관광표지를 붙이거나 관광사업 명칭이 포함된 상호를 사용할 수 없습니다(법 제10조제3항). 위반 시 100만원 이하의 과태료를 부과합니다(제86조제2항제2호). 사실과 다르게 관광표지를 붙이거나 표시·광고하면 등록취소 또는 사업정지 사유가 됩니다(제10조제2항, 제35조제1항제4호의2).',
+    '관광통역안내 — 관광통역안내의 자격이 없는 사람이 외국인 관광객을 대상으로 관광안내를 하면 500만원 이하의 과태료를 부과합니다(법 제38조제6항, 제86조제1항제2호).',
+    '과징금·행정처분 — 등록취소·사업정지 대신 2천만원 이하의 과징금을 부과할 수 있고(법 제37조), 사업정지는 6개월 이내 기간을 정해 명합니다(법 제35조제1항).',
+    '국외여행 인솔자 — 내국인의 국외여행을 인솔하는 사람을 둘 때에는 자격요건을 갖추어 문화체육관광부장관에게 등록한 사람이어야 합니다(법 제13조). 등록하지 않은 사람에게 국외여행을 인솔하게 하면 6개월 이내 사업정지 사유가 됩니다(제35조제2항제1호).',
+    '사증(비자) 대행 — 종합여행업·국내외여행업의 여행업 정의에는 사증을 받는 절차를 대행하는 행위가 포함됩니다(시행령 제2조제1항제1호가목·나목). 개별 사증 신청·대행의 요건과 절차는 사증(비자) 관련 법령과 관할 기관 안내에 따라 달라지므로 관할 확인이 필요합니다.'
+  ];
+
+  /* ============================================================
+     2. 판정 로직 (v2)
+     ============================================================ */
+  function pick(raw, map){
+    return (typeof raw === 'string' && Object.prototype.hasOwnProperty.call(map, raw)) ? raw : '';
+  }
+
+  function normState(raw){
+    var r = raw || {};
+    return {
+      biz: pick(r.biz, BIZ_LABEL),
+      capital: pick(r.capital, CAPITAL_LABEL),
+      office: pick(r.office, OFFICE_LABEL),
+      sales: pick(r.sales, SALES_LABEL),
+      salesBasis: pick(r.salesBasis, SALES_BASIS_LABEL),
+      bondBase: pick(r.bondBase, BOND_LABEL),
+      pack: pick(r.pack, PACK_LABEL),
+      bondPack: pick(r.bondPack, BOND_LABEL),
+      guide: pick(r.guide, GUIDE_LABEL)
+    };
+  }
+
+  function evalBiz(s){
+    if (s.biz === '' || s.biz === 'unknown') {
+      return { status: 'check', short: '업종(종합·국내외·국내)을 선택하세요', lines: ['여행업은 종합여행업(국내외 내국인 및 외국인 대상), 국내외여행업(국내외 내국인 대상), 국내여행업(국내 내국인 대상)으로 나뉩니다(관광진흥법 시행령 제2조제1항제1호). 업종에 따라 자본금 기준과 기획여행 실시 여부가 달라집니다.'] };
+    }
+    if (s.biz === 'total') {
+      return { status: 'possible', short: BIZ_SHORT.total, lines: ['종합여행업은 국내외를 여행하는 내국인 및 외국인을 대상으로 하는 여행업이며, 사증(비자)을 받는 절차를 대행하는 행위를 포함합니다(시행령 제2조제1항제1호가목). 자본금(개인의 경우 자산평가액) 5천만원 이상과 사무실의 소유권 또는 사용권이 등록기준입니다(시행령 별표 1 제1호가목).'] };
+    }
+    if (s.biz === 'domintl') {
+      return { status: 'possible', short: BIZ_SHORT.domintl, lines: ['국내외여행업은 국내외를 여행하는 내국인을 대상으로 하는 여행업이며, 사증(비자)을 받는 절차를 대행하는 행위를 포함합니다(시행령 제2조제1항제1호나목). 자본금(개인의 경우 자산평가액) 3천만원 이상과 사무실의 소유권 또는 사용권이 등록기준입니다(시행령 별표 1 제1호나목).'] };
+    }
+    return { status: 'possible', short: BIZ_SHORT.domestic, lines: ['국내여행업은 국내를 여행하는 내국인을 대상으로 하는 여행업입니다(시행령 제2조제1항제1호다목). 자본금(개인의 경우 자산평가액) 1,500만원 이상과 사무실의 소유권 또는 사용권이 등록기준입니다(시행령 별표 1 제1호다목). 국내여행업 750만원 한시 특례(2024. 7. 1.부터 2026. 6. 30.까지 등록 신청)는 종료되었습니다.'] };
+  }
+
+  function evalCapital(s){
+    if (s.biz === '' || s.biz === 'unknown') {
+      return { status: 'check', short: '업종을 먼저 선택하세요', lines: ['자본금 기준은 종합여행업 5천만원, 국내외여행업 3천만원, 국내여행업 1,500만원 이상입니다(시행령 별표 1 제1호).'] };
+    }
+    var need = BIZ_CAP[s.biz];
+    var needTxt = BIZ_CAP_TEXT[s.biz];
+    var name = BIZ_NAME[s.biz];
+    var crit = '법인은 납입자본금, 개인은 등록하려는 사업에 제공되는 자산의 평가액이 기준입니다(법 제4조제3항). ' + name + ' 기준 ' + needTxt + ' 이상이어야 합니다(시행령 제5조·별표 1 제1호).';
+    var extra = (s.biz === 'domestic') ? ' 국내여행업 750만원 한시 특례(2024. 7. 1.부터 2026. 6. 30.까지 등록 신청)는 종료되었습니다.' : '';
+    if (s.capital === '' || s.capital === 'unknown') {
+      return { status: 'check', short: '자본금·자산평가액을 선택하세요', lines: [crit] };
+    }
+    if (CAPITAL_VAL[s.capital] >= need) {
+      return { status: 'possible', short: '기준 충족 — ' + name + ' ' + needTxt + ' 이상', lines: [crit + extra, '등록 신청 시 자본금의 납입을 증명하는 서류(개인의 경우 영업용 자산명세서 및 그 증명서류)를 첨부합니다(시행규칙 제2조제3항).'] };
+    }
+    return { status: 'blocked', short: '기준 미달 — ' + name + ' ' + needTxt + ' 이상 필요', lines: [crit + extra + ' 등록 신청 시 자본금의 납입을 증명하는 서류(개인의 경우 영업용 자산명세서 및 그 증명서류)를 첨부합니다(시행규칙 제2조제3항).'] };
+  }
+
+  function evalOffice(s){
+    if (s.office === '' || s.office === 'unknown') {
+      return { status: 'check', short: '사무실 소유권·사용권 확보 상태를 선택하세요', lines: ['등록기준상 사무실은 소유권이나 사용권이 있을 것이 요구됩니다(시행령 별표 1 제1호 각 목 (2)). 건축물 용도(근린생활시설 등)와 공유오피스·소호 인정 여부는 관할 지자체 확인이 필요합니다.'] };
+    }
+    var base = '시행령 별표 1 제1호 각 목 (2)는 사무실의 소유권이나 사용권만 정하고 면적·건축물 용도 기준은 두지 않습니다. 다만 사무실로 사용할 건축물의 용도(근린생활시설 등)와 지자체 실무 기준은 관할 특별자치시·특별자치도·시·군·구에 확인하세요. 지자체 민원편람에는 건축물 용도가 주택인 경우 사무실로 인정되지 않는다고 안내하는 사례가 있습니다.';
+    if (s.office === 'zoning') {
+      return { status: 'possible', short: '사무실 확보 — 근린생활시설 등 용도 확인 완료', lines: [base, '사무실의 소유권 또는 사용권이 있고 건축물 용도(근린생활시설 등)까지 확인한 경우입니다. 실제 인정 여부는 관할 지자체 확인에 따릅니다.'] };
+    }
+    if (s.office === 'own' || s.office === 'rented') {
+      return { status: 'caution', short: '사무실 확보 — 건축물 용도·공유오피스 인정 확인 필요', lines: [base, '소유·임차(사용권)만으로는 충분하지 않을 수 있습니다. 건축물 용도와 공유오피스·소호 사무실 인정 여부를 관할 지자체에 확인한 뒤 「근린생활시설 등 용도 확인 완료」를 선택하세요.'] };
+    }
+    return { status: 'blocked', short: '사무실 없음 — 소유권 또는 사용권 필요', lines: [base, '사무실 소재지는 등록신청서에 적는 주사업장 소재지이고, 사무실 소재지의 변경과 영업소의 신설은 변경등록 사항입니다(시행령 제6조제1항제5호, 시행규칙 제3조).'] };
+  }
+
+  function evalSales(s){
+    if (s.biz === '' || s.biz === 'unknown') {
+      return { status: 'check', short: '업종을 먼저 선택하세요', lines: ['업종을 선택해야 시행규칙 별표 3 기준 보증보험등 가입금액을 산출할 수 있습니다(시행규칙 제18조제3항). 매출액 구간과 함께 간편장부대상자(손익계산서 미작성)·병행사업·종합여행업의 외국인관광객 관광알선용역 대가 제외 해당 여부(별표 3 비고 제2호·제4호·제5호)도 확인해야 합니다.'] };
+    }
+    var name = BIZ_NAME[s.biz];
+    if (s.salesBasis === 'simple') {
+      var amt = BOND_BASE[0][BOND_BIZ_COL[s.biz]];
+      var ls = ['간편장부대상자(손익계산서를 작성하지 않은 자)는 직전 사업연도 매출액과 무관하게 1억원 미만에 해당하는 금액을 적용합니다(시행규칙 별표 3 비고 제2호). 별표 3 기준 ' + name + ' 보증보험등 가입금액(영업보증금 예치금액)은 ' + manText(amt) + '입니다.'];
+      if (s.biz === 'total' || s.biz === 'domintl') ls.push('기획여행을 실시하면 기획여행에 따른 보증보험등 ' + manText(packBond(s)) + '을 추가로 가입·예치해야 합니다(시행규칙 제18조제2항, 별표 3 비고 제1호).');
+      else ls.push('국내여행업은 기획여행 실시 대상이 아니므로 기획여행 추가 보증보험등은 해당 없습니다(별표 3 비고 제1호).');
+      ls.push('여행업과 다른 사업을 병행하면 직전 사업연도 매출액은 여행업에서 발생한 매출액만으로 산정합니다(별표 3 비고 제4호).');
+      if (s.biz === 'total') ls.push('종합여행업은 「부가가치세법 시행령」 제33조제2항제7호에 따른 외국인관광객 관광알선용역의 대가는 매출액에서 제외합니다(별표 3 비고 제5호).');
+      return { status: 'possible', short: '간편장부대상자 — 매출과 무관하게 1억원 미만 금액 기준 ' + manText(amt), lines: ls };
+    }
+    if (s.sales === '' || s.sales === 'unknown') {
+      return { status: 'check', short: '직전 사업연도 매출액 구간을 선택하세요', lines: ['보증보험등의 가입금액(영업보증금 예치금액)은 직전 사업연도 매출액(손익계산서에 표시된 매출액) 규모에 따라 별표 3과 같이 정해집니다(시행규칙 제18조제3항). 신규 사업개시 연도(매출액 없음)와 간편장부대상자는 1억원 미만 금액이 적용됩니다(별표 3 비고 제2호·제3호).'] };
+    }
+    var rowName = SALES_ROW_NAME[s.sales];
+    var baseAmt = baseBond(s);
+    var baseTxt = manText(baseAmt);
+    var l = ['별표 3 기준 ' + name + ' 보증보험등 가입금액(영업보증금 예치금액)은 ' + baseTxt + '입니다(시행규칙 제18조제3항, 별표 3).' + (s.sales === 'new' ? ' 신규 사업개시 연도(매출액 없음)는 직전 사업연도 매출액 1억원 미만에 해당하는 금액을 적용합니다(별표 3 비고 제3호).' : '')];
+    if (s.biz === 'total' || s.biz === 'domintl') l.push('기획여행을 실시하면 기획여행에 따른 보증보험등 ' + manText(packBond(s)) + '을 추가로 가입·예치해야 합니다(시행규칙 제18조제2항, 별표 3 비고 제1호).');
+    else l.push('국내여행업은 기획여행 실시 대상이 아니므로 기획여행 추가 보증보험등은 해당 없습니다(별표 3 비고 제1호).');
+    l.push('여행업과 다른 사업을 병행하면 직전 사업연도 매출액은 여행업에서 발생한 매출액만으로 산정합니다(별표 3 비고 제4호).');
+    if (s.biz === 'total') l.push('종합여행업은 「부가가치세법 시행령」 제33조제2항제7호에 따른 외국인관광객 관광알선용역의 대가는 매출액에서 제외합니다(별표 3 비고 제5호).');
+    if (s.salesBasis === '') {
+      return { status: 'check', short: '직전 매출 ' + rowName + ' — 매출액 산정 특례(간편장부·병행·알선대가 제외) 해당 여부를 선택하세요', lines: l };
+    }
+    if (s.salesBasis === 'unknown') {
+      return { status: 'caution', short: '직전 매출 ' + rowName + ' — 기준 ' + baseTxt + ' (간편장부·병행·알선대가 제외 전제 확인 필요)', lines: l.concat(['매출액 산정 전제(간편장부대상자 여부·병행사업 여부·종합여행업의 외국인관광객 관광알선용역 대가 제외)가 확인되지 않아 금액을 확정하지 않습니다. 확인 전에는 조건부 주의로 표시합니다(시행규칙 별표 3 비고 제2호·제4호·제5호).']) };
+    }
+    if (s.salesBasis === 'side') {
+      return { status: 'possible', short: '직전 매출 ' + rowName + ' — ' + name + ' 기준 ' + baseTxt + ' (병행사업: 여행업 매출만)', lines: l.concat(['병행사업 확인 — 여행업과 다른 사업을 병행하는 경우 여행업에서 발생한 매출액만으로 산정합니다(별표 3 비고 제4호).']) };
+    }
+    if (s.salesBasis === 'exclude') {
+      if (s.biz !== 'total') {
+        return { status: 'caution', short: '알선대가 제외는 종합여행업에만 적용 — 해당 여부 확인 필요', lines: l.concat(['외국인관광객 관광알선용역 대가 제외는 종합여행업에만 적용됩니다(별표 3 비고 제5호). 선택한 업종(' + name + ')에는 적용되지 않으므로 매출액 산정 전제를 다시 확인하세요.']) };
+      }
+      return { status: 'possible', short: '직전 매출 ' + rowName + ' — ' + name + ' 기준 ' + baseTxt + ' (알선대가 제외 반영)', lines: l.concat(['종합여행업 확인 — 「부가가치세법 시행령」 제33조제2항제7호에 따른 외국인관광객 관광알선용역의 대가는 매출액에서 제외합니다(별표 3 비고 제5호).']) };
+    }
+    return { status: 'possible', short: '직전 매출 ' + rowName + ' — ' + name + ' 기준 ' + baseTxt, lines: l };
+  }
+
+  function evalBondBase(s){
+    if (s.biz === '' || s.biz === 'unknown') {
+      return { status: 'check', short: '업종을 먼저 선택하세요', lines: ['보증보험등 가입금액(영업보증금 예치금액)은 업종과 직전 사업연도 매출액에 따라 다릅니다(시행규칙 제18조제3항, 별표 3).'] };
+    }
+    var baseAmt = baseBond(s);
+    if (baseAmt === null) {
+      return { status: 'check', short: '매출액 구간(또는 간편장부대상자)을 먼저 선택하세요', lines: ['기본 보증보험등 기준 금액은 직전 사업연도 매출액 구간에 따라 별표 3과 같이 정해집니다(시행규칙 제18조제3항). 매출액 구간을 선택하면 기준 금액을 산출합니다.'] };
+    }
+    var wrap = '여행업자는 그 사업을 시작하기 전에 여행계약의 이행과 관련한 사고로 관광객에게 피해를 준 경우 그 손해를 배상할 것을 내용으로 하는 보증보험 또는 시행령 제39조에 따른 공제(보증보험등)에 가입하거나 업종별 관광협회에 영업보증금을 예치하고, 사업을 하는 동안(휴업기간 포함) 계속 유지해야 합니다(법 제9조, 시행규칙 제18조제1항).';
+    var baseTxt = manText(baseAmt);
+    var amtLine = '기본 보증보험등 기준 금액 — 별표 3 ' + baseTxt + '입니다(시행규칙 제18조제3항, 별표 3).' + (s.salesBasis === 'simple' ? ' 간편장부대상자(손익계산서 미작성)는 매출과 무관하게 1억원 미만 금액을 적용합니다(별표 3 비고 제2호).' : '');
+    if (s.bondBase === '' || s.bondBase === 'unknown') {
+      return { status: 'check', short: '기본 보증보험등 가입·예치 상태를 선택하세요', lines: [wrap, amtLine] };
+    }
+    if (s.bondBase === 'done') {
+      return { status: 'possible', short: '기본 보증보험등 완료 — 기준 ' + baseTxt, lines: [wrap, amtLine, '가입·예치 사실을 증명하는 서류를 지체 없이 특별자치시장·특별자치도지사·시장·군수·구청장에게 제출합니다(시행규칙 제18조제4항).'] };
+    }
+    if (s.bondBase === 'plan') {
+      return { status: 'caution', short: '기본 보증보험등 가입 예정 — 아직 완료 전(기준 ' + baseTxt + ')', lines: [wrap, amtLine, '가입(예치) 예정은 완료가 아니므로 조건부 주의로 표시합니다. 사업을 시작하기 전에 기준 금액 이상으로 가입·예치를 마치고 증명서류를 제출해야 합니다(시행규칙 제18조제1항·제4항).'] };
+    }
+    if (s.bondBase === 'short') {
+      return { status: 'caution', short: '기본 보증보험등 기준 금액 미달·미확인 — ' + baseTxt + ' 이상 필요', lines: [wrap, amtLine, '기본 기준 금액에 맞춰 보증보험·공제 가입이나 영업보증금 예치를 준비하고, 증명서류를 지체 없이 시장·군수·구청장에게 제출하세요(시행규칙 제18조제4항).'] };
+    }
+    return { status: 'caution', short: '기본 보증보험등 미가입·미예치 — 사업 시작 전 필요(미이행 시 등록취소·사업정지 사유)', lines: [wrap, amtLine, '보험·공제에 가입하지 않거나 영업보증금을 예치하지 않으면 등록취소 또는 6개월 이내 사업정지 사유가 됩니다(법 제35조제1항제4호).'] };
+  }
+
+  function evalPack(s){
+    if (s.biz === '' || s.biz === 'unknown') {
+      return { status: 'check', short: '업종을 먼저 선택하세요', lines: ['기획여행은 국외여행을 하려는 여행자를 위하여 목적지·일정·서비스 내용과 요금을 미리 정하고 참가자를 모집해 실시하는 여행이며(법 제2조제3호), 국내외여행업·종합여행업만 실시할 수 있습니다(시행규칙 별표 3 비고 제1호).'] };
+    }
+    if (s.biz === 'domestic') {
+      if (s.pack === 'yes') {
+        return { status: 'caution', short: '국내여행업은 기획여행 실시 불가 — 종합·국내외여행업 검토', lines: ['기획여행은 국외여행을 대상으로 하고(법 제2조제3호), 국내외여행업 또는 종합여행업을 하는 여행업자만 기획여행을 실시할 수 있습니다(시행규칙 별표 3 비고 제1호). 국내여행업으로 등록하면서 기획여행을 실시하려면 종합여행업 또는 국내외여행업 등록이 필요합니다.'] };
+      }
+      return { status: 'na', short: '국내여행업 — 기획여행 해당 없음', lines: ['국내여행업은 국내를 여행하는 내국인을 대상으로 하는 여행업이고(시행령 제2조제1항제1호다목), 기획여행은 국외여행을 대상으로 하므로(법 제2조제3호) 국내여행업은 기획여행 실시 대상이 아닙니다(시행규칙 별표 3 비고 제1호).'] };
+    }
+    if (s.pack === '' || s.pack === 'unknown') {
+      return { status: 'check', short: '기획여행 실시 여부를 선택하세요', lines: ['종합여행업·국내외여행업은 국외 기획여행을 실시할 수 있고, 실시하려면 기획여행에 따른 보증보험등을 추가로 가입·예치해야 합니다(법 제12조, 시행규칙 제18조제2항, 별표 3 비고 제1호).'] };
+    }
+    if (s.pack === 'no') {
+      return { status: 'possible', short: '기획여행 미실시 — 추가 보증보험등 해당 없음', lines: ['기획여행을 실시하지 않으면 기획여행에 따른 추가 보증보험등은 해당 없습니다. 다만 기획여행을 나중에 실시하려면 기획여행 사업을 시작하기 전에 추가 보증보험등을 가입·예치해야 합니다(시행규칙 제18조제2항).'] };
+    }
+    var tiers = ' 추가 금액은 직전 사업연도 매출액 50억원 미만(신규 포함) 2억원, 50억원 이상 100억원 미만 3억원, 100억원 이상 1,000억원 미만 5억원, 1,000억원 이상 7억원입니다(별표 3).';
+    var pb = packBond(s);
+    var sel = (pb !== null) ? ' 현재 입력 기준 추가 금액은 ' + manText(pb) + '입니다.' : '';
+    return { status: 'possible', short: '기획여행 실시 — 추가 보증보험등 별도 필요', lines: ['기획여행은 국외여행을 대상으로 하고(법 제2조제3호), 국내외여행업·종합여행업이 실시할 수 있습니다(시행규칙 별표 3 비고 제1호). 실시하려면 기획여행에 따른 보증보험등을 추가로 가입·예치해야 합니다(법 제12조, 시행규칙 제18조제2항).' + tiers + sel] };
+  }
+
+  function evalBondPack(s){
+    if (s.biz === '' || s.biz === 'unknown') {
+      return { status: 'check', short: '업종을 먼저 선택하세요', lines: ['기획여행 추가 보증보험등은 국내외여행업·종합여행업이 기획여행을 실시하는 경우에 적용됩니다(시행규칙 제18조제2항, 별표 3 비고 제1호).'] };
+    }
+    if (s.biz === 'domestic') {
+      return { status: 'na', short: '국내여행업 — 기획여행 추가 보증보험등 해당 없음', lines: ['국내여행업은 기획여행 실시 대상이 아니므로 기획여행에 따른 추가 보증보험등은 해당 없습니다(시행규칙 별표 3 비고 제1호).'] };
+    }
+    if (s.pack === '' || s.pack === 'unknown') {
+      return { status: 'check', short: '기획여행 실시 여부를 먼저 선택하세요', lines: ['기획여행을 실시하면 기획여행에 따른 보증보험등을 추가로 가입·예치해야 합니다(시행규칙 제18조제2항, 별표 3 비고 제1호).'] };
+    }
+    if (s.pack === 'no') {
+      return { status: 'na', short: '기획여행 미실시 — 추가 보증보험등 해당 없음', lines: ['기획여행을 실시하지 않으면 기획여행에 따른 추가 보증보험등은 해당 없습니다. 다만 기획여행을 나중에 실시하려면 기획여행 사업을 시작하기 전에 추가 보증보험등을 가입·예치해야 합니다(시행규칙 제18조제2항).'] };
+    }
+    var packAmt = packBond(s);
+    if (packAmt === null) {
+      return { status: 'check', short: '매출액 구간(또는 간편장부대상자)을 먼저 선택하세요', lines: ['기획여행 추가 보증보험등 금액은 직전 사업연도 매출액에 따라 정해집니다(시행규칙 별표 3). 매출액 구간을 선택하면 추가 기준 금액을 산출합니다.'] };
+    }
+    var baseAmt = baseBond(s);
+    var packTxt = manText(packAmt);
+    var totalTxt = manText(baseAmt + packAmt);
+    var wrapP = '기획여행을 실시하려는 국내외여행업·종합여행업 여행업자는 기존 보증보험등에 추가로 기획여행에 따른 보증보험등에 가입하거나 영업보증금을 예치·유지해야 합니다(법 제9조, 시행규칙 제18조제2항, 별표 3 비고 제1호).';
+    var amtLineP = '기획여행 추가 보증보험등 기준 금액 — 별표 3 ' + packTxt + '입니다. 기본 ' + manText(baseAmt) + ' + 기획여행 ' + packTxt + ' = 합계 ' + totalTxt + '입니다(시행규칙 제18조제3항, 별표 3).';
+    if (s.bondPack === '' || s.bondPack === 'unknown') {
+      return { status: 'check', short: '기획여행 추가 보증보험등 가입·예치 상태를 선택하세요', lines: [wrapP, amtLineP] };
+    }
+    if (s.bondPack === 'done') {
+      return { status: 'possible', short: '기획여행 추가 보증보험등 완료 — 기준 ' + packTxt + ' (기본 포함 합계 ' + totalTxt + ')', lines: [wrapP, amtLineP, '가입·예치 사실을 증명하는 서류를 지체 없이 특별자치시장·특별자치도지사·시장·군수·구청장에게 제출합니다(시행규칙 제18조제4항).'] };
+    }
+    if (s.bondPack === 'plan') {
+      return { status: 'caution', short: '기획여행 추가 보증보험등 가입 예정 — 아직 완료 전(기준 ' + packTxt + ')', lines: [wrapP, amtLineP, '추가 보증보험등 가입(예치) 예정은 완료가 아니므로 조건부 주의로 표시합니다. 기획여행 사업을 시작하기 전에 추가 기준 금액 이상으로 가입·예치를 마쳐야 합니다(시행규칙 제18조제2항·제4항).'] };
+    }
+    if (s.bondPack === 'short') {
+      return { status: 'caution', short: '기획여행 추가 보증보험등 기준 금액 미달·미확인 — ' + packTxt + ' 이상 필요', lines: [wrapP, amtLineP, '기획여행 추가 기준 금액에 맞춰 보증보험·공제 가입이나 영업보증금 예치를 준비하고, 증명서류를 지체 없이 시장·군수·구청장에게 제출하세요(시행규칙 제18조제4항).'] };
+    }
+    return { status: 'caution', short: '기획여행 추가 보증보험등 미가입·미예치 — 기획여행 시작 전 추가 필요', lines: [wrapP, amtLineP, '기획여행에 따른 추가 보증보험등에 가입하지 않거나 영업보증금을 추가 예치하지 않으면 등록취소 또는 6개월 이내 사업정지 사유가 됩니다(법 제35조제1항제4호·제6호).'] };
+  }
+
+  function evalGuide(s){
+    if (s.biz === '' || s.biz === 'unknown') {
+      return { status: 'check', short: '업종을 먼저 선택하세요', lines: ['외국인 관광객을 대상으로 하는 여행업자는 관광통역안내의 자격을 가진 사람을 관광안내에 종사하게 해야 합니다(법 제38조제1항 단서).'] };
+    }
+    if (s.biz === 'domintl' || s.biz === 'domestic') {
+      return { status: 'na', short: '내국인 대상 여행업 — 관광통역안내 의무 해당 없음', lines: ['국내외여행업·국내여행업은 내국인을 대상으로 하는 여행업이므로, 외국인 관광객을 대상으로 하는 여행업자에게 적용되는 관광통역안내 자격자 종사 요건(법 제38조제1항 단서)이 적용되지 않습니다. 다만 외국인 관광객을 대상으로 관광안내를 하게 되는 경우에는 관광통역안내 자격 요건을 확인하세요(법 제38조제1항 단서·제6항).'] };
+    }
+    if (s.guide === '' || s.guide === 'unknown') {
+      return { status: 'check', short: '관광통역안내 자격 인력 확보 상태를 선택하세요', lines: ['외국인 관광객을 대상으로 하는 여행업자는 관광통역안내의 자격을 가진 사람을 관광안내에 종사하게 해야 합니다(법 제38조제1항 단서).'] };
+    }
+    if (s.guide === 'have') {
+      return { status: 'possible', short: '관광통역안내 자격자 확보 — 외국인 관광객 안내 요건 충족', lines: ['종합여행업은 외국인을 대상으로 하는 여행업이므로, 외국인 관광객을 대상으로 하는 여행업자는 관광통역안내의 자격을 가진 사람을 관광안내에 종사하게 해야 합니다(법 제38조제1항 단서). 관광통역안내의 자격이 없는 사람은 외국인 관광객을 대상으로 하는 관광안내를 할 수 없습니다(법 제38조제6항).'] };
+    }
+    if (s.guide === 'hirable') {
+      return { status: 'caution', short: '관광통역안내 자격자 채용 가능(예정) — 실제 확보 전(재직·계약 완료 필요)', lines: ['외국인 관광객을 대상으로 하는 여행업자는 관광통역안내의 자격을 가진 사람을 관광안내에 종사하게 해야 합니다(법 제38조제1항 단서). 채용 가능(예정)만으로는 요건을 갖춘 것으로 보지 않으며, 실제 재직·계약 완료로 확보한 경우에만 충족으로 표시합니다.'] };
+    }
+    return { status: 'caution', short: '자격자 없음 — 외국인 관광객 안내 시 관광통역안내 자격자 필요', lines: ['외국인 관광객을 대상으로 하는 여행업자는 관광통역안내의 자격을 가진 사람을 관광안내에 종사하게 해야 합니다(법 제38조제1항 단서). 관광통역안내의 자격이 없는 사람이 외국인 관광객을 대상으로 관광안내를 하면 500만원 이하의 과태료를 부과합니다(법 제38조제6항, 제86조제1항제2호).'] };
+  }
+
+  function pickRisks(s, overall){
+    var out = [];
+    function add(i){ if (out.indexOf(i) < 0) out.push(i); }
+    add(0);
+    if (s.bondBase !== 'done' || ((s.biz === 'total' || s.biz === 'domintl') && s.pack === 'yes' && s.bondPack !== 'done')) add(1);
+    if (s.pack === 'yes') add(2);
+    if (overall === 'possible' || overall === 'caution') { add(3); add(6); }
+    add(5);
+    if (s.biz === 'total' || s.biz === 'domintl') add(10);
+    if (s.biz === 'total') add(8);
+    add(4);
+    var fill = [1, 2, 7, 9, 8, 10, 11, 3, 6];
+    for (var i = 0; i < fill.length && out.length < 6; i++) add(fill[i]);
+    return out.slice(0, 6);
+  }
+
+  function diagnose(raw){
+    var s = normState(raw);
+    var it = {
+      biz: evalBiz(s), capital: evalCapital(s), office: evalOffice(s), sales: evalSales(s),
+      bondBase: evalBondBase(s), pack: evalPack(s), bondPack: evalBondPack(s), guide: evalGuide(s)
+    };
+    var allEmpty = (s.biz === '' && s.capital === '' && s.office === '' && s.sales === '' && s.salesBasis === '' && s.bondBase === '' && s.pack === '' && s.bondPack === '' && s.guide === '');
+    var overall, headline, sub;
+    if (allEmpty) {
+      overall = 'check';
+      headline = '입력 전입니다 — 업종부터 고르면 8개 항목을 기준과 대조합니다';
+      sub = '처음에는 모든 입력이 비어 있는 확인 필요 상태입니다. 업종을 고르면 자본금·사무실·매출 구간·기본 보증보험등·기획여행·추가 보증보험등·관광통역안내 항목을 대조합니다.';
+    } else {
+      var sts = ITEM_ORDER.map(function(k){ return it[k].status; });
+      if (sts.indexOf('blocked') >= 0) overall = 'blocked';
+      else if (sts.indexOf('check') >= 0) overall = 'check';
+      else if (sts.indexOf('caution') >= 0) overall = 'caution';
+      else overall = 'possible';
+
+      if (overall === 'blocked') {
+        if (it.capital.status === 'blocked') {
+          headline = '등록 불가 — 자본금·자산평가액이 ' + BIZ_NAME[s.biz] + ' 기준 ' + BIZ_CAP_TEXT[s.biz] + ' 미만입니다';
+        } else if (it.office.status === 'blocked') {
+          headline = '등록 불가 — 사무실(소유권 또는 사용권)이 필요합니다';
+        } else {
+          headline = '등록 불가 — 입력 기준으로 등록기준을 충족하지 못합니다';
+        }
+        sub = '아래 항목별 판정을 확인하고, 부족한 등록기준(자본금·사무실)을 보완한 뒤 관할 특별자치시장·특별자치도지사·시장·군수·구청장에게 등록을 신청하세요.';
+      } else if (overall === 'check') {
+        if (s.biz === '') headline = '확인 필요 — 업종을 먼저 선택하세요';
+        else headline = '확인 필요 — 아직 확인하지 않은 항목이 있습니다';
+        sub = '확인 필요 항목을 입력하면 공개 기준과의 차이를 대조합니다.';
+      } else if (overall === 'caution') {
+        headline = '조건부 주의 — 보완·확인이 필요한 항목이 있습니다';
+        sub = '아래 핵심 기준과 항목별 판정을 확인하고, 보완·확인 후 등록을 준비하세요. 최종 등록 여부는 관할 지자체의 심사로 정해집니다.';
+      } else {
+        headline = '가능 — 입력 기준으로 여행업 등록기준을 갖춘 것으로 보입니다';
+        sub = '입력 기준으로 공개 기준을 충족하는 것으로 보입니다. 실제 등록 여부는 관할 특별자치시장·특별자치도지사·시장·군수·구청장의 심사와 제출서류, 대표자·임원의 결격사유 확인으로 정해집니다. 최종 확인 전에는 단정할 수 없습니다.';
+      }
+    }
+
+    var counts = { possible: 0, caution: 0, blocked: 0, check: 0, na: 0 };
+    ITEM_ORDER.forEach(function(k){ counts[it[k].status] += 1; });
+    var countsText = '가능 ' + counts.possible + ' · 조건부 주의 ' + counts.caution + ' · 등록 불가 ' + counts.blocked + ' · 확인 필요 ' + counts.check + (counts.na ? ' · 해당 없음 ' + counts.na : '');
+    var publicLines = BIZ_LINES[s.biz] ? BIZ_LINES[s.biz] : DEFAULT_LINES;
+    var riskIndexes = pickRisks(s, overall);
+
+    return {
+      version: VERSION, asof: ASOF, state: s,
+      overall: overall, badge: STATUS_LABEL[overall], headline: headline, sub: sub,
+      counts: counts, countsText: countsText,
+      items: it, itemOrder: ITEM_ORDER, publicLines: publicLines,
+      risks: RISKS, riskIndexes: riskIndexes, consult: CONSULT
+    };
+  }
+
+  /* ============================================================
+     3. 화면 렌더링
+     ============================================================ */
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+  function readState(){
+    return {
+      biz: $('fBiz').value,
+      capital: $('fCapital').value,
+      office: $('fOffice').value,
+      sales: $('fSales').value,
+      salesBasis: $('fSalesBasis').value,
+      bondBase: $('fBondBase').value,
+      pack: $('fPackage').value,
+      bondPack: $('fBondPack').value,
+      guide: $('fGuide').value
+    };
+  }
+
+  function setState(st){
+    $('fBiz').value = st.biz || '';
+    $('fCapital').value = st.capital || '';
+    $('fOffice').value = st.office || '';
+    $('fSales').value = st.sales || '';
+    $('fSalesBasis').value = st.salesBasis || '';
+    $('fBondBase').value = st.bondBase || '';
+    $('fPackage').value = st.pack || '';
+    $('fBondPack').value = st.bondPack || '';
+    $('fGuide').value = st.guide || '';
+    render();
+  }
+
+  function tileHtml(k, d){
+    var t = d.items[k];
+    var cls = 'tile ' + STATUS_CLASS[t.status];
+    return '<div class="' + cls + '" data-item="' + k + '" data-status="' + t.status + '">' +
+      '<div class="tile-head"><span class="tile-name">' + esc(ITEM_NAME[k]) + '</span>' +
+      '<span class="tile-badge">' + esc(STATUS_LABEL[t.status]) + '</span></div>' +
+      '<p class="tile-sum">' + esc(t.short) + '</p></div>';
+  }
+
+  function render(){
+    var raw = readState();
+    var d = diagnose(raw);
+
+    $('packBondField').hidden = (raw.pack !== 'yes');
+
+    $('resultTop').className = 'result-top ' + STATUS_CLASS[d.overall];
+    $('resBadge').textContent = d.badge;
+    $('resHeadline').textContent = d.headline;
+    $('resSub').textContent = d.sub;
+    $('resCounts').innerHTML = d.countsText.split(' · ').map(function(x){ return '<span style="white-space:nowrap">' + esc(x) + '</span>'; }).join(' · ');
+
+    var tiles = '';
+    ITEM_ORDER.forEach(function(k){ tiles += tileHtml(k, d); });
+    $('itemTiles').innerHTML = tiles;
+
+    var pl = '';
+    d.publicLines.forEach(function(line){ pl += '<li>' + esc(line) + '</li>'; });
+    $('publicLines').innerHTML = pl;
+
+    var rl = '';
+    d.riskIndexes.forEach(function(idx){ rl += '<li>' + esc(RISKS[idx]) + '</li>'; });
+    $('riskList').innerHTML = rl;
+
+    $('consultText').textContent = d.consult;
+    $('mandatoryNotice').textContent = MANDATORY;
+  }
+
+  /* ============================================================
+     4. 요약 복사 · 토스트
+     ============================================================ */
+  var toastT = null;
+  function toast(msg){
+    var t = $('toast');
+    t.textContent = msg;
+    t.classList.add('on');
+    if (toastT) clearTimeout(toastT);
+    toastT = setTimeout(function(){ t.classList.remove('on'); }, 2200);
+  }
+
+  function buildSummary(d){
+    var s = d.state;
+    var L = [];
+    L.push('[여행업(종합·국내외·국내) 등록 1분 진단기 ' + VERSION + ' · 법령 확인일 ' + ASOF + ']');
+    var packBondTxt = ((s.biz === 'total' || s.biz === 'domintl') && s.pack === 'yes') ? (BOND_LABEL[s.bondPack] || '미입력') : '해당 없음';
+    var inp = '입력 — 업종: ' + (BIZ_LABEL[s.biz] || '미입력') +
+      ' / 자본금·자산평가액: ' + (CAPITAL_LABEL[s.capital] || '미입력') +
+      ' / 사무실: ' + (OFFICE_LABEL[s.office] || '미입력') +
+      ' / 직전 사업연도 매출액 구간: ' + (SALES_LABEL[s.sales] || '미입력') +
+      ' / 매출액 산정 특례: ' + (SALES_BASIS_LABEL[s.salesBasis] || '미입력') +
+      ' / 기본 보증보험등·영업보증금: ' + (BOND_LABEL[s.bondBase] || '미입력') +
+      ' / 기획여행 실시 여부: ' + (PACK_LABEL[s.pack] || '미입력') +
+      ' / 기획여행 추가 보증보험등: ' + packBondTxt +
+      ' / 관광통역안내 자격 인력: ' + (GUIDE_LABEL[s.guide] || '미입력');
+    L.push(inp);
+    L.push('종합 — ' + d.badge + ': ' + d.headline);
+    d.itemOrder.forEach(function(k){
+      var stLbl = STATUS_LABEL[d.items[k].status];
+      var sh = d.items[k].short;
+      L.push('- ' + ITEM_NAME[k] + ': ' + stLbl + ' — ' + sh);
+    });
+    L.push('핵심 공개 기준:');
+    d.publicLines.forEach(function(x, i){ L.push((i + 1) + '. ' + x); });
+    L.push('사전 검토: ' + d.consult);
+    L.push('참고용 자가진단 — ' + MANDATORY);
+    L.push(CONTACT.brand + ' · ' + CONTACT.note);
+    return L.join('\n');
+  }
+
+  function legacyCopy(text){
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+
+  function copySummary(){
+    var d = diagnose(readState());
+    var text = buildSummary(d);
+    function done(ok){ toast(ok ? '진단 요약을 복사했습니다' : '복사할 수 없습니다 — 화면의 내용을 길게 눌러 복사하세요'); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ done(legacyCopy(text)); });
+    } else {
+      done(legacyCopy(text));
+    }
+  }
+
+  /* ============================================================
+     5. 이벤트 연결
+     ============================================================ */
+  function bind(){
+    ['fBiz', 'fCapital', 'fOffice', 'fSales', 'fSalesBasis', 'fBondBase', 'fPackage', 'fBondPack', 'fGuide'].forEach(function(id){
+      var el = $(id);
+      el.addEventListener('input', render);
+      el.addEventListener('change', render);
+    });
+
+    $('btnExample').addEventListener('click', function(){
+      setState({ biz: 'total', capital: 'ge5000', office: 'zoning', sales: 'new', salesBasis: 'none', bondBase: 'done', pack: 'no', bondPack: '', guide: 'have' });
+      toast('예시를 채웠습니다 — 종합여행업 · 자본금 5,000만원 이상 · 사무실 임차(근린생활시설 등 용도 확인 완료) · 신규 개업 · 매출액 산정 특례 해당 없음 · 기본 보증보험 5,000만원 완료 · 기획여행 미실시 · 관광통역안내 자격자 확보(재직·계약 완료)');
+      $('resultCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    function reset(){
+      setState({ biz: '', capital: '', office: '', sales: '', salesBasis: '', bondBase: '', pack: '', bondPack: '', guide: '' });
+      toast('입력을 초기화했습니다');
+    }
+    $('btnReset').addEventListener('click', reset);
+    $('btnReset2').addEventListener('click', reset);
+    $('btnCopy').addEventListener('click', copySummary);
+  }
+
+  bind();
+  render();
+
+  window.APP = {
+    diagnose: diagnose,
+    readState: readState,
+    setState: setState,
+    buildSummary: buildSummary,
+    VERSION: VERSION,
+    ASOF: ASOF,
+    STATUS_LABEL: STATUS_LABEL,
+    ITEM_ORDER: ITEM_ORDER,
+    ITEM_NAME: ITEM_NAME,
+    BIZ_LABEL: BIZ_LABEL,
+    CAPITAL_LABEL: CAPITAL_LABEL,
+    OFFICE_LABEL: OFFICE_LABEL,
+    SALES_LABEL: SALES_LABEL,
+    SALES_BASIS_LABEL: SALES_BASIS_LABEL,
+    BOND_LABEL: BOND_LABEL,
+    PACK_LABEL: PACK_LABEL,
+    GUIDE_LABEL: GUIDE_LABEL,
+    MANDATORY: MANDATORY,
+    CONSULT_LINE: CONSULT,
+    CONTACT: CONTACT,
+    DEFAULT_LINES: DEFAULT_LINES,
+    BIZ_LINES: BIZ_LINES,
+    RISKS: RISKS
+  };
+})();
+</script>
+</body>
+</html>
