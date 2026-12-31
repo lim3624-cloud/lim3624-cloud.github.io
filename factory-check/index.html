@@ -1,0 +1,1508 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#1d4ed8">
+<meta name="version" content="v1.1 (2026-12-31)">
+<title>공장등록 · 공장설립승인 1분 진단기 (500㎡ 기준) | 임채호 행정사 사무소</title>
+<meta name="description" content="[v1.1 · 2026-12-31] 공장 신설·증설·업종변경·제조시설 설치를 준비하는 분을 위한 참고용 자가진단. 건축물대장 용도, 입지 유형, 공장건축면적(㎡/평), 사업 유형, 수도권 권역, 배출시설 여부, 필지 지정 업종 일치 여부를 입력하면 산업집적법 제13조·제14조의3·제15조·제16조·제20조·제38조, 시행령 제18조의2·제20조·제43조, 시행규칙 제10조·제12조, 물환경보전법 시행규칙 별표 4, 건축법 시행령 별표 1 기준을 대조해 신호등으로 보여 드립니다. 입력값은 서버로 전송하지 않습니다.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4ed8'/%3E%3Cg fill='none' stroke='%23dbeafe' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 52V30l13 7v-7l13 7V22h13l9 8v22Z'/%3E%3Cpath d='M14 40h4M26 40h4M40 36h6v6h-6zM14 21V13h5v8'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#f4f6fa; --bg-grad:#e9f0ff; --panel:#ffffff; --panel-2:#f8fafd;
+    --ink:#0f172a; --ink-2:#334155; --muted:#64748b;
+    --line:#e3e8f0; --line-2:#cfd8e6;
+    --accent:#2563eb; --accent-2:#1d4ed8; --accent-weak:#eff4ff; --accent-line:#c7d7fe;
+    --green:#16a34a; --green-ink:#15803d; --green-bg:#eaf7ef; --green-line:#bbe6c9;
+    --red:#dc2626; --red-ink:#b91c1c; --red-bg:#fdeeee; --red-line:#f5c2c2;
+    --amber:#b45309; --amber-ink:#92400e; --amber-bg:#fff8e8; --amber-line:#f5d899;
+    --slate-ink:#334155; --slate-bg:#eef2f7; --slate-line:#cbd5e1;
+    --radius:20px; --radius-sm:14px;
+    --shadow:0 1px 2px rgba(15,23,42,.04), 0 10px 30px rgba(15,23,42,.055);
+    --shadow-soft:0 1px 2px rgba(15,23,42,.05);
+    --ease:cubic-bezier(.22,.61,.36,1);
+    --font:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink); font-family:var(--font);
+    font-size:16px; line-height:1.56; letter-spacing:-.01em; word-break:keep-all; overflow-wrap:break-word;
+    -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  }
+  body::before{
+    content:""; position:fixed; inset:0 0 auto 0; height:360px; z-index:0; pointer-events:none;
+    background:linear-gradient(180deg,var(--bg-grad) 0%, rgba(244,246,250,0) 100%);
+  }
+  .app{position:relative; z-index:1; display:flex; flex-direction:column; min-height:100vh; min-height:100dvh}
+  .app>main{flex:1 0 auto}
+  button{font-family:inherit; font-size:inherit; color:inherit; border:0; background:none; cursor:pointer}
+  a{color:var(--accent-2); text-decoration:none}
+  a:hover{text-decoration:underline}
+  :focus-visible{outline:2.5px solid var(--accent); outline-offset:2px}
+  .wrap{width:100%; max-width:1080px; margin:0 auto; padding:0 20px}
+  .num{font-variant-numeric:tabular-nums; font-feature-settings:"tnum" 1}
+
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:7px;
+    min-height:46px; padding:11px 18px; border-radius:12px; background:var(--panel); color:var(--ink-2);
+    border:1px solid var(--line-2); font-weight:700; font-size:14.5px; white-space:nowrap;
+    transition:transform .12s var(--ease), background-color .18s var(--ease), border-color .18s var(--ease), box-shadow .18s var(--ease);
+    touch-action:manipulation; -webkit-tap-highlight-color:transparent; text-decoration:none;
+  }
+  .btn:hover{background:#fafbfc; border-color:#bcc7d8; text-decoration:none}
+  .btn:active{transform:scale(.965); transition-duration:.06s}
+  .btn.small{min-height:44px; padding:9px 13px; font-size:13.5px; border-radius:10px}
+  .btn.primary{background:var(--accent-2); border-color:var(--accent-2); color:#fff}
+  .btn.primary:hover{background:#1a43b8}
+
+  .topbar{
+    position:sticky; top:0; z-index:40;
+    backdrop-filter:saturate(180%) blur(16px); -webkit-backdrop-filter:saturate(180%) blur(16px);
+    background:rgba(255,255,255,.84); border-bottom:1px solid rgba(227,232,240,.95);
+  }
+  .topbar-in{max-width:1080px; margin:0 auto; padding:11px 20px; display:flex; align-items:center; gap:12px}
+  .brand{display:flex; align-items:center; gap:10px; min-width:0}
+  .brand-mark{
+    width:36px; height:36px; border-radius:11px; flex:none; display:grid; place-items:center;
+    background:linear-gradient(160deg,#2563eb,#4f46e5); color:#fff;
+    box-shadow:0 4px 12px rgba(37,99,235,.28), inset 0 1px 0 rgba(255,255,255,.25);
+  }
+  .brand-mark svg{width:21px; height:21px}
+  .brand-name{font-size:17px; font-weight:800; letter-spacing:-.02em; line-height:1.15}
+  .brand-sub{font-size:11.5px; color:var(--muted); line-height:1.2}
+  .topbar-spacer{flex:1}
+  .topbar-note{flex:none; font-size:11.5px; font-weight:800; color:#42526b; background:#eef2f8; border:1px solid var(--line); border-radius:999px; padding:5px 10px; white-space:nowrap}
+
+  .hero{padding:30px 0 14px; text-align:center}
+  .kicker{display:inline-flex; align-items:center; gap:7px; font-size:12px; font-weight:800; color:var(--accent-2); background:var(--accent-weak); border:1px solid var(--accent-line); padding:5px 12px; border-radius:999px}
+  .hero h1{font-size:clamp(24px,4.5vw,36px); font-weight:850; line-height:1.24; margin:14px auto 10px; max-width:920px; letter-spacing:-.03em}
+  .hero p.lead{color:var(--ink-2); max-width:880px; margin:0 auto; font-size:15.5px; line-height:1.62}
+  .stats{display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:16px}
+  .stat{background:#fff; border:1px solid var(--line); border-radius:999px; padding:6px 12px; font-size:12px; font-weight:700; color:#44516a; box-shadow:var(--shadow-soft)}
+  .disclaimer{margin:16px auto 0; max-width:900px; display:flex; gap:10px; text-align:left; background:var(--amber-bg); border:1px solid var(--amber-line); color:var(--amber-ink); border-radius:14px; padding:12px 14px; font-size:13px; line-height:1.55}
+  .disclaimer svg{width:19px; height:19px; flex:none; margin-top:1px}
+  .disclaimer b{font-weight:850}
+
+  .law-banner{display:flex; align-items:flex-start; gap:10px; max-width:920px; margin:12px auto 14px; padding:12px 15px; border-radius:16px; background:linear-gradient(135deg,#eef4ff 0%,#f5f2ff 100%); border:1.5px solid #b8cdf8; border-left:6px solid var(--accent); box-shadow:0 2px 12px rgba(37,99,235,.10); text-align:left}
+  .law-banner .lb-ico{flex:none; width:22px; height:22px; margin-top:2px; color:var(--accent-2)}
+  .law-banner .lb-body{flex:1; min-width:0}
+  .law-banner .lb-kicker{display:inline-block; font-size:11px; font-weight:850; color:#fff; background:var(--accent-2); border-radius:10px; padding:3px 9px; margin-bottom:5px; line-height:1.5}
+  .law-banner .lb-main{margin:0; font-size:13.6px; font-weight:750; color:#16305e; line-height:1.58; letter-spacing:-.01em}
+  .law-banner .lb-sub{margin:4px 0 0; font-size:12.2px; color:#3f5170; line-height:1.5}
+
+  .card{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow)}
+  section{margin-top:16px}
+  .sec-title{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin:0 0 12px}
+  .sec-title h2{font-size:19px; font-weight:820; margin:0; letter-spacing:-.02em}
+  .sec-title p{margin:0; color:var(--muted); font-size:13px}
+
+  .form-card{padding:18px 20px 20px}
+  #formCard,#trackCard,#riskCard,#boundary,#cta,#sources{scroll-margin-top:74px}
+  .field{margin-bottom:14px}
+  .field:last-child{margin-bottom:0}
+  .field-label{display:block; font-size:13.5px; font-weight:800; color:var(--ink-2); margin-bottom:6px}
+  .field-hint{font-size:12.2px; color:var(--muted); margin:6px 0 0; line-height:1.5}
+  .select, .input{
+    width:100%; min-height:48px; padding:11px 13px; border-radius:12px; border:1.5px solid var(--line-2);
+    background:#fff; color:var(--ink); font-family:inherit; font-size:16px; line-height:1.4;
+    transition:border-color .18s var(--ease), box-shadow .18s var(--ease);
+    -webkit-appearance:none; appearance:none;
+  }
+  .select{
+    padding-right:38px;
+    background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat:no-repeat; background-position:right 13px center;
+  }
+  .select:focus, .input:focus{border-color:var(--accent); outline:none; box-shadow:0 0 0 4px rgba(37,99,235,.13)}
+  .input::placeholder{color:#a5afbe}
+  .field[hidden]{display:none !important}
+  .hint-box{margin-top:12px; padding:10px 12px; border-radius:12px; background:#f7f9fd; border:1px solid var(--line); font-size:12.2px; color:var(--muted); line-height:1.55}
+  .hint-box b{color:var(--ink-2); font-weight:800}
+  .form-tools{display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; margin:-2px 0 14px}
+  .form-tools .btn.small{white-space:normal; text-align:left; line-height:1.35}
+
+  fieldset.radio-set{border:0; margin:0; padding:0; min-width:0}
+  fieldset.radio-set legend{padding:0; margin-bottom:6px; width:100%}
+  .radio-group{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+  .radio-opt{position:relative; display:flex; align-items:center; gap:9px; min-height:48px; padding:10px 12px; border-radius:12px; border:1.5px solid var(--line-2); background:#fff; cursor:pointer; font-size:14.5px; font-weight:700; color:var(--ink-2); line-height:1.35; transition:border-color .18s var(--ease), background-color .18s var(--ease), box-shadow .18s var(--ease); touch-action:manipulation}
+  .radio-opt:hover{border-color:#bcc7d8; background:#fafbfc}
+  .radio-opt input{position:absolute; inset:0; width:100%; height:100%; opacity:0; margin:0; cursor:pointer}
+  .radio-opt .dot{flex:none; width:20px; height:20px; border-radius:50%; border:2px solid #aab6c8; background:#fff; display:grid; place-items:center}
+  .radio-opt .dot::after{content:""; width:10px; height:10px; border-radius:50%; background:var(--accent-2); transform:scale(0); transition:transform .14s var(--ease)}
+  .radio-opt input:checked + .dot{border-color:var(--accent-2)}
+  .radio-opt input:checked + .dot::after{transform:scale(1)}
+  .radio-opt input:checked ~ .rlabel{color:var(--accent-2)}
+  .radio-opt:has(input:checked){border-color:var(--accent-2); background:var(--accent-weak); box-shadow:0 0 0 3px rgba(37,99,235,.10)}
+  .radio-opt input:focus-visible + .dot{outline:2.5px solid var(--accent); outline-offset:2px}
+  .radio-opt.disabled{opacity:.5; cursor:not-allowed; background:#f3f5f9}
+  .radio-opt .rlabel{flex:1; min-width:0}
+  .radio-sub{display:block; font-size:11.6px; font-weight:650; color:var(--muted); margin-top:1px; line-height:1.4}
+
+  .area-row{display:flex; gap:8px; align-items:stretch}
+  .area-row .input{flex:1; min-width:0}
+  .unit-toggle{display:flex; flex:none; border:1.5px solid var(--line-2); border-radius:12px; overflow:hidden; background:#fff}
+  .unit-btn{min-height:48px; min-width:52px; padding:8px 12px; font-size:14.5px; font-weight:800; color:var(--muted); background:#fff; transition:background-color .16s var(--ease), color .16s var(--ease); touch-action:manipulation}
+  .unit-btn + .unit-btn{border-left:1px solid var(--line-2)}
+  .unit-btn.on{background:var(--accent-2); color:#fff}
+  .area-conv{margin:6px 0 0; font-size:12.6px; font-weight:750; color:var(--accent-2); line-height:1.45}
+  .area-conv.muted{color:var(--muted); font-weight:650}
+
+  .result{margin-top:14px; overflow:hidden; scroll-margin-top:74px}
+  .result-top{padding:20px 22px 16px; border-bottom:1px solid var(--line); background:linear-gradient(135deg,#f5f8ff,#ffffff 70%)}
+  .result-top.s-check{background:linear-gradient(135deg,#e8f0ff,#ffffff 70%)}
+  .result-top.s-caution{background:linear-gradient(135deg,#fff4e0,#ffffff 70%)}
+  .result-top.s-possible{background:linear-gradient(135deg,#e9f8ef,#ffffff 70%)}
+  .result-top.s-blocked{background:linear-gradient(135deg,#fdeeee,#ffffff 70%)}
+  .badge-row{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+  .signal{width:13px; height:13px; border-radius:50%; background:var(--slate-line); box-shadow:0 0 0 4px rgba(148,163,184,.18); flex:none}
+  .s-blocked .signal{background:var(--red); box-shadow:0 0 0 4px rgba(220,38,38,.16)}
+  .s-caution .signal{background:#d97706; box-shadow:0 0 0 4px rgba(217,119,6,.16)}
+  .s-possible .signal{background:var(--green); box-shadow:0 0 0 4px rgba(22,163,74,.16)}
+  .s-check .signal{background:var(--accent); box-shadow:0 0 0 4px rgba(37,99,235,.16)}
+  .status-badge{display:inline-flex; align-items:center; gap:6px; padding:5px 11px; border-radius:999px; font-size:13px; font-weight:850; background:var(--slate-bg); color:var(--slate-ink); border:1px solid var(--slate-line)}
+  .s-check .status-badge{background:var(--accent-weak); color:var(--accent-2); border-color:var(--accent-line)}
+  .s-caution .status-badge{background:var(--amber-bg); color:var(--amber-ink); border-color:var(--amber-line)}
+  .s-possible .status-badge{background:var(--green-bg); color:var(--green-ink); border-color:var(--green-line)}
+  .s-blocked .status-badge{background:var(--red-bg); color:var(--red-ink); border-color:var(--red-line)}
+  .result-headline{font-size:clamp(20px,3.3vw,26px); font-weight:850; margin:10px 0 4px; letter-spacing:-.025em; line-height:1.28}
+  .result-sub{font-size:13.6px; color:var(--ink-2); margin:0; font-weight:650; line-height:1.55}
+  .result-counts{margin:8px 0 0; font-size:12.5px; font-weight:750; color:var(--muted); line-height:1.5}
+  .result-body{padding:16px 22px 22px}
+  .h3{font-size:13.5px; font-weight:850; color:var(--accent-2); margin:20px 0 8px; letter-spacing:.01em; line-height:1.4}
+  .h3:first-child{margin-top:0}
+  .h3-sub{font-size:11.5px; font-weight:700; color:var(--muted); margin-left:6px}
+  .note{font-size:12px; color:var(--muted); line-height:1.55; margin:6px 0 0}
+
+  .risk-list{list-style:none; margin:0; padding:0; border:1px solid var(--red-line); border-radius:14px; overflow:hidden; background:#fff}
+  .risk-list li{display:flex; gap:8px; padding:10px 12px; border-bottom:1px solid #f3dede; font-size:13px; color:var(--ink-2); line-height:1.55}
+  .risk-list li:last-child{border-bottom:0}
+  .risk-list li::before{content:"!"; flex:none; width:18px; height:18px; border-radius:6px; margin-top:1px; display:grid; place-items:center; background:var(--red-bg); border:1px solid var(--red-line); color:var(--red-ink); font-size:11.5px; font-weight:900; line-height:1}
+  .s-check ~ .result-body .risk-list, .flag-list{margin-top:0}
+  .flag-list{display:flex; flex-direction:column; gap:6px; margin-top:10px}
+  .flag-list:empty{display:none}
+  .flag{display:flex; gap:8px; align-items:flex-start; padding:9px 11px; border-radius:11px; background:var(--amber-bg); border:1px solid var(--amber-line); color:var(--amber-ink); font-size:12.6px; font-weight:700; line-height:1.5}
+  .flag::before{content:"※"; flex:none; font-weight:900}
+
+  .tiles{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  .tile{border:1.5px solid var(--line); border-radius:14px; padding:12px 13px; background:var(--panel-2); min-width:0}
+  .tile.t-ok{border-color:var(--green-line); background:var(--green-bg)}
+  .tile.t-warn{border-color:var(--amber-line); background:var(--amber-bg)}
+  .tile.t-bad{border-color:var(--red-line); background:var(--red-bg)}
+  .tile.t-info{border-color:var(--accent-line); background:var(--accent-weak)}
+  .tile-head{display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap}
+  .tile-name{font-size:12.6px; font-weight:850; color:var(--ink-2); line-height:1.35}
+  .tile-badge{flex:none; font-size:11.2px; font-weight:850; border-radius:999px; padding:2px 9px; border:1px solid var(--line-2); background:#fff; color:var(--ink-2); white-space:nowrap}
+  .tile.t-ok .tile-badge{color:var(--green-ink); border-color:var(--green-line)}
+  .tile.t-warn .tile-badge{color:var(--amber-ink); border-color:var(--amber-line)}
+  .tile.t-bad .tile-badge{color:var(--red-ink); border-color:var(--red-line)}
+  .tile.t-info .tile-badge{color:var(--accent-2); border-color:var(--accent-line)}
+  .tile-sum{font-size:12.4px; color:var(--ink-2); margin:6px 0 0; line-height:1.5; font-weight:650}
+
+  .period-box{margin-top:2px; padding:12px 13px; border-radius:14px; border:1px solid var(--line); background:var(--panel-2)}
+  .period-now{margin:0 0 8px; font-size:12.8px; font-weight:800; color:var(--ink); line-height:1.5}
+  .period-now::before{content:"이 경우"; display:inline-block; font-size:11px; font-weight:850; color:#fff; background:var(--accent-2); border-radius:8px; padding:1px 7px; margin-right:6px; vertical-align:1px}
+  .period-list{list-style:none; margin:0; padding:0; display:grid; gap:5px}
+  .period-list li{position:relative; padding:6px 9px 6px 22px; font-size:12.5px; color:var(--ink-2); line-height:1.5; background:#fff; border:1px solid var(--line); border-radius:9px}
+  .period-list li::before{content:""; position:absolute; left:9px; top:12px; width:6px; height:6px; border-radius:50%; background:var(--accent)}
+  .period-list b{font-weight:850; color:var(--ink)}
+  .period-list em{font-style:normal; font-weight:850; color:var(--accent-2)}
+
+  .exception-box{padding:12px 13px; border-radius:14px; border:1px solid var(--amber-line); background:var(--amber-bg); color:var(--amber-ink)}
+  .exception-box ul{margin:0; padding-left:18px}
+  .exception-box li{font-size:12.8px; line-height:1.55; margin:4px 0}
+  .exception-box b{font-weight:850}
+  .exception-box .ex-foot{margin:6px 0 0; font-size:12px; font-weight:750; line-height:1.5}
+
+  .consult-box{margin-top:14px; padding:13px 14px; border-radius:14px; border:1.5px solid var(--accent-line); background:var(--accent-weak)}
+  .consult-box b.cb-title{display:block; font-size:13.2px; font-weight:850; color:var(--accent-2); margin-bottom:4px}
+  .consult-box p{margin:0; font-size:13px; color:var(--ink-2); line-height:1.55; font-weight:650}
+  .consult-box .chrow{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px}
+  .consult-box .ch{display:flex; align-items:center; justify-content:center; min-height:46px; padding:9px 12px; border-radius:10px; background:#fff; border:1px solid var(--accent-line); color:var(--accent-2); font-size:13px; font-weight:800; text-decoration:none; text-align:center; line-height:1.3; touch-action:manipulation}
+  .consult-box .ch:hover{text-decoration:none; background:#e3edff}
+  .consult-box .ch.primary{background:var(--accent-2); border-color:var(--accent-2); color:#fff}
+  .consult-box .ch.primary:hover{background:#1a43b8}
+  .consult-reg{margin:10px 0 0; padding:8px 10px; border-radius:9px; background:#fff; border:1px solid var(--accent-line); font-size:12px; color:var(--ink-2); font-weight:650; line-height:1.5}
+
+  .mandatory{margin:14px 0 0; padding:12px 14px; border-radius:14px; background:var(--amber-bg); border:1px solid var(--amber-line); color:var(--amber-ink); font-size:13px; font-weight:750; line-height:1.55}
+  .actions{display:flex; flex-wrap:wrap; gap:8px; margin-top:16px}
+
+  .info-card, .boundary-card{padding:18px 20px 20px}
+  .law-chips{display:flex; flex-wrap:wrap; gap:6px; margin:0 0 10px}
+  .law-chip{font-size:11.5px; font-weight:800; color:#345b9e; background:#fff; border:1px solid var(--accent-line); border-radius:999px; padding:3px 9px}
+  .track-block{border:1px solid var(--line); border-radius:14px; background:#fff; padding:13px 14px; margin-top:10px}
+  .track-block:first-of-type{margin-top:0}
+  .track-block h3{margin:0 0 6px; font-size:14.5px; font-weight:850; color:var(--ink); letter-spacing:-.01em; line-height:1.4}
+  .track-block h3 .chip{display:inline-block; vertical-align:2px; margin-left:6px; font-size:10.8px; font-weight:850; color:var(--accent-2); background:var(--accent-weak); border:1px solid var(--accent-line); border-radius:999px; padding:1px 8px}
+  .track-block p{margin:0 0 5px; font-size:12.8px; color:var(--ink-2); line-height:1.55}
+  .track-block p:last-child{margin-bottom:0}
+  .track-block ul{margin:4px 0 6px; padding-left:19px; font-size:12.8px; color:var(--ink-2); line-height:1.55}
+  .track-block li{margin:3px 0}
+  .ord-wrap{overflow-x:auto; margin:8px 0 6px}
+  .ord-table{width:100%; border-collapse:collapse; font-size:12.3px; table-layout:fixed}
+  .ord-table th, .ord-table td{border:1px solid var(--line); padding:7px 8px; text-align:left; vertical-align:top; line-height:1.45; word-break:keep-all; overflow-wrap:break-word}
+  .ord-table th{background:#f3f7ff; font-weight:850; color:var(--ink-2)}
+  .ord-table.col3 th:nth-child(1), .ord-table.col3 td:nth-child(1){width:38%}
+  .ord-table.col3 th:nth-child(2), .ord-table.col3 td:nth-child(2){width:28%}
+  .ord-table.col3 th:nth-child(3), .ord-table.col3 td:nth-child(3){width:34%}
+
+  .checklist{list-style:none; margin:0; padding:0; border:1px solid var(--line); border-radius:14px; overflow:hidden; background:#fff}
+  .checklist li{display:flex; gap:9px; align-items:flex-start; padding:10px 13px; border-bottom:1px solid #eef1f6; font-size:13.2px; color:var(--ink-2); line-height:1.5}
+  .checklist li:last-child{border-bottom:0}
+  .checklist .cb{flex:none; width:19px; height:19px; border-radius:6px; margin-top:1px; display:grid; place-items:center; background:var(--accent-weak); border:1px solid var(--accent-line); color:var(--accent-2); font-size:11px; font-weight:900; line-height:1}
+  .checklist.reject .cb{background:var(--red-bg); border-color:var(--red-line); color:var(--red-ink)}
+  .checklist.plain .cb{background:var(--green-bg); border-color:var(--green-line); color:var(--green-ink)}
+  .checklist.warn .cb{background:var(--amber-bg); border-color:var(--amber-line); color:var(--amber-ink)}
+
+  .notes{display:grid; gap:8px; margin-top:14px}
+  .note-item{display:flex; gap:9px; align-items:flex-start; padding:11px 12px; border-radius:12px; font-size:12.8px; line-height:1.55; border:1px solid var(--line); background:var(--panel-2); color:var(--ink-2)}
+  .note-item b{font-weight:800}
+  .note-item.warn{background:var(--amber-bg); border-color:var(--amber-line); color:var(--amber-ink)}
+  .note-item .nt{flex:1; min-width:0}
+
+  .cta{margin-top:16px; padding:18px 18px 16px; border-radius:18px; background:linear-gradient(135deg,#f2f7ff,#f7f4ff 60%,#ffffff); border:1px solid #d5e2fb; box-shadow:var(--shadow-soft)}
+  .cta h2{font-size:17px; font-weight:850; margin:0 0 4px; color:#142b55; letter-spacing:-.02em}
+  .cta .lead{font-size:13px; color:#45546c; margin:0 0 12px; line-height:1.55}
+  .cta-cards{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  .cta-card{display:block; padding:14px 14px 13px; border-radius:14px; background:#fff; border:1.5px solid #cfdcf5; color:inherit; text-decoration:none; min-height:44px; transition:transform .12s var(--ease), border-color .18s var(--ease), box-shadow .18s var(--ease); touch-action:manipulation}
+  .cta-card.wide{grid-column:1 / -1}
+  .cta-card:hover{text-decoration:none; border-color:#9bbaf8; box-shadow:0 4px 14px rgba(37,99,235,.10)}
+  .cta-card:active{transform:scale(.99)}
+  .cta-card .k{display:inline-block; font-size:11.2px; font-weight:850; color:var(--accent-2); background:var(--accent-weak); border:1px solid var(--accent-line); border-radius:999px; padding:2px 8px}
+  .cta-card b{display:block; font-size:14.6px; font-weight:850; color:#142b55; margin-top:7px; line-height:1.35}
+  .cta-card span.d{display:block; font-size:12.4px; color:#45546c; margin-top:4px; line-height:1.5}
+  .cta-card .contact-lines{margin-top:8px; display:grid; gap:2px}
+  .cta-card .contact-lines span{display:block; font-size:12.4px; color:#45546c; line-height:1.5}
+  .cta-card em{display:inline-block; font-style:normal; font-weight:800; color:var(--accent-2); font-size:12.8px; margin-top:8px}
+  .cta-card .chrow{display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:10px}
+  .cta-card .ch{display:flex; align-items:center; justify-content:center; min-height:44px; padding:9px 12px; border-radius:10px; background:var(--accent-weak); border:1px solid var(--accent-line); color:var(--accent-2); font-size:12.8px; font-weight:800; line-height:1.3; text-align:center; text-decoration:none; touch-action:manipulation; transition:transform .12s var(--ease), background-color .18s var(--ease)}
+  .cta-card .ch:hover{background:#e3edff; text-decoration:none}
+  .cta-card .ch:active{transform:scale(.98)}
+  .cta-card .ch.primary{background:var(--accent-2); border-color:var(--accent-2); color:#fff}
+  .cta-card .ch.primary:hover{background:#1a43b8}
+  .cta .hubline{margin:11px 0 0; font-size:12.4px; color:#45546c; line-height:1.5}
+  .cta .hubline a{display:inline-flex; align-items:center; min-height:44px; font-weight:800; color:var(--accent-2)}
+  .cta .fine{font-size:11.5px; color:var(--muted); margin:11px 0 0; line-height:1.5}
+  .cta-visa{margin:10px 0 0; padding:9px 11px; border-radius:10px; background:#fff; border:1px solid #cfdcf5; font-size:12px; color:#2b3f63; line-height:1.55}
+  .cta-visa strong{font-weight:850; color:var(--accent-2)}
+
+  .sources{padding:18px 20px 20px}
+  .source-list{display:grid; gap:9px; margin-top:12px}
+  .source-card{display:block; padding:12px 13px; border-radius:13px; background:#fff; border:1px solid var(--line); text-decoration:none; color:inherit; transition:border-color .18s var(--ease), background-color .18s var(--ease), transform .12s var(--ease)}
+  .source-card:hover{border-color:#b9c9e2; background:#fbfdff; text-decoration:none}
+  .source-card:active{transform:scale(.995)}
+  .source-card b{display:block; font-size:13.6px; font-weight:820; color:var(--ink-2)}
+  .source-card span{display:block; font-size:12.3px; color:var(--muted); margin-top:2px; line-height:1.5}
+  .source-card em{display:inline-block; margin-top:5px; font-style:normal; font-size:11.2px; font-weight:750; color:var(--accent-2); background:var(--accent-weak); border-radius:6px; padding:2px 6px}
+  .source-card .url{display:block; font-size:11.4px; color:#7c8aa0; margin-top:4px; word-break:break-all}
+
+  footer{padding:22px 0 34px; margin-top:26px; border-top:1px solid var(--line); background:rgba(255,255,255,.6)}
+  footer p{margin:0; font-size:12px; color:var(--muted); text-align:center; line-height:1.6}
+
+  #toast{position:fixed; left:50%; bottom:24px; transform:translate(-50%,14px); background:#0f172a; color:#fff; font-size:13px; font-weight:700; padding:11px 16px; border-radius:12px; opacity:0; pointer-events:none; transition:opacity .18s var(--ease), transform .18s var(--ease); z-index:60; max-width:calc(100% - 32px); text-align:center}
+  #toast.on{opacity:1; transform:translate(-50%,0)}
+
+  @media (max-width:640px){
+    .wrap{padding:0 16px}
+    .topbar-in{padding:10px 16px; gap:8px}
+    .brand-sub{display:none}
+    .brand-name{font-size:15.5px}
+    .topbar-note{font-size:10.5px; padding:4px 8px}
+    .hero{padding:22px 0 12px}
+    .hero p.lead{font-size:14.5px}
+    .law-banner{margin:12px auto 14px; padding:11px 12px; gap:8px}
+    .law-banner .lb-main{font-size:13px}
+    .law-banner .lb-sub{font-size:11.8px}
+    .form-card{padding:15px 15px 17px}
+    .info-card, .boundary-card{padding:16px 15px 18px}
+    .result-top,.result-body{padding-left:16px; padding-right:16px}
+    .tiles, .cta-cards, .consult-box .chrow{grid-template-columns:1fr}
+    .track-block{padding:12px 12px}
+    .sources{padding:16px 15px 18px}
+    .cta{padding:16px 15px 15px}
+    .cta-card .chrow{grid-template-columns:1fr}
+  }
+  @media (max-width:520px){
+    .radio-group{grid-template-columns:1fr}
+    .ord-table.col3 th:nth-child(1), .ord-table.col3 td:nth-child(1){width:36%}
+    .ord-table.col3 th:nth-child(2), .ord-table.col3 td:nth-child(2){width:28%}
+    .ord-table.col3 th:nth-child(3), .ord-table.col3 td:nth-child(3){width:36%}
+  }
+  @media (max-width:360px){
+    .wrap{padding:0 12px}
+    .law-banner .lb-main{font-size:12.6px}
+    .unit-btn{min-width:46px; padding:8px 9px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; scroll-behavior:auto !important}
+  }
+  @media print{
+    body{background:#fff}
+    body::before{display:none}
+    .topbar, .form-card, .cta, .sources, .actions, #toast, .hero .stats, .hero .kicker, .hero .disclaimer, .no-print{display:none !important}
+    .wrap{max-width:100%; padding:0}
+    .card{box-shadow:none; border-color:#8a8a8a; break-inside:avoid}
+    .tile, .track-block, .risk-list li{break-inside:avoid}
+    .result{margin-top:0}
+    .hero{padding-top:0}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="topbar-in">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 20.5V10l5 2.8V10l5 2.8V8h4.5l4 3.2v9.3Z"/><path d="M5.5 15.5h2M11.5 15.5h2M17.5 13.5h2v2.5h-2zM5.5 7V3.5h2.2V7"/></svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-name">공장등록·설립승인 진단</div>
+          <div class="brand-sub">v1.1 (2026-12-31) · 500㎡ 기준 · 법령 확인일 2026-12-31</div>
+        </div>
+      </div>
+      <div class="topbar-spacer"></div>
+      <span class="topbar-note">참고용 · 무설치</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="kicker">공장등록 · 공장설립승인 자가진단 · v1.1 (2026-12-31)</span>
+      <h1>공장등록·공장설립승인,<br>내 조건으로 500㎡ 기준 1분 진단</h1>
+      <div class="law-banner" id="lawBanner" role="note" aria-label="산업집적법 시행일과 500제곱미터 기준 안내">
+        <svg class="lb-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 20h18L12 3Z"/><path d="M12 10v4M12 17v.01"/></svg>
+        <div class="lb-body">
+          <span class="lb-kicker">2026-12-31 현행 · 산업집적법(시행 2026. 9. 18.) · 시행령(시행 2026. 12. 3.) · 시행규칙(시행 2026. 12. 1.)</span>
+          <p class="lb-main"><b>공장건축면적 500제곱미터 이상</b>인 공장의 <b>신설·증설 또는 업종변경</b>은 시장·군수·구청장의 <b>공장설립승인</b>이 필요합니다(산업집적법 제13조제1항). 공장건축면적은 <b>제조시설로 사용되는 기계·장치를 설치하기 위한 건축물 각 층의 바닥면적</b>과 <b>제조시설로 사용되는 옥외공작물의 수평투영면적</b>을 합산한 면적입니다(시행령 제18조의2). <b>산업단지·지식산업센터</b>는 면적과 관계없이 관리기관과 <b>입주계약</b>을 체결하며(법 제38조제1항), 기존 공장건축물에 500㎡ 이상 제조시설을 설치하는 경우는 <b>제14조의3 제조시설설치승인</b> 대상입니다.</p>
+          <p class="lb-sub">산업집적활성화 및 공장설립에 관한 법률 [시행 2026. 9. 18.] [법률 제21467호] · 시행령 [시행 2026. 12. 3.] [대통령령 제36878호] · 시행규칙 [시행 2026. 12. 1.] [산업통상부령 제30호] · 공장입지 기준고시 [시행 2026. 2. 25.] [산업통상부고시 제2026-16호] 기준입니다. 이 진단기는 공개 기준을 대조하는 참고용 자가진단이며 승인·등록 여부를 단정하지 않습니다.</p>
+        </div>
+      </div>
+      <p class="lead">공장 신설·증설·업종변경·제조시설 설치를 준비하는 분을 위한 1분 자가진단입니다. <b>건축물대장 용도 · 입지 유형 · 공장건축면적(㎡/평) · 사업 유형 · 수도권 권역 · 배출시설 여부 · (산단·지식산업센터) 필지 지정 업종 일치 여부</b>를 입력하면 500㎡ 기준과 공개 법령을 대조해 신호등으로 보여 드립니다. 처음에는 모든 입력이 비어 <b>확인 필요</b>로 시작하며, 입력값은 이 기기 안에서만 계산하고 서버로 전송하지 않습니다.</p>
+      <div class="stats">
+        <span class="stat">산업집적법 제13조·제14조의3·제15조·제16조·제20조·제38조·제52조·제55조 · 시행령 제18조의2·제20조·제26조~제27조의3·제43조</span>
+        <span class="stat">시행규칙 제6조·제10조·제12조 · 물환경보전법 시행규칙 별표 4 · 건축법 시행령 별표 1 제4호너목</span>
+        <span class="stat">v1.1 (2026-12-31) · 법령 확인일 2026-12-31</span>
+        <span class="stat">외부 전송 0건</span>
+      </div>
+      <div class="disclaimer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01M12 11v5"/></svg>
+        <p><b>참고용 안내</b> — 이 진단기는 국가법령정보센터 원문(2026-12-31 확인)을 정리한 <b>참고용 1분 자가진단입니다. 실제 승인·등록·입주 가능 여부는 관할 시장·군수·구청장(산업단지·지식산업센터는 관리기관 포함)이 입지·업종·용도 적합 여부와 제출서류를 심사해 정합니다. 이 화면은 결과를 단정하지 않습니다.</b></p>
+      </div>
+    </section>
+
+    <section class="card form-card" id="formCard" aria-labelledby="formTitle">
+      <div class="sec-title">
+        <h2 id="formTitle">공장 준비 상황을 입력하세요</h2>
+        <p>입력 즉시 자동 대조 · 초기값 없음(미입력 = 확인 필요)</p>
+      </div>
+      <div class="form-tools">
+        <button type="button" class="btn small" id="btnExample">예시로 채우기 — 공장 · 개별입지 · 620㎡ · 신설 · 비수도권 · 배출시설 비대상(전량 위탁 포함)</button>
+        <button type="button" class="btn small" id="btnReset">입력 초기화</button>
+        <span class="field-hint" style="margin:0">처음에는 모든 칸이 비어 있어 <b>확인 필요</b>로 시작합니다. 예시는 화면 확인용 가상 사례입니다.</span>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="fUse">1. 건축물대장 용도 — 공장 / 지식산업센터 / 제2종 근린생활시설(제조업소) / 기타 (법 제13조·제14조의3, 건축법 시행령 별표 1)</label>
+        <select id="fUse" class="select">
+          <option value="" selected>선택하세요 — 미입력(확인 필요)</option>
+          <option value="factory">공장</option>
+          <option value="kic">지식산업센터</option>
+          <option value="n2">제2종 근린생활시설(제조업소)</option>
+          <option value="other">기타 — 공장·지식산업센터·제2종 근린생활시설(제조업소) 외</option>
+        </select>
+        <p class="field-hint">건축물대장의 주용도를 기준으로 선택하세요. <b>제2종 근린생활시설(제조업소)</b>는 같은 건축물에 해당 용도로 쓰는 바닥면적의 합계가 <b>500㎡ 미만</b>이고, 배출시설 설치 허가·신고 대상이 아니거나 폐수를 전량 위탁처리하는 경우에만 해당합니다(건축법 시행령 별표 1 제4호너목). <b>지식산업센터</b>를 고르면 입지 유형이 「산업단지·지식산업센터」로 자동 선택됩니다. 다만 <b>산업단지 밖에 있는 지식산업센터</b>는 관리기관 입주계약이 아니라 <b>설립자(건축주)·관리단과의 계약 구조</b>일 수 있어, 결과 화면에 확인 경고가 표시됩니다.</p>
+      </div>
+
+      <div class="field">
+        <fieldset class="radio-set" id="siteField">
+          <legend class="field-label">2. 입지 유형 — 산업단지·지식산업센터 / 개별입지 (법 제38조제1항)</legend>
+          <div class="radio-group" role="radiogroup" aria-label="입지 유형">
+            <label class="radio-opt" id="siteComplexLabel" for="siteComplex">
+              <input type="radio" id="siteComplex" name="site" value="complex">
+              <span class="dot" aria-hidden="true"></span>
+              <span class="rlabel">산업단지·지식산업센터<span class="radio-sub">면적과 관계없이 관리기관 입주계약</span></span>
+            </label>
+            <label class="radio-opt" id="siteIndivLabel" for="siteIndiv">
+              <input type="radio" id="siteIndiv" name="site" value="indiv">
+              <span class="dot" aria-hidden="true"></span>
+              <span class="rlabel">개별입지<span class="radio-sub">산업단지·지식산업센터 밖</span></span>
+            </label>
+          </div>
+        </fieldset>
+        <p class="field-hint"><b>산업단지·지식산업센터</b>는 공장건축면적과 관계없이 관리기관과 <b>입주계약</b>을 체결합니다(법 제38조제1항). 입주계약을 체결하면 공장설립승인(법 제13조제2항제2호)과 제조시설설치승인(법 제14조의3제2항)을 받은 것으로 봅니다. 다만 <b>산업단지 밖에 있는 지식산업센터</b>는 관리기관 입주계약이 아니라 설립자(건축주)·관리단과의 계약 구조일 수 있어 확인이 필요합니다.</p>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="fArea">3. 공장건축면적 — 500㎡ 기준 (시행령 제18조의2) · 증설·업종변경은 기존 등록 면적 합산</label>
+        <div class="area-row">
+          <input id="fArea" class="input num" type="number" inputmode="decimal" min="0" step="any" placeholder="예: 620" autocomplete="off" aria-describedby="areaConv areaAggHint areaHint">
+          <div class="unit-toggle" role="group" aria-label="면적 단위 선택">
+            <button type="button" class="unit-btn on" id="unitM2" data-unit="m2" aria-pressed="true">㎡</button>
+            <button type="button" class="unit-btn" id="unitPyeong" data-unit="pyeong" aria-pressed="false">평</button>
+          </div>
+        </div>
+        <p class="area-conv muted" id="areaConv">㎡·평 환산값이 여기에 표시됩니다. (1평 = 3.305785㎡ · 500㎡ = 151.25평)</p>
+        <p class="field-hint" id="areaAggHint"><b>증설·업종변경</b>은 <b>기존에 등록·승인받은 공장건축면적에 이번 증설·업종변경 면적을 합산한 면적</b>으로 500㎡ 기준을 대조합니다. 신설은 새로 건축하는 공장건축면적을 입력하세요.</p>
+        <p class="field-hint" id="areaHint"><b>제조시설로 사용되는 기계·장치를 설치하기 위한 건축물 각 층의 바닥면적</b>과 <b>제조시설로 사용되는 옥외공작물의 수평투영면적</b>을 합산합니다(시행령 제18조의2). 사무실·창고 등 부대시설과 주차장은 포함하지 않습니다(시행규칙 제2조). 1평 = 400/121㎡(약 3.305785㎡) 기준으로 환산하며, <b>500.0㎡ 이상</b>이면 공장설립승인 기준 이상입니다.</p>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="fBiz">4. 사업 유형 — 신설 / 증설 / 업종변경 / 기존 준공 공장건축물에 설비 설치 (법 제13조제1항, 제14조의3제1항)</label>
+        <select id="fBiz" class="select">
+          <option value="" selected>선택하세요 — 미입력(확인 필요)</option>
+          <option value="new">신설</option>
+          <option value="ext">증설</option>
+          <option value="chg">업종변경</option>
+          <option value="install">기존 준공 공장건축물(등록 취소분 등)에 설비 설치</option>
+        </select>
+        <p class="field-hint">「기존 준공 공장건축물(등록 취소분 등)에 설비 설치」는 <b>제13조제1항 승인을 받아 미리 업종을 특별히 정하지 않고 건축된 공장건축물</b>이거나 <b>등록이 취소된 공장건축물</b>(법 제14조의3제1항제1호·제2호)에 제조시설등을 설치하는 경우입니다. 공장건축면적이 <b>500㎡ 이상</b>이면 <b>제조시설설치승인</b>이 필요합니다.</p>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="fRegion">5. 수도권 권역 — 비수도권 / 과밀억제권역 / 성장관리권역 / 자연보전권역 (법 제20조제1항)</label>
+        <select id="fRegion" class="select">
+          <option value="" selected>선택하세요 — 미입력(확인 필요)</option>
+          <option value="non">비수도권</option>
+          <option value="over">과밀억제권역</option>
+          <option value="growth">성장관리권역</option>
+          <option value="nature">자연보전권역</option>
+        </select>
+        <p class="field-hint">「수도권정비계획법」상 권역입니다. <b>과밀억제권역·성장관리권역·자연보전권역</b>에서는 공장건축면적 <b>500㎡ 이상</b>의 공장(지식산업센터 포함)을 신설(제14조의3 제조시설설치 포함)·증설·이전하거나 업종을 변경하는 행위가 원칙적으로 금지되고, 대통령령으로 정하는 경우에만 허용됩니다(법 제20조제1항, 시행령 제26조·제27조·제27조의2).</p>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="fEnv">6. 배출시설 여부 — 대기·폐수·소음진동 배출시설 / 절삭유 순환형 기계 (건축법 시행령 별표 1, 물환경보전법 시행규칙 별표 4)</label>
+        <select id="fEnv" class="select">
+          <option value="" selected>선택하세요 — 미입력(확인 필요)</option>
+          <option value="none">비대상(전량 위탁 포함)</option>
+          <option value="emit">대기·폐수·소음진동 배출시설 해당</option>
+          <option value="oil100">절삭유 순환형 기계(탱크 100L 이상) 보유</option>
+          <option value="unknown">모름(확인 필요)</option>
+        </select>
+        <p class="field-hint">「대기환경보전법」·「물환경보전법」·「소음·진동관리법」에 따른 배출시설 설치 허가·신고 대상인지 선택하세요. 폐수를 전량 위탁처리하는 경우는 <b>「비대상(전량 위탁 포함)」</b>입니다. <b>절삭유 등을 순환하여 재이용하는 일체형 기계·시설</b>은 순환량이 아니라 그 기계·시설에 딸린 <b>저장시설(탱크)의 용량</b>으로 1일 최대 폐수량을 산정하며, <b>0.1㎥(100L) 이상</b>이면 폐수배출시설 기준에 해당할 수 있습니다(물환경보전법 시행규칙 별표 4 제1호나목2·제1호가목2).</p>
+      </div>
+
+      <div class="field" id="zoningField" hidden>
+        <label class="field-label" for="fZoning">7. 필지 지정 업종과 주·부업종 일치 여부 — 산업단지·지식산업센터 (시행령 제43조제3항·제5항제2호)</label>
+        <select id="fZoning" class="select">
+          <option value="" selected>선택하세요 — 미입력(확인 필요)</option>
+          <option value="match">일치</option>
+          <option value="mismatch">불일치·추가업종 있음</option>
+          <option value="unknown">모름</option>
+        </select>
+        <p class="field-hint">산업단지·지식산업센터의 <b>필지에 지정된 업종</b>과 하려는 사업의 <b>주·부업종</b>이 일치하는지 관리기관의 업종 배치계획으로 확인하세요. 불일치하거나 추가업종이 있으면 <b>시행령 제43조제5항제2호의 예외</b>(기존 입주기업체가 완료신고·사업개시 신고 이후 업종을 변경하거나 적법하게 취득·임차한 자가 다른 업종으로 변경하여 입주하는 경우 등)에 해당하는지 관리기관 확인이 필요합니다.</p>
+      </div>
+
+      <p class="hint-box"><b>경계값 요약</b> — 공장건축면적 500.0㎡ 이상 ↔ 500㎡ 미만 · 500㎡ = 151.25평(1평 = 3.305785㎡) · 산업단지·지식산업센터는 면적 무관 입주계약 · 기존 준공 공장건축물 제조시설설치 500㎡ 이상(법 제14조의3) · 수도권 권역 500㎡ 이상 원칙 제한 · 제2종 근린생활시설(제조업소) 바닥면적 합계 500㎡ 미만 + 배출시설 비대상·폐수 전량 위탁 · 절삭유 순환형 탱크 0.1㎥(100L) 이상 · 완료신고 2개월 이내 · 임의등록 7일(의제 20일) · 완료신고 후 공장등록 3일 · 산단 입주기업체 사업개시 신고 10일</p>
+    </section>
+
+    <section class="card result" id="resultCard" aria-live="polite" aria-labelledby="resHeadline">
+      <div class="result-top s-check" id="resultTop">
+        <div class="badge-row">
+          <span class="signal" id="resSignal" aria-hidden="true"></span>
+          <span class="status-badge" id="resBadge">확인 필요</span>
+        </div>
+        <h2 class="result-headline" id="resHeadline">—</h2>
+        <p class="result-sub" id="resSub">—</p>
+        <p class="result-counts" id="resSummary">—</p>
+      </div>
+      <div class="result-body">
+        <h3 class="h3">① 공개 판정 결과 — 핵심 리스크 <span class="h3-sub">2~3줄 요약 · 법령 확인일 2026-12-31</span></h3>
+        <ul class="risk-list" id="riskList"></ul>
+        <div class="flag-list" id="flagList" aria-live="polite"></div>
+
+        <h3 class="h3">② 적용 기준 대조 <span class="h3-sub">입력값 ↔ 공개 기준</span></h3>
+        <div class="tiles" id="itemTiles"></div>
+
+        <h3 class="h3">③ 처리기간 구분 <span class="h3-sub">같은 공장등록이라도 절차마다 다릅니다</span></h3>
+        <div class="period-box" id="periodBox">
+          <p class="period-now" id="periodText">—</p>
+          <ul class="period-list">
+            <li><b>500㎡ 미만 임의등록</b>(공장등록 신청) — <em>7일(의제처리 20일)</em> · 시행규칙 제12조제2항</li>
+            <li><b>완료신고 후 공장등록</b>(법 제16조제1항) — <em>3일(의제처리 20일)</em> · 시행규칙 제10조제1항</li>
+            <li><b>산업단지 입주기업체 사업개시 신고</b> — <em>10일 이내</em> 처리 통지 · 법 제15조제3항</li>
+          </ul>
+        </div>
+
+        <h3 class="h3">④ 산단·환경 예외 상담 포인트 <span class="h3-sub">지자체·관리기관 확인 필수</span></h3>
+        <div class="exception-box" id="exceptionBox">
+          <ul>
+            <li><b>필지 지정 업종과 주·부업종 불일치</b> — 기존 입주기업체가 완료신고·사업개시 신고 이후 업종을 변경하거나 기존 입주기업체의 산업용지·공장등을 적법하게 취득·임차한 자가 다른 업종으로 변경하여 입주하는 경우로서 전력·용수 사용, 폐기물 처리, 환경오염 발생 등으로 조업에 지장을 주지 않는다고 인정되면 업종 배치계획에 따르지 않을 수 있습니다(시행령 제43조제5항제2호). → <b>관리기관 확인 필수</b></li>
+            <li><b>절삭유 순환형 기계</b> — 절삭유 등을 순환하여 재이용하는 일체형 기계·시설로서 폐수가 순환 중에 외부로 유출되지 않는 단일 배출공정만 있으면 순환량이 아니라 <b>저장시설(탱크) 용량</b>으로 1일 최대 폐수량을 산정합니다(물환경보전법 시행규칙 별표 4 제1호나목2). 특정수질유해물질이 포함되지 않은 폐수는 그 용량이 <b>0.1㎥(100L) 이상</b>이면 폐수배출시설에 해당합니다(같은 표 제1호가목2). → <b>지자체 환경 담당·관리기관 확인 필수</b></li>
+          </ul>
+          <p class="ex-foot">예외 해당 여부와 허용 업종은 개별 사안에 따라 달라 단정하지 않으며, 아래 상담 창구로 연결합니다.</p>
+        </div>
+
+        <div class="consult-box" id="consultBox">
+          <b class="cb-title">사전 검토가 필요한 부분</b>
+          <p id="consultText">사업계획서·배치도 작성, 기준공장면적률 적용, 배출시설 관련 의제 절차, 필지 지정 업종과 주·부업종이 다른 경우의 예외 해당 여부 등은 개별 사안에 따라 달라지므로 사전 검토가 필요합니다.</p>
+          <div class="chrow">
+            <a class="ch primary" id="resTalk" href="https://talk.naver.com/WOWSLVB" target="_blank" rel="noopener noreferrer">네이버 톡톡 상담</a>
+            <a class="ch" id="resForm" href="https://docs.google.com/forms/d/e/1FAIpQLSdI0DRCPJbvC1js0IuEgbtodC9U3HBQOlnOAqL7fgtotkR0VA/viewform" target="_blank" rel="noopener noreferrer">상담신청 폼 · 구글폼</a>
+          </div>
+          <p class="consult-reg" id="consultReg">임채호 행정사 사무소 · 출입국민원 대행기관 등록번호 26-IC-RG-056 (등록일 2026-12-11). 이 진단기는 공장등록·공장설립승인에 관한 일반 참고 정보이며, 출입국민원 대행 업무를 안내하거나 대신 신청하는 도구가 아닙니다. 법률 자문, 건축사·환경기술인 업무를 대체하지 않습니다.</p>
+        </div>
+
+        <p class="mandatory" id="mandatoryNotice">본 결과는 참고용 1분 자가진단입니다. 실제 승인·등록·입주 가능 여부는 관할 시장·군수·구청장(산업단지·지식산업센터는 관리기관 포함)이 입지·업종·용도 적합 여부와 제출서류를 심사해 정합니다. 이 화면은 결과를 단정하지 않습니다. 최종 확인이 필요합니다.</p>
+        <div class="actions no-print">
+          <button type="button" class="btn primary" id="btnCopy">진단 요약 복사</button>
+          <button type="button" class="btn" id="btnReset2">입력 초기화</button>
+        </div>
+        <div class="notes">
+          <div class="note-item"><span class="nt"><b>법령 기준일 2026-12-31 · v1.1 (2026-12-31)</b> — 국가법령정보센터 원문(산업집적법·시행령·시행규칙, 공장입지 기준고시, 물환경보전법 시행규칙 별표 4, 건축법 시행령 별표 1)을 직접 확인해 정리했습니다. 법령·기준은 바뀔 수 있으므로 신청 전에 원문을 다시 확인하세요.</span></div>
+          <div class="note-item warn"><span class="nt"><b>단정하지 않습니다</b> — 이 결과는 공개된 기준과 입력값을 대조한 참고 결과이며, 승인·등록·입주 가능 여부는 관할 시장·군수·구청장과 관리기관이 입지·업종·용도 적합 여부와 제출서류를 심사해 정합니다. 개별 사안은 사전 검토가 필요합니다.</span></div>
+          <div class="note-item"><span class="nt"><b>업역 안내</b> — 임채호 행정사 사무소는 일반행정사 사무소입니다. 건축물 설계·배치도·건축허가 도서(건축사), 배출시설 허가·방지시설 설계·환경 측정(환경기술인·환경컨설팅), 등기(법무사), 세무·회계(세무사), 법률 자문·소송 대리(변호사) 영역은 다루지 않습니다.</span></div>
+          <div class="note-item warn"><span class="nt">허위 정보나 위변조 서류를 제출하는 경우 상담 및 대행 진행을 거절하거나 중단할 수 있습니다. 입력값은 이 기기 밖으로 전송되지 않습니다.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card info-card" id="trackCard" aria-labelledby="trackTitle">
+      <div class="sec-title">
+        <h2 id="trackTitle">공장등록·공장설립승인 공개 기준 — 법령 원문 요약</h2>
+        <p>확인일 2026-12-31 · 산업집적법 제13조·제14조의3·제15조·제16조·제20조·제38조 · 시행령 제18조의2·제20조·제26조~제27조의3·제43조 · 시행규칙 제6조·제10조·제12조</p>
+      </div>
+      <div class="law-chips">
+        <span class="law-chip">산업집적법 제13조·제14조의3·제15조·제16조·제20조·제38조·제52조·제55조</span>
+        <span class="law-chip">시행령 제18조의2·제20조·제26조~제27조의3·제43조</span>
+        <span class="law-chip">시행규칙 제6조·제10조·제12조</span>
+        <span class="law-chip">물환경보전법 시행규칙 별표 4</span>
+        <span class="law-chip">건축법 시행령 별표 1 제4호너목</span>
+      </div>
+
+      <div class="track-block" id="track500">
+        <h3>1. 500㎡ 기준 — 공장설립등의 승인 <span class="chip">법 제13조제1항</span></h3>
+        <p><b>공장건축면적이 500제곱미터 이상인 공장의 신설·증설 또는 업종변경</b>(이하 “공장설립등”)을 하려는 자는 대통령령으로 정하는 바에 따라 <b>시장·군수 또는 구청장의 승인</b>을 받아야 합니다. 승인받은 사항을 변경하려는 경우에도 승인이 필요하고, 경미한 사항을 변경하려는 경우에는 신고합니다(법 제13조제1항).</p>
+        <p><b>공장건축면적</b>은 제조시설로 사용되는 기계 또는 장치를 설치하기 위한 <b>건축물 각 층의 바닥면적</b>과 제조시설로 사용되는 <b>옥외공작물의 수평투영면적</b>을 합산한 면적입니다(시행령 제18조의2). 사무실·창고 등 부대시설(시행규칙 제2조)은 포함하지 않습니다.</p>
+        <p>500㎡ 미만이어도 제13조의2에 따른 허가·신고·면허·승인 등의 의제를 받으려는 자는 공장설립등의 승인을 받을 수 있습니다(법 제13조제3항).</p>
+      </div>
+
+      <div class="track-block" id="trackDeem">
+        <h3>2. 승인의 의제 — 입주계약·다른 법령 허가 <span class="chip">법 제13조제2항</span></h3>
+        <p>다음 각 호의 어느 하나에 해당하는 경우에는 공장설립등의 승인을 받은 것으로 봅니다(법 제13조제2항).</p>
+        <ul>
+          <li>제20조제2항에 따른 수도권 권역의 승인을 받은 경우</li>
+          <li>제38조제1항 본문 및 제2항에 따른 <b>입주계약 및 변경계약</b>을 체결한 경우</li>
+          <li>대통령령으로 정하는 다른 법률에 따라 그 공장설립에 관한 허가·인가·면허 등을 받은 경우</li>
+        </ul>
+        <p>산업단지에서 제조업을 하거나 하려는 자는 관리기관과 <b>입주계약</b>을 체결해야 합니다(법 제38조제1항).</p>
+      </div>
+
+      <div class="track-block" id="track143">
+        <h3>3. 제14조의3 제조시설설치승인 — 기존 준공 공장건축물 <span class="chip">법 제14조의3</span></h3>
+        <p>다음 각 호의 어느 하나에 해당하는 공장건축물로서 <b>공장건축면적 500제곱미터 이상인 공장건축물</b>의 전부 또는 일부에 제조시설등을 설치하여 제조업을 하려는 자는 시장·군수 또는 구청장의 <b>승인</b>을 받아야 합니다(법 제14조의3제1항).</p>
+        <ul>
+          <li>1. 미리 업종을 특별히 정하지 아니하고 제13조제1항에 따른 공장설립등의 승인을 받아 건축된 공장건축물</li>
+          <li>2. 제16조제1항에 따라 등록된 공장으로서 제17조제1항제2호에 따라 그 등록이 취소된 공장건축물</li>
+        </ul>
+        <p>제38조제1항 본문에 따른 입주계약을 체결한 경우에는 제조시설설치승인을 받은 것으로 봅니다(같은 조 제2항). 제조시설등의 설치를 완료하면 완료신고 대상입니다(법 제15조제1항).</p>
+      </div>
+
+      <div class="track-block" id="trackComplex">
+        <h3>4. 입주계약·지식산업센터·업종 배치 <span class="chip">법 제38조 · 제28조의5 · 시행령 제43조</span></h3>
+        <p>지식산업센터에 입주할 수 있는 시설은 제조업, 지식기반산업, 정보통신산업 등을 운영하기 위한 시설 등입니다(법 제28조의5제1항, 시행령 제36조의4).</p>
+        <p>관리기관은 산업시설구역에 공장 및 업종을 배치할 때 <b>업종 배치계획</b>을 수립한 후 이에 따라 배치해야 합니다(시행령 제43조제3항). 다만 같은 조 제5항 각 호의 어느 하나에 해당하는 경우에는 업종 배치계획에 따르지 않을 수 있고, 그 제2호가 <b>필지 지정 업종과 주·부업종이 다른 경우의 예외</b>(기존 입주기업체의 업종변경 등)입니다.</p>
+      </div>
+
+      <div class="track-block" id="trackMetro">
+        <h3>5. 수도권 권역 제한 — 500㎡ 이상 원칙 금지 <span class="chip">법 제20조 · 시행령 제26조~제27조의3</span></h3>
+        <p>「수도권정비계획법」상 <b>과밀억제권역·성장관리권역 및 자연보전권역</b>에서는 공장건축면적 <b>500제곱미터 이상</b>의 공장(지식산업센터를 포함합니다)을 <b>신설(제14조의3에 따른 제조시설설치를 포함합니다)·증설 또는 이전하거나 업종을 변경하는 행위</b>를 하여서는 아니 됩니다. 다만 국민경제의 발전과 지역주민의 생활환경 조성 등을 위하여 부득이하다고 인정하여 대통령령으로 정하는 경우에는 그러하지 아니합니다(법 제20조제1항).</p>
+        <p>허용되는 경우는 시행령 제26조(과밀억제권역)·제27조(성장관리권역)·제27조의2(자연보전권역)·제27조의3(업종변경)과 별표 1의2·2·3에서 정하며, 제20조제2항에 따라 승인을 받아야 합니다. 법 제20조제7항에 따라 입주계약을 체결한 자는 제2항의 승인을 받은 것으로 봅니다.</p>
+      </div>
+
+      <div class="track-block" id="trackN2">
+        <h3>6. 제2종 근린생활시설(제조업소) — 500㎡ 미만 + 배출시설 요건 <span class="chip">건축법 시행령 별표 1 제4호너목</span></h3>
+        <p>제2종 근린생활시설의 <b>제조업소</b>는 물품의 제조·가공·수리 등을 위한 시설로서 <b>같은 건축물에 해당 용도로 쓰는 바닥면적의 합계가 500제곱미터 미만</b>이고, 다음 요건 중 어느 하나에 해당하는 것입니다(건축법 시행령 별표 1 제4호너목).</p>
+        <ul>
+          <li>1) 「대기환경보전법」, 「물환경보전법」 또는 「소음·진동관리법」에 따른 배출시설의 설치 허가 또는 신고의 대상이 아닌 것</li>
+          <li>2) 「물환경보전법」 제33조제1항 본문에 따라 폐수배출시설의 설치 허가를 받거나 신고해야 하는 시설로서 발생되는 폐수를 전량 위탁처리하는 것</li>
+        </ul>
+        <p>「대기환경보전법」 또는 「소음·진동관리법」에 따른 배출시설 설치 허가·신고 대상이면서 폐수를 전량 위탁처리하는 경우에도 제2종 근린생활시설에 해당한다는 법제처 법령해석(20-0272, 2020. 7. 24.)이 있습니다.</p>
+      </div>
+
+      <div class="track-block" id="trackEnv">
+        <h3>7. 배출시설 — 절삭유 순환형 기계의 탱크 용량 기준 <span class="chip">물환경보전법 시행규칙 별표 4</span></h3>
+        <p>폐수배출시설은 특정수질유해물질이 포함되지 않은 폐수를 배출하는 시설의 경우 <b>1일 최대 폐수량이 0.1세제곱미터 이상</b>인 시설 등입니다(물환경보전법 시행규칙 별표 4 제1호가목2). 특정수질유해물질이 포함된 폐수를 배출하는 시설은 0.01세제곱미터 이상이 기준입니다(같은 목 제1호).</p>
+        <p><b>절삭유 등을 순환하여 재이용하는 일체형 기계나 시설</b>로서 폐수가 순환 중에 그 기계나 시설의 외부로 유출되지 않는(더 이상의 재이용이 불가능하여 위탁처리 등을 위하여 반출하는 경우는 제외합니다) 단일 배출공정만 있는 경우에는 <b>순환량이 아닌 그 기계나 시설에 딸린 저장시설의 용량</b>으로 산정합니다(같은 표 제1호나목2). 저장시설 용량이 <b>0.1㎥(100L) 이상</b>이면 폐수배출시설 기준에 해당할 수 있습니다.</p>
+      </div>
+
+      <div class="track-block" id="trackPeriods">
+        <h3>8. 처리기간 구분 — 혼동 없이 구분 표기 <span class="chip">시행규칙 제12조제2항 · 제10조제1항 · 법 제15조제3항</span></h3>
+        <div class="ord-wrap">
+          <table class="ord-table col3">
+            <thead><tr><th scope="col">구분</th><th scope="col">처리기간</th><th scope="col">근거</th></tr></thead>
+            <tbody>
+              <tr><td><b>500㎡ 미만 임의등록</b><br>법 제16조제2항 공장등록 신청</td><td><b>7일</b><br>(법 제16조제6항 각 호 의제처리 시 <b>20일</b>)</td><td>시행규칙 제12조제2항</td></tr>
+              <tr><td><b>완료신고 후 공장등록</b><br>법 제16조제1항</td><td><b>3일</b><br>(의제처리 시 <b>20일</b>)</td><td>시행규칙 제10조제1항</td></tr>
+              <tr><td><b>산업단지 입주기업체 사업개시 신고</b><br>법 제15조제2항</td><td><b>10일 이내</b><br>신고수리 여부 통지</td><td>법 제15조제3항·제4항</td></tr>
+              <tr><td><b>참고 — 공장설립등의 승인 결정</b></td><td>20일(전부 시·군·구 권한 14일, 의제처리 불필요 7일)</td><td>시행규칙 제6조제3항</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>산업단지 입주기업체 사업개시 신고는 관리기관이 신고를 받은 날부터 10일 이내에 신고수리 여부 또는 처리기간 연장을 통지해야 하며, 그 기간 내에 통지하지 않으면 그 기간이 끝난 날의 다음 날에 신고를 수리한 것으로 봅니다(법 제15조제3항·제4항).</p>
+      </div>
+
+      <div class="track-block" id="trackDone">
+        <h3>9. 완료신고·공장등록·변경등록 <span class="chip">법 제15조제1항 · 제16조 · 시행령 제20조</span></h3>
+        <p><b>완료신고</b> — 공장설립등의 승인을 받은 자가 공장건설을 완료하거나 제조시설설치승인을 받은 자가 제조시설등의 설치를 완료하면 시장·군수 또는 구청장에게 완료신고를 해야 합니다(다만 입주기업체는 관리기관에 합니다)(법 제15조제1항). 완료신고는 ① 공장설립등의 경우 최종 건축물의 사용승인을 받고 기계·장치의 설치를 완료한 날, ② 제조시설설치의 경우 기계·장치의 설치를 완료한 날부터 <b>2개월 이내</b>에 해야 합니다(시행령 제20조제2항).</p>
+        <p><b>공장등록</b> — 시장·군수·구청장 또는 관리기관은 완료신고를 받은 때에는 공장등록대장에 이를 등록합니다(법 제16조제1항). 공장설립승인 대상 외의 공장의 소유자 또는 점유자는 공장등록을 신청할 수 있습니다(법 제16조제2항).</p>
+        <p><b>변경등록</b> — 공장등록대장에 등록한 사항 중 산업통상부령으로 정하는 사항을 변경한 자는 <b>2개월 이내</b>에 변경등록을 신청해야 합니다(법 제16조제4항).</p>
+      </div>
+
+      <div class="track-block" id="trackLaw">
+        <h3>10. 기준 법령·고시 시행일 <span class="chip">확인일 2026-12-31</span></h3>
+        <div class="ord-wrap">
+          <table class="ord-table col3">
+            <thead><tr><th scope="col">법령·고시</th><th scope="col">공포·시행</th><th scope="col">주요 조문</th></tr></thead>
+            <tbody>
+              <tr><td>산업집적활성화 및 공장설립에 관한 법률</td><td>[시행 2026. 9. 18.] [법률 제21467호]</td><td>제13조, 제14조의3, 제15조, 제16조, 제20조, 제38조, 제52조, 제55조</td></tr>
+              <tr><td>산업집적법 시행령</td><td>[시행 2026. 12. 3.] [대통령령 제36878호]</td><td>제18조의2, 제20조, 제26조~제27조의3, 제43조제5항제2호</td></tr>
+              <tr><td>산업집적법 시행규칙</td><td>[시행 2026. 12. 1.] [산업통상부령 제30호]</td><td>제6조제3항, 제10조제1항, 제12조제2항</td></tr>
+              <tr><td>공장입지 기준고시</td><td>[시행 2026. 2. 25.] [산업통상부고시 제2026-16호]</td><td>별표 1 업종분류 및 기준공장면적률(제11차 한국표준산업분류 반영)</td></tr>
+              <tr><td>물환경보전법 시행규칙</td><td>[시행 2026. 6. 22.] [기후에너지환경부령 제42호]</td><td>별표 4 폐수배출시설(제1호가목2, 제1호나목2)</td></tr>
+              <tr><td>건축법 시행령</td><td>[시행 2026. 11. 12.] [대통령령 제36817호]</td><td>별표 1 제4호너목(제2종 근린생활시설 — 제조업소)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><b>개정 이력</b> — 산업집적법은 2026. 3. 17. 법률 제21467호(수소경제 육성 및 수소 안전관리에 관한 법률 일부개정)로 같은 해 9. 18. 시행본이 현행이며, 시행령은 2026. 12. 1. 대통령령 제36878호(시행 2026. 12. 3.), 시행규칙은 2026. 12. 1. 산업통상부령 제30호(시행 2026. 12. 1.)가 현행입니다. 공장입지 기준고시는 2026. 2. 25. 산업통상부고시 제2026-16호로 개정되었습니다. 이 진단기는 2026-12-31 현행 법령을 기준으로 합니다.</p>
+      </div>
+    </section>
+
+    <section class="card info-card" id="riskCard" aria-labelledby="riskTitle">
+      <div class="sec-title">
+        <h2 id="riskTitle">핵심 리스크 — 벌칙·과태료·의무</h2>
+        <p>2026-12-31 현행 법령 원문 기준</p>
+      </div>
+      <ul class="checklist reject">
+        <li><span class="cb" aria-hidden="true">!</span><span><b>승인 없는 공장 신설·증설·업종변경</b> — 법 제13조제1항을 위반하여 승인을 받지 아니하고 공장을 신설·증설 또는 업종변경을 하거나 변경승인을 받지 아니하고 승인받은 사항을 변경한 자는 <b>3년 이하의 징역 또는 3천만원 이하의 벌금</b>에 처합니다(법 제52조제2항제1호).</span></li>
+        <li><span class="cb" aria-hidden="true">!</span><span><b>승인 없는 제조시설 설치</b> — 법 제14조의3제1항을 위반하여 승인을 받지 아니하고 제조시설등을 설치한 자는 <b>3년 이하의 징역 또는 3천만원 이하의 벌금</b>에 처합니다(법 제52조제2항제2호).</span></li>
+        <li><span class="cb" aria-hidden="true">!</span><span><b>수도권 권역 제한 위반</b> — 법 제20조제1항·제2항을 위반하여 공장을 신설(제14조의3에 따른 제조시설설치를 포함합니다)·증설·이전 또는 업종변경을 하거나 변경승인을 받지 아니하고 승인받은 사항을 변경한 자는 <b>3년 이하의 징역 또는 3천만원 이하의 벌금</b>에 처합니다(법 제52조제2항제3호).</span></li>
+        <li><span class="cb" aria-hidden="true">!</span><span><b>입주계약 없는 제조업</b> — 법 제38조제1항·제3항에 따른 입주계약을 체결하지 아니하고 제조업 또는 그 외의 사업을 한 자는 <b>3년 이하의 징역 또는 3천만원 이하의 벌금</b>에 처합니다(법 제52조제2항제5호).</span></li>
+        <li><span class="cb" aria-hidden="true">!</span><span><b>완료신고 미이행</b> — 법 제15조제1항에 따른 공장설립등의 완료신고를 하지 아니하거나 거짓 신고를 하고 공장을 가동하는 자는 <b>200만원 이하의 과태료</b>를 부과합니다(법 제55조제2항제3호). 완료신고 기한은 사용승인 후 기계·장치 설치 완료일 또는 제조시설 가동 완료일부터 <b>2개월 이내</b>입니다(시행령 제20조제2항).</span></li>
+        <li><span class="cb" aria-hidden="true">!</span><span><b>사업개시 신고 미이행</b> — 법 제15조제2항에 따른 기준건축면적률에 적합하도록 요건을 갖추어 사업개시의 신고를 하지 아니하거나 거짓이나 그 밖의 부정한 방법으로 신고하고 사업을 시작한 자는 <b>200만원 이하의 과태료</b>를 부과합니다(법 제55조제2항제4호).</span></li>
+        <li><span class="cb" aria-hidden="true">!</span><span><b>변경등록·변경신고 미이행</b> — 법 제16조제4항에 따른 변경등록을 하지 아니하고 등록된 사항을 변경한 자, 법 제13조제1항 단서·제14조의3제1항 단서에 따른 변경신고를 하지 아니하고 승인된 사항을 변경한 자는 각각 <b>200만원 이하의 과태료</b>를 부과합니다(법 제55조제2항제2호·제6호).</span></li>
+        <li><span class="cb" aria-hidden="true">!</span><span><b>양벌규정</b> — 법인의 대표자나 법인·개인의 대리인, 사용인, 그 밖의 종업원이 그 법인 또는 개인의 업무에 관하여 법 제52조 또는 제53조의 위반행위를 하면 그 행위자를 벌하는 외에 그 법인 또는 개인에게도 해당 조문의 벌금형을 과합니다(법 제54조).</span></li>
+      </ul>
+      <div class="notes">
+        <div class="note-item warn"><span class="nt"><b>계약 전 확인</b> — 건물을 매수·임차하거나 설비를 들이기 전에 ① 건축물대장 용도, ② 공장건축면적 500㎡ 기준, ③ 산업단지·지식산업센터 입주계약 및 필지 지정 업종, ④ 수도권 권역 제한, ⑤ 배출시설(절삭유 탱크 용량 포함) 해당 여부를 먼저 확인하세요.</span></div>
+        <div class="note-item"><span class="nt"><b>확인 방법</b> — 법령 원문은 국가법령정보센터에서 확인하고, 공장설립승인·제조시설설치승인·공장등록·입주계약 절차와 구비서류는 관할 시·군·구 공장 담당 부서와 산업단지 관리기관에서 확인하세요.</span></div>
+      </div>
+    </section>
+
+    <section class="card boundary-card" id="boundary" aria-labelledby="boundaryTitle">
+      <div class="sec-title">
+        <h2 id="boundaryTitle">업무 범위 안내 (업역 경계)</h2>
+        <p>행정사법 제2조 · 산업집적법 · 건축법 · 변호사법 · 세무사법</p>
+      </div>
+      <ul class="checklist plain">
+        <li><span class="cb" aria-hidden="true">✓</span><span><b>행정사 업무</b> — 임채호 행정사 사무소는 일반행정사 사무소로서 공장설립승인·제조시설설치승인·공장등록·입주계약 관련 사전 검토와 서류 작성을 상담합니다. 승인·등록·입주 가능 여부의 최종 판단은 시장·군수·구청장과 관리기관이 입지·업종·용도 적합 여부와 제출서류를 심사해 정합니다.</span></li>
+        <li><span class="cb" aria-hidden="true">×</span><span><b>건축사 업무</b> — 건축물 설계, 배치도·건축허가 도서 작성, 건축물 용도변경 설계는 건축사 영역이며 이 진단기는 해당 도서의 작성법을 안내하지 않습니다.</span></li>
+        <li><span class="cb" aria-hidden="true">×</span><span><b>환경 분야</b> — 배출시설 설치 허가·신고, 방지시설 설계·환경 측정, 절삭유·폐수 처리 컨설팅은 환경기술인·환경컨설팅 전문가와 지자체 환경 담당 부서 소관입니다. 이 진단기는 배출시설 해당 여부를 판정하지 않습니다.</span></li>
+        <li><span class="cb" aria-hidden="true">×</span><span><b>다른 자격사 영역</b> — 법인 등기(법무사), 세무·회계(세무사·공인회계사), 법률 자문·소송 대리(변호사), 부동산 임대차 중개(공인중개사)는 해당 자격사의 업무입니다.</span></li>
+        <li><span class="cb" aria-hidden="true">×</span><span><b>단정 금지</b> — 이 진단기는 일반 정보와 공개 기준 대조 참고용이며, 승인·등록·입주 가능 여부와 결과를 단정하지 않습니다. 개별 사안은 전문가·관할 기관 확인이 필요합니다.</span></li>
+      </ul>
+      <p class="note">※ 이 진단기는 참고용 안내 도구이며, 최종 승인·등록·입주 여부는 시장·군수·구청장과 관리기관의 심사로 정해집니다. 법률 자문이나 건축사·환경기술인 업무를 대체하지 않습니다.</p>
+    </section>
+
+    <!-- ================= CTA ================= -->
+    <section class="cta" id="cta" aria-labelledby="ctaTitle">
+      <h2 id="ctaTitle">도움이 필요할 때</h2>
+      <p class="lead">이 진단기는 참고용입니다. 공장설립승인·제조시설설치승인·공장등록·입주계약 상담과 사전 검토는 아래 창구에서 확인하세요.</p>
+      <div class="cta-cards">
+        <div class="cta-card wide" id="ctaExpert">
+          <span class="k">상담 연결 · 일반행정사 사무소</span>
+          <b>공장등록·공장설립승인 사전 검토 상담</b>
+          <span class="d">임채호 행정사 사무소</span>
+          <div class="contact-lines">
+            <span>전국 어디든 비대면 상담 가능</span>
+            <span>출입국민원 대행기관 등록번호 26-IC-RG-056 (등록일 2026-12-11)</span>
+          </div>
+          <div class="chrow">
+            <a class="ch primary" id="ctaTalk" href="https://talk.naver.com/WOWSLVB" target="_blank" rel="noopener noreferrer">네이버 톡톡 상담</a>
+            <a class="ch" id="ctaForm" href="https://docs.google.com/forms/d/e/1FAIpQLSdI0DRCPJbvC1js0IuEgbtodC9U3HBQOlnOAqL7fgtotkR0VA/viewform" target="_blank" rel="noopener noreferrer">상담신청 폼 · 구글폼</a>
+            <a class="ch" id="ctaMail" href="mailto:lim3624@naver.com">이메일 · lim3624@naver.com</a>
+            <a class="ch" id="ctaPlace" href="https://pcmap.place.naver.com/place/3406616719/home" target="_blank" rel="noopener noreferrer">네이버 플레이스</a>
+            <a class="ch" id="ctaHub" href="https://lim3624-cloud.github.io/inhuga-hub/" target="_blank" rel="noopener noreferrer">무료 자가진단·인허가 허브</a>
+          </div>
+          <p class="cta-visa" id="ctaReg"><strong>등록번호 안내</strong> — 임채호 행정사 사무소는 출입국민원 대행기관 등록번호 26-IC-RG-056(등록일 2026-12-11)으로 등록되어 있습니다. 본 진단기는 공장등록·공장설립승인에 관한 일반 참고 정보이며, 출입국민원 대행 업무를 안내하거나 대신 신청하는 도구가 아닙니다. 법률 자문, 건축사·환경기술인 등 전문가 업무를 대체하지 않습니다.</p>
+        </div>
+        <a class="cta-card" id="ctaNaverExpert" href="https://m.expert.naver.com/mobile/expert/product/detail?productId=100194445&amp;storeId=100062088" target="_blank" rel="noopener noreferrer">
+          <span class="k">네이버 eXpert · 1:1 서면 검토</span>
+          <b>유료 상담 — 공장 인허가·등록 서류 사전 검토</b>
+          <span class="d">네이버 지식iN eXpert에서 1:1 서면 검토로 상담하세요</span>
+          <em>네이버 eXpert 열기 →</em>
+        </a>
+        <a class="cta-card" id="ctaHubCard" href="https://lim3624-cloud.github.io/inhuga-hub/" target="_blank" rel="noopener noreferrer">
+          <span class="k">인허가 허브</span>
+          <b>무료 진단 · 인허가 도구 모음</b>
+          <span class="d">분야별 인허가 진단과 서류 안내를 한곳에서</span>
+          <em>인허가 허브 열기 →</em>
+        </a>
+      </div>
+      <p class="hubline">공식 창구 · <a id="ctaHubLine" href="https://lim3624-cloud.github.io/inhuga-hub/" target="_blank" rel="noopener noreferrer">무료 자가진단·인허가 허브 →</a></p>
+      <p class="fine">외부 링크는 클릭할 때만 이동합니다. 이 진단기는 참고용 안내 도구이며, 승인·등록·입주 결과를 단정하지 않습니다.</p>
+    </section>
+
+    <section class="card sources" id="sources">
+      <div class="sec-title">
+        <h2>공식 출처 · 기준일</h2>
+        <p>확인일 2026-12-31</p>
+      </div>
+      <p class="field-hint">아래 1차 자료를 직접 확인해 수치를 옮겼습니다(2026-12-31 대조). 법령·기준은 바뀔 수 있으므로 신청 전에 원문을 다시 확인하세요.</p>
+      <div class="source-list">
+        <a class="source-card" href="https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=284369" target="_blank" rel="noopener noreferrer">
+          <b>산업집적활성화 및 공장설립에 관한 법률 [시행 2026. 9. 18.] [법률 제21467호, 2026. 3. 17., 타법개정]</b>
+          <span>제2조(정의) · 제8조(공장입지의 기준) · 제13조(공장설립등의 승인) · 제13조의2(인가·허가 등의 의제) · 제14조의2(공장건축물의 사용승인) · 제14조의3(제조시설설치승인) · 제15조(공장설립등의 완료신고 등) · 제16조(공장의 등록) · 제17조(공장의 등록취소) · 제20조(공장의 신설 등의 제한) · 제28조의5(지식산업센터에의 입주) · 제38조(입주계약 등) · 제52조(벌칙) · 제54조(양벌규정) · 제55조(과태료).</span>
+          <em>국가법령정보센터</em>
+          <span class="url">https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=284369</span>
+        </a>
+        <a class="source-card" href="https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=292127" target="_blank" rel="noopener noreferrer">
+          <b>산업집적활성화 및 공장설립에 관한 법률 시행령 [시행 2026. 12. 3.] [대통령령 제36878호, 2026. 12. 1., 타법개정]</b>
+          <span>제2조(공장의 범위) · 제18조의2(공장의 설립등 — 공장건축면적) · 제19조의6(제조시설의 설치승인) · 제20조(공장설립등의 완료신고 — 2개월) · 제20조의2(사업개시 신고) · 제26조(과밀억제권역) · 제27조(성장관리권역) · 제27조의2(자연보전권역) · 제27조의3(업종변경) · 제36조의4(지식산업센터에의 입주) · 제43조(용지의 용도별 구역 등 — 제5항제2호).</span>
+          <em>국가법령정보센터</em>
+          <span class="url">https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=292127</span>
+        </a>
+        <a class="source-card" href="https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=292395" target="_blank" rel="noopener noreferrer">
+          <b>산업집적활성화 및 공장설립에 관한 법률 시행규칙 [시행 2026. 12. 1.] [산업통상부령 제30호, 2026. 12. 1., 타법개정]</b>
+          <span>제2조(부대시설의 범위) · 제6조(공장설립등의 승인신청 등 — 제3항 처리기간 20일·14일·7일) · 제10조(공장의 등록 — 제1항 3일·의제 20일) · 제12조(공장등록신청서 — 제2항 7일·의제 20일) · 제15조(첨단업종) · 제16조(자연보전권역에서의 공장설립허용기준).</span>
+          <em>국가법령정보센터</em>
+          <span class="url">https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=292395</span>
+        </a>
+        <a class="source-card" href="https://www.law.go.kr/LSW/admRulLsInfoP.do?admRulSeq=2100000274928" target="_blank" rel="noopener noreferrer">
+          <b>공장입지 기준고시 [시행 2026. 2. 25.] [산업통상부고시 제2026-16호, 2026. 2. 25., 일부개정]</b>
+          <span>법 제8조에 따른 공장입지 기준(공장입지기준의 확인 등) — 별표 1 업종변경의 대상이 되는 업종분류 및 기준공장면적률(제11차 한국표준산업분류 반영).</span>
+          <em>국가법령정보센터</em>
+          <span class="url">https://www.law.go.kr/LSW/admRulLsInfoP.do?admRulSeq=2100000274928</span>
+        </a>
+        <a class="source-card" href="https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=287423" target="_blank" rel="noopener noreferrer">
+          <b>물환경보전법 시행규칙 [시행 2026. 6. 22.] [기후에너지환경부령 제42호, 2026. 6. 22., 타법개정] · 별표 4 폐수배출시설(제6조 관련)</b>
+          <span>1. 폐수배출시설의 적용기준 — 가목 1)·2) (0.01㎥·0.1㎥ 이상), 나목 2) 절삭유 등을 순환하여 재이용하는 일체형 기계·시설은 저장시설의 용량으로 산정.</span>
+          <em>국가법령정보센터</em>
+          <span class="url">https://www.law.go.kr/LSW/flDownload.do?flSeq=165918907</span>
+        </a>
+        <a class="source-card" href="https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=291715" target="_blank" rel="noopener noreferrer">
+          <b>건축법 시행령 [시행 2026. 11. 12.] [대통령령 제36817호, 2026. 11. 10., 일부개정] · 별표 1 제4호너목</b>
+          <span>용도별 건축물의 종류 — 제2종 근린생활시설 / 너. 제조업소, 수리점 등 물품의 제조·가공·수리 등을 위한 시설로서 같은 건축물에 해당 용도로 쓰는 바닥면적의 합계가 500제곱미터 미만이고, 1) 배출시설 설치 허가·신고 대상이 아닌 것, 2) 폐수를 전량 위탁처리하는 것.</span>
+          <em>국가법령정보센터</em>
+          <span class="url">https://www.law.go.kr/LSW/flDownload.do?bylClsCd=110201&amp;flSeq=156922891</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap"><p>참고용 1분 자가진단 · v1.1 (2026-12-31) · 법령 확인일 2026-12-31 · 결과를 단정하지 않음 · 산업집적법 제13조·제14조의3·제15조·제16조·제20조·제38조·제52조·제55조 · 시행령 제18조의2·제20조·제26조~제27조의3·제43조 · 시행규칙 제6조·제10조·제12조 · 물환경보전법 시행규칙 별표 4 · 건축법 시행령 별표 1 제4호너목 원문 반영 · 서버 전송 없음 · 개인정보 안내는 <a href="https://lim3624-cloud.github.io/inhuga-hub/" target="_blank" rel="noopener noreferrer">무료 자가진단·인허가 허브</a> 참고</p></div>
+  </footer>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ============================================================
+     0. 기준일 · 상수 · 고지
+     ============================================================ */
+  var ASOF = '2026-12-31';
+  var VERSION = 'v1.1 (2026-12-31)';
+  var MANDATORY = '본 결과는 참고용 1분 자가진단입니다. 실제 승인·등록·입주 가능 여부는 관할 시장·군수·구청장(산업단지·지식산업센터는 관리기관 포함)이 입지·업종·용도 적합 여부와 제출서류를 심사해 정합니다. 이 화면은 결과를 단정하지 않습니다. 최종 확인이 필요합니다.';
+  var CONSULT = '사업계획서·배치도 작성, 기준공장면적률 적용, 배출시설 관련 의제 절차, 필지 지정 업종과 주·부업종이 다른 경우의 예외 해당 여부 등은 개별 사안에 따라 달라지므로 사전 검토가 필요합니다.';
+  var CONTACT = { brand: '임채호 행정사 사무소', note: '전국 어디든 비대면 상담 가능 · 출입국민원 대행기관 등록번호 26-IC-RG-056 (등록일 2026-12-11)' };
+  var PY = 400 / 121; /* 1평 = 400/121㎡ = 3.305785...㎡ */
+
+  var USE_LABEL = { factory: '공장', kic: '지식산업센터', n2: '제2종 근린생활시설(제조업소)', other: '기타(공장·지식산업센터·제2종 근린생활시설(제조업소) 외)' };
+  var SITE_LABEL = { complex: '산업단지·지식산업센터', indiv: '개별입지' };
+  var BIZ_LABEL = { 'new': '신설', ext: '증설', chg: '업종변경', install: '기존 준공 공장건축물(등록 취소분 등)에 설비 설치' };
+  var REGION_LABEL = { non: '비수도권', over: '과밀억제권역', growth: '성장관리권역', nature: '자연보전권역' };
+  var ENV_LABEL = { none: '비대상(전량 위탁 포함)', emit: '대기·폐수·소음진동 배출시설 해당', oil100: '절삭유 순환형 기계(탱크 100L 이상) 보유', unknown: '모름(확인 필요)' };
+  var ZONE_LABEL = { match: '일치', mismatch: '불일치·추가업종 있음', unknown: '모름' };
+
+  var TILE_STATUS_LABEL = { ok: '충족·해당', warn: '주의·확인', bad: '미충족', info: '안내' };
+
+  /* ============================================================
+     1. 숫자·면적 환산
+     ============================================================ */
+  function round2(n){ return Math.round((n + Number.EPSILON) * 100) / 100; }
+  function commaInt(x){ return String(x).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function fmtNum(n){
+    var v = round2(n);
+    var p = String(v).split('.');
+    p[0] = commaInt(p[0]);
+    return p.join('.');
+  }
+  /* v1.1: 500㎡ 경계 판정은 반올림 전 원래 값(raw)으로 하고, 표시용 숫자만 반올림한다.
+     반올림 표시가 경계(500㎡·151.25평)를 넘나들어 판정과 어긋나 보이면(예: 499.999 → 500)
+     경계를 넘지 않는 자리수로 표시한다. */
+  function crossesBoundary(n, boundary){
+    var r = round2(n);
+    return (n < boundary && r >= boundary) || (n >= boundary && r < boundary);
+  }
+  function fmtEdge(n, boundary){
+    var d = 4;
+    var f = n.toFixed(d);
+    while (d < 12 && ((n < boundary) !== (parseFloat(f) < boundary))) { d += 2; f = n.toFixed(d); }
+    f = f.replace(/0+$/, '').replace(/\.$/, '');
+    var p = f.split('.');
+    p[0] = commaInt(p[0]);
+    return p.join('.');
+  }
+  function fmtAreaM2(m2){ return crossesBoundary(m2, 500) ? fmtEdge(m2, 500) : fmtNum(m2); }
+  function fmtAreaPyeong(m2){ var p = m2 / PY; return crossesBoundary(p, 151.25) ? fmtEdge(p, 151.25) : fmtNum(p); }
+  function fmtAreaInput(v){ return crossesBoundary(v, 151.25) ? fmtEdge(v, 151.25) : fmtNum(v); }
+  function parseArea(s){
+    if (s.area === '' || s.area === null || typeof s.area === 'undefined') return { valid: false, m2: null };
+    var v = parseFloat(s.area);
+    if (!isFinite(v) || v <= 0) return { valid: false, m2: null };
+    /* v1.1: 반올림하지 않은 원래 값으로 판정한다. 평 환산은 v × 400 ÷ 121 (151.25평 = 500㎡ 정확). */
+    var m2 = (s.unit === 'pyeong') ? (v * 400 / 121) : v;
+    return { valid: true, m2: m2 };
+  }
+  function areaText(s, m2){
+    if (m2 === null) return '미입력';
+    if (s.unit === 'pyeong') return fmtAreaInput(parseFloat(s.area)) + '평(' + fmtAreaM2(m2) + '㎡)';
+    return fmtAreaM2(m2) + '㎡(' + fmtAreaPyeong(m2) + '평)';
+  }
+
+  /* ============================================================
+     2. 상태 정규화
+     ============================================================ */
+  function pick(raw, map){
+    return (typeof raw === 'string' && Object.prototype.hasOwnProperty.call(map, raw)) ? raw : '';
+  }
+  function normState(raw){
+    var r = raw || {};
+    var use = pick(r.use, USE_LABEL);
+    var site = pick(r.site, SITE_LABEL);
+    if (use === 'kic') site = 'complex'; /* 지식산업센터는 산업단지·지식산업센터 입지로 자동 선택 */
+    var unit = (r.unit === 'pyeong') ? 'pyeong' : 'm2';
+    var area = (r.area === null || typeof r.area === 'undefined') ? '' : String(r.area).trim();
+    return {
+      use: use, site: site, area: area, unit: unit,
+      biz: pick(r.biz, BIZ_LABEL), region: pick(r.region, REGION_LABEL),
+      env: pick(r.env, ENV_LABEL), zoning: pick(r.zoning, ZONE_LABEL)
+    };
+  }
+
+  /* ============================================================
+     3. 판정 로직 (v1.1)
+     ============================================================ */
+  var DEFAULT_RISKS = [
+    '공장건축면적 500제곱미터 이상인 공장의 신설·증설·업종변경은 공장설립승인이 필요하고, 승인 없이 진행하면 3년 이하의 징역 또는 3천만원 이하의 벌금에 처합니다(법 제13조제1항, 제52조제2항제1호).',
+    '산업단지·지식산업센터는 면적과 관계없이 관리기관과 입주계약을 체결해야 하며, 입주계약 없이 제조업을 하면 3년 이하의 징역 또는 3천만원 이하의 벌금에 처합니다(법 제38조제1항, 제52조제2항제5호).',
+    '승인 또는 제조시설설치를 완료하면 사용승인·설치 완료일부터 2개월 이내 완료신고를 해야 하고, 미신고·거짓 신고 상태로 가동하면 200만원 이하의 과태료를 부과합니다(법 제15조제1항, 시행령 제20조제2항, 법 제55조제2항제3호).'
+  ];
+  var CHECK_PERIOD = '임의등록 7일(의제처리 20일 · 시행규칙 제12조제2항) / 완료신고 후 공장등록 3일(의제처리 20일 · 시행규칙 제10조제1항) / 산업단지 입주기업체 사업개시 신고 10일 이내 통지(법 제15조제3항)';
+  var N2_PERIOD = '500㎡ 미만이면 공장등록(임의등록) 7일(의제처리 시 20일 · 시행규칙 제12조제2항)';
+
+  function envFlags(u){
+    var f = [];
+    if (u.env === 'emit') f.push('배출시설 — 「대기환경보전법」·「물환경보전법」·「소음·진동관리법」에 따른 설치 허가·신고 대상 여부를 지자체 환경 담당에 확인하세요.');
+    if (u.env === 'oil100') f.push('절삭유 순환형 기계 — 탱크 용량 0.1㎥(100L) 이상이면 폐수배출시설에 해당할 수 있습니다(물환경보전법 시행규칙 별표 4 제1호나목2·제1호가목2). 지자체 환경 담당 확인이 필요합니다.');
+    return f;
+  }
+
+  function evaluate(u){
+    var ge = u.areaM2 >= 500;
+    var metro = (u.region !== 'non');
+    var regionName = REGION_LABEL[u.region] || '수도권 권역';
+    var flags = envFlags(u);
+    var i;
+
+    /* ---- 1) 제2종 근린생활시설(제조업소) ---- */
+    if (u.use === 'n2') {
+      if (ge) {
+        return {
+          code: 'n2Ge', tone: 's-blocked', badge: '용도 주의·불가',
+          headline: '용도 불가 — 제2종 근린생활시설(제조업소)은 바닥면적 합계 500㎡ 미만일 때만 해당합니다',
+          sub: '제2종 근린생활시설의 제조업소는 같은 건축물에 해당 용도로 쓰는 바닥면적의 합계가 500㎡ 미만이고, 배출시설 설치 허가·신고 대상이 아니거나 폐수를 전량 위탁처리하는 경우에만 해당합니다(건축법 시행령 별표 1 제4호너목). 입력하신 공장건축면적이 500㎡ 이상이면 이 용도로는 제조업을 운영할 수 없습니다.',
+          risks: [
+            '용도에 맞지 않게 건축물을 사용하면 건축법에 따른 시정명령·이행강제금 등 행정조치의 대상이 될 수 있습니다.',
+            '공장으로 사용하려면 공장·지식산업센터 등 적합한 용도인지 확인하고, 필요하면 용도변경 또는 건축허가·신축 검토가 필요합니다(건축사·지자체 건축과 확인).',
+            '건축물대장의 용도와 실제 사용 현황이 다르면 먼저 건축물대장 정리(용도변경 등)가 필요할 수 있습니다.'
+          ],
+          flags: flags.concat(['공장건축면적 ' + fmtAreaM2(u.areaM2) + '㎡(약 ' + fmtAreaPyeong(u.areaM2) + '평) — 500㎡ 미만 요건 미충족']),
+          period: '제2종 근린생활시설(제조업소) 요건을 충족하지 못하면 공장 용도·용도변경 등 다른 절차를 먼저 확인해야 하며, 500㎡ 미만 임의등록 처리기간은 7일(의제처리 20일 · 시행규칙 제12조제2항)입니다.'
+        };
+      }
+      if (u.env === 'emit') {
+        return {
+          code: 'n2Emit', tone: 's-blocked', badge: '용도 주의·불가',
+          headline: '용도 불가 — 배출시설 설치 대상이면 제2종 근린생활시설(제조업소) 요건을 충족하지 못할 수 있습니다',
+          sub: '제2종 근린생활시설(제조업소)은 바닥면적 합계 500㎡ 미만이면서 ① 배출시설의 설치 허가·신고 대상이 아니거나 ② 배출시설 설치 허가·신고 대상 시설로서 발생되는 폐수를 전량 위탁처리하는 경우에만 해당합니다(건축법 시행령 별표 1 제4호너목). 대기·폐수·소음진동 배출시설에 해당한다고 선택하셨으므로, 폐수를 전량 위탁처리하는 경우가 아니라면 제2종 근린생활시설(제조업소) 요건을 충족하지 못합니다.',
+          risks: [
+            '폐수를 전량 위탁처리하는 경우에는 배출시설 설치 허가·신고 대상이더라도 제2종 근린생활시설(제조업소)에 해당할 수 있습니다(건축법 시행령 별표 1 제4호너목2, 법제처 법령해석 20-0272). 전량 위탁 여부와 배출시설 종류를 먼저 확인하세요.',
+            '전량 위탁이 아니면 공장 용도 건축물 또는 용도변경 등이 필요하며, 건축사·지자체 건축과 확인이 필요합니다.',
+            '배출시설은 「대기환경보전법」·「물환경보전법」·「소음·진동관리법」에 따른 별도 설치 허가·신고 대상이므로 지자체 환경 담당 확인이 필요합니다.'
+          ],
+          flags: flags.concat(['제2종 근린생활시설(제조업소) 용도 요건 — 배출시설 비대상 또는 폐수 전량 위탁 여부 확인']),
+          period: N2_PERIOD + ' / 배출시설 설치 허가·신고는 별도 절차로 지자체 환경 담당 확인이 필요합니다.'
+        };
+      }
+      if (u.env === 'oil100') {
+        return {
+          code: 'n2Oil', tone: 's-caution', badge: '용도·환경 확인 필요',
+          headline: '주의 — 절삭유 순환형 기계는 탱크 용량이 0.1㎥(100L) 이상이면 폐수배출시설 산정 대상이 될 수 있습니다',
+          sub: '절삭유 등을 순환하여 재이용하는 일체형 기계·시설로서 폐수가 순환 중에 외부로 유출되지 않는 단일 배출공정은 순환량이 아니라 그 기계·시설에 딸린 저장시설의 용량으로 1일 최대 폐수량을 산정합니다(물환경보전법 시행규칙 별표 4 제1호나목2). 특정수질유해물질이 포함되지 않은 폐수는 그 용량이 0.1㎥(100L) 이상이면 폐수배출시설에 해당합니다(같은 표 제1호가목2).',
+          risks: [
+            '탱크 용량이 0.1㎥(100L) 이상이면 제2종 근린생활시설(제조업소) 요건(배출시설 설치 허가·신고 비대상 또는 폐수 전량 위탁)을 충족하지 못할 수 있습니다(건축법 시행령 별표 1 제4호너목).',
+            '특정수질유해물질이 포함된 폐수는 0.01㎥ 이상이 기준이므로, 절삭유·원료에 따라 기준이 달라질 수 있어 지자체 환경 담당 확인이 필요합니다(물환경보전법 시행규칙 별표 4 제1호가목1).',
+            '법문 기준은 0.1㎥(100L) 이상입니다. 탱크 용량이 정확히 100L인 경우도 기준 해당 여부를 지자체·환경 담당에 확인하세요.'
+          ],
+          flags: flags.concat(['제2종 근린생활시설(제조업소) 용도 요건 — 배출시설 비대상 또는 폐수 전량 위탁 여부 확인']),
+          period: N2_PERIOD
+        };
+      }
+      /* env === 'none' */
+      if (u.site === 'complex') {
+        return occupancyComplex(u, true, metro, ge, regionName, flags);
+      }
+      return voluntary(u, false, flags);
+    }
+
+    /* ---- 2) 기타 용도 ---- */
+    if (u.use === 'other') {
+      return {
+        code: 'otherUse', tone: 's-caution', badge: '용도 확인 필요',
+        headline: '용도 확인 필요 — 공장·지식산업센터·제2종 근린생활시설(제조업소) 용도가 아닙니다',
+        sub: '건축물대장상 용도가 공장, 지식산업센터, 제2종 근린생활시설(제조업소) 중 어디에도 해당하지 않으면 그대로는 공장으로 사용할 수 없습니다. 건축물 용도변경·건축허가 등이 필요할 수 있으므로 건축사·지자체 건축과 확인이 필요합니다.',
+        risks: [
+          '공장설립승인은 공장건축면적 500㎡ 이상인 공장의 신설·증설·업종변경에 적용됩니다(법 제13조제1항). 건축물 용도가 공장 등으로 되어 있지 않으면 먼저 용도·건축 절차를 확인해야 합니다.',
+          '제2종 근린생활시설(제조업소)은 바닥면적 합계 500㎡ 미만이고 배출시설 비대상·폐수 전량 위탁 등 요건을 충족할 때만 해당합니다(건축법 시행령 별표 1 제4호너목).',
+          '입지·규모에 따라 공장설립승인과 건축허가 등 다른 법령의 허가·신고가 의제(법 제13조의2)될 수 있어 개별 확인이 필요합니다.'
+        ],
+        flags: flags.concat(['건축물대장 용도 — 공장·지식산업센터·제2종 근린생활시설(제조업소) 해당 여부를 건축물대장으로 확인하세요.']),
+        period: '용도·절차가 정해지면 해당 구분의 처리기간을 적용합니다 — 임의등록 7일(의제 20일) / 완료신고 후 공장등록 3일 / 산단 사업개시 신고 10일'
+      };
+    }
+
+    /* ---- 3) 공장(또는 지식산업센터 → site complex 강제) ---- */
+    if (u.site === 'complex') {
+      return occupancyComplex(u, false, metro, ge, regionName, flags);
+    }
+
+    /* 개별입지 · 공장 용도 */
+    if (u.biz === 'install') {
+      if (!ge) return voluntary(u, true, flags);
+      if (metro) return metroRestrict(u, true, regionName, flags);
+      return installCase(u, flags);
+    }
+    if (!ge) return voluntary(u, false, flags);
+    if (metro) return metroRestrict(u, false, regionName, flags);
+    return approvalCase(u, flags);
+  }
+
+  /* ---- ① 공장설립승인 필수 ---- */
+  function approvalCase(u, flags){
+    return {
+      code: 'approval', tone: 's-blocked', badge: '공장설립승인 필수',
+      headline: '공장설립승인 필수 — 공장건축면적 500㎡ 이상 신설·증설·업종변경입니다',
+      sub: '시장·군수·구청장의 승인(산업집적법 제13조제1항)을 받은 뒤 공장 건축을 진행해야 합니다. 공장건축면적은 제조시설로 사용되는 기계·장치를 설치하기 위한 건축물 각 층의 바닥면적과 제조시설로 사용되는 옥외공작물의 수평투영면적을 합산한 면적입니다(시행령 제18조의2).',
+      risks: [
+        '승인 없이 공장을 신설·증설·업종변경하거나 변경승인 없이 승인받은 사항을 변경하면 3년 이하의 징역 또는 3천만원 이하의 벌금에 처합니다(법 제52조제2항제1호).',
+        '최종 건축물의 사용승인을 받고 기계·장치의 설치를 완료한 날부터 2개월 이내에 공장설립등의 완료신고를 해야 합니다(법 제15조제1항, 시행령 제20조제2항제1호). 완료신고를 하지 않거나 거짓으로 신고하고 공장을 가동하면 200만원 이하의 과태료를 부과합니다(법 제55조제2항제3호).',
+        '완료신고를 받으면 공장등록대장에 등록됩니다(법 제16조제1항). 처리기간 3일(법 제16조제6항 각 호에 따른 의제처리 시 20일, 시행규칙 제10조제1항)이며, 등록사항이 변경되면 2개월 이내 변경등록을 신청해야 합니다(법 제16조제4항).'
+      ],
+      flags: flags,
+      period: '공장설립등의 승인 20일(전부 시·군·구 권한 14일, 의제처리 불필요 7일 · 시행규칙 제6조제3항) → 완료신고 후 공장등록 3일(의제처리 시 20일 · 시행규칙 제10조제1항)'
+    };
+  }
+
+  /* ---- ② 임의등록 대상 ---- */
+  function voluntary(u, isInstall, flags){
+    var f = flags.slice();
+    if (u.use === 'n2') f.push('제2종 근린생활시설(제조업소) — 바닥면적 합계 500㎡ 미만·배출시설 비대상·폐수 전량 위탁 요건 충족 전제(건축법 시행령 별표 1 제4호너목). 공장건축면적과 해당 용도 바닥면적은 산정이 다를 수 있어 건축물대장 확인이 필요합니다.');
+    if (isInstall) {
+      return {
+        code: 'voluntary', tone: 's-possible', badge: '임의등록 대상',
+        headline: '임의등록 대상 — 공장건축면적 500㎡ 미만으로 제조시설설치승인 대상은 아닙니다',
+        sub: '공장건축면적 500㎡ 미만이면 법 제14조의3제1항의 제조시설설치승인 대상이 아닙니다. 직접생산확인, 나라장터 입찰, 정책자금 신청 등에 공장등록 확인이 필요하면 시장·군수·구청장(또는 관리기관)에게 공장등록을 신청해 공장등록증명서를 받을 수 있습니다(법 제16조제2항, 시행규칙 제12조). 공장등록신청서를 받은 날부터 7일(법 제16조제6항 각 호에 따른 의제처리 시 20일) 이내에 등록 사실을 알려 줍니다(시행규칙 제12조제2항).',
+        risks: [
+          '기존 공장건축물이 제14조의3제1항 각 호(업종 미지정 승인 공장건축물, 등록취소된 공장건축물)에 해당하는지 공장설립대장으로 확인하세요.',
+          '500㎡ 미만이어도 건축허가·농지전용 등 다른 법령의 허가·신고를 공장설립승인으로 의제받으려면 공장설립등의 승인을 신청할 수 있습니다(법 제13조제3항).',
+          '공장등록 후 등록사항을 변경하면 2개월 이내에 변경등록을 신청해야 하며, 이를 이행하지 않으면 200만원 이하의 과태료를 부과합니다(법 제16조제4항, 제55조제2항제6호).'
+        ],
+        flags: f,
+        period: '공장등록(임의등록) 7일(의제처리 시 20일 · 시행규칙 제12조제2항)'
+      };
+    }
+    return {
+      code: 'voluntary', tone: 's-possible', badge: '임의등록 대상',
+      headline: '임의등록 대상 — 공장건축면적 500㎡ 미만으로 공장설립승인 대상은 아닙니다',
+      sub: '공장설립승인 없이 공장으로 사용할 수 있습니다. 다만 직접생산확인, 나라장터 입찰, 정책자금 신청 등에 공장등록 확인이 필요하면 시장·군수·구청장(또는 관리기관)에게 공장등록을 신청해 공장등록증명서를 받을 수 있습니다(법 제16조제2항, 시행규칙 제12조). 공장등록신청서를 받은 날부터 7일(법 제16조제6항 각 호에 따른 의제처리 시 20일) 이내에 등록 사실을 알려 줍니다(시행규칙 제12조제2항).',
+      risks: [
+        '500㎡ 미만이어도 건축허가·농지전용 등 다른 법령의 허가·신고를 공장설립승인으로 의제받으려면 공장설립등의 승인을 신청할 수 있습니다(법 제13조제3항).',
+        '공장등록은 법령상 의무가 아니지만, 등록한 뒤 등록사항을 변경하면 2개월 이내에 변경등록을 신청해야 합니다(법 제16조제4항). 미이행 시 200만원 이하의 과태료(법 제55조제2항제6호).',
+        '공장등록 신청 시 사업계획서 등 시행규칙 제12조제1항의 서류를 첨부하며, 시장·군수·구청장(또는 관리기관)이 관계 법령 기준과 기준공장면적률에 적합한지 확인합니다(시행규칙 제12조제2항).'
+      ],
+      flags: f,
+      period: '공장등록(임의등록) 7일(의제처리 시 20일 · 시행규칙 제12조제2항)'
+    };
+  }
+
+  /* ---- ③ 입주계약 필수 (산업단지·지식산업센터) ---- */
+  function occupancyComplex(u, isN2, metro, ge, regionName, flags){
+    var cf = flags.slice();
+    /* v1.1: 지식산업센터는 산업단지 밖일 수 있어 설립자·관리단 계약 구조 확인 경고를 항상 표시한다. */
+    if (u.use === 'kic') cf.push('산업단지 밖 지식산업센터는 설립자·관리단 계약 구조 확인 — 지식산업센터를 고르면 입지 유형이 「산업단지·지식산업센터」로 자동 선택되지만, 산업단지 밖 지식산업센터는 관리기관 입주계약이 아니라 설립자(건축주)·관리단과의 분양·임대차·관리계약 구조일 수 있으니 계약 상대·입주자격·업종 제한을 먼저 확인하세요.');
+    if (u.zoning === 'mismatch') cf.push('필지 지정 업종 불일치·추가업종 있음 — 시행령 제43조제5항제2호 예외 해당 여부를 관리기관에 확인하세요.');
+    if (metro && ge) cf.push('수도권 권역(' + regionName + ') — 500㎡ 이상 공장 신설·증설·이전·업종변경·제조시설설치 원칙 제한(법 제20조제1항), 예외 해당 여부를 관리기관에 확인하세요.');
+    if (isN2) cf.push('제2종 근린생활시설(제조업소) — 바닥면적 합계 500㎡ 미만·배출시설 비대상·폐수 전량 위탁 요건 충족 전제(건축법 시행령 별표 1 제4호너목)');
+    var isKic = (u.use === 'kic');
+    var cautious = (u.zoning === 'mismatch') || (metro && ge) || isKic;
+    var third;
+    if (u.zoning === 'mismatch') {
+      third = '필지 지정 업종과 불일치하거나 추가업종이 있는 경우, 시행령 제43조제5항제2호의 예외(기존 입주기업체의 업종변경, 적법하게 취득·임차한 자의 다른 업종 변경 입주 등)에 해당하는지 관리기관 확인이 필요합니다.';
+    } else if (isN2) {
+      third = '제2종 근린생활시설(제조업소) 요건(바닥면적 합계 500㎡ 미만, 배출시설 비대상·폐수 전량 위탁)을 충족하는 경우에 한합니다(건축법 시행령 별표 1 제4호너목). 공장건축면적과 해당 용도 바닥면적은 산정이 다를 수 있어 건축물대장 확인이 필요합니다.';
+    } else {
+      third = '필지 지정 업종과 주·부업종이 일치하는지는 관리기관의 업종 배치계획으로 최종 확인됩니다(시행령 제43조제3항).';
+    }
+    if (isKic) third = '산업단지 밖 지식산업센터는 관리기관 입주계약 대상이 아니라 설립자(건축주)·관리단과의 분양·임대차·관리계약 구조일 수 있으므로 계약 상대·입주자격·업종 제한을 먼저 확인하세요. ' + third;
+    var headline = isKic
+      ? '입주계약·계약 구조 확인 — 지식산업센터는 산업단지 안이면 관리기관 입주계약, 산업단지 밖이면 설립자·관리단 계약 구조 확인이 필요합니다'
+      : '입주계약 필수 — 산업단지·지식산업센터는 면적과 관계없이 관리기관과 입주계약을 체결합니다';
+    var sub = isKic
+      ? '지식산업센터는 산업단지 안에 있으면 공장건축면적과 관계없이 관리기관과 입주계약을 체결해야 하고, 입주계약을 체결하면 공장설립승인(법 제13조제2항제2호)과 제조시설설치승인(법 제14조의3제2항)을 받은 것으로 봅니다. 다만 산업단지 밖 지식산업센터는 관리기관 입주계약이 아니라 설립자(건축주)·관리단과의 분양·임대차·관리계약 구조이므로, 입주자 모집공고 승인 내용과 입주자격·업종 제한, 계약 상대를 먼저 확인하세요(법 제28조의5, 시행령 제36조의4).'
+      : '산업단지·지식산업센터에서는 공장건축면적과 관계없이 관리기관과 입주계약을 체결해야 합니다. 입주계약을 체결하면 공장설립승인(법 제13조제2항제2호)과 제조시설설치승인(법 제14조의3제2항)을 받은 것으로 봅니다.';
+    if (metro && ge) sub += ' 다만 ' + regionName + '에서는 500㎡ 이상 공장 신설·증설·이전·업종변경·제조시설설치가 원칙적으로 제한되므로(법 제20조제1항) 예외 해당 여부를 관리기관과 확인하세요.';
+    return {
+      code: 'occupancy', tone: cautious ? 's-caution' : 's-check', badge: '입주계약 필수',
+      headline: headline,
+      sub: sub,
+      risks: [
+        '입주계약을 체결하지 않고 산업단지에서 제조업 또는 그 외의 사업을 하면 3년 이하의 징역 또는 3천만원 이하의 벌금에 처합니다(법 제52조제2항제5호).',
+        '입주기업체가 산업시설구역등에 사업계획서에 따라 시설을 설치한 경우에는 기준건축면적률에 적합하도록 요건을 갖추어 관리기관에 사업개시 신고를 해야 합니다(법 제15조제2항, 시행령 제20조의2제3항: 2개월 이내). 관리기관은 신고를 받은 날부터 10일 이내에 신고수리 여부를 통지합니다(법 제15조제3항).',
+        third
+      ],
+      flags: cf,
+      period: '산업단지 입주기업체 사업개시 신고 — 신고를 받은 날부터 10일 이내 처리 통지(법 제15조제3항) → 완료신고 후 공장등록 3일(의제처리 시 20일 · 시행규칙 제10조제1항)'
+    };
+  }
+
+  /* ---- ④ 제14조의3 제조시설설치승인 ---- */
+  function installCase(u, flags){
+    return {
+      code: 'install', tone: 's-blocked', badge: '제조시설설치승인 필수',
+      headline: '제조시설설치승인 필수 — 기존 공장건축물에 500㎡ 이상 제조시설을 설치합니다',
+      sub: '제13조제1항에 따라 미리 업종을 특별히 정하지 아니하고 승인받아 건축된 공장건축물이거나 등록이 취소된 공장건축물(법 제14조의3제1항제1호·제2호)에 제조시설등을 설치하여 제조업을 하려는 경우로서 그 공장건축물의 공장건축면적이 500㎡ 이상이면 시장·군수·구청장의 제조시설설치승인이 필요합니다(법 제14조의3제1항).',
+      risks: [
+        '승인 없이 제조시설등을 설치하면 3년 이하의 징역 또는 3천만원 이하의 벌금에 처합니다(법 제52조제2항제2호).',
+        '기계·장치의 설치를 완료한 날부터 2개월 이내에 공장설립등의 완료신고를 해야 합니다(법 제15조제1항, 시행령 제20조제2항제2호). 완료신고를 하지 않거나 거짓으로 신고하고 공장을 가동하면 200만원 이하의 과태료를 부과합니다(법 제55조제2항제3호).',
+        '이 공장건축물이 제14조의3제1항 각 호(업종 미지정 승인 공장건축물, 제16조제1항 등록 후 제17조제1항제2호로 등록취소된 공장건축물)에 해당하는지 공장설립대장으로 확인이 필요합니다. 산업단지 입주계약을 체결하면 제조시설설치승인은 의제됩니다(법 제14조의3제2항).'
+      ],
+      flags: flags,
+      period: '완료신고 후 공장등록 3일(의제처리 시 20일 · 시행규칙 제10조제1항). 제조시설 설치 완료일부터 2개월 이내 완료신고(시행령 제20조제2항제2호)'
+    };
+  }
+
+  /* ---- ⑤ 입지·용도 주의 (수도권 권역) ---- */
+  function metroRestrict(u, isInstall, regionName, flags){
+    var f = flags.concat(['수도권 권역 — ' + regionName + ' 500㎡ 이상 원칙 제한(법 제20조제1항). 예외(시행령 제26조~제27조의3·별표 1의2·2·3) 해당 여부를 시·군·구 공장 담당 부서에 확인하세요.']);
+    if (isInstall) {
+      return {
+        code: 'metroInstall', tone: 's-caution', badge: '입지·용도 주의',
+        headline: regionName + ' — 500㎡ 이상 제조시설설치도 원칙적으로 제한됩니다',
+        sub: '법 제20조제1항은 공장의 「신설」에 제14조의3에 따른 제조시설설치를 포함합니다. ' + regionName + '에서 공장건축면적 500㎡ 이상 제조시설 설치도 원칙적으로 금지되며, 대통령령으로 정하는 예외(시행령 제26조·제27조·제27조의2)에 해당하는지 지자체 확인이 필요합니다.',
+        risks: [
+          '권역 제한을 위반하여 공장을 신설(제조시설설치 포함)·증설·이전·업종변경하거나 제조시설을 설치하면 3년 이하의 징역 또는 3천만원 이하의 벌금에 처합니다(법 제52조제2항제3호).',
+          '예외(첨단업종·도시형공장·허용 업종·공장 부대시설 증설 등) 해당 여부는 업종·규모·입지에 따라 달라 시·군·구 공장 담당 부서의 확인이 필요합니다(시행령 제26조~제27조의3).',
+          '제조시설설치승인(법 제14조의3제1항) 대상이면서 권역 제한 대상이 되므로, 승인 가능 여부를 먼저 확인해야 합니다.'
+        ],
+        flags: f,
+        period: '권역 제한 예외·승인 대상에 해당하면 공장설립등의 승인 20일(14일·7일 · 시행규칙 제6조제3항) → 완료신고 후 공장등록 3일(의제처리 시 20일 · 시행규칙 제10조제1항)'
+      };
+    }
+    return {
+      code: 'metro', tone: 's-caution', badge: '입지·용도 주의',
+      headline: regionName + ' — 500㎡ 이상 공장 신설·증설·업종변경은 원칙적으로 제한됩니다',
+      sub: '「수도권정비계획법」상 과밀억제권역·성장관리권역·자연보전권역에서는 공장건축면적 500㎡ 이상의 공장(지식산업센터를 포함합니다)을 신설·증설·이전하거나 업종을 변경하는 행위를 하여서는 아니 됩니다(법 제20조제1항). 다만 대통령령으로 정하는 경우에는 허용될 수 있으므로(시행령 제26조·제27조·제27조의2, 별표 1의2·2·3) 해당 여부를 지자체에 확인해야 합니다.',
+      risks: [
+        '권역 제한을 위반하여 공장을 신설·증설·이전·업종변경하거나 제조시설을 설치하면 3년 이하의 징역 또는 3천만원 이하의 벌금에 처합니다(법 제52조제2항제3호).',
+        '예외(첨단업종·도시형공장·허용 업종·공장 부대시설 증설 등) 해당 여부는 업종·규모·입지에 따라 달라 시·군·구 공장 담당 부서의 확인이 필요합니다(시행령 제26조~제27조의3).',
+        '허용되지 않는 경우에는 공장건축면적을 500㎡ 미만으로 줄이거나 기존 공장·산업단지·지식산업센터 입주 등 다른 방법을 검토해야 합니다.'
+      ],
+      flags: f,
+      period: '권역 제한 예외·승인 대상에 해당하면 공장설립등의 승인 20일(14일·7일 · 시행규칙 제6조제3항) → 완료신고 후 공장등록 3일(의제처리 시 20일 · 시행규칙 제10조제1항)'
+    };
+  }
+
+  /* ============================================================
+     4. 적용 기준 대조 타일
+     ============================================================ */
+  function buildTiles(u, areaValid){
+    var T = [];
+    var m2 = u.areaM2;
+    if (!areaValid || m2 === null) {
+      T.push({ name: '공장건축면적', status: 'info', short: '미입력 — 500㎡ 기준과 대조합니다' });
+    } else {
+      var ge = m2 >= 500;
+      T.push({ name: '공장건축면적', status: ge ? 'warn' : 'ok', short: (ge ? '500㎡ 이상 — ' : '500㎡ 미만 — ') + fmtAreaM2(m2) + '㎡(' + fmtAreaPyeong(m2) + '평)' });
+    }
+    var useTile = {
+      factory: ['ok', '공장'],
+      kic: ['warn', '지식산업센터 — 산업단지 밖은 설립자·관리단 계약 구조 확인'],
+      n2: ['warn', '제2종 근린생활시설(제조업소) — 500㎡ 미만·배출시설 요건 확인'],
+      other: ['warn', '기타 — 용도 확인 필요']
+    }[u.use];
+    T.push({ name: '건축물대장 용도', status: useTile ? useTile[0] : 'info', short: useTile ? useTile[1] : '미입력 — 확인 필요' });
+
+    if (u.site === 'complex') {
+      T.push({ name: '입지 유형', status: 'info', short: (u.use === 'kic') ? '산업단지·지식산업센터(자동 선택) — 산업단지 안이면 입주계약, 밖이면 설립자·관리단 계약' : '산업단지·지식산업센터 — 입주계약 대상(면적 무관)' });
+    } else if (u.site === 'indiv') {
+      T.push({ name: '입지 유형', status: 'ok', short: '개별입지' });
+    } else {
+      T.push({ name: '입지 유형', status: 'info', short: '미입력 — 확인 필요' });
+    }
+
+    var geAll = (areaValid && m2 !== null) ? (m2 >= 500) : null;
+    if (u.region === 'non') {
+      T.push({ name: '수도권 권역', status: 'ok', short: '비수도권 — 500㎡ 이상 제한 없음' });
+    } else if (u.region === '' ) {
+      T.push({ name: '수도권 권역', status: 'info', short: '미입력 — 확인 필요' });
+    } else if (geAll === true) {
+      T.push({ name: '수도권 권역', status: 'warn', short: REGION_LABEL[u.region] + ' — 500㎡ 이상 원칙 제한(예외 확인)' });
+    } else if (geAll === false) {
+      T.push({ name: '수도권 권역', status: 'ok', short: REGION_LABEL[u.region] + ' — 500㎡ 미만 제한 대상 아님' });
+    } else {
+      T.push({ name: '수도권 권역', status: 'info', short: REGION_LABEL[u.region] + ' — 면적 입력 후 대조' });
+    }
+
+    var envTile = {
+      none: ['ok', '비대상(전량 위탁 포함)'],
+      emit: ['warn', '대기·폐수·소음진동 배출시설 해당 — 별도 허가·신고 확인'],
+      oil100: ['warn', '절삭유 순환형 기계 — 탱크 0.1㎥(100L) 이상 시 폐수배출시설 해당'],
+      unknown: ['info', '모름 — 확인 필요']
+    }[u.env];
+    T.push({ name: '배출시설 여부', status: envTile ? envTile[0] : 'info', short: envTile ? envTile[1] : '미입력 — 확인 필요' });
+
+    if (u.site === 'complex') {
+      var zt = u.zoning === 'match' ? ['ok', '일치']
+        : (u.zoning === 'mismatch' ? ['warn', '불일치·추가업종 있음 — 시행령 제43조제5항제2호 예외 확인']
+        : ['info', '모름 — 확인 필요']);
+      T.push({ name: '필지 지정 업종 일치', status: zt[0], short: zt[1] });
+    }
+    return T;
+  }
+
+  /* ============================================================
+     5. diagnose
+     ============================================================ */
+  function diagnose(raw){
+    var s = normState(raw);
+    var pa = parseArea(s);
+    var sFull = {
+      use: s.use, site: s.site, area: s.area, unit: s.unit, biz: s.biz,
+      region: s.region, env: s.env, zoning: s.zoning, areaM2: pa.m2
+    };
+
+    var missing = [];
+    if (!sFull.use) missing.push('건축물대장 용도');
+    if (!sFull.site) missing.push('입지 유형');
+    if (!pa.valid) missing.push('공장건축면적');
+    if (!sFull.biz) missing.push('사업 유형');
+    if (!sFull.region) missing.push('수도권 권역');
+    if (!sFull.env) missing.push('배출시설 여부');
+    if (sFull.site === 'complex' && !sFull.zoning) missing.push('필지 지정 업종 일치 여부');
+
+    var allEmpty = (!sFull.use && !sFull.site && !pa.valid && !sFull.biz && !sFull.region && !sFull.env && !sFull.zoning);
+    var tiles = buildTiles(sFull, pa.valid);
+    var overall, tone, badge, headline, sub, risks, flags = [], period, code;
+
+    if (allEmpty) {
+      overall = 'check'; badge = '확인 필요'; code = 'empty';
+      headline = '입력 전입니다 — 건축물 용도부터 고르면 500㎡ 기준과 대조합니다';
+      sub = '처음에는 모든 입력이 비어 있는 확인 필요 상태입니다. 건축물대장 용도·입지 유형·공장건축면적·사업 유형·수도권 권역·배출시설 여부를 입력하면 500㎡ 기준과 공개 법령을 대조합니다.';
+      risks = DEFAULT_RISKS.slice();
+      period = CHECK_PERIOD;
+    } else if (missing.length) {
+      overall = 'check'; badge = '확인 필요'; code = 'missing';
+      headline = '확인 필요 — 비어 있는 항목: ' + missing.join(' · ');
+      sub = '비어 있는 항목을 입력하면 500㎡ 기준과 공개 법령을 대조해 판정합니다.';
+      risks = DEFAULT_RISKS.slice();
+      period = CHECK_PERIOD;
+    } else {
+      var envRes = (sFull.env === 'unknown') ? 'none' : sFull.env;
+      var zoneRes = (sFull.zoning === 'unknown') ? 'match' : sFull.zoning;
+      var base = evaluate({ use: sFull.use, site: sFull.site, areaM2: sFull.areaM2, biz: sFull.biz, region: sFull.region, env: envRes, zoning: zoneRes });
+      var unknown = [];
+      if (sFull.env === 'unknown') unknown.push('배출시설 해당 여부');
+      if (sFull.site === 'complex' && sFull.zoning === 'unknown') unknown.push('필지 지정 업종 일치 여부');
+
+      if (unknown.length) {
+        overall = 'check'; badge = '확인 필요'; code = 'unknown';
+        headline = '확인 필요 — ' + unknown.join(' · ') + '를 확인하면 정확히 판정합니다';
+        sub = '확인되는 대로 다시 선택하세요. 현재 입력 기준의 예상 판정은 「' + base.badge + '」입니다.';
+        risks = base.risks.slice();
+        flags = base.flags.slice();
+        flags.push('미확인 항목: ' + unknown.join(' · ') + ' — 확인 후 다시 진단하세요.');
+        period = base.period;
+      } else {
+        overall = (base.tone.indexOf('s-') === 0) ? base.tone.slice(2) : base.tone;
+        badge = base.badge; code = base.code;
+        headline = base.headline; sub = base.sub; risks = base.risks; flags = base.flags; period = base.period;
+      }
+    }
+    tone = 's-' + overall;
+
+    var summaryParts = [];
+    summaryParts.push(sFull.use ? USE_LABEL[sFull.use] : '용도 미입력');
+    summaryParts.push(sFull.site ? SITE_LABEL[sFull.site] : '입지 미입력');
+    summaryParts.push(pa.valid ? areaText(sFull, pa.m2) : '면적 미입력');
+    summaryParts.push(sFull.biz ? BIZ_LABEL[sFull.biz] : '사업 유형 미입력');
+    summaryParts.push(sFull.region ? REGION_LABEL[sFull.region] : '권역 미입력');
+    summaryParts.push(sFull.env ? ENV_LABEL[sFull.env] : '배출시설 미입력');
+    if (sFull.site === 'complex') summaryParts.push('필지 업종 ' + (sFull.zoning ? ZONE_LABEL[sFull.zoning] : '미입력'));
+
+    return {
+      version: VERSION, asof: ASOF, state: s, areaM2: pa.m2, areaValid: pa.valid,
+      code: code, overall: overall, tone: tone, badge: badge, headline: headline, sub: sub,
+      summary: '입력: ' + summaryParts.join(' · '),
+      risks: risks, flags: flags, tiles: tiles, period: period,
+      consult: CONSULT
+    };
+  }
+
+  /* ============================================================
+     6. 화면 렌더링
+     ============================================================ */
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+  var unitState = 'm2';
+
+  function readState(){
+    var site = $('siteComplex').checked ? 'complex' : ($('siteIndiv').checked ? 'indiv' : '');
+    return {
+      use: $('fUse').value,
+      site: site,
+      area: $('fArea').value,
+      unit: unitState,
+      biz: $('fBiz').value,
+      region: $('fRegion').value,
+      env: $('fEnv').value,
+      zoning: $('fZoning').value
+    };
+  }
+
+  function syncUnitButtons(){
+    var m2 = $('unitM2'), py = $('unitPyeong');
+    var on = 'unit-btn on', off = 'unit-btn';
+    m2.className = (unitState === 'm2') ? on : off;
+    py.className = (unitState === 'pyeong') ? on : off;
+    m2.setAttribute('aria-pressed', unitState === 'm2' ? 'true' : 'false');
+    py.setAttribute('aria-pressed', unitState === 'pyeong' ? 'true' : 'false');
+  }
+
+  function syncCoupling(){
+    var use = $('fUse').value;
+    var c = $('siteComplex'), i = $('siteIndiv');
+    if (use === 'kic') {
+      c.checked = true;
+      i.checked = false;
+      i.disabled = true;
+      $('siteIndivLabel').classList.add('disabled');
+      $('siteIndivLabel').setAttribute('aria-disabled', 'true');
+    } else {
+      i.disabled = false;
+      $('siteIndivLabel').classList.remove('disabled');
+      $('siteIndivLabel').removeAttribute('aria-disabled');
+    }
+  }
+
+  function setState(st){
+    st = st || {};
+    $('fUse').value = st.use || '';
+    var site = (st.site === 'complex' || st.site === 'indiv') ? st.site : '';
+    if ($('fUse').value === 'kic') site = 'complex';
+    $('siteComplex').checked = (site === 'complex');
+    $('siteIndiv').checked = (site === 'indiv');
+    syncCoupling();
+    $('fArea').value = (st.area === null || typeof st.area === 'undefined') ? '' : String(st.area);
+    unitState = (st.unit === 'pyeong') ? 'pyeong' : 'm2';
+    syncUnitButtons();
+    $('fBiz').value = st.biz || '';
+    $('fRegion').value = st.region || '';
+    $('fEnv').value = st.env || '';
+    $('fZoning').value = st.zoning || '';
+    render();
+  }
+
+  function tileHtml(t){
+    return '<div class="tile t-' + t.status + '" data-status="' + t.status + '">' +
+      '<div class="tile-head"><span class="tile-name">' + esc(t.name) + '</span>' +
+      '<span class="tile-badge">' + esc(TILE_STATUS_LABEL[t.status]) + '</span></div>' +
+      '<p class="tile-sum">' + esc(t.short) + '</p></div>';
+  }
+
+  function render(){
+    var raw = readState();
+    var d = diagnose(raw);
+    var use = raw.use;
+    var site = raw.site;
+
+    $('zoningField').hidden = !(site === 'complex');
+    var conv = $('areaConv');
+    if (d.areaM2 === null) {
+      conv.className = 'area-conv muted';
+      conv.textContent = '㎡·평 환산값이 여기에 표시됩니다. (1평 = 3.305785㎡ · 500㎡ = 151.25평)';
+    } else {
+      conv.className = 'area-conv';
+      conv.textContent = '= ' + fmtAreaM2(d.areaM2) + '㎡ (' + fmtAreaPyeong(d.areaM2) + '평)' + (d.areaM2 >= 500 ? ' — 500㎡ 이상' : ' — 500㎡ 미만');
+    }
+
+    $('resultTop').className = 'result-top ' + d.tone;
+    $('resBadge').textContent = d.badge;
+    $('resHeadline').textContent = d.headline;
+    $('resSub').textContent = d.sub;
+    $('resSummary').textContent = d.summary;
+
+    var rl = '';
+    d.risks.forEach(function(x){ rl += '<li>' + esc(x) + '</li>'; });
+    $('riskList').innerHTML = rl;
+
+    var fl = '';
+    d.flags.forEach(function(x){ fl += '<div class="flag">' + esc(x) + '</div>'; });
+    $('flagList').innerHTML = fl;
+
+    var th = '';
+    d.tiles.forEach(function(t){ th += tileHtml(t); });
+    $('itemTiles').innerHTML = th;
+
+    $('periodText').textContent = d.period;
+    $('consultText').textContent = d.consult;
+    $('mandatoryNotice').textContent = MANDATORY;
+  }
+
+  /* ============================================================
+     7. 요약 복사 · 토스트
+     ============================================================ */
+  var toastT = null;
+  function toast(msg){
+    var t = $('toast');
+    t.textContent = msg;
+    t.classList.add('on');
+    if (toastT) clearTimeout(toastT);
+    toastT = setTimeout(function(){ t.classList.remove('on'); }, 2200);
+  }
+
+  function buildSummary(d){
+    var s = d.state;
+    var L = [];
+    L.push('[공장등록·공장설립승인 1분 진단기 ' + VERSION + ' · 법령 확인일 ' + ASOF + ']');
+    L.push('입력 — 건축물대장 용도: ' + (USE_LABEL[s.use] || '미입력') +
+      ' / 입지 유형: ' + (SITE_LABEL[s.site] || '미입력') +
+      ' / 공장건축면적: ' + areaText(s, d.areaValid ? d.areaM2 : null) +
+      ' / 사업 유형: ' + (BIZ_LABEL[s.biz] || '미입력') +
+      ' / 수도권 권역: ' + (REGION_LABEL[s.region] || '미입력') +
+      ' / 배출시설 여부: ' + (ENV_LABEL[s.env] || '미입력') +
+      (s.site === 'complex' ? ' / 필지 지정 업종 일치: ' + (ZONE_LABEL[s.zoning] || '미입력') : ''));
+    L.push('판정 — ' + d.badge + ': ' + d.headline);
+    d.risks.forEach(function(x){ L.push('- ' + x); });
+    d.flags.forEach(function(x){ L.push('※ ' + x); });
+    L.push('처리기간 — ' + d.period);
+    L.push('사전 검토: ' + CONSULT);
+    L.push('참고용 자가진단 — ' + MANDATORY);
+    L.push(CONTACT.brand + ' · ' + CONTACT.note);
+    return L.join('\n');
+  }
+
+  function legacyCopy(text){
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+
+  function copySummary(){
+    var d = diagnose(readState());
+    var text = buildSummary(d);
+    function done(ok){ toast(ok ? '진단 요약을 복사했습니다' : '복사할 수 없습니다 — 화면의 내용을 길게 눌러 복사하세요'); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ done(legacyCopy(text)); });
+    } else {
+      done(legacyCopy(text));
+    }
+  }
+
+  /* ============================================================
+     8. 이벤트 연결
+     ============================================================ */
+  function bind(){
+    $('fUse').addEventListener('change', function(){ syncCoupling(); render(); });
+    $('fArea').addEventListener('input', render);
+    ['fBiz', 'fRegion', 'fEnv', 'fZoning'].forEach(function(id){
+      $(id).addEventListener('input', render);
+      $(id).addEventListener('change', render);
+    });
+    $('siteComplex').addEventListener('change', render);
+    $('siteIndiv').addEventListener('change', render);
+
+    function switchUnit(newUnit){
+      if (unitState === newUnit) return;
+      var v = parseFloat($('fArea').value);
+      if (isFinite(v) && v > 0) {
+        var conv = (newUnit === 'pyeong') ? (v / PY) : (v * PY);
+        $('fArea').value = String(Math.round(conv * 10000) / 10000);
+      }
+      unitState = newUnit;
+      syncUnitButtons();
+      render();
+    }
+    $('unitM2').addEventListener('click', function(){ switchUnit('m2'); });
+    $('unitPyeong').addEventListener('click', function(){ switchUnit('pyeong'); });
+
+    $('btnExample').addEventListener('click', function(){
+      setState({ use: 'factory', site: 'indiv', area: '620', unit: 'm2', biz: 'new', region: 'non', env: 'none', zoning: '' });
+      toast('예시를 채웠습니다 — 공장 · 개별입지 · 620㎡ · 신설 · 비수도권 · 배출시설 비대상(전량 위탁 포함)');
+      $('resultCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    function reset(){
+      setState({ use: '', site: '', area: '', unit: 'm2', biz: '', region: '', env: '', zoning: '' });
+      toast('입력을 초기화했습니다');
+    }
+    $('btnReset').addEventListener('click', reset);
+    $('btnReset2').addEventListener('click', reset);
+    $('btnCopy').addEventListener('click', copySummary);
+  }
+
+  bind();
+  render();
+
+  window.APP = {
+    diagnose: diagnose,
+    readState: readState,
+    setState: setState,
+    buildSummary: buildSummary,
+    VERSION: VERSION,
+    ASOF: ASOF,
+    PY: PY,
+    TILE_STATUS_LABEL: TILE_STATUS_LABEL,
+    USE_LABEL: USE_LABEL,
+    SITE_LABEL: SITE_LABEL,
+    BIZ_LABEL: BIZ_LABEL,
+    REGION_LABEL: REGION_LABEL,
+    ENV_LABEL: ENV_LABEL,
+    ZONE_LABEL: ZONE_LABEL,
+    MANDATORY: MANDATORY,
+    CONSULT_LINE: CONSULT,
+    CONTACT: CONTACT,
+    DEFAULT_RISKS: DEFAULT_RISKS
+  };
+})();
+</script>
+</body>
+</html>
