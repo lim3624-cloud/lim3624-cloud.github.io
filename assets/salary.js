@@ -20,6 +20,7 @@
 
   var RATES = {
     "2026": { pension: 0.0475, health: 0.03595, ltc: 0.1314, ei: 0.009,  label: "2026년 확정" },
+    /* "2027년 예상" 라벨 유지 사유: 고용보험은 2027-01-01 확정 시행, 2027년 간이세액표·장기요양 최종 고시 등은 확인 전 */
     "2027": { pension: 0.0500, health: 0.03595, ltc: 0.1390, ei: 0.0100, label: "2027년 예상" }
   };
   var PENSION_MIN = 410000, PENSION_MAX = 6590000;
@@ -145,13 +146,13 @@
 
     var eiLabel = (r.eiRate * 100).toFixed(1) + "%";
     var foot = state.year === "2027"
-      ? "2026년 12월 4일 기준 · 2027년 요율(고용보험 " + eiLabel + (state.ei === "current" ? ", 현행 적용" : ", 인상안") + ")"
+      ? "고용보험 2027년 1월 1일 기준 · 그 외 항목 2026년 12월 4일 확인 기준 · 2027년 요율(고용보험 " + eiLabel + (state.ei === "current" ? ", 2026년 요율 비교" : ", 시행") + ")"
       : "2026년 확정 요율 · 고용보험 " + eiLabel;
     $("kpi-foot").textContent = foot + " · 소득세는 2026.2.27 개정 간이세액표";
 
     $("bd-basis").textContent = r.yearLabel;
     $("side-note").textContent = state.year === "2027"
-      ? "2027년 근로소득 간이세액표는 아직 발표되지 않아 2026년 표로 계산합니다. 2027년 표가 나오면 소득세가 조금 달라질 수 있습니다."
+      ? "‘2027년 예상’ 표기는 고용보험은 2027년 1월 1일 시행으로 확정됐지만, 2027년 간이세액표·장기요양 최종 고시 등 일부 항목의 확인이 남아 있어 유지합니다. 2027년 근로소득 간이세액표는 아직 발표되지 않아 2026년 표로 계산합니다. 2027년 표가 나오면 소득세가 조금 달라질 수 있습니다."
       : "2026년 확정 요율로 계산합니다. 소득세는 2026.2.27 개정 간이세액표(2026.3.1 시행) 기준입니다.";
     var taxSub = "간이세액표 " + fmt(r.baseTax) + "원" + (r.child > 0 ? " − 자녀 공제 " + fmt(r.child) + "원" : "");
     var healthSub = fmt(r.taxable) + "원 × " + trimPct(RATES[state.year].health * 100, 3) + "%";
@@ -163,7 +164,7 @@
     html += row("국민연금", pensionSub, ded(r.pension), r.pension ? "bd-row--minus" : "bd-row--zero");
     html += row("건강보험", healthSub, ded(r.health), r.health ? "bd-row--minus" : "bd-row--zero");
     html += row("장기요양보험", "건강보험료 × " + trimPct(RATES[state.year].ltc * 100, 2) + "%", ded(r.ltc), r.ltc ? "bd-row--minus" : "bd-row--zero");
-    html += row("고용보험", fmt(r.taxable) + "원 × " + eiLabel + (state.year === "2027" && state.ei === "raise" ? " (인상안·미확정)" : ""), ded(r.ei), r.ei ? "bd-row--minus" : "bd-row--zero");
+    html += row("고용보험", fmt(r.taxable) + "원 × " + eiLabel + (state.year === "2027" && state.ei === "raise" ? " (2027.1.1 시행)" : ""), ded(r.ei), r.ei ? "bd-row--minus" : "bd-row--zero");
     html += row("소득세", taxSub, ded(r.incomeTax), r.incomeTax ? "bd-row--minus" : "bd-row--zero");
     html += row("지방소득세", "소득세의 10%", ded(r.local), r.local ? "bd-row--minus" : "bd-row--zero");
     html += row("공제 합계", "4대보험 " + fmt(r.pension + r.health + r.ltc + r.ei) + "원 + 세금 " + fmt(r.incomeTax + r.local) + "원", fmt(r.deductions) + "원", "bd-row--total");
@@ -302,7 +303,7 @@
       raiseBtn.disabled = false;
       raiseBtn.style.opacity = "";
       raiseBtn.style.cursor = "";
-      $("ei-hint").innerHTML = "<strong>고용보험료율</strong> — 2027년 인상안은 시행령 공포 전입니다. 현행 요율로도 계산해 볼 수 있습니다.";
+      $("ei-hint").innerHTML = "<strong>고용보험료율</strong> — 2027년 1월 1일부터 실업급여 보험료율 2.0%(노사 각 1.0%)가 시행 중입니다. 2026년 요율 0.9%와 비교해 볼 수 있습니다.";
     }
     seg.querySelectorAll("[data-ei]").forEach(function(b){
       b.setAttribute("aria-pressed", b.getAttribute("data-ei") === state.ei ? "true" : "false");
@@ -385,7 +386,7 @@
   function copyResult(){
     var r = calculate();
     var lines = [];
-    lines.push("[2027 연봉 실수령액 계산기 · 2026.12.4 기준]");
+    lines.push("[2027 연봉 실수령액 계산기 · 고용보험 2027.1.1 기준, 그 외 항목 2026.12.4 확인 기준]");
     lines.push((state.mode === "annual" ? "연봉 " : "월급 ") + fmt(state.amount) + "원 · " + (state.severance === "included" ? "퇴직금 포함" : "퇴직금 별도"));
     lines.push("부양가족 " + state.family + "명 · 자녀 " + state.children + "명 · 비과세 " + fmt(state.taxfree) + "원 · " + r.yearLabel);
     lines.push("월 세전 " + fmt(r.gross) + "원");

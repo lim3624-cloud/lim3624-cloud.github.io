@@ -437,10 +437,10 @@ footer{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
         <div class="field" id="yearRow">
           <span class="field-label" data-i18n="ded.yearLabel">Rate year</span>
           <div class="seg small" id="yearSeg" role="group">
-            <button type="button" data-year="2026" aria-pressed="true" data-i18n="ded.y2026">2026 (confirmed)</button>
-            <button type="button" data-year="2027" aria-pressed="false" data-i18n="ded.y2027">2027 (planned)</button>
+            <button type="button" data-year="2026" aria-pressed="false" data-i18n="ded.y2026">2026 (confirmed)</button>
+            <button type="button" data-year="2027" aria-pressed="true" data-i18n="ded.y2027">2027 (in force)</button>
           </div>
-          <p class="hint" data-i18n="ded.yearNote">2026 rates are confirmed. 2027 reflects the planned pension rise to 5.0% and an employment insurance rise to 1.0% (not final). The 2027 withholding table is not published yet, so the 2026 table is used.</p>
+          <p class="hint" data-i18n="ded.yearNote">2026 rates are the prior year rates. 2027 reflects the pension rise to 5.0% and the employment insurance rise to 1.0% (unemployment benefit 2.0%, 1.0% each for employer and employee, in force since 2027-01-01). Employment insurance is confirmed as in force on 2027-01-01; the other items (long-term care, withholding table, pension and health insurance upper/lower limits) are as confirmed on 2026-12-04/06. The 2027 withholding table is not published yet, so the 2026 table is used.</p>
         </div>
 
         <div class="field" id="familyRow">
@@ -539,7 +539,7 @@ footer{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
       <div data-i18n="row.ei">Employment Insurance</div><div class="v">0.9%</div><div class="v">1.0%</div>
       <div><span data-i18n="row.tax">Income tax (estimated)</span></div><div class="v" style="grid-column:2/4;text-align:right" data-i18n="rate.taxCell">2026 withholding table (both years)</div>
     </div>
-    <p class="rate-note" data-i18n="rate.note">Sources: 2026 rates are the confirmed employee rates (National Pension Act amendment, 2025; health insurance rate decision for 2026). The 2027 employment insurance rate is a legislated increase that is not final. The 2027 withholding tax table has not been published, so the 2026 table (in force since 2026-03-01) is used. Minimum wage: ₩10,320 per hour in 2026 and ₩10,700 in 2027.</p>
+    <p class="rate-note" data-i18n="rate.note">Sources: 2026 rates are the confirmed employee rates (National Pension Act amendment, 2025; health insurance rate decision for 2026). The 2027 employment insurance rate is in force from 2027-01-01 (2.0% total, employer and employee 1.0% each; Presidential Decree No. 37053). As of the reference date, only employment insurance is confirmed as of 2027-01-01; the other items (long-term care, withholding table, pension and health insurance upper/lower limits) are as confirmed on 2026-12-04/06. The 2027 withholding tax table has not been published, so the 2026 table (in force since 2026-03-01) is used. Minimum wage: ₩10,320 per hour in 2026 and ₩10,700 in 2027.</p>
   </section>
 
   <footer>
@@ -635,8 +635,8 @@ var I18N = {
     'ded.dailyDesc':'Tax only on the part of the daily pay above ₩150,000',
     'ded.none':'No deductions · gross only',
     'ded.noneDesc':'For comparing contract amounts',
-    'ded.yearLabel':'Rate year','ded.y2026':'2026 (confirmed)','ded.y2027':'2027 (planned)',
-    'ded.yearNote':'2026 rates are confirmed. 2027 reflects the planned pension rise to 5.0% and an employment insurance rise to 1.0% (not final). The 2027 withholding table is not published yet, so the 2026 table is used.',
+    'ded.yearLabel':'Rate year','ded.y2026':'2026 (confirmed)','ded.y2027':'2027 (in force)',
+    'ded.yearNote':'2026 rates are the prior year rates. 2027 reflects the pension rise to 5.0% and the employment insurance rise to 1.0% (unemployment benefit 2.0%, 1.0% each for employer and employee, in force since 2027-01-01). Employment insurance is confirmed as in force on 2027-01-01; the other items (long-term care, withholding table, pension and health insurance upper/lower limits) are as confirmed on 2026-12-04/06. The 2027 withholding table is not published yet, so the 2026 table is used.',
     'ded.family':'Dependents (incl. yourself)','ded.familyHint':'Used for the withholding tax table. Choose 1 if you are single.',
     'ded.estimateNote':'This is an estimate. Your workplace, contract type and tax office assessment can change the actual amounts.',
     'res.title':'Estimated take-home pay','res.perMonth':'per month',
@@ -650,13 +650,13 @@ var I18N = {
     'row.pension':'National Pension','row.health':'Health Insurance','row.ltc':'Long-term Care Insurance',
     'row.ei':'Employment Insurance','row.tax':'Income tax (estimated)','row.local':'Local income tax','row.total':'Total',
     'row.base':'Base pay','row.holiday':'Weekly holiday pay',
-    'note.regular':'Actual contributions depend on your workplace. Some part-time jobs are exempt from pension and health insurance, and weekly hours under 15 are outside unemployment insurance.',
+    'note.regular':'Actual contributions depend on your workplace. Some part-time jobs are exempt from pension and health insurance. From 2027-01-01, employment insurance covers anyone earning at least ₩800,000 a month (excluding non-taxable pay) at that workplace, whatever the hours; even under ₩800,000, it applies if you are a daily worker or have worked continuously for three months or more. If pay from several workplaces adds up to ₩800,000 or more, you can apply to be covered.',
     'note.freelancer':'3.3% is withheld from the payment. Freelancers file a tax return later, so the final tax can differ.',
     'note.daily':'Daily workers pay tax only on daily pay above ₩150,000: 2.7% income tax (6% after the 55% earned income deduction) plus local income tax of 10% of that.',
     'note.none':'No tax or insurance is deducted. Use this to compare contract amounts.',
     'rate.title':'Rates used in this calculator','rate.intro':'Employee contributions for the 4 major insurances, as applied by this calculator. Employer contributions and other payroll items are not included.',
     'rate.y2026':'2026','rate.y2027':'2027','rate.ltcBasis':'(of the health premium)','rate.taxCell':'2026 withholding table (both years)',
-    'rate.note':'Sources: 2026 employee rates are confirmed (National Pension Act amendment of 2025; 2026 health insurance rate decision). The 2027 employment insurance rate is an increase in legislation and not final. The 2027 withholding table is not published, so the 2026 table (in force since 2026-03-01) is used. Minimum wage: ₩10,320 per hour in 2026, ₩10,700 in 2027.',
+    'rate.note':'Sources: 2026 employee rates are confirmed (National Pension Act amendment of 2025; 2026 health insurance rate decision). The 2027 employment insurance rate is in force from 2027-01-01 (2.0% total, employer and employee 1.0% each; Presidential Decree No. 37053). As of the reference date, only employment insurance is confirmed as of 2027-01-01; the other items (long-term care, withholding table, pension and health insurance upper/lower limits) are as confirmed on 2026-12-04/06. The 2027 withholding table is not published, so the 2026 table (in force since 2026-03-01) is used. Minimum wage: ₩10,320 per hour in 2026, ₩10,700 in 2027.',
     'btn.copy':'Copy summary','btn.copied':'Copied','btn.print':'Print','btn.reset':'Reset',
     'btn.resetAll':'Reset all',
     'btn.resetYes':'Reset','btn.resetNo':'Cancel',
@@ -701,8 +701,8 @@ var I18N = {
     'ded.dailyDesc':'일급 15만 원을 넘는 금액에만 과세',
     'ded.none':'공제 없음 · 세전 금액',
     'ded.noneDesc':'계약 금액 비교용',
-    'ded.yearLabel':'요율 기준 연도','ded.y2026':'2026년 (확정)','ded.y2027':'2027년 (예정)',
-    'ded.yearNote':'2026년 요율은 확정치입니다. 2027년은 국민연금 5.0% 인상과 고용보험 1.0% 인상안을 반영한 예상치이며, 고용보험은 아직 확정 전입니다. 2027년 간이세액표가 나오지 않아 소득세는 2026년 표로 계산합니다.',
+    'ded.yearLabel':'요율 기준 연도','ded.y2026':'2026년 (확정)','ded.y2027':'2027년 (시행)',
+    'ded.yearNote':'2026년 요율은 전년도 기준입니다. 2027년은 국민연금 5.0% 인상과 고용보험 인상(실업급여 2.0%, 노사 각 1.0%, 2027년 1월 1일 시행)을 반영했습니다. 기준일은 고용보험만 2027년 1월 1일 확정 확인이고, 그 외 항목(장기요양·간이세액표·국민연금·건강보험 상·하한)은 2026년 12월 4~6일 확인 기준입니다. 2027년 간이세액표가 나오지 않아 소득세는 2026년 표로 계산합니다.',
     'ded.family':'부양가족 수 (본인 포함)','ded.familyHint':'간이세액표 조회에 쓰입니다. 혼자라면 1을 선택하세요.',
     'ded.estimateNote':'추정치입니다. 사업장, 계약 형태, 세무서 결정에 따라 실제 금액은 달라질 수 있습니다.',
     'res.title':'예상 실수령액','res.perMonth':'월 기준',
@@ -716,13 +716,13 @@ var I18N = {
     'row.pension':'국민연금','row.health':'건강보험','row.ltc':'장기요양보험',
     'row.ei':'고용보험','row.tax':'근로소득세 (추정)','row.local':'지방소득세','row.total':'합계',
     'row.base':'기본급','row.holiday':'주휴수당',
-    'note.regular':'실제 가입 여부는 사업장에 따라 다릅니다. 일부 아르바이트는 국민연금·건강보험이 적용되지 않고, 주 15시간 미만은 고용보험(실업급여) 대상이 아닙니다.',
+    'note.regular':'실제 가입 여부는 사업장에 따라 다릅니다. 일부 아르바이트는 국민연금·건강보험이 적용되지 않습니다. 고용보험은 2027년 1월 1일부터 해당 사업 1개월 보수(비과세 제외) 80만 원 이상이면 근로시간과 관계없이 가입 대상이고, 80만 원 미만이어도 일용근로자이거나 3개월 이상 계속 근로하면 적용됩니다. 여러 사업장 보수 합산 80만 원 이상이면 신청해 가입할 수 있습니다.',
     'note.freelancer':'지급액에서 3.3%를 원천징수합니다. 프리랜서는 나중에 종합소득세를 신고하므로 최종 세금은 달라질 수 있습니다.',
     'note.daily':'일용직은 일급 15만 원을 넘는 금액에만 과세합니다. 소득세 2.7%(6%에서 근로소득공제 55% 적용)와 그 10%의 지방소득세를 뺍니다.',
     'note.none':'세금과 보험료를 떼지 않습니다. 계약 금액을 비교할 때 쓰세요.',
     'rate.title':'이 계산기에 적용한 요율','rate.intro':'4대보험 근로자 부담분 기준입니다. 사업주 부담분과 그 밖의 급여 항목은 포함하지 않았습니다.',
     'rate.y2026':'2026년','rate.y2027':'2027년','rate.ltcBasis':'(건강보험료 대비)','rate.taxCell':'2026년 간이세액표 (두 해 공통)',
-    'rate.note':'근거: 2026년 근로자 요율은 확정치입니다(국민연금법 개정 2025, 2026년 건강보험료율 결정). 2027년 고용보험 1.0%는 입법 진행 중인 인상안으로 확정 전입니다. 2027년 간이세액표가 없어 2026년 3월 1일 시행 표로 계산합니다. 최저임금은 2026년 10,320원, 2027년 10,700원입니다.',
+    'rate.note':'근거: 2026년 근로자 요율은 확정치입니다(국민연금법 개정 2025, 2026년 건강보험료율 결정). 2027년 고용보험 1.0%는 2026년 12월 31일 공포된 시행령(대통령령 제37053호, 2027년 1월 1일 시행)으로 확정되었습니다(실업급여 2.0%, 노사 각 1.0%). 기준일은 고용보험만 2027년 1월 1일 확정 확인이고, 그 외 항목(장기요양·간이세액표·국민연금·건강보험 상·하한)은 2026년 12월 4~6일 확인 기준입니다. 2027년 간이세액표가 없어 2026년 3월 1일 시행 표로 계산합니다. 최저임금은 2026년 10,320원, 2027년 10,700원입니다.',
     'btn.copy':'결과 요약 복사','btn.copied':'복사됨','btn.print':'인쇄','btn.reset':'초기화',
     'btn.resetAll':'전체 초기화',
     'btn.resetYes':'초기화','btn.resetNo':'취소',
@@ -767,8 +767,8 @@ var I18N = {
     'ded.dailyDesc':'Chỉ tính thuế trên phần lương ngày vượt 150.000 KRW',
     'ded.none':'Không khấu trừ · chỉ lương gộp',
     'ded.noneDesc':'Dùng để so sánh mức lương trong hợp đồng',
-    'ded.yearLabel':'Năm áp dụng tỷ lệ','ded.y2026':'2026 (đã xác định)','ded.y2027':'2027 (dự kiến)',
-    'ded.yearNote':'Tỷ lệ 2026 đã xác định. Năm 2027 phản ánh mức tăng hưu trí lên 5,0% và đề xuất tăng bảo hiểm thất nghiệp lên 1,0% (chưa chốt). Bảng thuế 2027 chưa công bố nên dùng bảng 2026.',
+    'ded.yearLabel':'Năm áp dụng tỷ lệ','ded.y2026':'2026 (đã xác định)','ded.y2027':'2027 (đang áp dụng)',
+    'ded.yearNote':'Tỷ lệ 2026 là mức của năm trước. Năm 2027 phản ánh mức tăng hưu trí lên 5,0% và mức tăng bảo hiểm thất nghiệp lên 1,0% (tổng 2,0%, mỗi bên 1,0%, áp dụng từ 2027-01-01). Ngày căn cứ: chỉ bảo hiểm thất nghiệp được xác nhận áp dụng từ 2027-01-01; các mục khác (bảo hiểm chăm sóc dài hạn, bảng thuế, mức trần/sàn của hưu trí và bảo hiểm y tế) theo xác nhận ngày 2026-12-04/06. Bảng thuế 2027 chưa công bố nên dùng bảng 2026.',
     'ded.family':'Số người phụ thuộc (gồm bản thân)','ded.familyHint':'Dùng cho bảng khấu trừ thuế. Nếu sống một mình, chọn 1.',
     'ded.estimateNote':'Đây là con số ước tính. Nơi làm việc, loại hợp đồng và cơ quan thuế có thể làm thay đổi số tiền thực tế.',
     'res.title':'Lương thực nhận (ước tính)','res.perMonth':'mỗi tháng',
@@ -782,13 +782,13 @@ var I18N = {
     'row.pension':'Bảo hiểm hưu trí quốc gia','row.health':'Bảo hiểm y tế','row.ltc':'Bảo hiểm chăm sóc dài hạn',
     'row.ei':'Bảo hiểm thất nghiệp','row.tax':'Thuế thu nhập (ước tính)','row.local':'Thuế thu nhập địa phương','row.total':'Tổng',
     'row.base':'Lương cơ bản','row.holiday':'Phụ cấp nghỉ tuần',
-    'note.regular':'Việc đóng bảo hiểm tùy nơi làm việc. Một số việc bán thời gian không phải đóng hưu trí và y tế, và dưới 15 giờ/tuần không thuộc bảo hiểm thất nghiệp.',
+    'note.regular':'Việc đóng bảo hiểm tùy nơi làm việc. Một số việc bán thời gian không phải đóng hưu trí và y tế. Từ 2027-01-01, bảo hiểm thất nghiệp áp dụng cho người có mức lương từ 800.000 KRW/tháng trở lên (không tính phần miễn thuế) tại nơi làm việc, không phụ thuộc số giờ làm việc; nếu mức lương dưới 800.000 KRW, vẫn áp dụng khi là lao động theo ngày hoặc làm việc liên tục từ 3 tháng trở lên. Nếu tổng lương ở nhiều nơi từ 800.000 KRW trở lên thì có thể đăng ký tham gia.',
     'note.freelancer':'Khấu trừ 3,3% trên khoản thanh toán. Freelancer quyết toán thuế sau nên thuế cuối cùng có thể khác.',
     'note.daily':'Lao động theo ngày chỉ bị tính thuế trên phần lương ngày vượt 150.000 KRW: thuế thu nhập 2,7% (6% sau khi trừ 55%) cộng thêm 10% thuế địa phương của khoản đó.',
     'note.none':'Không trừ thuế hay bảo hiểm. Dùng để so sánh mức lương trong hợp đồng.',
     'rate.title':'Tỷ lệ áp dụng trong công cụ này','rate.intro':'Phần người lao động đóng cho 4 bảo hiểm chính, theo cách công cụ này tính. Không gồm phần chủ sử dụng lao động và các khoản lương khác.',
     'rate.y2026':'2026','rate.y2027':'2027','rate.ltcBasis':'(so với phí bảo hiểm y tế)','rate.taxCell':'Bảng thuế 2026 (dùng cho cả hai năm)',
-    'rate.note':'Nguồn: tỷ lệ 2026 là tỷ lệ đã xác định cho người lao động (sửa đổi Luật Hưu trí 2025; quyết định phí bảo hiểm y tế 2026). Tỷ lệ bảo hiểm thất nghiệp 2027 đang trong quá trình lập pháp, chưa chốt. Chưa có bảng thuế 2027 nên dùng bảng 2026 (hiệu lực từ 2026-03-01). Lương tối thiểu: 10.320 KRW/giờ năm 2026, 10.700 KRW năm 2027.',
+    'rate.note':'Nguồn: tỷ lệ 2026 là tỷ lệ đã xác định cho người lao động (sửa đổi Luật Hưu trí 2025; quyết định phí bảo hiểm y tế 2026). Tỷ lệ bảo hiểm thất nghiệp 2027 đã có hiệu lực từ 2027-01-01 (tổng 2,0%, mỗi bên 1,0%; Nghị định số 37053). Ngày căn cứ: chỉ bảo hiểm thất nghiệp được xác nhận từ 2027-01-01; các mục khác (bảo hiểm chăm sóc dài hạn, bảng thuế, mức trần/sàn của hưu trí và bảo hiểm y tế) theo xác nhận ngày 2026-12-04/06. Chưa có bảng thuế 2027 nên dùng bảng 2026 (hiệu lực từ 2026-03-01). Lương tối thiểu: 10.320 KRW/giờ năm 2026, 10.700 KRW năm 2027.',
     'btn.copy':'Sao chép tóm tắt','btn.copied':'Đã sao chép','btn.print':'In','btn.reset':'Đặt lại',
     'btn.resetAll':'Đặt lại tất cả',
     'btn.resetYes':'Đặt lại','btn.resetNo':'Hủy',
@@ -833,8 +833,8 @@ var I18N = {
     'ded.dailyDesc':'仅对日薪超过15万韩元的部分征税',
     'ded.none':'不扣除 · 仅税前',
     'ded.noneDesc':'用于比较合同金额',
-    'ded.yearLabel':'费率年份','ded.y2026':'2026年（已确定）','ded.y2027':'2027年（预计）',
-    'ded.yearNote':'2026年费率为确定值。2027年反映年金上调至5.0%和雇佣保险上调至1.0%的方案（后者尚未确定）。2027年税率表尚未公布，所得税按2026年表计算。',
+    'ded.yearLabel':'费率年份','ded.y2026':'2026年（已确定）','ded.y2027':'2027年（施行）',
+    'ded.yearNote':'2026年费率为上一年度标准。2027年反映年金上调至5.0%和雇佣保险上调（失业给付2.0%，劳资各1.0%，2027年1月1日起施行）。基准日：仅雇佣保险已确认自2027年1月1日起施行；其他项目（长期疗养、税率表、年金与健康保险上下限）为2026年12月4日至6日确认的标准。2027年税率表尚未公布，所得税按2026年表计算。',
     'ded.family':'受抚养人数（含本人）','ded.familyHint':'用于代扣所得税表。独居请选择1。',
     'ded.estimateNote':'此为估算值。工作单位、合同类型和税务处理都可能使实际金额不同。',
     'res.title':'预计实发工资','res.perMonth':'每月',
@@ -848,13 +848,13 @@ var I18N = {
     'row.pension':'国民年金','row.health':'健康保险','row.ltc':'长期疗养保险',
     'row.ei':'雇佣保险','row.tax':'所得税（估算）','row.local':'地方所得税','row.total':'合计',
     'row.base':'基本工资','row.holiday':'周休津贴',
-    'note.regular':'实际参保取决于工作单位。部分兼职不参加年金和健康保险，每周不足15小时不属失业保险范围。',
+    'note.regular':'实际参保取决于工作单位。部分兼职不参加年金和健康保险。自2027年1月1日起，在该工作单位月报酬（不含非课税部分）80万韩元以上者，不论工时均属失业保险参保对象；不足80万韩元时，日结劳动者或连续工作3个月以上者也适用。多处工作报酬合计80万韩元以上，可申请参保。',
     'note.freelancer':'按付款额代扣3.3%。自由职业者之后需办理综合所得税申报，最终税额可能不同。',
     'note.daily':'日工仅对日薪超过15万韩元的部分征税：所得税2.7%（6%扣除55%后）加上该金额10%的地方所得税。',
     'note.none':'不扣除任何税款和保险，用于比较合同金额。',
     'rate.title':'本计算器采用的费率','rate.intro':'四大保险的劳动者负担部分，按本计算器的方式计算。不含雇主负担和其他工资项目。',
     'rate.y2026':'2026年','rate.y2027':'2027年','rate.ltcBasis':'(相对健康保险费)','rate.taxCell':'2026年税率表（两年通用）',
-    'rate.note':'依据：2026年劳动者费率为确定值（2025年国民年金法修订、2026年健康保险费率决定）。2027年雇佣保险1.0%为立法中的上调方案，尚未确定。2027年税率表未公布，故按2026年3月1日施行的税率表计算。最低时薪：2026年10,320韩元，2027年10,700韩元。',
+    'rate.note':'依据：2026年劳动者费率为确定值（2025年国民年金法修订、2026年健康保险费率决定）。2027年雇佣保险1.0%已自2027年1月1日起施行（失业给付2.0%，劳资各1.0%，总统令第37053号）。基准日：仅雇佣保险已确认自2027年1月1日起施行；其他项目（长期疗养、税率表、年金与健康保险上下限）为2026年12月4日至6日确认的标准。2027年税率表未公布，故按2026年3月1日施行的税率表计算。最低时薪：2026年10,320韩元，2027年10,700韩元。',
     'btn.copy':'复制摘要','btn.copied':'已复制','btn.print':'打印','btn.reset':'重置',
     'btn.resetAll':'全部重置',
     'btn.resetYes':'重置','btn.resetNo':'取消',
@@ -877,7 +877,7 @@ CURRENCIES.forEach(function(c){ defRates[c.code] = c.rate; });
 
 var state = {
   lang:'en', mode:'hourly', hourly:10320, hours:8, days:5, monthly:0,
-  holiday:true, ded:'regular', year:'2026', family:1, head:'USD',
+  holiday:true, ded:'regular', year:'2027', family:1, head:'USD',
   rates: clone(defRates), headTouched:false
 };
 
@@ -1420,7 +1420,7 @@ function bind(){
   $('resetYes').addEventListener('click', function(){
     try{ localStorage.removeItem(LS_KEY); }catch(e){}
     state = {lang:'en', mode:'hourly', hourly:10320, hours:8, days:5, monthly:0,
-      holiday:true, ded:'regular', year:'2026', family:1, head:'USD', rates:clone(defRates), headTouched:false};
+      holiday:true, ded:'regular', year:'2027', family:1, head:'USD', rates:clone(defRates), headTouched:false};
     rb.hidden = true;
     applyStatic(); renderRates(); updateRateHints(); render(); syncInputs();
     var b = $('copyBtn'); b.textContent = t('btn.copy');

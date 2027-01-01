@@ -91,9 +91,9 @@
 <div class="basis-strip">
   <div class="wrap">
     <span class="dot" aria-hidden="true"></span>
-    <span><strong>기준일 2026년 12월 4일</strong> · 2027년 1월 1일 시행 기준 미리보기</span>
+    <span><strong>고용보험 기준일 2027년 1월 1일</strong> · 고용보험 실업급여 2.0%(노사 각 1.0%) 시행 확정</span>
     <span>·</span>
-    <span>고용보험 1.0%는 입법예고안(미확정)입니다</span>
+    <span>그 외 항목(장기요양·간이세액표·국민연금·건강보험 상·하한)은 2026년 12월 4일 확인 기준</span>
     <a href="#basis">근거 보기</a>
   </div>
 </div>
@@ -205,14 +205,14 @@
 
         <fieldset class="fieldset">
           <legend><span class="num" aria-hidden="true">3</span>계산 기준</legend>
-          <p class="hint">2027년 요율은 일부 항목이 아직 확정 전입니다. 확정된 2026년 기준과 비교해 볼 수 있습니다.</p>
+          <p class="hint">2027년 고용보험료율은 확정되어 시행 중입니다. 2026년 기준과 비교해 볼 수 있습니다. ‘2027년 예상’ 표기는 고용보험은 2027년 1월 1일 시행으로 확정됐지만, 2027년 간이세액표·장기요양 최종 고시 등 일부 항목의 확인이 남아 있어 유지합니다.</p>
           <div class="opt-row" role="radiogroup" aria-label="계산 기준 연도">
             <label class="opt">
               <input type="radio" name="year" value="2027" checked>
               <span class="opt-box">
                 <span class="opt-state">기본</span>
                 <strong>2027년 예상</strong>
-                <em>국민연금 5.0% · 건강보험 3.595% · 장기요양 13.90% · 고용보험 1.0%(미확정)</em>
+                <em>국민연금 5.0% · 건강보험 3.595% · 장기요양 13.90% · 고용보험 1.0%</em>
               </span>
             </label>
             <label class="opt">
@@ -226,10 +226,10 @@
           </div>
 
           <div class="seg-wrap" style="margin-top:16px">
-            <p class="hint" style="margin-bottom:8px" id="ei-hint"><strong>고용보험료율</strong> — 2027년 인상안은 시행령 공포 전입니다. 현행 요율로도 계산해 볼 수 있습니다.</p>
+            <p class="hint" style="margin-bottom:8px" id="ei-hint"><strong>고용보험료율</strong> — 2027년 1월 1일부터 실업급여 보험료율 2.0%(노사 각 1.0%)가 시행 중입니다. 2026년 요율 0.9%와 비교해 볼 수 있습니다.</p>
             <div class="seg" role="group" aria-label="고용보험료율 선택" id="ei-seg">
-              <button type="button" class="seg-btn" data-ei="raise" aria-pressed="true">2027 인상안 1.0%</button>
-              <button type="button" class="seg-btn" data-ei="current" aria-pressed="false">현행 0.9%</button>
+              <button type="button" class="seg-btn" data-ei="raise" aria-pressed="true">2027 시행 1.0%</button>
+              <button type="button" class="seg-btn" data-ei="current" aria-pressed="false">2026년 0.9%</button>
             </div>
           </div>
         </fieldset>
@@ -256,7 +256,7 @@
             <li>4대보험 <b id="chip-ins">9.5%</b></li>
             <li>총 공제율 <b id="chip-ded">12.3%</b></li>
           </ul>
-          <p class="kpi-foot" id="kpi-foot">2026년 12월 4일 기준 · 소득세는 2026.2.27 개정 간이세액표로 계산</p>
+          <p class="kpi-foot" id="kpi-foot">고용보험 2027년 1월 1일 기준 · 그 외 항목 2026년 12월 4일 확인 기준 · 소득세는 2026.2.27 개정 간이세액표로 계산</p>
         </div>
         <p class="calc-side-note" id="side-note">2027년 근로소득 간이세액표는 아직 발표되지 않아 2026년 표로 계산합니다. 2027년 표가 나오면 소득세가 조금 달라질 수 있습니다.</p>
       </div>
@@ -282,7 +282,7 @@
       </div>
     </div>
 
-    <p class="basis-line" style="margin-top:14px;text-align:center;font-size:.79rem;color:var(--muted)">기준일 2026년 12월 4일 · 2027년 1월 1일 시행 기준 · 소득세는 2026.2.27 개정 간이세액표(2026.3.1 시행)로 계산</p>
+    <p class="basis-line" style="margin-top:14px;text-align:center;font-size:.79rem;color:var(--muted)">고용보험은 2027년 1월 1일 확정 확인 · 그 외 항목(장기요양·간이세액표·국민연금·건강보험 상·하한)은 2026년 12월 4일 확인 기준 · 소득세는 2026.2.27 개정 간이세액표(2026.3.1 시행)로 계산</p>
     <p class="disclaimer" id="result-disclaimer"><strong>본 계산기는 예상 참고용 시뮬레이션이며, 세무 자문이나 공식 급여명세서를 대신하지 않습니다.</strong> 실제 공제액은 회사의 보수 산정, 상여 지급, 연말정산, 보험료 정산에 따라 달라질 수 있습니다.</p>
 
     <div class="result-actions" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px">
@@ -334,7 +334,7 @@
     <div class="section-head">
       <p class="eyebrow">근거</p>
       <h2>계산 기준과 확정 상태</h2>
-      <p class="lead">2026년 12월 4일 확인한 공식 자료를 기준으로 정리했습니다. <strong>확정</strong>은 법령·고시·공식 결정으로 확인된 값, <strong>의결</strong>은 위원회 의결 후 시행령·고시 반영을 기다리는 값, <strong>미확정</strong>은 입법예고 단계인 값을 뜻합니다.</p>
+      <p class="lead">고용보험은 2027년 1월 1일 확인한 공식 자료(시행령 제37053호·제37052호)로 확정했고, 그 외 항목(장기요양·간이세액표·국민연금·건강보험 상·하한)은 2026년 12월 4일 확인 기준입니다. <strong>확정</strong>은 법령·고시·공식 결정으로 확인된 값, <strong>의결</strong>은 위원회 의결 후 시행령·고시 반영을 기다리는 값, <strong>미확정</strong>은 입법예고 단계인 값을 뜻합니다.</p>
     </div>
 
     <div class="table-wrap">
@@ -373,15 +373,15 @@
           <tr>
             <th scope="row">고용보험 (근로자, 실업급여)</th>
             <td class="num">0.9%<br><span class="st st--ok">총 1.8%</span></td>
-            <td class="num">1.0%<br><span class="st st--no">총 2.0% 인상안</span></td>
-            <td>「고용보험 및 산업재해보상보험의 보험료징수 등에 관한 법률 시행령」 개정안 입법예고(2026.9.22, 공고 제2026-450호). 시행 예정일 2027.1.1, <strong>공포 전</strong></td>
-            <td><span class="st st--no">미확정</span></td>
+            <td class="num">1.0%<br><span class="st st--ok">총 2.0%</span></td>
+            <td>「고용보험 및 산업재해보상보험의 보험료징수 등에 관한 법률 시행령」(대통령령 제37053호, 2026.12.31 공포, 2027.1.1 시행) 제12조 제1항 제2호 — 실업급여 보험료율 1천분의 20, 근로자는 그 2분의 1(같은 법 제13조 제2항)</td>
+            <td><span class="st st--ok">확정</span></td>
           </tr>
           <tr>
             <th scope="row">근로소득세</th>
             <td>2026.2.27 개정 간이세액표<br>(2026.3.1 시행)</td>
             <td>같은 표로 계산<br>(2027년 표 미발표)</td>
-            <td>소득세법 시행령 별표 2. 2027년 간이세액표는 2026년 12월 4일 현재 개정·고시되지 않음</td>
+            <td>소득세법 시행령 별표 2. 2027년 간이세액표는 2026년 12월 4일 확인 당시 개정·고시되지 않음</td>
             <td><span class="st st--mid">2027년 표 미발표</span></td>
           </tr>
           <tr>
@@ -416,12 +416,13 @@
       </table>
     </div>
     <div class="basis-meta">
-      <span><strong>화면 기준일</strong> 2026년 12월 4일</span>
-      <span><strong>적용 시점</strong> 2027년 1월 1일 시행 기준</span>
+      <span><strong>고용보험 기준일</strong> 2027년 1월 1일 (시행 확정 확인)</span>
+      <span><strong>그 외 항목 확인일</strong> 2026년 12월 4일 (장기요양·간이세액표·국민연금·건강보험 상·하한)</span>
+      <span><strong>적용 시점</strong> 고용보험 2027년 1월 1일 시행 기준</span>
       <span><strong>자료</strong> 국가법령정보센터 · 보건복지부 · 고용노동부 · 국세청 · 4대사회보험 정보연계센터</span>
     </div>
     <div class="prose" style="margin-top:18px">
-      <p><strong>2027년 확정 고시 전 변동 가능 항목.</strong> 고용보험 1.0%는 2026년 9월 22일 입법예고된 인상안으로, 2026년 12월 4일 현재 시행령이 공포되지 않았습니다. 장기요양보험료율 0.9994%는 위원회 의결 뒤 시행령·고시 반영 절차가 남아 있습니다. 국민연금 기준소득월액 상·하한(2027년 7월분부터)과 건강보험 보수월액보험료 상·하한(2027년분)도 새 고시 전이라 2026년 값을 이어 적용했습니다. 이 계산기는 확정되지 않은 요율을 확정된 것처럼 표시하지 않고, 화면의 상태 표시와 ‘현행 0.9%’ 전환 버튼으로 확인할 수 있게 했습니다.</p>
+      <p><strong>고용보험 외 2027년 항목은 2026년 12월 4일 확인 기준입니다.</strong> 고용보험은 「고용보험 및 산업재해보상보험의 보험료징수 등에 관한 법률 시행령」 개정(대통령령 제37053호, 2026년 12월 31일 공포, 2027년 1월 1일 시행)으로 실업급여 보험료율 2.0%(노사 각 1.0%)가 확정되어 시행 중입니다. 장기요양보험료율 0.9994%는 위원회 의결 뒤 시행령·고시 반영 절차가 남아 있습니다. 국민연금 기준소득월액 상·하한(2027년 7월분부터)과 건강보험 보수월액보험료 상·하한(2027년분)도 2026년 12월 4일 확인 당시 새 고시 전이라 2026년 값을 이어 적용했습니다. 이 계산기는 확정되지 않은 요율을 확정된 것처럼 표시하지 않고, 화면의 상태 표시와 ‘2026년 0.9%’ 전환 버튼으로 확인할 수 있게 했습니다.</p>
       <p><strong>소득세 기준.</strong> 2027년 근로소득 간이세액표가 아직 발표되지 않아 <strong>2026년 2월 27일 개정 표(2026년 3월 1일 시행)</strong>로 계산합니다. 2026년 3월 1일 시행분부터 8~20세 자녀 공제액이 20,830원·45,830원·2명 초과 1명당 33,330원으로 올라간 표입니다. 간이세액표 세액에는 근로소득공제·기본공제·연금보험료공제·근로소득세액공제가 반영되어 있어, 2027년 국민연금 요율 인상분도 2027년 표가 개정될 때 함께 반영될 수 있습니다. 2026년 4월 소득세법 개정으로 자녀세액공제 연령이 2026년 9세, 2027년 10세 이상으로 바뀌었으므로, 2027년 계산에는 <strong>10세 이상 자녀</strong>만 자녀 공제에 넣었습니다. 2027년 표가 개정되면 세액 자체가 달라질 수 있습니다.</p>
       <h3>공식 자료 링크</h3>
       <ul>
@@ -430,7 +431,8 @@
         <li><a href="https://www.mohw.go.kr/gallery.es?act=view&amp;bid=0003&amp;list_no=380579&amp;mid=a10505000000" rel="noopener">보건복지부 — 2027년도 장기요양보험료율 0.9994% 의결(2026.10.30)</a></li>
         <li><a href="https://www.law.go.kr/admRulLsInfoR.do?admRulSeq=2100000274228" rel="noopener">국가법령정보센터 — 국민연금 기준소득월액 하한액·상한액 고시(제2026-31호)</a></li>
         <li><a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7862&amp;mi=2466" rel="noopener">국세청 — 근로소득 원천징수방법(간이세액표) 안내</a></li>
-        <li><a href="https://www.moleg.go.kr/lawinfo/makingInfo.mo?lawCd=0&amp;lawSeq=88792&amp;lawType=TYPE5&amp;mid=a10104010000" rel="noopener">법제처 입법예고 — 고용보험료율 개정안(2026.9.22, 공고 제2026-450호)</a></li>
+        <li><a href="https://www.law.go.kr/LSW/lsInfoR.do?ancYnChk=0&amp;chrClsCd=010202&amp;efYd=20270101&amp;lsiSeq=293683&amp;urlMode=lsInfoP" rel="noopener">국가법령정보센터 — 고용보험 및 산업재해보상보험의 보험료징수 등에 관한 법률 시행령(대통령령 제37053호, 2027.1.1. 시행)</a></li>
+        <li><a href="https://www.law.go.kr/LSW/lsInfoR.do?ancYnChk=0&amp;chrClsCd=010202&amp;efYd=20270101&amp;lsiSeq=293995&amp;urlMode=lsInfoP" rel="noopener">국가법령정보센터 — 고용보험법 시행령(대통령령 제37052호, 2027.1.1. 시행, 제3조 적용 제외 근로자 — 1개월간 보수 80만원 미만)</a></li>
       </ul>
     </div>
   </div>
@@ -490,7 +492,7 @@
     <div class="faq">
       <details>
         <summary>2027년 요율은 확정된 건가요?</summary>
-        <p>국민연금 근로자 5.0%(총 10%)는 법률 개정으로 확정됐고, 건강보험 3.595%(총 7.19%)는 2027년 요율 동결 결정(2026.9.8)이 그대로 이어집니다. 장기요양 13.90%(소득 대비 0.9994%)는 장기요양위원회 의결(2026.10.30) 후 시행령·고시 반영을 기다리는 단계입니다. 고용보험 1.0%는 입법예고된 인상안으로 아직 확정되지 않았습니다. 계산 기준에서 ‘현행 0.9%’로 바꿔 볼 수 있습니다.</p>
+        <p>국민연금 근로자 5.0%(총 10%)는 법률 개정으로 확정됐고, 건강보험 3.595%(총 7.19%)는 2027년 요율 동결 결정(2026.9.8)이 그대로 이어집니다. 장기요양 13.90%(소득 대비 0.9994%)는 장기요양위원회 의결(2026.10.30) 후 시행령·고시 반영을 기다리는 단계입니다(2026년 12월 4일 확인 기준). 고용보험 1.0%는 「고용보험 및 산업재해보상보험의 보험료징수 등에 관한 법률 시행령」(대통령령 제37053호, 2026.12.31 공포, 2027.1.1 시행)으로 확정되어 시행 중입니다. 계산 기준에서 ‘2026년 0.9%’로 바꿔 비교해 볼 수 있습니다.</p>
       </details>
       <details>
         <summary>왜 회사 급여명세서와 금액이 다른가요?</summary>
