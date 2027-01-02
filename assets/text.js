@@ -24,7 +24,7 @@
   var RULES = {
     charsPerMinute: 500,   // 한국어 성인 묵독 기준 (어림값)
     manuscriptChars: 200,  // 200자 원고지 1매
-    basisDate: '2026년 11월 28일'
+    basisDate: '2027년 1월 2일'
   };
 
   /* 특수문자 제거에서 남기는 기본 문장부호 */

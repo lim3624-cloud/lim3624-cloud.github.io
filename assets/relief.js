@@ -22,7 +22,7 @@
     name: '생활도구허브',
     email: 'lim3624@naver.com',
     simpan: 'https://www.simpan.go.kr',
-    basisDate: '2026년 11월 28일'
+    basisDate: '2027년 1월 2일'
   };
 
   var STAGES = {
