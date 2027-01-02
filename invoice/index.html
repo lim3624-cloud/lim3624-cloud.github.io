@@ -331,6 +331,22 @@ svg{display:block}
   .p-items tr,.p-sumwrap,.p-foot,.p-parties{break-inside:avoid;page-break-inside:avoid}
   .p-head{break-after:avoid}
 }
+
+/* hub-guide: 2027-01-02 애드센스 A안 보완 — 하단 사용법·예시·주의·FAQ */
+.hub-guide{max-width:860px;margin:0 auto;padding:22px 18px 6px;font-size:15px;line-height:1.7;color:inherit;text-align:left;word-break:keep-all}
+.hub-guide h2{font-size:1.16rem;font-weight:800;line-height:1.4;margin:26px 0 8px;color:inherit}
+.hub-guide h3{font-size:1rem;font-weight:700;margin:14px 0 4px;color:inherit}
+.hub-guide p{margin:6px 0;color:inherit}
+.hub-guide ol,.hub-guide ul{margin:6px 0;padding-left:1.35em;color:inherit}
+.hub-guide ul{list-style:disc}
+.hub-guide ol{list-style:decimal}
+.hub-guide li{display:list-item}
+.hub-guide li{margin:5px 0}
+.hub-guide details{margin:8px 0;padding:10px 14px;border:1px solid rgba(120,130,150,.32);border-radius:10px;background:rgba(127,127,127,.04)}
+.hub-guide summary{cursor:pointer;font-weight:700}
+.hub-guide details p{margin:6px 0 0}
+.hub-guide .hub-note{font-size:12.5px;opacity:.78;margin-top:10px}
+.hub-guide a{color:inherit;text-decoration:underline}
 </style>
 </head>
 <body data-view="edit">
@@ -576,14 +592,49 @@ svg{display:block}
   </aside>
 </main>
 
+
+
+<section class="hub-guide" aria-label="견적서 인보이스 사용법과 자주 묻는 질문">
+  <h2>견적서·인보이스, 이렇게 씁니다</h2>
+  <ol>
+    <li><strong>문서 정보를 정합니다.</strong> 1번 영역에서 견적서·거래명세서·인보이스 중 하나를 고르고 문서번호·통화·작성일·유효기한을 넣습니다.</li>
+    <li><strong>공급자와 공급받는자를 적습니다.</strong> 내 상호·사업자등록번호·대표자·연락처·이메일·주소와 거래처 정보를 넣습니다. 공급자 정보는 「입력」에서 한 번 저장해 두면 다음 문서부터 불러올 수 있습니다.</li>
+    <li><strong>품목과 세금을 정합니다.</strong> 품목명·수량·단가를 넣으면 공급가액이 계산되고, 부가세 「별도·포함·면세」 중 하나를 고르면 부가세와 합계금액이 자동으로 다시 계산됩니다.</li>
+    <li><strong>안내 문구와 직인을 넣습니다.</strong> 결제계좌·지급조건·유효기한 안내를 적고, 로고나 직인 이미지를 올리면 미리보기와 저장 파일에 함께 들어갑니다.</li>
+    <li><strong>PDF로 저장합니다.</strong> 「PDF 저장 · 인쇄」를 누르고 인쇄 대화상자의 대상에서 「PDF로 저장」을 고르면 A4 한 장으로 저장됩니다. 미리보기의 「− / +」로 문서 글자 크기를 조절할 수 있습니다.</li>
+  </ol>
+
+  <h2>예시로 보는 작성법</h2>
+  <p>프리랜서 디자이너가 거래처에 로고 제작을 견적할 때를 가정해 봅시다. 문서 종류는 「견적서」, 품목에는 「로고 디자인 1식 · 1,200,000원」을 넣고 부가세는 「별도」로 두면 공급가액 1,200,000원·부가세 120,000원·합계금액 1,320,000원으로 계산됩니다. 안내 문구에 「유효기한: 작성일로부터 14일」과 입금 계좌·입금 기한을 적어 두면 별도 안내문을 만들지 않아도 됩니다. 견적이 확정되면 같은 내용에서 문서 종류만 「인보이스」로 바꾸고 문서번호를 새로 매기면 됩니다.</p>
+
+  <h2>쓰기 전에 확인하세요</h2>
+  <ul>
+    <li>이 도구는 서식을 만들어 주는 <strong>작성기</strong>입니다. 전자세금계산서 발행·전송 기능은 없습니다.</li>
+    <li>부가세 과세·면세 여부와 세율은 거래 내용에 따라 달라집니다. 최종 세액은 세무 담당자나 홈택스 기준으로 확인하세요.</li>
+    <li>입력한 내용과 로고·직인 이미지는 서버로 전송되지 않고 이 브라우저에만 저장됩니다. 브라우저 기록을 지우거나 다른 기기에서 열면 저장한 내용이 보이지 않습니다.</li>
+    <li>공급받는자 정보에 주민등록번호·계좌번호 같은 민감한 정보를 적지 마세요.</li>
+  </ul>
+
+  <h2>자주 묻는 질문</h2>
+  <details><summary>견적서와 인보이스는 무엇이 다른가요?</summary><p>견적서는 거래 전에 금액을 제시하는 문서, 인보이스는 납품·용역을 마친 뒤 대금을 청구하는 문서입니다. 거래명세서는 실제로 공급한 품목과 수량을 확인하는 문서입니다. 이 도구에서는 문서 종류만 바꾸면 같은 입력값으로 세 가지 서식을 모두 만들 수 있습니다.</p></details>
+  <details><summary>부가세 「포함」과 「별도」는 어떻게 고르나요?</summary><p>단가에 부가세가 이미 들어 있으면 「포함」, 단가가 부가세를 뺀 공급가액이면 「별도」를 고르세요. 면세 사업이면 「면세」를 고릅니다. 고른 방식에 따라 부가세와 합계금액이 바로 다시 계산됩니다.</p></details>
+  <details><summary>내 사업자 정보를 매번 입력해야 하나요?</summary><p>아니요. 공급자 정보는 이 브라우저에 저장되어 다음에 열 때 그대로 남아 있습니다. 다른 기기나 다른 브라우저에서는 다시 입력해야 합니다.</p></details>
+  <details><summary>직인 이미지는 어떤 파일을 쓰나요?</summary><p>배경이 투명한 PNG 이미지를 권장합니다. 도장 이미지가 없다면 같은 사이트의 <a href="../stampsign/">도장서명</a> 도구에서 막도장을 만들어 PNG로 저장한 뒤 올릴 수 있습니다.</p></details>
+  <details><summary>PDF가 저장되지 않아요.</summary><p>카카오톡·인스타그램 같은 앱 안의 브라우저에서는 인쇄 창이 열리지 않을 수 있습니다. 휴대폰·PC의 기본 브라우저(Chrome·Safari·Edge)에서 열어 다시 시도해 주세요.</p></details>
+  <p class="hub-note">이 안내는 2027년 1월 2일 기준입니다. 계산 결과와 서식은 참고용이며, 실제 세무 처리는 세무 담당자와 관할 세무서 기준을 확인하세요.</p>
+</section>
+
 <footer class="site-foot no-print">
   <span data-i18n="foot.line">견적서 인보이스 · 무료 견적서·인보이스 작성기 · 브라우저에서만 동작</span>
   <nav class="foot-links" aria-label="사이트 안내">
     <a href="../" data-i18n="foot.linkHome">생활도구허브 홈</a>
     <a href="../about.html" data-i18n="foot.linkAbout">사이트 소개</a>
     <a href="../privacy.html" data-i18n="foot.linkPrivacy">개인정보처리방침</a>
+      <a href="../contact.html">문의 · 오류 제보</a>
   </nav>
-</footer>
+
+    <p class="hub-operator" data-hub-operator style="margin:8px 0 0;font-size:12px;line-height:1.6;opacity:.85">운영: 임채호 행정사 사무소(일반행정사 임채호 · 출입국 민원 대행기관 등록 26-IC-RG-056) · 문의 lim3624@naver.com</p>
+  </footer>
 
 <div class="toast no-print" id="toast" role="status" aria-live="polite"></div>
 

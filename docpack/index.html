@@ -321,6 +321,22 @@ footer .f-note{flex-basis:100%;font-size:10.5px;color:var(--faint);line-height:1
 @media (prefers-reduced-motion:reduce){
   *{transition-duration:.01ms!important;animation-duration:.01ms!important}
 }
+
+/* hub-guide: 2027-01-02 애드센스 A안 보완 — 하단 사용법·예시·주의·FAQ */
+.hub-guide{max-width:860px;margin:0 auto;padding:22px 18px 6px;font-size:15px;line-height:1.7;color:inherit;text-align:left;word-break:keep-all}
+.hub-guide h2{font-size:1.16rem;font-weight:800;line-height:1.4;margin:26px 0 8px;color:inherit}
+.hub-guide h3{font-size:1rem;font-weight:700;margin:14px 0 4px;color:inherit}
+.hub-guide p{margin:6px 0;color:inherit}
+.hub-guide ol,.hub-guide ul{margin:6px 0;padding-left:1.35em;color:inherit}
+.hub-guide ul{list-style:disc}
+.hub-guide ol{list-style:decimal}
+.hub-guide li{display:list-item}
+.hub-guide li{margin:5px 0}
+.hub-guide details{margin:8px 0;padding:10px 14px;border:1px solid rgba(120,130,150,.32);border-radius:10px;background:rgba(127,127,127,.04)}
+.hub-guide summary{cursor:pointer;font-weight:700}
+.hub-guide details p{margin:6px 0 0}
+.hub-guide .hub-note{font-size:12.5px;opacity:.78;margin-top:10px}
+.hub-guide a{color:inherit;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -571,7 +587,27 @@ footer .f-note{flex-basis:100%;font-size:10.5px;color:var(--faint);line-height:1
   </div>
 
   <div class="wrap">
-    <footer>
+    
+
+<section class="hub-guide" aria-label="PDF 합치기 변환 활용 예시와 주의사항">
+  <h2>이런 상황에 쓰면 좋습니다</h2>
+  <ul>
+    <li><strong>영수증·증빙 사진 묶기</strong> — 「사진 → PDF」에서 JPG·PNG·WebP 사진을 여러 장 넣고 A4 세로·여백 보통을 고르면 한 장에 한 사진씩 담긴 PDF 한 권이 됩니다.</li>
+    <li><strong>계약서 합치기·페이지 빼기</strong> — 「PDF 합치기」로 여러 PDF를 하나로 합치거나, 「페이지 빼기」로 필요 없는 페이지를 빼고 순서를 끌어서 바꿉니다.</li>
+    <li><strong>증빙 순서 맞추기</strong> — 사진 파일 이름 순서가 아니라 화면의 카드를 끌어 순서를 바꿔 제출처가 요구하는 순서대로 묶을 수 있습니다.</li>
+  </ul>
+
+  <h2>합치기 전에 확인하세요</h2>
+  <ul>
+    <li>암호로 잠긴 PDF는 열 수 없습니다. 잠긴 파일은 목록에 표시되고 합치기에서 제외되니, 암호를 먼저 풀고 넣어 주세요.</li>
+    <li>원본 PDF는 바뀌지 않으며, 결과는 새 파일로 내려받습니다. 탭을 닫으면 메모리에서 사라지므로 먼저 저장하세요.</li>
+    <li>스캔 PDF는 그대로 합치고, 휴대폰 사진의 회전 정보도 반영됩니다. 용지 방향(세로·가로)과 여백은 사진을 PDF로 묶을 때만 적용됩니다.</li>
+    <li>합치거나 변환하는 문서의 저작권·초상권은 사용자가 확인해야 합니다.</li>
+  </ul>
+  <p class="hub-note">이 안내는 2027년 1월 2일 기준입니다. 모든 처리는 브라우저 안에서만 이루어지며 파일은 어디에도 저장·전송되지 않습니다.</p>
+</section>
+
+<footer>
       <strong data-i18n="brand.name">PDF 합치기 변환</strong>
       <span data-i18n="foot.line">PDF 합치기 · 페이지 추출 · 사진 PDF</span>
       <span class="spacer"></span>
@@ -579,10 +615,13 @@ footer .f-note{flex-basis:100%;font-size:10.5px;color:var(--faint);line-height:1
         <a href="../" data-i18n="foot.linkHome">생활도구허브 홈</a>
         <a href="../about.html" data-i18n="foot.linkAbout">사이트 소개</a>
         <a href="../privacy.html" data-i18n="foot.linkPrivacy">개인정보처리방침</a>
+      <a href="../contact.html">문의 · 오류 제보</a>
       </nav>
       <span id="year">2026</span>
       <span class="f-note" data-i18n="foot.note">모든 처리는 이 브라우저 안에서만 이루어지며, 파일은 어디에도 저장·전송되지 않습니다. 탭을 닫으면 메모리에서 사라집니다.</span>
-    </footer>
+    
+    <p class="hub-operator" data-hub-operator style="margin:8px 0 0;font-size:12px;line-height:1.6;opacity:.85">운영: 임채호 행정사 사무소(일반행정사 임채호 · 출입국 민원 대행기관 등록 26-IC-RG-056) · 문의 lim3624@naver.com</p>
+  </footer>
   </div>
 </main>
 

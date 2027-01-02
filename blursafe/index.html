@@ -265,6 +265,22 @@ img,canvas{max-width:100%}
   .tool-actions{margin-left:0;width:100%}
   .tool-actions .btn{flex:1 1 0}
 }
+
+/* hub-guide: 2027-01-02 애드센스 A안 보완 — 하단 사용법·예시·주의·FAQ */
+.hub-guide{max-width:860px;margin:0 auto;padding:22px 18px 6px;font-size:15px;line-height:1.7;color:inherit;text-align:left;word-break:keep-all}
+.hub-guide h2{font-size:1.16rem;font-weight:800;line-height:1.4;margin:26px 0 8px;color:inherit}
+.hub-guide h3{font-size:1rem;font-weight:700;margin:14px 0 4px;color:inherit}
+.hub-guide p{margin:6px 0;color:inherit}
+.hub-guide ol,.hub-guide ul{margin:6px 0;padding-left:1.35em;color:inherit}
+.hub-guide ul{list-style:disc}
+.hub-guide ol{list-style:decimal}
+.hub-guide li{display:list-item}
+.hub-guide li{margin:5px 0}
+.hub-guide details{margin:8px 0;padding:10px 14px;border:1px solid rgba(120,130,150,.32);border-radius:10px;background:rgba(127,127,127,.04)}
+.hub-guide summary{cursor:pointer;font-weight:700}
+.hub-guide details p{margin:6px 0 0}
+.hub-guide .hub-note{font-size:12.5px;opacity:.78;margin-top:10px}
+.hub-guide a{color:inherit;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -530,7 +546,28 @@ img,canvas{max-width:100%}
     </div>
   </div>
 
-  <footer class="footer">
+  
+
+<section class="hub-guide" aria-label="BlurSafe 활용 예시와 주의사항">
+  <h2>이런 문서에 쓰면 좋습니다</h2>
+  <ul>
+    <li><strong>신분증·자격증 사본</strong> — 이름과 주민등록번호 뒷자리, 주소를 「검은 막」으로 덮어 제출처에 불필요한 정보가 보이지 않게 합니다.</li>
+    <li><strong>계좌·카드 캡처</strong> — 계좌번호·카드번호처럼 한 글자도 보이면 안 되는 숫자는 모자이크보다 검은 막이 안전합니다.</li>
+    <li><strong>현장·시공 사진</strong> — 저장하면 EXIF의 GPS 좌표와 촬영 기기 정보가 사라지므로, 집·현장 위치를 숨긴 채로 공유할 수 있습니다.</li>
+    <li><strong>제출용 사진</strong> — 「제출용 본인확인 외 사용금지」 같은 워터마크를 얹으면 사진이 다른 곳에 다시 쓰이는 것을 막는 표시가 됩니다.</li>
+  </ul>
+
+  <h2>가리기 전에 알아 두면 좋은 것</h2>
+  <ul>
+    <li>모자이크는 픽셀을 뭉개 원본을 되살리기 어렵게 만들고, 블러는 배경이 비칠 수 있습니다. 민감한 번호에는 검은 막을 먼저 고려하세요.</li>
+    <li>JPEG으로 저장하면 품질 92%로 다시 그려지고, PNG는 원본 해상도 그대로 무손실로 저장됩니다.</li>
+    <li>사진은 한 장씩 처리합니다. 저장한 뒤 「바꾸기」를 눌러 다음 사진을 이어서 가리면 됩니다.</li>
+    <li>가린 결과는 화면에서 저장하기 전에 한 번 더 확대해 확인하세요. 굵기가 얇으면 가장자리 글자가 남을 수 있습니다.</li>
+  </ul>
+  <p class="hub-note">이 안내는 2027년 1월 2일 기준입니다. 사진 편집은 브라우저 안에서만 이루어지며 원본 파일은 바뀌지 않습니다.</p>
+</section>
+
+<footer class="footer">
     <span class="fbrand">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="3" fill="#6C5CE7"/><circle cx="16" cy="10" r="2.2" fill="#6C5CE7" opacity=".62"/><circle cx="10.5" cy="16" r="2.4" fill="#6C5CE7" opacity=".82"/><circle cx="16.5" cy="16.5" r="3" fill="#6C5CE7" opacity=".4"/></svg>
       BlurSafe
@@ -541,7 +578,10 @@ img,canvas{max-width:100%}
       <a href="../" data-i18n="foot.linkHome">생활도구허브 홈</a>
       <a href="../about.html" data-i18n="foot.linkAbout">사이트 소개</a>
       <a href="../privacy.html" data-i18n="foot.linkPrivacy">개인정보처리방침</a>
+      <a href="../contact.html">문의 · 오류 제보</a>
     </nav>
+  
+    <p class="hub-operator" data-hub-operator style="margin:8px 0 0;font-size:12px;line-height:1.6;opacity:.85">운영: 임채호 행정사 사무소(일반행정사 임채호 · 출입국 민원 대행기관 등록 26-IC-RG-056) · 문의 lim3624@naver.com</p>
   </footer>
 </main>
 

@@ -251,6 +251,22 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
   .prow{grid-template-columns:58px 1fr 40px;gap:6px}
 }
 
+
+/* hub-guide: 2027-01-02 애드센스 A안 보완 — 하단 사용법·예시·주의·FAQ */
+.hub-guide{max-width:860px;margin:0 auto;padding:22px 18px 6px;font-size:15px;line-height:1.7;color:inherit;text-align:left;word-break:keep-all}
+.hub-guide h2{font-size:1.16rem;font-weight:800;line-height:1.4;margin:26px 0 8px;color:inherit}
+.hub-guide h3{font-size:1rem;font-weight:700;margin:14px 0 4px;color:inherit}
+.hub-guide p{margin:6px 0;color:inherit}
+.hub-guide ol,.hub-guide ul{margin:6px 0;padding-left:1.35em;color:inherit}
+.hub-guide ul{list-style:disc}
+.hub-guide ol{list-style:decimal}
+.hub-guide li{display:list-item}
+.hub-guide li{margin:5px 0}
+.hub-guide details{margin:8px 0;padding:10px 14px;border:1px solid rgba(120,130,150,.32);border-radius:10px;background:rgba(127,127,127,.04)}
+.hub-guide summary{cursor:pointer;font-weight:700}
+.hub-guide details p{margin:6px 0 0}
+.hub-guide .hub-note{font-size:12.5px;opacity:.78;margin-top:10px}
+.hub-guide a{color:inherit;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -536,13 +552,47 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
     </div>
   </div>
 
-  <footer class="foot">
+  
+
+<section class="hub-guide" aria-label="도장서명 사용법과 자주 묻는 질문">
+  <h2>도장서명, 이렇게 씁니다</h2>
+  <ol>
+    <li><strong>문서를 가져옵니다.</strong> PDF·JPG·PNG·WEBP 파일을 끌어다 놓거나 「파일 선택」으로 올립니다. 여러 페이지 PDF도 첫 페이지부터 모든 페이지를 미리보기로 보여 줍니다.</li>
+    <li><strong>도장을 만듭니다.</strong> 「도장」 탭에서 이름·형태(원형·사각·타원)·글자 배치·테두리 두께·마모·인주 색을 고르면 막도장이 바로 만들어집니다. 가지고 있는 도장 이미지가 있으면 올려서 배경을 지울 수 있습니다.</li>
+    <li><strong>서명과 날짜를 얹습니다.</strong> 「서명」 탭에서 펜 색과 굵기를 고르고 마우스나 손가락으로 서명을 그립니다. 「날짜」 탭에서는 표기 방식(2026.12.10 / 2026-12-10 / 2026년 12월 10일)을 고릅니다.</li>
+    <li><strong>위치를 맞춥니다.</strong> 문서 위의 도장·서명·날짜를 고른 뒤 크기·회전·투명도를 조절하고 원하는 자리에 끌어 놓습니다.</li>
+    <li><strong>저장합니다.</strong> 「PNG (현재 페이지)」 또는 「PDF 저장」으로 내려받습니다. PDF는 원본 용지 크기를 유지하고, JPG·PNG 문서는 A4에 맞춰 담깁니다.</li>
+  </ol>
+
+  <h2>예시 — 계약서 PDF에 도장과 날짜 찍기</h2>
+  <p>거래처에서 받은 계약서 PDF에 직인을 찍어 돌려보내야 할 때, 「도장」 탭에서 이름을 넣고 원형·인주 색 빨강으로 막도장을 만든 뒤 계약서 마지막 장의 서명란에 끌어 놓습니다. 크기를 서명란에 맞추고 투명도를 살짝 낮추면 종이에 찍은 것처럼 보입니다. 이어서 「날짜」 탭에서 날짜 도장을 만들어 옆에 놓고 「PDF 저장」을 누르면 모든 페이지가 담긴 새 PDF로 내려받습니다.</p>
+
+  <h2>쓰기 전에 확인하세요</h2>
+  <ul>
+    <li>PDF 해석·도장 생성·저장이 모두 브라우저 안에서 처리됩니다. 파일은 서버로 전송되지 않으며, 인터넷을 끊어도 동작합니다.</li>
+    <li>도장·서명·날짜는 저장 전에 미리보기에서 위치와 크기를 꼭 확인하세요. 저장한 파일은 다시 손보기 어렵습니다.</li>
+    <li>다른 사람의 도장이나 서명을 허락 없이 만들어 쓰면 위조죄 등 처벌을 받을 수 있습니다. 본인 또는 정당한 권한이 있는 문서에만 사용하세요.</li>
+    <li>여러 페이지 PDF는 페이지를 골라 도장을 찍고, 전체를 한 번에 PDF로 내려받을 수 있습니다.</li>
+  </ul>
+
+  <h2>자주 묻는 질문</h2>
+  <details><summary>PDF를 두 번 저장하면 원본이 바뀌나요?</summary><p>아니요. 원본 파일은 그대로 두고, 도장·서명을 얹은 새 파일을 내려받습니다. 마음에 들지 않으면 원본을 다시 올려 찍으면 됩니다.</p></details>
+  <details><summary>도장 이미지는 어떻게 배경을 지우나요?</summary><p>「이미지 넣기」로 도장 이미지를 올린 뒤 「배경 지우기」를 조절하면 흰 배경이 사라집니다. 배경이 투명한 PNG를 올리면 값 조절 없이 바로 쓸 수 있습니다.</p></details>
+  <details><summary>사진으로 찍은 문서에도 쓸 수 있나요?</summary><p>네. JPG·PNG 사진도 문서로 올릴 수 있습니다. 다만 저장할 때 A4 크기에 맞춰 담기므로, 원본 사진 그대로의 크기가 필요하면 스마트폰 기본 사진 편집 앱 등으로 자른 뒤 사용하세요.</p></details>
+  <details><summary>인쇄 없이 전자 문서에 바로 쓸 수 있나요?</summary><p>네. 스캔·인쇄 없이 PDF나 사진에 도장과 서명을 얹어 PNG·PDF로 저장할 수 있습니다. 다만 법령이나 기관이 종이 원본을 요구하는 문서는 그 기준을 따르세요.</p></details>
+  <p class="hub-note">이 안내는 2027년 1월 2일 기준입니다. 도장·서명의 효력은 문서의 성격과 관계 법령에 따라 다르므로, 중요한 계약은 전문가의 확인을 받으세요.</p>
+</section>
+
+<footer class="foot">
     <p data-i18n="foot.line">도장서명 · 무서버 문서 도장·서명 도구 · 브라우저에서만 동작</p>
     <nav class="foot-links" aria-label="사이트 안내" data-i18n-aria="foot.aria">
       <a href="../" data-i18n="foot.linkHome">생활도구허브 홈</a><span class="sep" aria-hidden="true">·</span>
       <a href="../about.html" data-i18n="foot.linkAbout">사이트 소개</a><span class="sep" aria-hidden="true">·</span>
       <a href="../privacy.html" data-i18n="foot.linkPrivacy">개인정보처리방침</a>
+      <span class="sep" aria-hidden="true">·</span> <a href="../contact.html">문의 · 오류 제보</a>
     </nav>
+  
+    <p class="hub-operator" data-hub-operator style="margin:8px 0 0;font-size:12px;line-height:1.6;opacity:.85">운영: 임채호 행정사 사무소(일반행정사 임채호 · 출입국 민원 대행기관 등록 26-IC-RG-056) · 문의 lim3624@naver.com</p>
   </footer>
 </main>
 

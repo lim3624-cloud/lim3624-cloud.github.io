@@ -404,6 +404,22 @@ input[type="date"]{min-height:42px}
   .pr-sign{display:flex;gap:10mm;margin-top:2.4mm;font-size:8pt;color:#3C4A44}
   .pr-sign span{display:inline-block;min-width:42mm;border-bottom:.5pt solid #99A49E;padding-bottom:1mm}
 }
+
+/* hub-guide: 2027-01-02 애드센스 A안 보완 — 하단 사용법·예시·주의·FAQ */
+.hub-guide{max-width:860px;margin:0 auto;padding:22px 18px 6px;font-size:15px;line-height:1.7;color:inherit;text-align:left;word-break:keep-all}
+.hub-guide h2{font-size:1.16rem;font-weight:800;line-height:1.4;margin:26px 0 8px;color:inherit}
+.hub-guide h3{font-size:1rem;font-weight:700;margin:14px 0 4px;color:inherit}
+.hub-guide p{margin:6px 0;color:inherit}
+.hub-guide ol,.hub-guide ul{margin:6px 0;padding-left:1.35em;color:inherit}
+.hub-guide ul{list-style:disc}
+.hub-guide ol{list-style:decimal}
+.hub-guide li{display:list-item}
+.hub-guide li{margin:5px 0}
+.hub-guide details{margin:8px 0;padding:10px 14px;border:1px solid rgba(120,130,150,.32);border-radius:10px;background:rgba(127,127,127,.04)}
+.hub-guide summary{cursor:pointer;font-weight:700}
+.hub-guide details p{margin:6px 0 0}
+.hub-guide .hub-note{font-size:12.5px;opacity:.78;margin-top:10px}
+.hub-guide a{color:inherit;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -563,7 +579,37 @@ input[type="date"]{min-height:42px}
     </div>
   </main>
 
-  <footer class="foot">
+  
+
+<section class="hub-guide" aria-label="10초 점검 체크리스트 사용법과 자주 묻는 질문">
+  <h2>10초 점검 체크리스트, 이렇게 씁니다</h2>
+  <ol>
+    <li><strong>점검할 탭을 고릅니다.</strong> 「원룸·전월세」는 계약서류·특약·입주 하자 36항목, 「중고차 구매」는 현장서류·이력·시운전 40항목입니다.</li>
+    <li><strong>순서대로 훑습니다.</strong> 전월세는 「계약 전 → 계약서 → 입주 현장 → 입주 후 7일」, 중고차는 「서류·이력 → 외관·하부 → 실내 → 시운전 → 잔금·인수」 순서로 항목이 놓여 있습니다.</li>
+    <li><strong>항목마다 상태를 누릅니다.</strong> 「정상」(확인했고 문제 없음), 「주의」(이상 있음, 계약 전 확인 필요), 「미확인」(아직 보지 못함) 중 하나로 표시하면 요약 영역에 진행률과 주의 항목이 모입니다.</li>
+    <li><strong>필수 항목부터 봅니다.</strong> 계약 판단을 가르는 <strong>필수(위험)</strong> 항목을 먼저 확인하면 위험이 줄어듭니다. 대상 정보와 메모를 적으면 결과 복사·A4 인쇄에 함께 들어갑니다.</li>
+  </ol>
+
+  <h2>예시 — 원룸 계약 전에 먼저 볼 항목</h2>
+  <p>계약금을 보내기 전이라면 「등기부등본 갑구 확인」, 「등기부등본 을구 확인 — 근저당·채권최고액」, 「등기부 소유자와 계약 상대방 일치」 세 항목을 먼저 표시해 보세요. 셋 중 하나라도 미확인이면 계약금을 보내지 말고 등기부등본을 다시 떼어 확인한 뒤 진행하는 것이 안전합니다. 입주 당일에는 같은 탭의 입주 현장 항목을 사진과 함께 체크해 두면 퇴실할 때 하자 책임을 두고 다툼을 줄일 수 있습니다.</p>
+
+  <h2>쓰기 전에 확인하세요</h2>
+  <ul>
+    <li>이 체크리스트는 일반적인 참고 정보이며, 법률·부동산·정비 전문가의 공식 진단이나 보증을 대신하지 않습니다.</li>
+    <li>체크 상태·메모는 이 브라우저에만 자동 저장됩니다. 공인중개사·판매자와 함께 볼 때는 「결과 복사」나 「A4 인쇄」로 남겨 주세요.</li>
+    <li>「이 탭 초기화」를 누르면 그 탭의 체크 상태·주의 표시·메모·대상 정보와 브라우저에 저장된 내용이 함께 지워집니다. 다른 탭은 그대로 남습니다.</li>
+    <li>중고차 시운전 항목은 안전한 조건에서만 확인하세요. 도로 주행은 판매자와 보험 조건을 먼저 확인해야 합니다.</li>
+  </ul>
+
+  <h2>자주 묻는 질문</h2>
+  <details><summary>36개·40개 항목을 다 봐야 하나요?</summary><p>아니요. 필수 항목만 먼저 보고 시간이 되면 나머지를 보면 됩니다. 요약 영역에 「미확인 필수 항목」만 따로 모여 있어 빠진 항목을 찾기 쉽습니다.</p></details>
+  <details><summary>「주의」 표시는 어떤 기준인가요?</summary><p>계약 전에 반드시 설명을 듣거나 서류로 확인해야 하는 항목을 「주의」로 표시합니다. 등기부의 이름과 계약 상대방이 다르거나, 하자 부위가 그대로 남아 있는 경우가 예입니다.</p></details>
+  <details><summary>중고차는 어떤 서류를 먼저 보나요?</summary><p>자동차등록증, 보험 이력, 성능·상태점검기록부, 침수·사고 이력 순으로 확인하세요. 서류에 적힌 차대번호가 실제 차량의 차대번호와 같은지도 함께 봅니다.</p></details>
+  <details><summary>인쇄 결과에 내 정보가 함께 나오나요?</summary><p>대상 정보와 메모를 입력했다면 인쇄물과 복사 결과에 함께 들어갑니다. 이름·연락처 같은 개인정보는 꼭 필요한 것만 적어 주세요.</p></details>
+  <p class="hub-note">이 안내는 2027년 1월 2일 기준입니다. 체크리스트는 참고용이며, 실제 계약 조건은 계약서와 등기부등본 원문으로 확인하세요.</p>
+</section>
+
+<footer class="foot">
     <div class="foot-in">
       <span><strong>본 체크리스트는 일반 정보 참고용이며 법률·부동산·정비 전문가의 공식 진단이나 보증을 대신하지 않습니다.</strong></span>
       <span>모든 입력은 이 브라우저에만 저장되며 서버로 전송되지 않습니다. 외부 연결·추적 없이 오프라인에서도 동작합니다.</span>
@@ -573,7 +619,10 @@ input[type="date"]{min-height:42px}
       <a href="../">생활도구허브 홈</a>
       <a href="../about.html">사이트 소개</a>
       <a href="../privacy.html">개인정보처리방침</a>
+      <a href="../contact.html">문의 · 오류 제보</a>
     </nav>
+  
+    <p class="hub-operator" data-hub-operator style="margin:8px 0 0;font-size:12px;line-height:1.6;opacity:.85">운영: 임채호 행정사 사무소(일반행정사 임채호 · 출입국 민원 대행기관 등록 26-IC-RG-056) · 문의 lim3624@naver.com</p>
   </footer>
 </div>
 

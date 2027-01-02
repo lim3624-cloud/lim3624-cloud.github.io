@@ -322,6 +322,22 @@
       transition-duration:.001ms !important; scroll-behavior:auto !important;
     }
   }
+
+/* hub-guide: 2027-01-02 애드센스 A안 보완 — 하단 사용법·예시·주의·FAQ */
+.hub-guide{max-width:860px;margin:0 auto;padding:22px 18px 6px;font-size:15px;line-height:1.7;color:inherit;text-align:left;word-break:keep-all}
+.hub-guide h2{font-size:1.16rem;font-weight:800;line-height:1.4;margin:26px 0 8px;color:inherit}
+.hub-guide h3{font-size:1rem;font-weight:700;margin:14px 0 4px;color:inherit}
+.hub-guide p{margin:6px 0;color:inherit}
+.hub-guide ol,.hub-guide ul{margin:6px 0;padding-left:1.35em;color:inherit}
+.hub-guide ul{list-style:disc}
+.hub-guide ol{list-style:decimal}
+.hub-guide li{display:list-item}
+.hub-guide li{margin:5px 0}
+.hub-guide details{margin:8px 0;padding:10px 14px;border:1px solid rgba(120,130,150,.32);border-radius:10px;background:rgba(127,127,127,.04)}
+.hub-guide summary{cursor:pointer;font-weight:700}
+.hub-guide details p{margin:6px 0 0}
+.hub-guide .hub-note{font-size:12.5px;opacity:.78;margin-top:10px}
+.hub-guide a{color:inherit;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -450,13 +466,51 @@
       <p class="field-hint" data-i18n="sources.intro">모든 수치는 아래 1차 자료 원문에서 확인했습니다. 제도는 바뀔 수 있으므로 신청 전에 원문을 다시 확인하세요.</p>
       <div class="source-list" id="sourceList"></div>
     </section>
-  </main>
+  
+
+<section class="hub-guide" lang="ko" aria-label="비자 점수 자가진단 사용법과 자주 묻는 질문">
+  <h2>비자 점수 자가진단, 이렇게 씁니다</h2>
+  <ol>
+    <li><strong>비자를 고릅니다.</strong> F-2-7(점수제 거주), E-7-4(숙련기능인력), F-6-1(결혼이민) 중 준비하는 비자를 선택합니다.</li>
+    <li><strong>내 조건을 입력합니다.</strong> 나이·학력·경력·소득·한국어 능력 등 항목을 차례로 넣으면 각 항목의 점수와 함께 합격선까지 남은 점수가 계산됩니다.</li>
+    <li><strong>결과를 확인합니다.</strong> 항목별 계산 내역을 보고, 「요약 복사」나 「결과 이미지 저장」으로 결과를 보관하거나 상담 창구에 보낼 수 있습니다.</li>
+  </ol>
+
+  <h2>예시로 보는 기준</h2>
+  <p>F-2-7은 합격선 80점을 기준으로 공통 항목·가점·감점을 합산합니다. E-7-4는 합격선 200점에 소득·한국어 각 50점 이상 요건이 함께 붙습니다. F-6-1은 2인 가구 25,195,752원(2026년 1월 1일 시행)처럼 가구원 수에 따른 소득 기준과 재산 5% 환산·가족 합산·면제 사유를 함께 봅니다. 입력값은 이 기기 안에서만 계산되며 서버로 전송되지 않습니다.</p>
+
+  <h2>쓰기 전에 확인하세요</h2>
+  <ul>
+    <li>이 결과는 <strong>참고용 자가진단</strong>이며 법률·행정 자문이 아닙니다. 실제 심사 결과와 허가 여부는 관할 출입국·외국인관서의 심사와 최신 법령·개별 서류에 따라 달라집니다.</li>
+    <li>기준 확인일은 2026년 12월 17일입니다. 제도는 바뀔 수 있으므로 신청 전에 공식 출처 원문을 다시 확인하세요.</li>
+    <li>「이어서 준비하기」의 자가접수 PDF 링크는 외부 판매 페이지로 이동하며, 결제·환불은 그 판매 페이지 정책을 따릅니다.</li>
+    <li>임채호 행정사 사무소는 출입국민원 대행기관(등록번호 26-IC-RG-056)이지만, 등록 후 3개월이 지나 하이코리아 대행 회원가입이 승인된 뒤에 전자민원 대행이 가능합니다.</li>
+  </ul>
+
+  <h2>자주 묻는 질문</h2>
+  <details><summary>점수만 넘으면 바로 허가되나요?</summary><p>아니요. 점수 요건은 신청 대상 요건과 별개입니다. F-2-7은 신청 대상 요건(상장법인·유망산업 종사자, 전문직 3년 이상, 국내 석사 이상 유학인재 등) 중 하나에 해당해야 하고, E-7-4는 체류 기간·연봉·재직 기업 추천 등 기본 요건을 함께 봅니다.</p></details>
+  <details><summary>한국어 점수가 모자라면 어떻게 되나요?</summary><p>E-7-4는 소득·한국어가 각 50점 이상이어야 하며, 한국어가 부족하면 최초 연장 때까지 한국어를 보완하는 조건으로 신청할 수 있는 경우가 있습니다. 다만 개별 사안은 관할 출입국에 확인하세요.</p></details>
+  <details><summary>결과를 상담할 때 그대로 보내도 되나요?</summary><p>네. 「요약 복사」로 복사한 결과를 네이버 톡톡·상담신청 폼·이메일로 보내면 확인이 빠릅니다. 다만 외국인등록번호·여권번호 같은 민감한 정보는 빼고 보내세요.</p></details>
+  <details><summary>영어·베트남어로도 볼 수 있나요?</summary><p>네. 화면 위쪽 언어 선택에서 한국어·English·Tiếng Việt로 바꿀 수 있습니다. 계산 결과는 어느 언어에서나 같습니다.</p></details>
+  <p class="hub-note">이 안내는 2027년 1월 2일 기준입니다. 자가진단은 참고용이며, 실제 체류 자격 심사는 관할 출입국·외국인관서가 합니다.</p>
+</section>
+
+</main>
 
   <footer>
     <div class="wrap">
       <p data-i18n="footer.text">참고용 자가진단 · 법률·행정 자문 아님 · 기준일 2026-12-17 · 서버 전송 없음 · 출입국민원 대행기관 등록번호 26-IC-RG-056 (등록일 2026-12-11)</p>
       <p><a class="hubfoot" href="https://lim3624-cloud.github.io/inhuga-hub/" target="_blank" rel="noopener noreferrer" data-i18n="footer.hub">인허가 허브 — 인허가·행정 도구 모음</a></p>
     </div>
+    <div class="hub-common-footer" data-hub-common-footer style="max-width:1080px;margin:14px auto 0;padding:14px 16px 0;border-top:1px solid rgba(120,130,150,.32);font-size:12.5px;line-height:1.65;color:inherit;opacity:.85;text-align:left;word-break:keep-all">
+    <nav aria-label="사이트 공통 안내" style="display:flex;flex-wrap:wrap;gap:4px 14px;margin:0 0 6px;padding:0">
+      <a href="../about.html" style="color:inherit;text-decoration:underline">사이트 소개</a>
+      <a href="../privacy.html" style="color:inherit;text-decoration:underline">개인정보처리방침</a>
+      <a href="../contact.html" style="color:inherit;text-decoration:underline">문의 · 오류 제보</a>
+      <a href="../" style="color:inherit;text-decoration:underline">생활도구허브 홈</a>
+    </nav>
+    <p style="margin:0">운영: 임채호 행정사 사무소(일반행정사 임채호 · 출입국 민원 대행기관 등록 26-IC-RG-056) · 문의 lim3624@naver.com</p>
+  </div>
   </footer>
 </div>
 
